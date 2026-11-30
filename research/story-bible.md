@@ -8,7 +8,7 @@ A Blight spreads across the realm: plausible but false knowledge, grown wherever
 
 The Blight has no villain. It grows wherever work moves faster than anyone checks it, and tired or rushed people let it through, including careful ones. The boasters are not liars: much of what they claim is true, and they leave out the part that ran unchecked. Nobody cures it, and it is never fully gone. The checks the party keeps (a save point, ground truth, firm rules, review) hold it back.
 
-## Creatures (all are **Shokanju**, the umbrella word for summoned creatures, same form for one or many; they are summoned, never hired)
+## Creatures (summoned, never hired)
 
 | Kind | Real thing | Nature |
 |---|---|---|
@@ -17,23 +17,24 @@ The Blight has no villain. It grows wherever work moves faster than anyone check
 | **Astrals** | LLMs | masters of many tongues and tasks; generous, fast, and unbound from physical reality, so they invent when unchecked |
 
 - The **Claude Astral** is bound with Claude Code. **Lesser Astrals** (local models, less powerful) are bound with OpenCode and Ollama.
-- Retired story words: Gilded Concord and goons (the finale has no human villain), kennel master, the Beast, pet, tongue-spirit, armour, carapace, shield, "companion" as the word for the agent. The tab group named `companion` in code and saved state keeps its name.
+- Retired story words: Shokanju (no umbrella term is needed), binding circle, terms of the pact, wards, armoury, chalk, runes, Gilded Concord and goons (the finale has no human villain), kennel master, the Beast, pet, tongue-spirit, armour, carapace, shield, "companion" as the word for the agent. The tab group named `companion` in code and saved state keeps its name.
 
 ## The harness vocabulary (story words only)
 
 | Story | Lesson word |
 |---|---|
-| binding circle | the harness (tools, boundary) |
+| harness | the harness (the tools the agent acts through) |
 | making the pact | installing and starting the agent |
-| terms of the pact | the instructions file |
-| wards | permission rules and the sandbox |
+| house rules (a notice board) | the instructions file |
+| gates (open, ring first, barred) | permission rules |
+| sandpit with a deep rim | the sandbox |
 | trials | tests and checks |
 
 ## Places
 
 - **Gaia's Rest** (chapter folder `worries`): the tavern at the foot of a great tree, where the adventure starts. Boasters tell tales of extraordinary pacts. A few patrons sit sullen in a corner, drowning their sorrows in drink or staring at cold food. **Wanderer Quill**, an old wanderer, greets the party, recounts the four patrons' tales (Name the Fears) and sends them to the Sages at the Collegium with the other worries patrons have carried through the door. The **Summoning Scroll** is the Prerequisites page (story word only; the page keeps its plain title). The sages' college keeps it: Sage Maelis shows it in Know Your Tools and reads it aloud in Set Up Your Agent.
-- **The Collegium** (chapter folder `agents-and-models`): an academy of three colleges, used as story labels only, where academics mill about and respect one another because each knows the strengths and weaknesses of the Shokanju (summoned beasts, never hired). The **tinkers' college** builds Automata (it leads on to the Automata Factory and has no quest of its own). The **beastmasters' college** trains Familiars (no quest of its own). The **sages' college** interprets scrolls and makes pacts with Astrals. **Sage Maelis** of the sages' college (who says using a pact is a choice and that Automata and Familiars remain proven helpers) is the party's teacher for the trunk quests set here: Script, Model, or LLM (among all three colleges), Know Your Tools (she explains the pieces of the pact from the Summoning Scroll), Choose What to Hand Over (she warns that without disciplined use Astrals spread the Blight across the land, and shows how to limit what an Astral sees, because these persistent creatures draw in whatever they can reach in pursuit of their goal) and Set Up Your Agent (she reads the scroll and makes the pact with the party). The branch quests Pick Your Model, Free Is Not Free and Claude in the Cloud are hers too. The Sages warn about limits. A warning is advice, and nothing enforces it when people are rushed or tired, as the tavern patrons found.
-- **Adventurers' Training Grounds** (`safe-editing`): Warden Hesper drills novices on a practice field marked with chalk lines (save points), gates and boundaries (permissions) and an armoury of locked chests (secrets). Quests: Save Point, Test Permissions and the Sandbox, Write Permission Rules, Keep Secrets Out of Reach, Plan Before You Edit.
+- **The Collegium** (chapter folder `agents-and-models`): an academy of three colleges, used as story labels only, where academics mill about and respect one another because each knows the strengths and weaknesses of the creatures they summon. The **tinkers' college** builds Automata (it leads on to the Automata Factory and has no quest of its own). The **beastmasters' college** trains Familiars (no quest of its own). The **sages' college** interprets scrolls and makes pacts with Astrals. **Sage Maelis** of the sages' college (who says using a pact is a choice and that Automata and Familiars remain proven helpers) is the party's teacher for the trunk quests set here: Script, Model, or LLM (among all three colleges), Know Your Tools (she explains the pieces of the pact from the Summoning Scroll), Choose What to Hand Over (she warns that without disciplined use Astrals spread the Blight across the land, and shows how to limit what an Astral sees, because these persistent creatures draw in whatever they can reach in pursuit of their goal) and Set Up Your Agent (she reads the scroll and makes the pact with the party). The branch quests Pick Your Model, Free Is Not Free and Claude in the Cloud are hers too. The Sages warn about limits. A warning is advice, and nothing enforces it when people are rushed or tired, as the tavern patrons found.
+- **Adventurers' Training Grounds** (`safe-editing`): Warden Hesper drills novices on a practice field planted flags (save points), gates that are open, ring-first or barred (permissions), a sandpit with a deep rim (the sandbox) and a strongroom of locked chests (secrets). Quests: Save Point, Test Permissions and the Sandbox, Write Permission Rules, Keep Secrets Out of Reach, Plan Before You Edit.
 - **The Quern Mill** (`prompts-and-context`): a hand mill with a great hopper (the context window). Miller Garrick and Scribe Linnea. When the Astral proves too unruly for the mill's chores, Garrick sends the party on to the Guild Hall.
 - **Artisans' Row** (`instructions-skills-and-hooks`): a street of guilds. **Hallmaster Cass** keeps the Guild Hall and takes no apprentice who cannot check an Astral's work, which sends the party to the Swamp before they return as apprentices. The skillsmiths (Smith Dunmore) keep Skills, the gate-wardens (Watchman Corin) guard the door to outside tools (MCP), the hookwrights write rules in code (Corin), and Surveyor Rowan keeps the instructions stone in the Charter Hall.
 - **The Swamp of Illusions** (`checking-output`): marsh gas makes illusions and casts the light in strange ways. Cartographer Vesna walks the party through it and notes every turn.
