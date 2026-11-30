@@ -220,19 +220,21 @@ def boss_murk_cleared():
     return im
 
 def boss_unbound():
-    """The Unbound Astral: a sea-serpent Astral rising from dark water, its binding ring broken, unverified 'facts' floating around it."""
+    """The Unbound Astral: a corrupted sea-serpent Astral with its binding ring broken, fed unverified 'facts' by a Gilded Concord goon on a ledge."""
     import math
     im = Image.new("RGBA", (B, B), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
-    ink, body, belly, eye = P["ink"], "#2f6f6a", "#6fb3a6", BP["fog"][4]
+    ink, body, belly, eye = P["ink"], "#4a3a6e", "#8aa05a", "#e8543a"
     pts = []
     for i in range(40):
         t = i / 39.0
-        pts.append((5 + t * 31, 33 + 7 * math.sin(t * 2 * math.pi * 1.2 + .6), 3.2 + 3.2 * t))
+        pts.append((15 + t * 21, 33 + 7 * math.sin(t * 2 * math.pi * 1.2 + .6), 2.6 + 3.2 * t))
     for x, y, r in pts: d.ellipse([x - r - 1, y - r - 1, x + r + 1, y + r + 1], fill=ink)
     for x, y, r in pts: d.ellipse([x - r, y - r, x + r, y + r], fill=body)
     for x, y, r in pts[::2]: d.ellipse([x - r * .5, y + r * .2, x + r * .5, y + r * .8], fill=belly)
+    for x, y, r in pts[3::5]: d.point((x, y - r * .4), fill="#9acd4a"); d.point((x + 1, y - r * .4 + 1), fill="#9acd4a")   # sickly blotches
     # head, jaw open, teeth
     d.ellipse([30, 14, 46, 30], fill=ink); d.ellipse([31, 15, 45, 29], fill=body)
+    for x, y in ((33, 17), (38, 16), (43, 24), (35, 22)): d.point((x, y), fill="#9acd4a")
     d.polygon([(33, 25), (46, 27), (45, 31), (34, 31)], fill=ink)
     for x in (36, 39, 42): d.polygon([(x, 26), (x + 1, 26), (x, 29)], fill="#ffffff")
     d.rectangle([35, 18, 37, 20], fill=eye); d.rectangle([41, 18, 43, 20], fill=eye)
@@ -244,7 +246,17 @@ def boss_unbound():
         for x in range(B):
             if (y + (x // 3) % 2) % 5 == 0 or y > 43: d.point((x, y), fill=P["water"][2] if y > 43 else P["water"][0])
     d.rectangle([0, 44, B, B], fill=P["water"][2]); d.line([0, 43, B, 43], fill="#8fb8ea")
-    speech_bubble(d, 2, 5); speech_bubble(d, 14, 14); speech_bubble(d, 3, 22)
+    # rocky ledge with the goon: hooded, coin-purse belt, bucket of false facts
+    d.rectangle([0, 38, 11, 47], fill=P["stone"][2], outline=ink); d.line([1, 38, 10, 38], fill=P["stone"][1])
+    d.rectangle([3, 30, 8, 37], fill="#6b2f3a", outline=ink)                              # body
+    d.line([3, 34, 8, 34], fill=P["glow"])                                               # belt
+    d.rectangle([3, 26, 8, 30], fill=ink); d.rectangle([4, 27, 7, 30], fill=P["skin"])   # hood and face
+    d.point((5, 28), fill=ink); d.point((7, 28), fill=ink)
+    d.line([8, 31, 12, 28], fill="#6b2f3a", width=2)                                     # arm
+    d.rectangle([11, 25, 16, 29], fill="#8a6a3a", outline=ink)                           # tilted bucket
+    for x, y in ((17, 29), (19, 31), (21, 32), (24, 31), (27, 29), (29, 27)): d.rectangle([x, y, x + 1, y + 1], fill=BP["glow2"], outline=P["glow"])   # falsehoods pouring to the jaws
+    for x, y in ((18, 28), (23, 33), (28, 28)): d.point((x, y), fill=P["glow"])
+    speech_bubble(d, 3, 3); speech_bubble(d, 16, 10)
     sparkle(d, 24, 6); sparkle(d, 20, 38)
     return im
 

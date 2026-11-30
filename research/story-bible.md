@@ -6,7 +6,7 @@ The single source for the story layer. Read it before you write or edit any `:::
 
 A Blight spreads across the realm: plausible but false knowledge, grown wherever a traveller accepts power without checking it. Travellers gather at **Gaia's Rest**, a tavern at the root of the great tree, to make pacts with **Astrals** that let them do extraordinary things. The party learns the disciplines of the pact so the power does not turn into Blight.
 
-The Blight is not a monster from outside. It is what happens when a pact-bearer accepts gifts unexamined.
+The Blight is not a monster from outside. It is what happens when a pact-bearer accepts gifts unexamined. Some Traders feed it on purpose, such as the Gilded Concord of the finale, who sell useless wards against it. They never cure it, and it is never fully gone.
 
 ## Creatures (all are **Shokanju**, the umbrella word for summoned creatures, same form for one or many; they are summoned, never hired)
 
@@ -40,7 +40,7 @@ The Blight is not a monster from outside. It is what happens when a pact-bearer 
 - **Tidewrack** (`collaboration`): a village on the reef whose people and creatures are hurt by the Blight, in work passed along unchecked. Tidewarden Nerys, Diver Kai and Net-mender Joss.
 - **The Automata Factory** (`pipelines`): Tinker Pell leads the party here from the tinkers' college. Side quests.
 - **Haven Quay** (`shared-clusters`): an industrious port town where people gather from all over. Gatekeeper Brisa and Queue Master Fenn. Side quests.
-- **The Cave Beneath the Reef** (`final-review`): the finale. In Tidewrack the party hears whispers of a monster in a sunken cavern and presumes it a corrupted Astral poisoning the waters. Sage Maelis joins them at the cave mouth. They overcome it, then realise it was an Astral left free without bounds, and that the Blight will never truly go away while people are careless and abandon their Shokanju. The quest is Boss: Review a Messy Session. The fog over uncleared places on the overworld map is still called the Murk.
+- **The Cave Beneath the Reef** (`final-review`): the finale. In Tidewrack the party meets the **Gilded Concord**, a company of Traders selling useless warding charms that half the village has bought. The villagers whisper of a monster in a sunken cavern. Sage Maelis joins the party at the cave mouth. In the grotto the Concord's goons tend an Astral with its bounds stripped, feeding it falsehoods so the Blight keeps rising and the charm trade keeps rolling. The party breaks its hold and the goons scatter, but the Concord's ledgers show orders from other towns. Maelis says nobody ever cures the Blight; the people who keep watching hold it back. The quest is Boss: Review a Messy Session. The fog over uncleared places on the overworld map is still called the Murk.
 
 ## The four cautionary patrons (in Gaia's Rest, not the party)
 
