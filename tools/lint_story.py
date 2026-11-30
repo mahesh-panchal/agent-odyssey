@@ -7,6 +7,7 @@ Errors (exit 1):
   - a retired story word (research/story-bible.md)
   - the story is shorter than 3 or longer than 5 sentences
   - the story moves the party to a new zone (trunk step into a different zone, or a branch entry quest) without a travel word
+  - a `::: {...}` opening fence that follows a text line with no blank line (Pandoc then reads it as paragraph text and the closing `:::` shows on the page)
 Warnings (with --warn): contrast framing ('X, not Y', 'rather than').
 Judgement still needed: the order of places, who knows what, the scroll's path. Re-read the chain with `--chain`.
 """
@@ -28,6 +29,20 @@ def story_of(qmd):
     return " ".join(m.group(1).split()) if m else ""
 
 
+def fence_errors():
+    """Opening div fences that follow a non-blank line other than another fence, outside code blocks."""
+    out = []
+    for f in sorted(ROOT.glob("*.qmd")) + sorted((ROOT / "zones").rglob("*.qmd")):
+        lines, code = f.read_text().split("\n"), False
+        for i, l in enumerate(lines):
+            if l.lstrip().startswith(("```", "~~~")): code = not code
+            if code or i == 0 or not re.match(r"^:{3,}\s*(\{|\w)", l): continue
+            p = lines[i - 1]
+            if p.strip() and not p.startswith(":::") and p.strip() != "---":
+                out.append(f"{f.relative_to(ROOT)}:{i + 1}: fence needs a blank line before it")
+    return out
+
+
 def main():
     cast = {g for gate in world["gates"].values() for g in gate.get("guides", [])}
     gate_of, quest = {}, {}
@@ -38,6 +53,8 @@ def main():
     trunk = world["trunk_order"]
     prev = {qid: (trunk[i - 1] if i else None) for i, qid in enumerate(trunk)}
     errs = warns = 0
+    for m in fence_errors():
+        print(f"ERROR {m}"); errs += 1
     for ch, gate in world["gates"].items():
         for q in gate["quests"]:
             qmd = q["page"].replace(".html", ".qmd"); s = story_of(qmd); rel = qmd
