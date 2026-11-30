@@ -220,7 +220,7 @@ def boss_murk_cleared():
     return im
 
 def boss_unbound():
-    """The Unbound Astral: a corrupted sea-serpent Astral with its binding ring broken, feeding on unchecked scrolls that drift down to its jaws."""
+    """The Runaway Astral: a corrupted sea-serpent Astral set running with an order to never stop, unchecked scrolls pouring from its jaws."""
     import math
     im = Image.new("RGBA", (B, B), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
     ink, body, belly, eye = P["ink"], "#4a3a6e", "#8aa05a", "#e8543a"
@@ -239,27 +239,28 @@ def boss_unbound():
     for x in (36, 39, 42): d.polygon([(x, 26), (x + 1, 26), (x, 29)], fill="#ffffff")
     d.rectangle([35, 18, 37, 20], fill=eye); d.rectangle([41, 18, 43, 20], fill=eye)
     d.line([34, 15, 31, 11], fill=body, width=2); d.line([44, 15, 46, 11], fill=body, width=2)
-    # broken binding ring behind the head
-    d.arc([26, 8, 47, 29], 200, 330, fill=P["glow"], width=1); d.arc([26, 8, 47, 29], 350, 60, fill=P["glow"], width=1)
     # dark water
     for y in range(37, B):
         for x in range(B):
             if (y + (x // 3) % 2) % 5 == 0 or y > 43: d.point((x, y), fill=P["water"][2] if y > 43 else P["water"][0])
     d.rectangle([0, 44, B, B], fill=P["water"][2]); d.line([0, 43, B, 43], fill="#8fb8ea")
-    # unchecked scrolls drifting down from the surface towards the jaws
-    for x, y in ((2, 4), (8, 11), (14, 18), (20, 23), (26, 26)):
-        d.rectangle([x, y, x + 4, y + 3], fill="#f0ead6", outline=ink); d.line([x + 1, y + 1, x + 3, y + 1], fill=P["glow"]); d.point((x + 2, y + 2), fill=ink)
-    for x, y in ((5, 8), (11, 15), (17, 21), (23, 25)): d.point((x, y), fill=P["glow"])
+    # unchecked scrolls pouring from the jaws and drifting away, smaller with distance
+    for i, (x, y) in enumerate(((26, 26), (20, 23), (14, 18), (8, 11), (2, 4))):
+        w = 5 - i // 2
+        d.rectangle([x, y, x + w, y + w - 1], fill="#f0ead6", outline=ink); d.line([x + 1, y + 1, x + w - 1, y + 1], fill=P["glow"])
+    for x, y in ((29, 25), (23, 21), (17, 15), (11, 9)): d.point((x, y), fill=P["glow"])
     speech_bubble(d, 3, 3); speech_bubble(d, 16, 10)
     sparkle(d, 24, 6); sparkle(d, 20, 38)
     return im
 
 def boss_unbound_cleared():
-    """The Astral bound again: a small calm wisp inside a chalk ring on still water."""
+    """The Runaway Astral stopped: a small calm wisp reading one scroll by a lantern on still water."""
     im = Image.new("RGBA", (B, B), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
     d.rectangle([0, 36, B, B], fill=P["water"][0]); d.line([0, 36, B, 36], fill="#8fb8ea")
     for x in range(2, B, 7): d.line([x, 41, x + 3, 41], fill="#8fb8ea")
-    d.ellipse([10, 28, 38, 42], outline="#f0ead6", width=1)                           # chalk ring
+    d.rectangle([5, 30, 10, 38], fill=P["glow"], outline=P["ink"]); d.line([6, 28, 9, 28], fill=P["ink"]); d.line([7, 26, 7, 28], fill=P["ink"])   # lantern
+    for x, y in ((3, 28), (12, 28), (3, 36), (12, 36)): d.point((x, y), fill=BP["glow2"])
+    d.rectangle([30, 31, 36, 35], fill="#f0ead6", outline=P["ink"]); d.line([31, 33, 35, 33], fill=P["glow"])   # the one scroll
     d.ellipse([19, 14, 29, 28], fill=P["glow"], outline=P["ink"])                       # small calm Astral
     d.rectangle([22, 19, 23, 20], fill=P["ink"]); d.rectangle([26, 19, 27, 20], fill=P["ink"]); d.line([23, 24, 26, 24], fill=P["ink"])
     d.polygon([(24, 28), (21, 33), (27, 33)], fill=P["glow"])
