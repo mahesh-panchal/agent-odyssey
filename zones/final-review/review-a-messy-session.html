@@ -144,25 +144,25 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 <div class="ao-story">
-<p>Resting in Tidewrack, the party notices the Gilded Concord, a company of Traders hawking warding charms that half the village has bought and none of them works. The villagers whisper of a monster in the sunken cavern beneath the reef, and Sage Maelis joins you at the cave mouth, suspecting the thing in the dark was made. In the grotto you find an Astral with its bounds stripped and the Concord’s goons tending it, feeding it falsehoods so the Blight keeps rising and the charm trade keeps rolling. You break the Astral’s hold and the goons scatter into the tide, but their ledgers show orders from towns you have not yet visited, and Maelis tells you that nobody ever cures the Blight, and the people who keep watching are what hold it back. Its last session lies in the mud: read it closely and name what it got wrong.</p>
+<p>The villagers of Tidewrack whisper of a monster in the cavern beneath the reef, and Sage Maelis joins you at the cave mouth, suspecting the thing in the dark was made. In the grotto an Astral lies where someone set it running long ago, with a standing order to keep writing and never stop. Nobody checks what it makes, and its fluent falsehoods flow up to the shore and into the next hand-off. Maelis tells you that nobody ever cures the Blight, and the checks you keep are what hold it back. Its last session lies in the mud: read it closely and name what it got wrong.</p>
 <div class="tabset-margin-container"></div><div class="panel-tabset" data-group="persona">
 <ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">Quartermaster Aris</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">Diviner Ilsa</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-3" role="tab" aria-controls="tabset-1-3" aria-selected="false" href="">Artificer Bob</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-4-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-4" role="tab" aria-controls="tabset-1-4" aria-selected="false" href="">Archivist Elowen</a></li></ul>
 <div class="tab-content" data-group="persona">
 <div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
-<p>Quartermaster Aris stands ready to sign off, or to refuse.</p>
+<p>Quartermaster Aris asks what was checked, and by whom, before signing off.</p>
 </div>
 <div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
-<p>Diviner Ilsa reaches for her lens.</p>
+<p>Diviner Ilsa checks the session’s claims against the reference.</p>
 </div>
 <div id="tabset-1-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-3-tab">
-<p>Artificer Bob opens the diff.</p>
+<p>Artificer Bob reads the diff line by line and runs the tests.</p>
 </div>
 <div id="tabset-1-4" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-4-tab">
-<p>Archivist Elowen opens the ledger.</p>
+<p>Archivist Elowen compares the session’s counts with the ledger and looks for altered fields.</p>
 </div>
 </div>
 </div>
-<p><img src="../../assets/img/boss-unbound.png" class="ao-boss-img img-fluid" alt="Pixel-art portrait of the corrupted Unbound Astral: a purple, blotched sea serpent rising from dark water with red eyes, jaws open and a broken gold ring behind its head, while a hooded goon on a rocky ledge pours a bucket of glowing false claims towards its mouth."></p>
+<p><img src="../../assets/img/boss-unbound.png" class="ao-boss-img img-fluid" alt="Pixel-art portrait of the Runaway Astral: a purple, blotched sea serpent rising from dark water with red eyes and jaws open, while a stream of unchecked scrolls pours from its mouth and drifts away across the water."></p>
 </div>
 <div class="quest-dialog">
 <ul>
@@ -214,8 +214,9 @@ $ ls results/*.vcf | wc -l
 
 </div>
 <div class="{data-ao-ending}">
-<p><img src="../../assets/img/boss-unbound-cleared.png" class="ao-boss-img img-fluid" alt="Pixel-art portrait of the Astral bound again: a small calm golden figure resting inside a chalk ring on still water."></p>
+<p><img src="../../assets/img/boss-unbound-cleared.png" class="ao-boss-img img-fluid" alt="Pixel-art portrait of the Astral stopped and calm: a small golden figure on still water, reading one scroll by a lantern."></p>
 <p>You cleared the exercise by looking at the claim, the command, the rule, the key, the count, the hand-off and the line you could not explain.</p>
+<p>Four checks caught most of what this session got wrong: a save point before the agent edits, an independent check of its claims against ground truth, rules that block what must never happen, and a review of the diff before anyone passes it on. Write the ones you use into the project, as a line in the instructions file, a permission rule or hook, and a test. Written checks still apply on tired days.</p>
 <p>From here you decide how much of this to use and when. Some days that is a small agent task with a Save Point and a check, some days it is none at all. Both are fine.</p>
 <p>Branches you skipped stay open. Background lists them, and the Lore library gathers the further reading from every quest you have passed.</p>
 <p>The <a href="https://code.claude.com/docs/en/overview">Claude Code docs</a> go well beyond this course. When you want to learn more, start at the overview and follow what you are curious about.</p>
