@@ -211,5 +211,5 @@ Each rule is testable by inspecting a page. Tags name the supporting principle; 
 16. **Table cells stay short.** Table cells hold a word, number or phrase of under about 12 words; longer content becomes a list or prose. *NN/g comparison tables; (design) for 12.*
 17. **No provenance in the body.** Lesson text contains no "verified on", "as of version", hedging chains, or inline citations. Maintainer notes live in research/. A single "Sources" link per quest is allowed in Going further. *Coherence; extraneous load.*
 18. **Direct style.** Steps use the imperative and present tense. A sentence of the form "not X, but Y" needs a stated reason (it corrects a likely wrong belief) or is rewritten. *Coherence; first-two-words; (design).*
-19. **Lore budget.** Story text is limited to the hook (3 sentences) and one closing line. No story text inside Steps. *Coherence; gamification evidence mixed.*
+19. **Lore budget.** Story text is limited to the hook (3 to 8 sentences, 150 words or fewer, revised 2026-11-30; see [story-length.md](story-length.md)) and one closing line. No story text inside Steps. *Coherence; gamification evidence mixed.*
 20. **Progress without pressure.** Progress shows completed count per trunk; no streaks or timers. Completion is stored locally and the course works without it. *Goal gradient (weak); gamification evidence mixed; (design).*

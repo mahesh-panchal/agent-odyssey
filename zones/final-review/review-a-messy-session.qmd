@@ -3,7 +3,7 @@ title: "Boss: Review a Messy Session"
 ---
 
 ::: {.ao-story}
-Resting in Tidewrack, the party notices the Gilded Concord, a company of Traders hawking warding charms that half the village has bought and none of them works. The villagers whisper of a monster in the sunken cavern beneath the reef, and Sage Maelis joins you at the cave mouth, suspecting the thing in the dark was made. In the grotto you find an Astral with its bounds stripped and the Concord's goons tending it, feeding it falsehoods so the Blight keeps rising and the charm trade keeps rolling. You break the Astral's hold and the goons scatter into the tide, but their ledgers show orders from towns you have not yet visited, and Maelis tells you that nobody ever cures the Blight, and the people who keep watching are what hold it back. Its last session lies in the mud: read it closely and name what it got wrong.
+The villagers of Tidewrack whisper of a monster in the cavern beneath the reef, and Sage Maelis joins you at the cave mouth, suspecting the thing in the dark was made. In the grotto an Astral lies with its bounds stripped, left running by someone long gone, and it feeds on the unchecked work the village still sends down. Its fluent falsehoods flow back up to the shore and into the next hand-off. Maelis tells you that nobody ever cures the Blight, and the checks you keep are what hold it back. Its last session lies in the mud: read it closely and name what it got wrong.
 
 ::: {.panel-tabset group="persona"}
 
@@ -25,7 +25,7 @@ Archivist Elowen opens the ledger.
 
 :::
 
-![](../../assets/img/boss-unbound.png){.ao-boss-img fig-alt="Pixel-art portrait of the corrupted Unbound Astral: a purple, blotched sea serpent rising from dark water with red eyes, jaws open and a broken gold ring behind its head, while a hooded goon on a rocky ledge pours a bucket of glowing false claims towards its mouth."}
+![](../../assets/img/boss-unbound.png){.ao-boss-img fig-alt="Pixel-art portrait of the corrupted Unbound Astral: a purple, blotched sea serpent rising from dark water with red eyes, jaws open and a broken gold ring behind its head, while a stream of unchecked scrolls drifts down from the surface towards its mouth."}
 :::
 
 ::: {.quest-dialog}
@@ -88,6 +88,8 @@ Each question points at one part of the session above. Answer from what you see.
 ![](../../assets/img/boss-unbound-cleared.png){.ao-boss-img fig-alt="Pixel-art portrait of the Astral bound again: a small calm golden figure resting inside a chalk ring on still water."}
 
 You cleared the exercise by looking at the claim, the command, the rule, the key, the count, the hand-off and the line you could not explain.
+
+Four checks caught most of what this session got wrong: a save point before the agent edits, an independent check of its claims against ground truth, rules that block what must never happen, and a review of the diff before anyone passes it on. Write the ones you use into the project, as a line in the instructions file, a permission rule or hook, and a test. Written checks still apply on tired days.
 
 From here you decide how much of this to use and when. Some days that is a small agent task with a Save Point and a check, some days it is none at all. Both are fine.
 

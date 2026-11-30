@@ -5,7 +5,8 @@ Errors (exit 1):
   - the story names none of its zone's guides (who supplies the knowledge here?)
   - a guide written as role plus name that is not in the cast of zones.yml (typo or invented guide)
   - a retired story word (research/story-bible.md)
-  - the story is shorter than 3 or longer than 5 sentences
+  - the story is shorter than 3 or longer than 8 sentences, or longer than 150 words (persona tabs are not counted; readers may skip the story, so it carries nothing the lesson needs)
+  - the first sentence moves the party to a place it is already in (the previous quest sits in the same zone)
   - the story moves the party to a new zone (trunk step into a different zone, or a branch entry quest) without a travel word
   - a `::: {...}` opening fence that follows a text line with no blank line (Pandoc then reads it as paragraph text and the closing `:::` shows on the page)
 Warnings (with --warn): contrast framing ('X, not Y', 'rather than').
@@ -19,7 +20,8 @@ ROOT = Path(__file__).resolve().parent.parent
 world = yaml.safe_load((ROOT / "zones.yml").read_text())
 ROLES = r"(Wanderer|Sage|Hallmaster|Warden|Miller|Tinker|Beastmaster|Cartographer|Surveyor|Smith|Watchman|Tidewarden|Diver|Net-mender|Scribe|Record Keeper|Gatekeeper|Queue Master)"
 TRAVEL = re.compile(r"\b(walk|walks|walked|return|returns|arrive|arrives|leave|leaves|cross|crosses|climb|climbs|road|reach|reaches|follow|leads|head|heads|journey|enter|enters|goes|go)\b", re.I)
-RETIRED = re.compile(r"kennel master|\bthe Beast\b|tongue-spirit|\barmou?r\b|\bcarapace\b|\bcompanion\b|\bthe Pet\b", re.I)
+RETIRED = re.compile(r"kennel master|\bthe Beast\b|tongue-spirit|\barmou?r\b|\bcarapace\b|\bcompanion\b|\bthe Pet\b|Gilded Concord|\bgoons?\b", re.I)
+MOVE = re.compile(r"\b(walk|walks|return|returns|arrive|arrives|head|heads|journey|cross|crosses|climb|climbs)\b[^.]{0,30}\b(to|back|into|from)\b|\b(walk|walks) back\b", re.I)
 CONTRAST = re.compile(r"rather than|\bnot (just|only|merely)\b|\bnot [^.]{0,30}, but\b|, not ", re.I)
 
 
@@ -63,7 +65,8 @@ def main():
             if not s:
                 err("no story block found"); continue
             n = len(re.findall(r"[.!?](?:\s|$)", s))
-            if not 3 <= n <= 5: err(f"{n} sentences (want 3 to 5)")
+            if not 3 <= n <= 8: err(f"{n} sentences (want 3 to 8)")
+            if len(s.split()) > 150: err(f"{len(s.split())} words (want 150 or fewer)")
             guides = gate.get("guides", [])
             if guides and not any(g in s or g.split()[-1] in s for g in guides):
                 err(f"names none of the guides of {gate['name']}: {', '.join(guides)}")
@@ -72,7 +75,11 @@ def main():
             if RETIRED.search(s): err(f"retired story word '{RETIRED.search(s).group(0)}'")
             qid = q["id"]; moved = False
             if qid in prev and prev[qid]: moved = gate_of[prev[qid]] != ch
-            if qid in entries: moved = True
+            preds = q.get("after", [])
+            same_zone = (qid in prev and prev[qid] and gate_of[prev[qid]] == ch) or any(gate_of.get(x) == ch for x in preds)
+            if qid in entries: moved = not same_zone
+            if same_zone and MOVE.search(s.split(". ")[0]):
+                err("opens by moving the party to the place it already is (state the place; travel only when the zone changes)")
             if moved and not TRAVEL.search(s): err("moves the party to a new zone but has no travel word")
             if "--warn" in sys.argv and CONTRAST.search(s):
                 print(f"warn  {rel}: contrast framing '{CONTRAST.search(s).group(0)}'"); warns += 1
