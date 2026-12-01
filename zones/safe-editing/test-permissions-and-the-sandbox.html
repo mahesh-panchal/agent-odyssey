@@ -322,7 +322,9 @@ Permissions decide whether the command starts. The sandbox limits what it can to
 <ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-4-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-4-1" role="tab" aria-controls="tabset-4-1" aria-selected="true" href="">Claude Code</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-4-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-4-2" role="tab" aria-controls="tabset-4-2" aria-selected="false" href="">OpenCode + Ollama</a></li></ul>
 <div class="tab-content" data-group="companion">
 <div id="tabset-4-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-4-1-tab">
-<p>The <strong>sandbox</strong> is a boundary the operating system enforces around the shell commands Claude runs, and around the programs those commands start. By default it allows writes in the project folder and a temporary folder, and it routes network traffic through a proxy (a gatekeeper program that traffic passes through) that starts with no allowed domains. It can still read most of your machine, so keep secrets out of reach with the rules above. It does not cover Claude’s own Read, Edit and Write tools or MCP servers (programs that offer Claude extra tools); those stay under permission rules.</p>
+<p>The <strong>sandbox</strong> is a boundary the operating system enforces around the shell commands Claude runs, and around the programs those commands start. It is a setting inside Claude Code. It does not put Claude Code in a container (an isolated environment, introduced in step 5). Claude Code itself keeps running as you, with your normal access.</p>
+<p>Inside the boundary, writes are allowed in the project folder and a temporary folder. Network traffic goes through a proxy (a gatekeeper program that traffic passes through) that starts with no allowed domains. The commands can still read most of your machine, so keep secrets out of reach with the rules above.</p>
+<p>Outside the boundary run Claude’s own Read, Edit and Write tools, MCP servers (programs that offer Claude extra tools) and hooks. Permission rules are the only control on those.</p>
 <p>Set-up differs by system:</p>
 <ul>
 <li><strong>macOS:</strong> nothing to install.</li>
@@ -343,6 +345,53 @@ Permissions decide whether the command starts. The sandbox limits what it can to
 <li><code>curl</code>: <code>Could not resolve host</code>.</li>
 </ul>
 <p>Both commands failed because the operating system refused, and no instruction to the model can override that. If Claude offers to run a blocked command outside the sandbox, answer no. If the <code>touch</code> succeeded, the sandbox is off. Run <code>rm ~/sandbox-probe</code>, switch <code>/sandbox</code> on, and do not continue until the <code>touch</code> fails. Run the probes through Claude and not with the <code>!</code> prefix, which runs a shell command directly, outside the sandbox.</p>
+<section id="where-claude-writes-files" class="level3">
+<h3 class="anchored" data-anchor-id="where-claude-writes-files">Where Claude writes files</h3>
+<p>You need this to decide which paths a task needs. Claude Code keeps files in two places. The project copy lives in <code>.claude/</code> inside your repository, and your team shares it if you commit it. The home copy lives in <code>~/.claude/</code> and applies to all your projects. Both apply at once.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>What</th>
+<th>Project copy</th>
+<th>Home copy</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Settings, permissions, hooks, sandbox</td>
+<td><code>.claude/settings.json</code> (shared), <code>.claude/settings.local.json</code> (yours alone)</td>
+<td><code>~/.claude/settings.json</code></td>
+</tr>
+<tr class="even">
+<td>Instructions</td>
+<td><code>CLAUDE.md</code></td>
+<td><code>~/.claude/CLAUDE.md</code></td>
+</tr>
+<tr class="odd">
+<td>Skills</td>
+<td><code>.claude/skills/&lt;name&gt;/SKILL.md</code></td>
+<td><code>~/.claude/skills/&lt;name&gt;/SKILL.md</code></td>
+</tr>
+<tr class="even">
+<td>Agents</td>
+<td><code>.claude/agents/</code></td>
+<td><code>~/.claude/agents/</code></td>
+</tr>
+</tbody>
+</table>
+<p>Three things have no project copy:</p>
+<ul>
+<li><strong>Session transcripts</strong> go to <code>~/.claude/projects/</code>, one folder per project.</li>
+<li><strong>Plans</strong> go to <code>~/.claude/plans/</code>.</li>
+<li><strong>Account details and MCP server settings</strong> go to <code>~/.claude.json</code>, a file beside the folder.</li>
+</ul>
+<p>Claude Code writes all of these itself, outside the sandbox, so the sandbox needs no entry for them.</p>
+<p>Your shell commands are the ones the sandbox blocks. The tools they start write caches in your home folder, and a package manager usually writes its download cache before it installs anything. The sandbox refuses those writes. When a command fails with <code>Operation not permitted</code> (some tools print only the code <code>EPERM</code>), note the path in the error, add that one path to <code>allowWrite</code> below and run the task again. Ignore a tool’s advice to run <code>sudo chown</code> on the folder. The sandbox caused the failure, and the folder is fine. Open the narrowest folder that fixes the error. Never open all of <code>~</code> or <code>~/.ssh</code>.</p>
 <p>To open one path or domain for a task, add it under <code>sandbox</code> in <code>settings.json</code> (<code>.claude/settings.json</code> inside a project, or <code>~/.claude/settings.json</code> for every project):</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode json code-with-copy"><code class="sourceCode json"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
 <span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"sandbox"</span><span class="fu">:</span> <span class="fu">{</span></span>
@@ -351,6 +400,7 @@ Permissions decide whether the command starts. The sandbox limits what it can to
 <span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"network"</span><span class="fu">:</span> <span class="fu">{</span> <span class="dt">"allowedDomains"</span><span class="fu">:</span> <span class="ot">[</span><span class="st">"github.com"</span><span class="ot">]</span> <span class="fu">}</span></span>
 <span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">}</span></span>
 <span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
 </div>
 <div id="tabset-4-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-4-2-tab">
 <p>OpenCode’s documentation describes permission rules but no operating-system sandbox. Its shell commands run with your user’s authority: your files, your processes and your network. If Docker is not available on your machine, skip this step; steps 1 to 3 already showed the rules and their limits. OpenCode enforces its own rules inside its program, and nothing at the operating-system level limits what a command it runs can touch. A boundary has to come from outside the agent, and a container is the simplest one to test.</p>
@@ -363,8 +413,50 @@ Permissions decide whether the command starts. The sandbox limits what it can to
 </section>
 <section id="optional-a-container" class="level2">
 <h2 class="anchored" data-anchor-id="optional-a-container">5. Optional: a container</h2>
-<p>On the Claude Code route you do not need a container for this lesson, because <code>/sandbox</code> already gives you a boundary to test. On the OpenCode route, step 4 used one.</p>
-<p>For an agent inside a container, Anthropic’s reference setup is a <strong>dev container</strong> (a container definition your editor starts for you). Anthropic’s docs allow the flag <code>--dangerously-skip-permissions</code> (the same as <code>bypassPermissions</code> mode) only there, because the container is the boundary. Two limits remain: the agent can still change the mounted project folder, and a malicious project can reach anything inside the container, including Claude’s login in <code>~/.claude</code>. Mount no host secrets such as <code>~/.ssh</code>, and restrict the network.</p>
+<p>A sandbox and a container draw the boundary in different places:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>Sandbox (<code>/sandbox</code>)</th>
+<th>Container</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Shell commands</td>
+<td>confined</td>
+<td>confined</td>
+</tr>
+<tr class="even">
+<td>Read, Edit and Write tools</td>
+<td>outside, permission rules only</td>
+<td>confined</td>
+</tr>
+<tr class="odd">
+<td>Hooks and MCP servers</td>
+<td>outside</td>
+<td>confined</td>
+</tr>
+<tr class="even">
+<td>Reads of your machine</td>
+<td>most of it</td>
+<td>only what you mount in</td>
+</tr>
+<tr class="odd">
+<td>Transcripts, plans, settings</td>
+<td>written as you to <code>~/.claude</code></td>
+<td>written inside the container</td>
+</tr>
+</tbody>
+</table>
+<p>On the Claude Code route you do not need a container for this lesson. <code>/sandbox</code> gives you a boundary to test, and it confines the commands. On the OpenCode route, step 4 used a container.</p>
+<p>For an agent inside a container, Anthropic’s reference setup is a <strong>dev container</strong> (a container definition your editor starts for you). Anthropic’s docs allow the flag <code>--dangerously-skip-permissions</code> (the same as <code>bypassPermissions</code> mode) only there. The container is then the boundary, so the permission prompts are no longer the last defence. Two limits remain: the agent can still change the mounted project folder, and a malicious project can reach anything inside the container, including Claude’s login in <code>~/.claude</code>. Mount no host secrets such as <code>~/.ssh</code>, and restrict the network.</p>
 </section>
 <section id="clean-up" class="level2">
 <h2 class="anchored" data-anchor-id="clean-up">Clean up</h2>
