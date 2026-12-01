@@ -38,6 +38,14 @@ questions:
       - { text: "The command is refused, as it would be on macOS", misconception: "The sandbox is not available on native Windows." }
       - { text: "Windows has its own built-in sandbox that Claude Code switches on", misconception: "Claude Code does not use one on native Windows." }
   - type: choice
+    prompt: "You switch /sandbox on. Which of these still runs outside the operating-system boundary?"
+    explain: "The sandbox confines shell commands and the programs they start. Claude Code itself, its Read, Edit and Write tools, MCP servers and hooks run as you, under permission rules. Only a container puts Claude Code itself inside the boundary."
+    options:
+      - { text: "Claude's Edit tool, which writes files as you under permission rules", correct: true }
+      - { text: "Nothing, because /sandbox runs Claude Code itself in a container", misconception: "The sandbox is a setting inside Claude Code. It does not start a container." }
+      - { text: "A shell command that Claude runs with the Bash tool", misconception: "Shell commands are what the sandbox confines." }
+      - { text: "A program that a shell command starts", misconception: "The boundary covers programs started by sandboxed commands." }
+  - type: choice
     prompt: "A colleague says they run claude with --dangerously-skip-permissions in a container, so it is safe. What still applies?"
     explain: "The container limits the machine, and the agent can still change the mounted project folder. Anything inside the container, including credentials, can be reached by a malicious project."
     options:

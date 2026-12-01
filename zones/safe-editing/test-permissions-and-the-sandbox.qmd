@@ -233,7 +233,11 @@ Now it fails with `Permission denied: shell`. A rule blocks the commands it name
 
 ## Claude Code
 
-The **sandbox** is a boundary the operating system enforces around the shell commands Claude runs, and around the programs those commands start. By default it allows writes in the project folder and a temporary folder, and it routes network traffic through a proxy (a gatekeeper program that traffic passes through) that starts with no allowed domains. It can still read most of your machine, so keep secrets out of reach with the rules above. It does not cover Claude's own Read, Edit and Write tools or MCP servers (programs that offer Claude extra tools); those stay under permission rules.
+The **sandbox** is a boundary the operating system enforces around the shell commands Claude runs, and around the programs those commands start. It is a setting inside Claude Code. It does not put Claude Code in a container (an isolated environment, introduced in step 5). Claude Code itself keeps running as you, with your normal access.
+
+Inside the boundary, writes are allowed in the project folder and a temporary folder. Network traffic goes through a proxy (a gatekeeper program that traffic passes through) that starts with no allowed domains. The commands can still read most of your machine, so keep secrets out of reach with the rules above.
+
+Outside the boundary run Claude's own Read, Edit and Write tools, MCP servers (programs that offer Claude extra tools) and hooks. Permission rules are the only control on those.
 
 Set-up differs by system:
 
@@ -263,6 +267,27 @@ Expected results:
 
 Both commands failed because the operating system refused, and no instruction to the model can override that. If Claude offers to run a blocked command outside the sandbox, answer no. If the `touch` succeeded, the sandbox is off. Run `rm ~/sandbox-probe`, switch `/sandbox` on, and do not continue until the `touch` fails. Run the probes through Claude and not with the `!` prefix, which runs a shell command directly, outside the sandbox.
 
+### Where Claude writes files
+
+You need this to decide which paths a task needs. Claude Code keeps files in two places. The project copy lives in `.claude/` inside your repository, and your team shares it if you commit it. The home copy lives in `~/.claude/` and applies to all your projects. Both apply at once.
+
+| What | Project copy | Home copy |
+|---|---|---|
+| Settings, permissions, hooks, sandbox | `.claude/settings.json` (shared), `.claude/settings.local.json` (yours alone) | `~/.claude/settings.json` |
+| Instructions | `CLAUDE.md` | `~/.claude/CLAUDE.md` |
+| Skills | `.claude/skills/<name>/SKILL.md` | `~/.claude/skills/<name>/SKILL.md` |
+| Agents | `.claude/agents/` | `~/.claude/agents/` |
+
+Three things have no project copy:
+
+- **Session transcripts** go to `~/.claude/projects/`, one folder per project.
+- **Plans** go to `~/.claude/plans/`.
+- **Account details and MCP server settings** go to `~/.claude.json`, a file beside the folder.
+
+Claude Code writes all of these itself, outside the sandbox, so the sandbox needs no entry for them.
+
+Your shell commands are the ones the sandbox blocks. The tools they start write caches in your home folder, and a package manager usually writes its download cache before it installs anything. The sandbox refuses those writes. When a command fails with `Operation not permitted` (some tools print only the code `EPERM`), note the path in the error, add that one path to `allowWrite` below and run the task again. Ignore a tool's advice to run `sudo chown` on the folder. The sandbox caused the failure, and the folder is fine. Open the narrowest folder that fixes the error. Never open all of `~` or `~/.ssh`.
+
 To open one path or domain for a task, add it under `sandbox` in `settings.json` (`.claude/settings.json` inside a project, or `~/.claude/settings.json` for every project):
 
 ```json
@@ -291,9 +316,19 @@ Inside, run `ls /` (a different filesystem from yours), `curl https://example.co
 
 ## 5. Optional: a container
 
-On the Claude Code route you do not need a container for this lesson, because `/sandbox` already gives you a boundary to test. On the OpenCode route, step 4 used one.
+A sandbox and a container draw the boundary in different places:
 
-For an agent inside a container, Anthropic's reference setup is a **dev container** (a container definition your editor starts for you). Anthropic's docs allow the flag `--dangerously-skip-permissions` (the same as `bypassPermissions` mode) only there, because the container is the boundary. Two limits remain: the agent can still change the mounted project folder, and a malicious project can reach anything inside the container, including Claude's login in `~/.claude`. Mount no host secrets such as `~/.ssh`, and restrict the network.
+| | Sandbox (`/sandbox`) | Container |
+|---|---|---|
+| Shell commands | confined | confined |
+| Read, Edit and Write tools | outside, permission rules only | confined |
+| Hooks and MCP servers | outside | confined |
+| Reads of your machine | most of it | only what you mount in |
+| Transcripts, plans, settings | written as you to `~/.claude` | written inside the container |
+
+On the Claude Code route you do not need a container for this lesson. `/sandbox` gives you a boundary to test, and it confines the commands. On the OpenCode route, step 4 used a container.
+
+For an agent inside a container, Anthropic's reference setup is a **dev container** (a container definition your editor starts for you). Anthropic's docs allow the flag `--dangerously-skip-permissions` (the same as `bypassPermissions` mode) only there. The container is then the boundary, so the permission prompts are no longer the last defence. Two limits remain: the agent can still change the mounted project folder, and a malicious project can reach anything inside the container, including Claude's login in `~/.claude`. Mount no host secrets such as `~/.ssh`, and restrict the network.
 
 ## Clean up
 
