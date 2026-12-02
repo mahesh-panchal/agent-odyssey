@@ -88,6 +88,47 @@
       else if (k === "enter" || k === " ") { e.preventDefault(); enter(); }
     });
 
+    // Touch: tap a tile to walk there (breadth-first path, one step per tick); tap the hero's own tile to enter.
+    var queue = [], walker = null;
+    function stepTo(dx, dy) { move(dx, dy, dx < 0 ? 1 : dx > 0 ? 2 : dy < 0 ? 3 : 0); }
+    function route(tx, ty) {
+      var prev = {}, key = function (x, y) { return x + "," + y; }, q = [[p.x, p.y]]; prev[key(p.x, p.y)] = null;
+      while (q.length) {
+        var c = q.shift(); if (c[0] === tx && c[1] === ty) break;
+        [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(function (d) {
+          var nx = c[0] + d[0], ny = c[1] + d[1], k = key(nx, ny);
+          if (!(k in prev) && walkable(nx, ny)) { prev[k] = c; q.push([nx, ny]); }
+        });
+      }
+      if (!((key(tx, ty)) in prev)) return [];
+      var path = [], c2 = [tx, ty];
+      while (prev[key(c2[0], c2[1])]) { var pr = prev[key(c2[0], c2[1])]; path.unshift([c2[0] - pr[0], c2[1] - pr[1]]); c2 = pr; }
+      return path;
+    }
+    function walkQueue() {
+      if (walker) clearInterval(walker);
+      walker = setInterval(function () { var d = queue.shift(); if (!d) { clearInterval(walker); walker = null; return; } stepTo(d[0], d[1]); }, reduce ? 20 : 90);
+    }
+    cv.style.touchAction = "manipulation";
+    cv.addEventListener("click", function (e) {
+      var r = cv.getBoundingClientRect(), tx = Math.floor((e.clientX - r.left) / r.width * W), ty = Math.floor((e.clientY - r.top) / r.height * H);
+      if (tx === p.x && ty === p.y) { enter(); return; }
+      queue = route(tx, ty); walkQueue();
+    });
+    var swipe = null;
+    cv.addEventListener("touchstart", function (e) { var t = e.touches[0]; swipe = { x: t.clientX, y: t.clientY }; }, { passive: true });
+    cv.addEventListener("touchend", function (e) {
+      if (!swipe) return; var t = e.changedTouches[0], dx = t.clientX - swipe.x, dy = t.clientY - swipe.y; swipe = null;
+      if (Math.max(Math.abs(dx), Math.abs(dy)) < 30) return;
+      e.preventDefault(); queue = []; if (Math.abs(dx) > Math.abs(dy)) stepTo(dx > 0 ? 1 : -1, 0); else stepTo(0, dy > 0 ? 1 : -1);
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-ao-move]"), function (b) {
+      b.addEventListener("click", function () {
+        var m = b.getAttribute("data-ao-move"); queue = [];
+        if (m === "enter") enter(); else stepTo(m === "left" ? -1 : m === "right" ? 1 : 0, m === "up" ? -1 : m === "down" ? 1 : 0);
+      });
+    });
+
     var S = 3;                                   // canvas px per art px; text is drawn crisp at this scale
     cv.width = W * T * S; cv.height = H * T * S;
     function layer() { var c = document.createElement("canvas"); c.width = cv.width; c.height = cv.height;
