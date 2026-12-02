@@ -48,12 +48,19 @@ Four travellers share the long table. Choose the one closest to your own work: t
 
 :::
 
-Read [Background](background.qmd) for how the course is laid out and what each area covers. There is nothing to install yet: each lesson says when it needs a tool. Walk the map with the arrow keys (or WASD) and press Enter on a gate. The gold **▶ NEXT** marker is the suggested next stop. The map shows only the places on your path. More appear as you clear quests, or choose "Show the whole map" to see everything.
+Read [Background](background.qmd) for how the course is laid out and what each area covers. There is nothing to install yet: each lesson says when it needs a tool. Walk the map with the arrow keys (or WASD) and press Enter on a gate. On a touchscreen, tap a spot on the map to walk there, tap your hero again to enter a gate, or use the buttons under the map. The gold **▶ NEXT** marker is the suggested next stop. The map shows only the places on your path. More appear as you clear quests, or choose "Show the whole map" to see everything.
 
 <p id="ao-next" class="ao-next" aria-live="polite"></p>
 
 <canvas id="ao-world" tabindex="0" data-game-widget aria-label="Overworld map. Use the zone list below if you prefer links."></canvas>
 <p id="ao-caption" aria-live="polite"></p>
+<div class="ao-dpad" aria-label="Map controls">
+<button type="button" data-ao-move="up" aria-label="Walk up">▲</button>
+<button type="button" data-ao-move="left" aria-label="Walk left">◀</button>
+<button type="button" data-ao-move="enter" class="ao-enter" aria-label="Enter gate">Enter</button>
+<button type="button" data-ao-move="right" aria-label="Walk right">▶</button>
+<button type="button" data-ao-move="down" aria-label="Walk down">▼</button>
+</div>
 <p><button id="ao-reveal" type="button" aria-pressed="false">Show the whole map</button></p>
 
 <details class="ao-textlist"><summary>Text-only list of zones</summary>

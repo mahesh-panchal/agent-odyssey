@@ -33,10 +33,14 @@
       });
       html += "<details><summary>Story so far</summary><p>" + esc(w.prologue) + "</p>" +
               chron.map(function (t) { return "<p>" + esc(t) + "</p>"; }).join("") + "</details>";
-      aside.innerHTML = html;
+      aside.innerHTML = "<button type='button' class='ao-log-close' aria-label='Close quest log'>✕ Close</button>" + html;
+      aside.querySelector(".ao-log-close").onclick = function () { AO.state.prefs.log = false; AO.save(); };
     }
     function apply(open) {
       aside.hidden = !open;
+      var bd = document.getElementById("ao-log-backdrop");
+      if (!bd) { bd = document.createElement("div"); bd.id = "ao-log-backdrop"; bd.onclick = function () { AO.state.prefs.log = false; AO.save(); }; document.body.appendChild(bd); }
+      bd.hidden = !(open && !wide.matches);
       document.body.classList.toggle("ao-log-open", open && wide.matches);
       var b = document.getElementById("ao-logbtn");
       if (b) { b.setAttribute("aria-expanded", String(open)); b.textContent = "Quest Log " + (open ? "▴" : "▾"); }

@@ -132,6 +132,15 @@ try:
     check("quest log toggles", open0 != open1, f"{open0}->{open1}")
     B.click_text("Quest Log")
     check("quest log shows cleared quest and story", "✔" in B.js("document.getElementById('ao-log').textContent") and "Save Point" in B.js("document.getElementById('ao-log').textContent"))
+    # --- touch: the log has its own close button; the map has on-screen controls ---
+    B.js("AO.state.prefs.log = true; AO.save()"); B.go(base + "index.html", 1.5)
+    check("quest log has a close button", B.js("!!document.querySelector('#ao-log .ao-log-close')"))
+    B.js("document.querySelector('#ao-log .ao-log-close').click()")
+    check("close button hides the quest log", B.js("document.getElementById('ao-log').hidden") is True)
+    moved = B.js("(function () { var seen = false; ['up','down','left','right'].forEach(function (d) { var a = JSON.stringify(AO.debug.pos()); document.querySelector('[data-ao-move=' + d + ']').click(); if (a !== JSON.stringify(AO.debug.pos())) seen = true; }); return seen; })()")
+    check("map has on-screen controls", B.js("document.querySelectorAll('[data-ao-move]').length") == 5)
+    check("on-screen buttons move the hero", moved is True)
+    B.js("AO.state.prefs.log = false; AO.save()"); B.go(base + "zones/worries/name-the-fears.html", 1.5)
     # --- arrow keys ignored inside widgets ---
     B.js("document.querySelector('[data-ao-test]').focus()")
     # --- save/load round trip ---

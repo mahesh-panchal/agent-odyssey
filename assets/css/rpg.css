@@ -190,3 +190,14 @@ img.ao-kind-img { width: 100%; max-width: 192px; height: auto; margin: 0; image-
 /* quest-type icons: ◆ trunk, ◇ side quest */
 .ao-ico { color: var(--accent, #8ab); font-size: .9em; }
 .ao-ico-side { opacity: .85; }
+
+/* Touch map controls and the narrow-screen quest log */
+.ao-dpad { display: none; grid-template-columns: repeat(3, 1fr); grid-template-areas: ". up ." "left enter right" ". down ."; gap: .3rem; max-width: 16rem; margin: .5rem auto; }
+.ao-dpad button { margin: 0; padding: .8rem 0; font-size: 20px; min-height: 3rem; touch-action: manipulation; }
+.ao-dpad [data-ao-move=up] { grid-area: up; } .ao-dpad [data-ao-move=left] { grid-area: left; } .ao-dpad [data-ao-move=right] { grid-area: right; } .ao-dpad [data-ao-move=down] { grid-area: down; }
+.ao-dpad .ao-enter { grid-area: enter; background: var(--accent); color: #14101f; font-weight: bold; font-size: 16px; }
+@media (pointer: coarse), (max-width: 800px) { .ao-dpad { display: grid; } }
+.ao-log-close { display: block; width: calc(100% - .4rem); position: sticky; top: 0; z-index: 1; font-weight: bold; min-height: 2.75rem; }
+#ao-log { max-width: 85vw; }
+#ao-log-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,.55); z-index: 19; }
+@media (min-width: 1180px) { .ao-log-close { display: none; } }
