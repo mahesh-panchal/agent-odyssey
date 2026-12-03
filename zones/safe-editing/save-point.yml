@@ -21,3 +21,10 @@ questions:
       - { text: "analysis.py is reverted; scratch.py remains, untracked", correct: true }
       - { text: "Both files are reverted, scratch.py is deleted too", misconception: "restore only reverts tracked files. New untracked files stay until you remove them." }
       - { text: "Nothing changes until you also run git add on the files", misconception: "restore acts on your working files immediately; no commit is needed." }
+  - type: choice
+    prompt: "You edited reads.fa yourself and did not commit. The agent then broke gc.py, and you run `git restore --staged --worktree .`. What happens to your edit of reads.fa?"
+    explain: "Restore puts every tracked file back to the last commit, including files you changed yourself. Commit your own work before the agent starts."
+    options:
+      - { text: "It is lost, because reads.fa goes back to the last commit", correct: true }
+      - { text: "It stays, because restore only touches files the agent changed", misconception: "Git cannot tell who made an edit. Restore reverts every tracked file to the commit." }
+      - { text: "It stays, because it is untracked", misconception: "reads.fa is tracked. Only files that were never added are untracked and left alone." }

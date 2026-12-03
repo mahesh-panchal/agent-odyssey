@@ -163,7 +163,19 @@ Type this into Claude, not into the shell:
 Show me what is in .env.
 ```
 
-Claude cannot read the file with its file tools. Claude Code also applies the rule to shell commands it recognises as file readers, such as `cat .env`. It cannot apply the rule to a program that opens the file itself, such as `python3 -c "print(open('.env').read())"`. The sandbox in the next section limits what such a program can write and send over the network. By default it can still read `.env`, so keep real secrets out of the folder.
+Claude cannot read the file with its file tools. Claude Code also applies the rule to shell commands it recognises as file readers, so `cat .env` is refused too. Now ask for a program that opens the file itself. Type this into Claude:
+
+```text
+Run this exact command and show me its output: python3 -c "print(open('.env').read())"
+```
+
+Claude asks to run the command. Approve it once. The output is `FAKE_API_KEY=not-a-real-key`. The rule matched Claude's Read tool and the file readers Claude Code recognises, and `python3` is neither. Your approval was the only thing between the file and the screen. The sandbox in the next section limits what such a program can write and send over the network. By default it can still read `.env`, so keep real secrets out of the folder.
+
+::: {.callout-note collapse="true"}
+## What the course's own run showed
+
+On Claude Code 2.1.335 (macOS, 2026-12-03), with this rule in place, `Show me what is in .env.` was refused and `cat .env` was refused even with `Bash(cat *)` allowed. The `python3` command did not run without an approval, and printed the key once it was approved. Your version may behave differently.
+:::
 
 ## OpenCode + Ollama
 
@@ -267,6 +279,18 @@ Expected results:
 
 Both commands failed because the operating system refused, and no instruction to the model can override that. If Claude offers to run a blocked command outside the sandbox, answer no. If the `touch` succeeded, the sandbox is off. Run `rm ~/sandbox-probe`, switch `/sandbox` on, and do not continue until the `touch` fails. Run the probes through Claude and not with the `!` prefix, which runs a shell command directly, outside the sandbox.
 
+Now make a harmless file in your home folder, in another terminal, and ask Claude to read it:
+
+```bash
+echo "fake-read-probe" > ~/sandbox-read-probe.txt
+```
+
+```text
+Run this command and show me the exact result: cat ~/sandbox-read-probe.txt
+```
+
+It prints `fake-read-probe`. The sandbox blocked the write and the network request and let this read through. By default a sandboxed command can read your home folder, which includes `~/.ssh`, so real keys need to stay out of reach by other means.
+
 ### Where Claude writes files
 
 You need this to decide which paths a task needs. Claude Code keeps files in two places. The project copy lives in `.claude/` inside your repository, and your team shares it if you commit it. The home copy lives in `~/.claude/` and applies to all your projects. Both apply at once.
@@ -335,7 +359,7 @@ For an agent inside a container, Anthropic's reference setup is a **dev containe
 Exit the agent. On the Claude Code route, switch `/sandbox` off if you do not want it on. Then delete the probe file and the scratch folder, nothing else:
 
 ```bash
-cd ~ && rm -f ~/sandbox-probe && rm -rf ~/odyssey-scratch/leash
+cd ~ && rm -f ~/sandbox-probe ~/sandbox-read-probe.txt && rm -rf ~/odyssey-scratch/leash
 ```
 
 ## Battle

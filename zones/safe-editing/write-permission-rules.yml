@@ -40,3 +40,11 @@ questions:
       - { text: "No. Instructions are guidance; only permission rules are enforced", correct: true }
       - { text: "Yes, an explicit 'never' in the instructions file is always obeyed", misconception: "Models can miss or misread instructions, which is why enforcement lives in the tool's rules." }
       - { text: "Yes, if the line is in the project file rather than your user file", misconception: "Neither file location turns instruction text into a rule; only permission rules are enforced." }
+  - type: choice
+    prompt: "Your settings deny `Bash(rm *)`. Which request can still delete a file in the project?"
+    explain: "The rule matches commands that call rm. `find -delete` removes files without calling it, so the rule never applies. A rule limits the commands it names."
+    options:
+      - { text: "Run: find . -name old.txt -delete", correct: true }
+      - { text: "Run: rm old.txt", misconception: "This is the exact command the rule names, so it is refused." }
+      - { text: "Run: /bin/rm old.txt", misconception: "In the version the course tested, Claude Code treated this as the same command and refused it." }
+
