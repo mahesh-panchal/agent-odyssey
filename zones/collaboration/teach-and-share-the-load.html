@@ -207,18 +207,20 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 class="anchored" data-anchor-id="practise-teach-one-check-in-pairs">Practise: teach one check in pairs</h2>
 <p>You teach, your colleague learns, and then you swap the roles if there is time. The script <code>gc.py</code> came from an agent that said “done, tested”. It has a fault that you find by predicting.</p>
 <ol type="1">
-<li><p>Build the project and look at the data. The teacher has not run the script yet:</p>
+<li><p>Build the project and look at the data. Run the first command from the folder that holds your clone of the course repository. If <code>~/odyssey-scratch/project</code> already exists, add <code>--reset</code> to it. The teacher has not run the script yet:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> agent-odyssey/exercises/scratch-project/setup.sh</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/odyssey-scratch/project</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> tiny.fasta</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
-<li><p>The colleague predicts. Ask: “What GC percentage should <code>seq2</code> get?” (GC percentage is the share of bases that are G or C.) The colleague counts <code>atgcgcATGC</code> by hand and writes the number down before anything runs.</p></li>
+<li><p>The colleague predicts. Ask: “What GC percentage should <code>seq2</code> get?” (GC percentage is the share of bases that are G or C.) The colleague counts <code>atgcgcATGC</code> by hand and writes the number down before anything runs. Soft-masked means lower case marks a repeat region. The lower-case bases still count.</p></li>
 <li><p>Reveal. Run the script:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> gc.py tiny.fasta</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>The hand count is 60 and the script prints 20. Let the colleague say what they notice before you say anything.</p></li>
+<p>The hand count of <code>seq2</code> is 60 and the script prints 20. The other two lines, <code>seq1</code> at 50 and <code>seq3</code> at 25, match a hand count. Let the colleague say what they notice before you say anything.</p></li>
 <li><p>The colleague explains back. Ask them to say in their own words what went wrong and which check would have caught it. The script counts only upper-case <code>G</code> and <code>C</code>, and <code>seq2</code> is soft-masked (written in lower case). A hand count of one sequence is the check.</p></li>
+<li><p>Test the empty case together: run <code>python3 gc.py empty.fa</code>. It stops with a <code>ZeroDivisionError</code>, because <code>empty.fa</code> has a header and no bases.</p></li>
 <li><p>Agree one estimate together. Imagine the agent wrote <code>gc.py</code> in ten minutes. Write down how long it would take to read it, test it on masked and empty input, and explain it to a colleague. That total is the honest time for the task.</p></li>
+<li><p>Each of you writes one line for a decision log (a running list of your choices), for example “Counted lower-case bases in GC, because soft-masking marks repeats and does not remove them”.</p></li>
 </ol>
-<p>If you work alone, do steps 1 to 4 yourself: predict <code>seq2</code> on paper before you run the script.</p>
+<p>If you work alone, do steps 1 to 5 yourself: predict <code>seq2</code> on paper before you run the script.</p>
 </section>
 <section id="battle-working-with-others" class="level2">
 <h2 class="anchored" data-anchor-id="battle-working-with-others">Battle: working with others</h2>
