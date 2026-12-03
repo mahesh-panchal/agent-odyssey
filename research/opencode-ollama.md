@@ -28,3 +28,11 @@ NOT RUN: the interactive prompt and `Shift+Tab` (needs the full interface), `qwe
 Secrets page, OpenCode note (2026-11-26): `opencode session list|delete|export` exist (local `opencode session --help`, re-run 2026-12-03; the CLI docs page does not mention them); the local `opencode.db` has session, message and part tables (table names only were listed). "Allow always" saving project allow rules is from the permissions page (summary). Default retention of OpenCode sessions was NOT found.
 
 Context Window hands-on, OpenCode route (2026-11-26): RAN `opencode run -m ollama/ministral-3:8b "Say hello..."` then `ollama ps`: columns NAME, ID, SIZE, PROCESSOR, CONTEXT, RUNNER, UNTIL; the 6 GB model showed SIZE 42 GB at CONTEXT 262144 on 100% GPU, so SIZE includes memory for the window. NOT run: a smaller context for comparison.
+
+## Plan agent edit run (2026-12-03, OpenCode v2.4.1, ollama/qwen3:4b)
+
+`opencode run --agent plan -m ollama/qwen3:4b "Create a file called hello.txt that contains the word hello."` in an empty folder, one run, about 2 minutes (the model loaded with a 262144-token context). The write into the folder failed with "Cannot use write to modify files outside the Plan directory: /Users/<user>/.opencode/plan". The agent then wrote `~/.opencode/plan/hello.txt` and reported success. The working folder stayed empty. Used in `agents-and-models/set-up-your-agent.qmd`.
+
+## qwen3:4b memory against context length (2026-12-03, Ollama 0.40.19)
+
+On a Mac with a large amount of unified memory, `ollama ps` SIZE after one tiny `/api/generate` request with `options.num_ctx` set: 8192 -> 3.9 GB, 32768 -> 7.6 GB, 65536 -> 12 GB, 262144 (the machine's default, set by Ollama for 48 GiB or more) -> 42 GB. The weights are a 2.5 GB download. https://docs.ollama.com/context-length (read 2026-12-03): default 4k below 24 GiB VRAM, 32k for 24 to 48 GiB, 256k from 48 GiB; agents and coding tools "at least 64000 tokens"; larger context needs more memory; check with `ollama ps`. A 16 GB machine was not tested, so whether 64k fits there is unmeasured. Used in `agents-and-models/set-up-your-agent.qmd` and `prerequisites.qmd`.

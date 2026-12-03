@@ -112,7 +112,16 @@ Agents need a long **context length** (how much text the model can see at once, 
 OLLAMA_CONTEXT_LENGTH=64000 ollama serve
 ```
 
-A bigger context needs more memory. Run `ollama ps` while a model is loaded to see its size and whether it fits.
+A bigger context needs more memory, and the cost is large. The course measured `qwen3:4b` (a 2.5 GB download) with `ollama ps` on a Mac with 128 GB of memory:
+
+| Context length | Memory the loaded model used |
+|---|---|
+| 8k | 3.9 GB |
+| 32k | 7.6 GB |
+| 64k | 12 GB |
+| 256k | 42 GB |
+
+Ollama picks the default from your memory: 4k below 24 GiB, 32k from 24 to 48 GiB and 256k from 48 GiB up. A laptop with 16 GB gets 4k, which is too small for an agent, and the 64k setting above needs about 12 GB of it. Run `ollama ps` with the model loaded and read the SIZE column. If it takes more than about two thirds of your memory, close other programs, or try 32k and expect the agent to lose track sooner. Your numbers will differ with the model and the machine.
 
 :::
 
@@ -150,7 +159,7 @@ opencode run --agent plan -m ollama/qwen3:4b \
   "List the files in this folder and say what you would do next. Change nothing."
 ```
 
-`opencode run` sends one message, prints the reply and exits. The first run can take a minute while the model loads. Now ask the plan agent for an edit, and run `ls` afterwards to check that no file appeared. This course did not run that on OpenCode.
+`opencode run` sends one message, prints the reply and exits. The first run can take a minute while the model loads. Now ask the plan agent for an edit, and run `ls` afterwards to check that no file appeared in your folder. In the course's run on 2026-12-03, with `ollama/qwen3:4b`, the plan agent first failed to write `hello.txt` in the folder with "Cannot use write to modify files outside the Plan directory", then wrote it into OpenCode's own plan folder, `~/.opencode/plan/`. Your folder stayed empty. Delete that file afterwards.
 
 ```bash
 opencode run --agent plan -m ollama/qwen3:4b \

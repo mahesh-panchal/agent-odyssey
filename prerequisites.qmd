@@ -41,7 +41,7 @@ An agent is a model with tools that can read your files and run commands. You do
 | OpenCode (an open-source coding agent) | `opencode --version` |
 
 - **Install.** Set Up Your Agent gives the Ollama and OpenCode install commands and the model to fetch.
-- **No account.** Prompts stay on your computer. You need about 16 GB of memory and 5 GB of free disk. A small local model holds less in mind and makes more mistakes than a hosted one, so check its answers.
+- **No account.** Prompts stay on your computer. You need 16 GB of memory at the least and 5 GB of free disk. The small model needs about 12 GB at the 64k context an agent wants, so 32 GB is comfortable. A small local model holds less in mind and makes more mistakes than a hosted one, so check its answers.
 
 :::
 
