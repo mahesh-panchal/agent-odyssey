@@ -27,9 +27,9 @@ Archivist Elowen wonders how many tokens one metadata record takes.
 :::
 
 ::: {.quest-dialog}
-- **Goal:** you will explain that a model reads tokens (chunks of text) and decide which sequence jobs belong to a script.
+- **Goal:** you will explain that a model reads tokens (chunks of text), watch it miscount letters, and decide which sequence jobs belong to a script.
 - **Before you start:** [Set Up Your Agent](../agents-and-models/set-up-your-agent.html), which gives you an agent to try the exercise with.
-- **Time:** about 15 minutes.
+- **Time:** about 20 minutes.
 :::
 
 You read a sequencing read as letters: A, C, G, T. A language model reads tokens. Before your text reaches the model, it is cut into **tokens**, and the model works with those. Sequence work needs exact letters, so you need to know when this difference matters.
@@ -40,7 +40,7 @@ A token is the smallest unit a model works with. It can be a whole word, part of
 
 Three consequences:
 
-- **Tokens are not words.** A sentence of ten words rarely comes to ten tokens; the count depends on the model and the language.
+- **Token counts differ from word counts.** A sentence of ten words rarely comes to ten tokens; the count depends on the model and the language.
 - **The count changes between models.** A newer model generation can use a newer tokenizer (the part that cuts text into tokens), and the same text can then give noticeably more tokens. Count again for each model you use.
 - **Limits and cost are measured in tokens.** The context window (all the text a model can look at when it writes its next piece of output) is counted in tokens, and the same prompt can cost different amounts on different models. The API (programmatic access to the model, billed per token) has a free token-counting endpoint. Its answer is an estimate.
 
@@ -48,27 +48,44 @@ Three consequences:
 
 The model sees chunks of letters, so jobs that depend on every single letter are risky:
 
-- **Counting letters** ("how many Gs in this read") means counting inside chunks the model cannot see into. Answers are often close and sometimes wrong.
+- **Counting letters** ("how many Gs in this read") means counting inside chunks the model cannot see into. You will watch it miscount in the exercise below.
 - **Copying exactly** a long string, such as a barcode or an accession, needs a check against the source.
 - **Positions, reverse complements and checksums** depend on every single letter.
 
 So the rule: if the answer has to be exact and a rule for it exists, have the agent **run a script or a tool** and report what it printed. Check any sequence the model retyped against the source file.
 
-::: {.panel-tabset group="companion"}
+## Exercise: watch a model miscount (laptop, mock data)
 
-## Claude Code
+You count a mock sequence with a command, ask a model to count it by reading, and compare.
 
-Ask Claude Code to write and run the counting command and show its output. Then read both the command and the output yourself.
+1. Build the practice project. Save [setup.sh](../../exercises/scratch-project/setup.sh) in your home folder (right-click the link and choose to save the linked file), then run `cd ~ && bash setup.sh`. If `~/odyssey-scratch/project` already exists from an earlier quest, run `cd ~ && bash setup.sh --reset` instead. The script makes a folder of fake files, including `long-read.txt`, a mock sequence of 200 bases.
+2. Count the Gs with a command (`grep -o G` prints each match on its own line, and `wc -l` counts the lines):
 
-## OpenCode + Ollama
+   ```bash
+   cd ~/odyssey-scratch/project
+   grep -o G long-read.txt | wc -l
+   ```
 
-Same advice: ask for the command and read its output. Try the exercise below with your own model and compare.
+   It prints `45`. Every run prints the same number.
+3. Start your agent in that folder and send this. If the agent asks to run a command, answer no and repeat the instruction. In a plain chat window, paste the contents of `long-read.txt` after the question.
 
+   ```text
+   Do not run commands or write code. Read the sequence in long-read.txt
+   and tell me how many times the letter G appears. Reply with only the number.
+   ```
+
+4. Send the same question twice more. Start a new session first each time (`/clear` in Claude Code, `/new` in OpenCode), so every try starts fresh. Write down the three answers.
+5. Now send: `Count the Gs in long-read.txt by running a command. Show me the command and its output.` Read the command it ran, and compare its output with 45.
+
+Compare your answers. The three counts by reading usually disagree with `45` and with each other, and in the course's own runs none of them came with a warning. The command gives `45`, and it gives `45` every time.
+
+::: {.callout-note collapse="true"}
+## What the course's own test runs gave
+
+On 2026-12-03, in chat with thinking off (the step-by-step reasoning mode switched off), the true count was 45. `ministral-3:8b` answered 11, 12 and 13. `gemma4:12b` answered 33, 29 and 28. `qwen3.6` (35B) answered 12 and 20. Your model will differ, and the answers change from run to run.
 :::
 
-## Optional exercise (laptop, no real data)
-
-Take this mock line: `>read1 ACGTTGCAAGGCTTAGGCCATTAGC`. Count the letters yourself with a command you already have, for example `echo ACGTTGCAAGGCTTAGGCCATTAGC | grep -o G | wc -l`. Then paste the same line and a plain English sentence of similar length into any tokenizer page you trust (a web page that shows how text is cut into tokens), or a token counter you have. Compare the token counts. Keep real or sensitive sequences out of web tools.
+If your model counts it right, repeat steps 3 to 5 with `long-read-400.txt` (105 Gs). A longer sequence gives the model more chances to slip. Models that reason step by step before answering were not tested here, so they may do better on 200 bases.
 
 ## Battle: tokens and scripts
 

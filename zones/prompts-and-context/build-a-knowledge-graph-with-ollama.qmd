@@ -12,7 +12,7 @@ In a back room Librarian Garrick strings red thread between pinned cards: one ca
 - **Time:** about 30 minutes, most of it waiting for the model. Everything stays on your machine, and the notes are mock data.
 :::
 
-You need this exercise before you pay for a graph tool: it tests whether a graph answers a question that plain lookup misses, using notes small enough to check by hand. It runs on Ollama (a program that runs language models on your own machine). Three terms first:
+You need this exercise before you pay for a graph tool. It shows how a graph answers a question that plain lookup misses, using notes small enough to check by hand. It is one question, one model and one run, and the graph walk pastes 8 of the 12 notes into the prompt, so it does not control for a larger *k*. It shows the mechanics and does not rank the methods or the models. It runs on Ollama (a program that runs language models on your own machine). Three terms first:
 
 - **Simple RAG:** embed every note, embed the question, keep the *k* closest notes, and ask the model to answer from them.
 - **Knowledge graph:** facts stored as `(subject, relation, object)` triples. Things are nodes and the links between them are edges.
@@ -123,8 +123,6 @@ With `gemma4:12b-mlx` for chat and `nomic-embed-text` for embeddings:
 - **The graph walk reached the run log without a bigger *k*,** because the link from Heron's samples to run R7 is an edge. It also pulled in 40 of the 67 facts and 8 of the 12 notes. A bigger collection needs a smaller hop count or a ranking step.
 - **The graph took a minute and twenty seconds to build** for 233 words and needs a model good enough to extract facts. Embedding twelve notes for simple RAG takes seconds. Build cost grows with the size of the collection, and Microsoft's Graph RAG paper describes indexing a large corpus as slow.
 - **A whole-collection question failed in all three setups.** "Who works in this group, and what does each person do?" got "the notes do not contain the answer" from simple RAG, `--all` and the graph walk. No note lists a roster. Microsoft's Graph RAG builds community summaries for such questions; this toy graph builds none.
-
-One question, one model, one run: this shows the mechanics and does not rank the methods or the models.
 
 Try your own questions and compare.
 

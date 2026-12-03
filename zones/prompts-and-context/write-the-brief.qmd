@@ -27,9 +27,9 @@ Archivist Elowen's brief names the fields that must never change.
 :::
 
 ::: {.quest-dialog}
-- **Goal:** you will write prompts that make output checkable, and keep the context window in good shape so the agent stays on task. Do this before you ask an agent for any real change, because a vague prompt gets a confident guess.
-- **Before you start:** [Set Up Your Agent](../agents-and-models/set-up-your-agent.html). The **context window** is everything the model can see in a session: your prompts, its replies, and the files it has read.
-- **Time:** about 15 minutes.
+- **Goal:** you will write a brief that makes output checkable, and compare the plan it produces with the plan from a vague prompt. Do this before you ask an agent for any real change, because a vague prompt gets a confident guess.
+- **Before you start:** [Set Up Your Agent](../agents-and-models/set-up-your-agent.html), which gives you an agent. [Tokens, Not Letters](tokens-not-letters.html) builds the practice project used below.
+- **Time:** about 30 minutes.
 :::
 
 The **brief** is what you tell the agent. A vague brief invites a plausible guess. A good brief names the file and the symptom (what you see going wrong), says what "done" looks like, and gives the agent a **check it can run**.
@@ -44,35 +44,52 @@ Two habits make the rest of this safer:
 - **Plan first:** ask for a plan before any edit, and read it.
 - **Ask for evidence:** "Show the command and its output" turns a claim into something you can look at.
 
-## Put effort into the brief
+## Role lines and personas
 
-A common habit is to open with "You are a world-class bioinformatician." Expert personas help with tone, format, safety and preference tasks. They can hurt tasks that rely on what the model already knows, such as factual questions. A role line is not a substitute for a brief.
+A common habit is to open with a role line, or persona, such as "You are a world-class bioinformatician." Expert personas help with tone, format, safety and preference tasks. They can hurt tasks that rely on what the model already knows, such as factual questions. A role line cannot replace a brief.
 
 So:
 
-- **Brief first:** put your effort into the file, the symptom, what "done" looks like, and a check. Those are testable. A role line is not.
+- **Brief first:** put your effort into the file, the symptom, what "done" looks like, and a check. Those are testable.
 - **Role for style:** use a role or tone line when you want a style, such as "explain this for a first-year student".
 - **Test a persona:** if you use one on a factual task, compare the result against a version without one.
 
-## The context window has a size limit
+## Exercise: write the brief and compare
 
-Everything in the conversation takes up room in the context window, and the room is limited. Old conversation can crowd out the files you need next.
+A script in the practice project has a bug. You ask an agent to fix it twice, once vaguely and once with a brief, and read the two plans.
 
-::: {.panel-tabset group="companion"}
+1. Rebuild the project with `cd ~ && bash setup.sh --reset` (the script you saved in Tokens, Not Letters). Then run the script in it:
 
-## Claude Code
+   ```bash
+   cd ~/odyssey-scratch/project
+   python3 gc.py tiny.fasta
+   ```
 
-`/context` shows what is filling the window. `/compact` summarises the conversation (you can say what to keep). `/clear` starts fresh, which is right when you switch to an unrelated task. Claude Code also compacts automatically near the limit.
+   `seq2` prints `20.0`. Its sequence is `atgcgcATGC`: six of its ten bases are G or C, which is 60.0.
+2. Write your brief in four short lines before you open the worked brief below: the file, the symptom, when it is done, and a check the agent can run.
+3. Start your agent in the folder in plan mode (the agent reads and proposes, and edits nothing). In Claude Code, press Shift+Tab until the prompt shows plan mode, or start with `claude --permission-mode plan`. In OpenCode, press Tab to switch to the plan agent. Send the vague prompt `Fix the GC script.` Copy the plan it gives you into a file called `plan-vague.md`. Do not approve it.
+4. Start a new session in plan mode and send your brief. Copy that plan into `plan-brief.md`.
+5. Read both plans with these three questions:
+   - Does the plan name the file and the cause of the bug?
+   - Does it say how it will check the fix, with a command?
+   - Does it keep its edits to the problem?
 
-## OpenCode + Ollama
+   Write one line on how the plans differ. Your results will differ from anyone else's, because models vary.
 
-`/new` starts a new session in OpenCode's TUI (the text user interface, its terminal screen). Check OpenCode's documentation for how your version summarises a session and whether a command shows what fills the window.
+::: {.callout-note collapse="true"}
+## A worked brief to compare with yours
 
+```text
+gc.py reports 20.0 for seq2 in tiny.fasta. By hand, seq2 has 6 G or C bases
+out of 10, so 60.0. Find why the script gets 20.0. Done when
+`python3 gc.py tiny.fasta` prints 60.0 for seq2 and the other two values
+stay the same. Plan first and make no edits. Then show the command and its output.
+```
+
+The cause is in `gc()`: `seq.count("G")` counts upper-case letters only, so the lower-case bases in `seq2` are skipped. A plan that names this line has found the cause.
 :::
 
 ## Battle: write the brief
-
-The Battle is the short test at the end of each quest.
 
 <div data-ao-test="prompts-and-context-write-the-brief" data-xp="60"></div>
 
@@ -81,7 +98,6 @@ The Battle is the short test at the end of each quest.
 
 - [Plan Before You Edit](../safe-editing/plan-before-you-edit.html): for more on asking for a plan first, and how to review it.
 - [Turn Mistakes into Tests](../instructions-skills-and-hooks/turn-mistakes-into-tests.html): for more on testing a persona or a prompt change against a version without it.
-- [The Context Window](the-context-window.html): for more on what fills the window and why it matters.
 :::
 
 ::: {.ao-lore}
@@ -90,7 +106,5 @@ The Battle is the short test at the end of each quest.
 *Further reading. Optional.*
 
 - [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices): Anthropic, docs. Why read: it explains why a brief needs a check the agent can run, and how to keep context and cost down.
-- [Explore the context window](https://code.claude.com/docs/en/context-window): Anthropic, docs. Why read: an interactive timeline of what fills the window and what survives compaction.
 - [Expert Personas Improve LLM Alignment but Damage Accuracy](https://arxiv.org/abs/2603.18507): Hu, Rostami and Thomason, arXiv (2026), paper. Why read: it measures where expert personas help and where they hurt; a preprint on small models, so read it as one data point.
-- [Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents): Anthropic, article. Why read: background on why more context is not always better and what compaction can lose.
 :::

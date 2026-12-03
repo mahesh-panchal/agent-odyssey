@@ -7,9 +7,9 @@ Travellers keep asking Librarian Garrick about stacks that will never fit on the
 :::
 
 ::: {.quest-dialog}
-- **Goal:** you will explain what retrieval-augmented generation (RAG) is, tell apart its main kinds, and choose between RAG and the other ways of answering questions from a pile of documents.
-- **Before you start:** [The Context Window](the-context-window.html). This is an optional side quest.
-- **Time:** about 20 minutes, reading only
+- **Goal:** you will explain what retrieval-augmented generation (RAG) is, watch simple RAG miss the note that holds an answer, tell apart its main kinds, and choose between RAG and the other ways of answering questions from a pile of documents.
+- **Before you start:** [The Context Window](the-context-window.html). The exercise needs Ollama (a program that runs models on your own machine, set up in [Set Up Your Agent](../agents-and-models/set-up-your-agent.html)) and Python 3. A captured run is included if you cannot run it.
+- **Time:** about 30 minutes.
 :::
 
 ## Why anyone brings RAG up
@@ -96,6 +96,52 @@ Claude Code finds things in a project by searching file names and text (with `fi
 With Ollama you can run both halves locally: an embedding model for retrieval and a chat model for the answer.
 
 :::
+
+## Exercise: watch retrieval miss
+
+You run simple RAG on twelve mock lab notes and watch it leave out the note that holds part of the answer. Everything stays on your machine, and the notes are fictional.
+
+1. Get the folder. Clone the course repository and move into [`mini-rag`](https://github.com/mahesh-panchal/agent-odyssey/tree/main/exercises/prompts-and-context/mini-rag), which holds `rag.py` and a `notes/` folder of twelve short notes:
+
+   ```bash
+   git clone https://github.com/mahesh-panchal/agent-odyssey
+   cd agent-odyssey/exercises/prompts-and-context/mini-rag
+   ```
+
+2. Make sure Ollama is running, then pull the embedding model (about 270 MB), which turns text into vectors for search:
+
+   ```bash
+   ollama pull nomic-embed-text
+   ```
+
+3. Read `notes/project-heron.txt`, `notes/run-r7.txt` and `notes/pipeline-2-3.txt`. Together they answer this question: does project Heron need to re-analyse its data because of a known pipeline bug? Each note holds part of the chain.
+4. Ask with the default of three notes. `--retrieve-only` prints the retrieved notes and stops, so no chat model is needed:
+
+   ```bash
+   python3 rag.py "Does project Heron need to re-analyse its data because of a known pipeline bug?" -k 3 --retrieve-only
+   ```
+
+   Each line shows a score (how close the note is to the question, higher is closer) and a note name. Check whether `run-r7.txt` is on the list.
+5. Ask again with five notes (`-k 5`) and check again.
+
+::: {.callout-note collapse="true"}
+## What the course's own run printed, if you cannot run it
+
+```text
+-k 3                           -k 5
+0.668  pipeline-2-4.txt        0.668  pipeline-2-4.txt
+0.653  pipeline-2-3.txt        0.653  pipeline-2-3.txt
+0.644  project-heron.txt       0.644  project-heron.txt
+                               0.549  run-r7.txt
+                               0.528  run-r8.txt
+```
+
+Scores can differ slightly on your machine.
+:::
+
+With three notes, `run-r7.txt` does not come back. It is the link between Heron's samples and pipeline 2.3, and it ranked fourth. A model given only those three notes cannot connect them, and the question asks for exactly that connection. Raising *k* to 5 brings the note back along with a distractor.
+
+If you have a chat model, drop `--retrieve-only` and read the answers (set `CHAT_MODEL` to a model from `ollama list` first). Add `--all` to paste every note into the prompt instead, which skips retrieval. The course's run gave "The notes do not contain the answer" at `-k 3`, a correct answer at `-k 5` and a correct answer with `--all`. This is one question, one model and one run, so read it as a demonstration.
 
 ## Battle: choose a method
 
