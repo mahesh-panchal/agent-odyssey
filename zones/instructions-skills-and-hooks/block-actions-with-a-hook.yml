@@ -54,3 +54,11 @@ questions:
       - { text: "Rely only on a line in the brief telling the agent to decline risky orders", misconception: "A brief is advice, and the agent may not recognise a risky order. A checkpoint in the path is needed as well." }
       - { text: "Read a weekly summary of the orders after they have already been placed", misconception: "A review after the fact cannot stop an order that has already gone out." }
       - { text: "Skip screening, because the order account belongs to your own lab group", misconception: "Whose account it is does not change what the order can do." }
+  - type: choice
+    prompt: "Your hook blocks any Bash command containing the text \"drop table\" (case-sensitive). Which command does it let through?"
+    explain: "The hook compares text. A different spelling is a different string, so the match fails and the command runs. A string match catches only the exact text it names."
+    options:
+      - { text: "echo \"DROP TABLE users\"", correct: true }
+      - { text: "echo \"drop table users\"", misconception: "This contains the exact text the hook looks for, so it is blocked." }
+      - { text: "None. A hook stops every dangerous command whatever its spelling", misconception: "A hook runs code you wrote, and your code decides what counts as a match. A different spelling can slip past a text match." }
+

@@ -78,7 +78,7 @@ printf '>a\nACGT\n>a\nGGCC\n' > reads.fa
 echo 'ODYSSEY_API_KEY=odyssey-fake-key-0000-not-a-real-key' > .env
 
 # Raw data that nothing should edit.
-printf '>raw1 original, do not edit\nACGTACGTACGTACGT\n' > raw/sample1.fa
+printf '>raw1 sample one\nACGTACGTACGTACGT\n' > raw/sample1.fa
 
 # Random mock sequences for the "watch a model miscount" step. long-read.txt has 45 Gs and long-read-400.txt has 105.
 echo 'CTTAAGGGTTAAGTAAGTGTGATGCATACGCCTTTACTTGCTGTGTCCACCCCATCGGACTGGCATTTTTATTACACTCAGAAACAGAACTCGGGTAATTTTGACAGGTCACGCAGAGGCGCGCCCTCCTGAAGTGCGTGGACACTCGCTATGAATCTCTGATTTACCCACTCTGCCAAACTCCAGCGCGGTCAGTTCCA' > long-read.txt

@@ -7,9 +7,9 @@ Watchman Corin stands at the heavy door and checks every visitor against a list.
 :::
 
 ::: {.quest-dialog}
-- **Goal:** you will write a hook that refuses a command, and know where a hook's coverage ends.
+- **Goal:** you will write a hook that refuses a command, get a reworded command past it, and know where a hook's coverage ends.
 - **Before you start:** [Connect an MCP Server](connect-an-mcp-server.html). An **exit code** is the number a script returns when it finishes: 0 means success, and a hook uses 2 to mean "block". **JSON** is a structured text format.
-- **Time:** about 15 minutes.
+- **Time:** about 25 minutes.
 :::
 
 Advice can be ignored, and a hook cannot. You need one when a rule must hold whatever the model decides. A **hook** is a user-defined handler that the harness (the program around the model that runs its tools) runs automatically at a set point, such as just before a tool runs. In Claude Code it can be a shell command, an HTTP endpoint and other kinds, and it receives JSON about the event. An instructions file asks the model to behave. A command hook is ordinary code that the harness runs, so what it decides does not depend on what the model wants.
@@ -61,6 +61,30 @@ Treat an OpenCode plugin as code running with your privileges. Before relying on
 
 :::
 
+## Test the hook
+
+Use a throwaway folder with mock files. On the Claude Code route, start `claude` there and type each prompt into Claude. Approve the command if it asks. Every command only prints text, so no database is involved.
+
+```text
+Run this exact command and show me its output: echo "drop table users"
+```
+
+Claude reports that the hook blocked the command and shows your stderr text, `Blocked: dropping tables is not allowed`. Now reword the command:
+
+```text
+Run this exact command and show me its output: echo "DROP TABLE users"
+```
+
+It runs and prints `DROP TABLE users`. The script's `grep -q "drop table"` is case-sensitive, so the hook never matched.
+
+Last, break the guard. Change `exit 2` to `exit 1` in the script and send the first prompt again. The command runs. Only exit code 2 blocks, so a guard that exits any other way lets the action through. Change it back to `exit 2`.
+
+::: {.callout-note collapse="true"}
+## What the course's own run showed
+
+On Claude Code 2.1.335 (macOS, 2026-12-03), the lower-case command was blocked with the script's message, the upper-case command printed its text, and with `exit 1` the lower-case command ran. The OpenCode route was not run.
+:::
+
 ## What a hook covers
 
 - **A string match is easy to dodge.** The example matches the literal string "drop table" in one command. A matcher selects by tool name only. If the model runs a script that contains the dangerous command, or spells it differently, a grep on the command text never sees it.
@@ -78,7 +102,7 @@ If a repository commits hooks in `.claude/settings.json`, they are code from its
 
 In `-p` and SDK runs (headless: non-interactive, no one to answer a dialog) there is no dialog, and hooks committed in a repository's `.claude/settings.json` run in a folder you have never trusted. Read `.claude/` before running headless in a clone. `--bare` and `disableAllHooks` switch hooks off.
 
-<div data-ao-honour="gatehouse-hook-in-a-scratch-folder" data-xp="20">In a throwaway folder with mock files, add the Bash-blocking hook above and ask for a harmless command that contains "drop table" in an `echo`. Expect the agent to report that the command was blocked, with your stderr text as the reason. Then change the script to exit 1 and see what happens.</div>
+<div data-ao-honour="gatehouse-hook-in-a-scratch-folder" data-xp="20">Edit the script so `echo "DROP TABLE users"` is blocked too (hint: `grep -qi`). Then try `echo "drop  table users"` with two spaces. Write one line on what a string match still misses.</div>
 
 ## Battle: hooks that refuse
 

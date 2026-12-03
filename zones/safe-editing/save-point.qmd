@@ -35,9 +35,9 @@ Archivist Elowen already keeps every version, and nods approvingly.
 An agent can edit many files in seconds, and you may want them back as they were. Before any agent edits your files, put them under version control (a record of every saved state of a project). You do it on a practice project, then play the agent yourself and undo the damage.
 
 1. Build the practice project. Save [setup.sh](../../exercises/scratch-project/setup.sh) in your home folder (right-click the link and choose to save the linked file), then run `cd ~ && bash setup.sh`. It makes `~/odyssey-scratch/project`, a folder of fake files that includes a fake key in `.env`. Move into it with `cd ~/odyssey-scratch/project`.
-2. Run `git init` once. Tell git who you are, once: `git config user.name "Your Name"` and `git config user.email "you@example.org"`.
-3. List large data files and secrets in a `.gitignore` file first, or git stores a copy of each. Run `printf '*.fastq.gz\n.env\n' > .gitignore`. Then run `git add -A && git commit -m "before agent"`.
-4. Check it worked: `git status` prints nothing about changed files, and `git log --oneline` shows your commit.
+2. Run `git init` once (it needs `git` and `python3` installed). Tell git who you are, once, because git writes a name and email into every commit: `git config user.name "Your Name"` and `git config user.email "you@example.org"`. These settings apply to this folder only.
+3. List large data files and secrets in a `.gitignore` file first, or git stores a copy of each in its history. Run `printf '*.fastq.gz\n.env\n' > .gitignore`. Then run `git add -A && git commit -m "before agent"`.
+4. Check it worked. `git status` says `nothing to commit, working tree clean`, and `git log --oneline` shows your commit. `git ls-files` lists the files git follows. `.env` is not among them, because `.gitignore` names it.
 5. Play the agent. These commands edit one tracked file, delete another and create a new file. The last one is an edit of your own that you did not commit:
 
    ```bash
@@ -49,7 +49,7 @@ An agent can edit many files in seconds, and you may want them back as they were
    ```
 
    `git status --short` lists `M` (modified) for `gc.py` and `reads.fa`, `D` (deleted) for `tiny.fasta`, and `??` (untracked) for `notes-scratch.txt`.
-6. Return every **tracked** file to the commit: `git restore --staged --worktree .` (plain `git restore .` copies from the staging area, so it keeps anything staged with `git add`). Run `git status --short` again, and run `python3 gc.py tiny.fasta` to confirm the deleted file is back.
+6. Return every **tracked** file to the commit: `git restore --staged --worktree .`. (The staging area is where `git add` puts changes before a commit. Plain `git restore .` copies from it, so it keeps anything staged.) Run `git status --short` again. It lists only `?? notes-scratch.txt`. Then run `python3 gc.py tiny.fasta`. It prints three lines, `seq1 50.0`, `seq2 20.0` and `seq3 25.0`, which shows the deleted file is back.
 
 Look at what the restore did. `gc.py` and `tiny.fasta` are back. Your own edit to `reads.fa` is gone, and `notes-scratch.txt` is still there. Delete it yourself with `rm notes-scratch.txt`. Those are the two limits of `git restore --staged --worktree .`:
 

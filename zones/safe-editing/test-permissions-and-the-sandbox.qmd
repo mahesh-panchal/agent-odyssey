@@ -9,7 +9,7 @@ The party returns from the Collegium, where Sage Maelis made the pact, and the A
 ::: {.quest-dialog}
 - **Goal:** you will watch an agent ask before it acts, switch it between modes, block one file with a rule, and see an operating-system boundary refuse a command.
 - **Before you start:** [Know Your Tools](../agents-and-models/know-your-tools.html), and [Set Up Your Agent](../agents-and-models/set-up-your-agent.html), which installs an agent (Claude Code, or OpenCode with Ollama) and starts it in a throwaway folder. Each step has a tab for each route. The OpenCode route also needs Docker for step 4. The [Prerequisites](../../prerequisites.html) page lists the tools for the optional steps.
-- **Time:** about 30 minutes. Everything happens in a scratch folder with invented content.
+- **Time:** about 40 minutes. Everything happens in a scratch folder with invented content.
 :::
 
 Do this before an agent touches real files. An agent (a model with tools, running in a loop) can write files and run commands. Two separate guards limit it:
