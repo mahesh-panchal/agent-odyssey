@@ -78,7 +78,25 @@ Save it as `script.sh` and run the dry check:
 sbatch --test-only script.sh
 ```
 
-`--test-only` validates the script and estimates a start time. No job is submitted, so the check works as a dry run. Submit with `sbatch script.sh` yourself after you read the script. Use a job array (one script submitted as many numbered tasks, such as `--array=1-100%10`, which runs at most ten tasks at a time) for many similar tasks. Write options in their long form (`--ntasks` for `-n`) so you can read what the agent proposes.
+`--test-only` validates the script and estimates a start time. No job is submitted, so the check works as a dry run.
+
+::: {.callout-note collapse="true"}
+## What `--test-only` printed on a Slurm 20.11 cluster (2026-12-03)
+
+A valid request (5 minutes, 1 GB, 1 CPU) printed one line, and `squeue --me` stayed empty afterwards because no job was submitted:
+
+```text
+sbatch: Job 427981 to start at 2026-12-03T14:36:45 using 1 processors on nodes node-c01 in partition abc
+```
+
+A request for 99,999 GB of memory was refused with no job created:
+
+```text
+allocation failure: Requested node configuration is not available
+```
+
+The job number in the first line is a placeholder: Slurm reserves it for the estimate and does not keep it.
+::: Submit with `sbatch script.sh` yourself after you read the script. Use a job array (one script submitted as many numbered tasks, such as `--array=1-100%10`, which runs at most ten tasks at a time) for many similar tasks. Write options in their long form (`--ntasks` for `-n`) so you can read what the agent proposes.
 
 Slurm counts what you allocate, whatever you use. A partition's memory-per-CPU limit (`MaxMemPerCPU`) can make Slurm raise the CPU count to fit a large memory request, or reject the job. For example, `--mem=120G` with `MaxMemPerCPU=4000` (MB) can become about 31 CPUs. Afterwards compare request, allocation and use with `sacct` (the command that reports what finished jobs requested and used).
 
