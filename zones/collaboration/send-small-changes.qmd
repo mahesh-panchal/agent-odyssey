@@ -29,7 +29,7 @@ Archivist Elowen's changes arrive with an audit note.
 ::: {.quest-dialog}
 - **Goal:** you will hand work to collaborators, whether or not they use LLMs, without passing them your review burden.
 - **Before you start:** [Spot Hallucinations](../checking-output/spot-hallucinations.html).
-- **Time:** about 15 minutes.
+- **Time:** about 25 minutes.
 :::
 
 Checking an agent's output takes time. When the output reaches the next person without a word, that cost moves to them. You are about to hand work to a collaborator, so four habits keep the cost with the sender.
@@ -40,6 +40,48 @@ Checking an agent's output takes time. When the output reaches the next person w
 4. **Bring evidence.** Include the test, the command, or the check that shows it works.
 
 A colleague who does not use LLMs can review work sent this way without learning a tool.
+
+## Exercise: send the GC fix
+
+An agent found the cause of the `gc.py` bug from Write the Brief, and you send the fix to a collaborator. You write the hand-off.
+
+1. Rebuild the project with a baseline commit: `cd ~ && bash setup.sh --reset --git`. Then `cd ~/odyssey-scratch/project`.
+2. Make the agent's one-line fix. In `gc.py`, change the return line of `gc()` to:
+
+   ```python
+   return (seq.upper().count("G") + seq.upper().count("C")) / len(seq) * 100
+   ```
+
+3. Check it, and look at the size of the change:
+
+   ```bash
+   python3 gc.py tiny.fasta
+   git diff --stat
+   ```
+
+4. Write your hand-off in four short parts before you open the key: what changed, who did what, the evidence, and what you did not check. This is the weak version to beat:
+
+   ```text
+   Fixed the GC bug with the agent. Should be fine now, all tests pass.
+   ```
+
+::: {.callout-note collapse="true"}
+## A hand-off to compare with yours
+
+```text
+Fixes the lower-case bug in gc.py. gc() counted only upper-case G and C, so
+the soft-masked bases in seq2 were skipped. The agent found the cause and
+drafted the change. I read the one-line diff and checked it by hand: seq2 has
+6 G or C bases in 10, which is 60.0.
+
+Evidence: `python3 gc.py tiny.fasta` now prints seq1 50.0, seq2 60.0 and
+seq3 25.0. seq1 and seq3 are unchanged.
+
+I did not check how N bases should count. seq3 still counts them in the total.
+```
+
+The weak version says "all tests pass" and the project has no tests, so the reviewer cannot check the claim. The better version names the cause, says who did what, gives a command the reviewer can re-run, and says what was left out.
+:::
 
 ## When you worry about looking lazy
 

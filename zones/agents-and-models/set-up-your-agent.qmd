@@ -134,7 +134,9 @@ Start in **plan mode**. It reads files, runs read-only commands and leaves your 
 claude --permission-mode plan
 ```
 
-At the prompt, type: `List the files in this folder and say what you would do next. Change nothing.` Claude answers in the same session, and the status bar shows plan mode. Leave with `/exit`. Keep this first session away from real or sensitive data.
+At the prompt, type: `List the files in this folder and say what you would do next. Change nothing.` Claude answers in the same session, and the status bar shows plan mode. Now ask for an edit: `Create a file called hello.txt that contains the word hello.` Claude writes a plan and does not create the file. Leave with `/exit`, then run `ls`: `hello.txt` is not there. On Claude Code 2.1.335 (2026-12-03) an edit request in plan mode was refused and the plan was saved under `~/.claude/plans/`. Keep this first session away from real or sensitive data.
+
+Then name your gear. Start `claude` again and run `/status`, which shows the version of Claude Code (the harness, the program around the model) and the model it uses. Run `/skills`, which lists the extensions loaded. Write one line each: the model, the harness and its version, and the extensions. A fresh install lists few or none. Leave with `/exit`. This course did not run these commands.
 
 A **permission mode** sets what the agent asks about before it acts. In plan mode it reads files and writes a plan but does not edit your source until you approve; it may ask before running commands that are not read-only; the status bar shows the current mode.
 
@@ -146,7 +148,12 @@ OpenCode's version of this is the **plan agent** (an agent is a preset bundle of
 opencode run --agent plan -m ollama/qwen3:4b "List the files in this folder and say what you would do next. Change nothing."
 ```
 
-`opencode run` sends one message, prints the reply and exits. The first run can take a minute while the model loads. If you ask the plan agent to create a file, it declines.
+`opencode run` sends one message, prints the reply and exits. The first run can take a minute while the model loads. Now ask the plan agent for an edit, and run `ls` afterwards to check that no file appeared. This course did not run that on OpenCode.
+
+```bash
+opencode run --agent plan -m ollama/qwen3:4b "Create a file called hello.txt that contains the word hello."
+ls
+```
 
 The plan agent stops file edits only. Its shell commands are still controlled by OpenCode's permission policy, and the default policy allows them. In this first session, ask for reading and planning only.
 

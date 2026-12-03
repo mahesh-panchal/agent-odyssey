@@ -36,7 +36,7 @@ Source: an audit on 2026-12-03 by readers who read each page and did its steps. 
    - Finale: an unprompted "what would you check, in order" step before the questions, with a key. The first question stops naming its flaw. Add the `awk` line and "explain back".
 5. **Collegium and collaboration**
    - Set Up Your Agent: ask for an edit in plan mode and see it refused.
-   - Know Your Tools: `/status` and `/skills`, replacing the unchecked redraw.
+   - Know Your Tools stays `reading`: it comes before any agent is installed. The `/status` and `/skills` step moved to Set Up Your Agent.
    - Send Small Changes, Review Agent-Written Work: one sample change with a weak and a good hand-off message to critique. Delete the promise of a notebook lesson. Keep the Jupytext and nbdime pointers in Lore.
    - Name the Fears, Script Model or LLM: stay `reading`, with reasons.
 

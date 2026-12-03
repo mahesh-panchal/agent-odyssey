@@ -22,3 +22,11 @@ questions:
       - { text: "You are not ready to send it, so go and understand or remove it", correct: true }
       - { text: "The reviewer is asking about something that does not matter much", misconception: "Explaining the reason for a line is an ordinary expectation of any author." }
       - { text: "It can stay, because the tests pass", misconception: "Passing tests do not explain why the code exists. Explaining the reason is an ordinary expectation of any author." }
+  - type: choice
+    prompt: "A diff lowers a threshold from 30 to 20 and changes a test's check from `== 2` to `>= 0`. The message says \"refactored, tests pass\". Which comment is best?"
+    explain: "It is specific, names both changes and asks for evidence a reviewer can check. The other two either accept the claim or attack the author."
+    options:
+      - { text: "The cutoff moved from 30 to 20 and the test now accepts any count. Which test shows count_hits still returns 2 for these rows?", correct: true }
+      - { text: "Tests pass, so this looks fine to merge.", misconception: "The test passes because it was changed. It no longer checks the count." }
+      - { text: "You clearly did not read what the agent wrote.", misconception: "The aim is better work. A comment on the change with a request for evidence keeps the tone friendly and exact." }
+

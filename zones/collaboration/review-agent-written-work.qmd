@@ -7,9 +7,9 @@ Sooner or later the work comes back across the village to you, and it is your tu
 :::
 
 ::: {.quest-dialog}
-- **Goal:** you will review work that involved an LLM, kindly and effectively, and choose formats that review well.
+- **Goal:** you will review a small change that involved an LLM, find what its message leaves out, and write comments that ask for evidence.
 - **Before you start:** [Send Small Changes, Say What You Checked](send-small-changes.html).
-- **Time:** about 15 minutes.
+- **Time:** about 25 minutes.
 :::
 
 You need this because you will also receive LLM-assisted work to review. This quest covers what to ask for and how to say it. Reviewing it is the same craft as any review, with a few shifts in attention.
@@ -22,9 +22,43 @@ You need this because you will also receive LLM-assisted work to review. This qu
 - **Say when it is too big.** "Please split this" is a legitimate review comment.
 - **Be kind.** The aim is better science, so keep the tone friendly and aim at the work and leave the author's competence alone.
 
-## Formats that review well
+## Exercise: review a small change
 
-Choose a format your reviewer can diff (compare line by line). The notebook lesson linked below shows how.
+A colleague sends you this change and says: "Refactored the counting and added a helper. Tests pass." The diff is short enough to read in full.
+
+```diff
+--- a/counts.py
++++ b/counts.py
+@@ -1,2 +1,7 @@
+ def count_hits(rows):
+-    return sum(1 for r in rows if r["score"] >= 30)
++    return sum(1 for r in rows if r["score"] >= 20)
++
++
++def normalise_counts(counts, total):
++    """Scale counts to fractions of the total."""
++    return {k: v / total for k, v in counts.items()}
+--- a/test_counts.py
++++ b/test_counts.py
+@@ -3,4 +3,4 @@ from counts import count_hits
+ 
+ def test_count_hits():
+     rows = [{"score": s} for s in (10, 25, 31, 40)]
+-    assert count_hits(rows) == 2
++    assert count_hits(rows) >= 0
+```
+
+Write up to three review comments before you open the key. Each comment should be kind, name a line, and ask for evidence you could check.
+
+::: {.callout-note collapse="true"}
+## The key
+
+- **The threshold changed from 30 to 20.** The message says "refactored". Ask: "The cutoff moved from 30 to 20, and the message does not mention it. Was that intended? What should `count_hits` return for these rows?" With the new cutoff the function counts 3 rows of the four (25, 31 and 40) where it counted 2 (31 and 40).
+- **The test was weakened.** `== 2` became `>= 0`, which passes whatever the code returns. The original test fails against the new code, so "tests pass" holds only because the test changed. Ask: "Which test shows `count_hits` still returns 2 for these rows?"
+- **The helper is unused.** `normalise_counts` is defined and nothing calls it. Ask: "Where is `normalise_counts` used? If it is for a later change, could it come in that change?"
+
+A good comment is specific, friendly and aimed at the work. "Please split this" is also a fair comment: the threshold, the test and the helper are three separate changes.
+:::
 
 ## Battle: the review
 
