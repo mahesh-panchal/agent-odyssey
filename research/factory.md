@@ -1,6 +1,7 @@
 # Factory zone: workflow-manager facts (Snakemake, Nextflow)
 
-Read 2026-11-13. Official docs only. Snakemake: "Snakemake 9.27.1 documentation" (readthedocs /en/stable/).
+Checked 2026-12-03.
+Re-read 2026-12-03. First read 2026-11-13. Official docs only. Snakemake: "Snakemake 9.27.2 documentation" (was 9.27.1 on 2026-11-13) (readthedocs /en/stable/).
 Nextflow: nextflow.io/docs/latest/* redirects (302) to docs.seqera.io/nextflow/*; pages show no version number, only "Copyright 2026 Seqera".
 Decision fed: accuracy of quest text about dry runs, stubs, resume, local runs, pinning.
 Method note: pages fetched via a summarising fetch tool, not raw HTML; quotes below are as returned.
@@ -26,17 +27,17 @@ Method note: pages fetched via a summarising fetch tool, not raw HTML; quotes be
 
 ## 3. Laptop / no scheduler
 - CONFIRMED (Nextflow): default executor is `local`: "runs tasks as processes on the machine where you launch Nextflow"; suited to "development and for small pipelines". https://docs.seqera.io/nextflow/executor
-- CONFIRMED (Snakemake): tutorial runs locally with `snakemake --cores 1 <target>`; cores must always be given; `--cores`: "Use at most N CPU cores/jobs in parallel." https://snakemake.readthedocs.io/en/stable/tutorial/basics.html , cli URL above. The tutorial does not use the word "local"; no scheduler is involved in the example.
+- CONFIRMED (Snakemake): tutorial runs locally with `snakemake --cores 1 <target>`; the tutorial says to give the number of cores "whenever you execute a workflow" (its dry-run examples omit `--cores`, so "always" overstates it); `--cores`: "Use at most N CPU cores/jobs in parallel." https://snakemake.readthedocs.io/en/stable/tutorial/basics.html , cli URL above. The tutorial does not use the word "local"; no scheduler is involved in the example.
 - CONFIRMED (Snakemake): `--local-cores` only matters "in cluster/cloud mode".
 
 ## 4. Reproducibility guidance (pinning)
 - CONFIRMED (Snakemake): per-rule `conda` env files "highly encouraged"; per-rule container allowed ("for each rule, a (Docker) container"). https://snakemake.readthedocs.io/en/stable/snakefiles/deployment.html
-- CONFIRMED (Snakemake): freezing: platform pin file (e.g. linux-64) next to env file is tried first, falling back to the regular file; gives "exactly the same environments down to the individual package builds"; generate via `snakedeploy pin-conda-envs`; update pins when env file changes. Referencing a pre-existing named env "can hamper reproducibility". Same page.
+- CONFIRMED (Snakemake): freezing: a platform pin file `<env>.<platform>.pin.txt` (linux-64 is only the page's example platform) next to the env file is tried first, falling back to the regular env file if that deployment fails; gives "exactly the same environments down to the individual package builds"; generate via `snakedeploy pin-conda-envs`; update pins when env file changes. Referencing a pre-existing named env "can hamper reproducibility". Same page.
 - CONFIRMED (Snakemake): `--use-conda`: without it "the conda directive is ignored". cli URL.
 - CONFIRMED (Snakemake): `--containerize` generates a Dockerfile/Apptainer def from per-rule conda envs (deployment URL).
 - CONFIRMED (Nextflow conda): pin by name in spec, e.g. `bwa=0.7.15`; lock files list every package and dependency, "more reproducible", optional MD5. https://docs.seqera.io/nextflow/conda
-- CONFIRMED (Nextflow container): "Containerizing a pipeline makes it self-contained and reproducible."; `container` settable per process or in config; `nextflow inspect` previews containers per process. https://docs.seqera.io/nextflow/container
-- UNCONFIRMED: any official Nextflow statement to pin container tags/digests (container page gives none; its example `biocontainers/samtools` has no tag). Do not claim one.
+- CONFIRMED (Nextflow container): "Containerizing a pipeline makes it self-contained and reproducible."; `container` settable per process or in config; `nextflow inspect` previews containers per process. https://docs.seqera.io/nextflow/container (the page has no samtools/biocontainers example now, rechecked 2026-12-03)
+- UNCONFIRMED: any official Nextflow statement to pin container tags/digests (container page gives none; the page has no tag or digest advice). Do not claim one.
 - Not recorded on purpose: specific image URIs/tags/versions; look them up at the registry when needed.
 
 ## Tested

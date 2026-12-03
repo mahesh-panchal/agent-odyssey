@@ -1,5 +1,8 @@
 # Lore extra: review fixes (fetched 2026-11-17)
 
+Checked 2026-12-03.
+(all five pages re-read; the jupytext page no longer mentions the move from mwouts/jupytext, which is kept as a historical note).
+
 https://github.com/jupytext/jupytext : Jupytext (repo moved from mwouts/jupytext; page description "Jupyter Notebooks as Markdown Documents, Julia, Python or R scripts") : fetched 2026-11-17
 https://arxiv.org/abs/2410.14166 : LLM The Genius Paradox (authors Nan Xu and Xuezhe Ma): fetched 2026-11-17
 https://arxiv.org/abs/2410.19730 : Counting Ability of Large Language Models and Impact of Tokenization (authors Xiang Zhang, Juntai Cao, Chenyu You): fetched 2026-11-17

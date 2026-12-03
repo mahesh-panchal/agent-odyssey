@@ -1,5 +1,7 @@
 # Skill eval run
 
+Checked 2026-12-03.
+
 Run 2026-12-03 on Claude Code 2.1.335: `claude plugin eval . --case duplicate-reported --scaffold --allow-tools Bash --runs 3 --max-cost-usd 2 --no-publish --trust-plugin`, in a copy of `exercises/instructions-skills-and-hooks/fasta-tools`.
 
 - Case: `evals/duplicate-reported` (scaffold builds `isolates.fa` with the header `iso7` twice; the prompt does not name the Skill; a `regex` grader checks that the reply names `iso7` as duplicated; a `tool_used` grader checks the Skill loaded).

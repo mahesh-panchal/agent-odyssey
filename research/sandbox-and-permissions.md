@@ -1,6 +1,7 @@
 # Sandbox and permissions (Test the Leash)
 
 Read 2026-11-26 through a summarising fetch subagent; verbatim where marked. Commands were NOT run by us.
+Checked 2026-12-03. Every cited URL re-read 2026-12-03 and matched (sandboxing, permission-modes, permissions, devcontainer, coderefinery). The local-run records below were not re-run (they need paid model calls or alter caches). Added from the re-read: on Linux and WSL2 the `touch ~/sandbox-probe` probe fails with `Read-only file system`, not `Operation not permitted`; the sandboxing page names regular permissions mode and auto-allow mode, and `sandbox.enabled` alone gives regular permissions mode.
 
 - https://code.claude.com/docs/en/sandboxing : `/sandbox`, Seatbelt on macOS, bubblewrap and socat on Linux/WSL2 with apt and dnf commands, native Windows unsandboxed, default write scope, empty allowed-domains proxy, settings keys `sandbox.filesystem.allowWrite` and `sandbox.network.allowedDomains`, probe commands `touch ~/sandbox-probe` and `curl --noproxy '*' https://example.com` with expected errors (verbatim). Sandbox covers Bash, PowerShell and Monitor commands, not Read/Edit/Write, MCP or hooks.
 - https://code.claude.com/docs/en/permission-modes : mode table, Shift+Tab, `--permission-mode`.

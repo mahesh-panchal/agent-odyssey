@@ -37,8 +37,8 @@ questions:
       - { text: "Ask the agent to read it and tell you whether it is safe", misconception: "The agent reading the Skill is the thing at risk, since its instructions can steer the agent. Review it yourself." }
       - { text: "Check how popular it is and read the reviews before installing", misconception: "Popularity is no substitute for review. A widely shared Skill can still contain harmful instructions or scripts." }
   - type: choice
-    prompt: "A skill sits in your listing, but Claude never uses it. Which command shows whether it has ever been invoked, and what it costs in context?"
-    explain: "/skill-doctor reports per-skill context cost and usage and flags never-invoked skills. /skills lists them and sorts by token count. /reload-skills re-reads the folders."
+    prompt: "A skill sits in your listing, but Claude never uses it. Which command shows how often each skill is invoked, and what it costs in context?"
+    explain: "/skill-doctor reports per-skill context cost and how often each skill is used. /skills lists them and sorts by token count. /reload-skills re-reads the folders."
     options:
       - { text: "/skill-doctor", correct: true }
       - { text: "/reload-skills", misconception: "It re-reads the skill folders. It reports no usage." }

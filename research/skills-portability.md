@@ -1,5 +1,7 @@
 # Skills portability and team skills: GitHub Blog article
 
+Checked 2026-12-03.
+Re-read via the redirected URL https://blog.github.com/... (301 from github.blog); content matches (author, date, links, PASS/FAIL/PARTIAL verifier, single `skills/*/SKILL.md` source, `package.mjs --check` in CI, approval before schema changes). The fetch tool is still a summariser.
 Read 2026-11-17. Source: https://github.blog/ai-and-ml/github-copilot/build-once-run-on-any-agent-a-practical-guide-to-agent-skills/ ("Build once, run on any agent: a practical guide to agent skills", Andrea Griffiths, GitHub Blog, 2026-11-12).
 Method: page fetched through a summarising fetch tool, so everything below is a paraphrase of a summary, not a quote. Re-read the article before quoting.
 Reuse: footer "© 2026 GitHub, Inc."; no licence for the article text is stated; github.blog/robots.txt has no AI-crawler rules and no Content-Signal line. Copyright is therefore reserved: use the ideas in our own words with credit and a link; copy no text.

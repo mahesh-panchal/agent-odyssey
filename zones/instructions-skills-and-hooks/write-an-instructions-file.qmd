@@ -28,7 +28,7 @@ Files in the working directory and above are loaded at launch, and ones in subdi
 
 ## OpenCode + Ollama
 
-The file is `AGENTS.md` in the project root (or `~/.config/opencode/AGENTS.md` for all projects). `/init` (a command typed inside the session) creates or updates it. The `instructions` array in `opencode.json` adds more files. OpenCode also falls back to `CLAUDE.md` if there is no `AGENTS.md`.
+The file is `AGENTS.md` in the project root (or `~/.config/opencode/AGENTS.md` for all projects). The `instructions` array in `opencode.json` adds more files. OpenCode also falls back to `CLAUDE.md` if there is no `AGENTS.md`.
 
 :::
 

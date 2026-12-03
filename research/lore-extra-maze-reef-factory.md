@@ -1,5 +1,7 @@
 # Lore extra: maze, reef, factory, scriptorium, citadel
 
+Checked 2026-12-03. All six URLs re-fetched 2026-12-03; titles unchanged.
+
 URLs expanded or fetched for Lore. Format: URL : title : provenance.
 
 - https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations : Reduce hallucinations : fetched 2026-11-17

@@ -2,10 +2,11 @@
 
 Source: https://aiforscience.eu/ . Read 2026-11-20 through a summarising fetch subagent, not first-hand. Everything below is the subagent's report; re-check the wording on the pages before quoting.
 
+Checked 2026-12-03.
 ## What the site is
 
 - Title "AI for Science: best practices for agentic AI in science". Self-described as a living record maintained by task forces and institutions across Europe, versioned for citation. Partners shown on the home page: Helmholtz Munich, Helmholtz AI, ELIXIR. The home page marks it as a preview. Source repository: https://github.com/slolab/aiforscience.eu . Content licence CC-BY-4.0. Citable release DOI 10.5281/zenodo.21709875.
-- Status: every practice page we read is marked "draft", "Endorsement: none yet". Last-reviewed dates 2026-09-16 (01, 02, 03, 04, 05, 07, 08, 09), 2026-07-26 (06), 2026-07-28 (10) and 2026-10-27 (11). Treat these as proposals under discussion, not as agreed standards. The site itself flags some of its source attributions as unverified (for example in practice 04) and calls one cited paper self-audited (practice 07).
+- Status: every practice page we read is marked "draft", "Endorsement: none yet". Last-reviewed dates (re-read 2026-12-03, unchanged) 2026-09-16 (01, 02, 03, 04, 05, 07, 08, 09), 2026-07-26 (06), 2026-07-28 (10) and 2026-10-27 (11). Practice 03's change history has an entry dated 2026-10-08, later than its review date. Treat these as proposals under discussion, not as agreed standards. The site itself flags some of its source attributions as unverified (for example in practice 04) and calls one cited paper self-audited (practice 07).
 - Not read: the About and governance pages, the failures log, the library and glossary pages. We could not confirm who operates the site beyond the repository owner name.
 
 ## Pages read
@@ -28,7 +29,7 @@ Summarised in full in a second pass (2026-11-20, same fetch method): all six rem
 - https://aiforscience.eu/best-practices/09-human-in-the-loop/ : practice 9.
 - https://aiforscience.eu/best-practices/10-screen-dual-use-high-consequence/ : practice 10.
 
-Every "Against" entry on the pages reads "None recorded"; the "For" entries are source citations, not evidence ratings. Several examples are labelled by the pages themselves as proofs of concept (the drafting-assistant case in a commercial office suite, which the fetch summaries placed on practices 3 and 9) or carry no citation (a reviewer barred from a conference). We did not check any cited source.
+Every "Against" entry on the pages reads "None recorded"; the "For" entries are source citations, not evidence ratings. Several examples are labelled by the pages themselves as proofs of concept (the drafting-assistant case in a commercial office suite, demonstrated under coordinated disclosure and not observed in science; found on practice 3 only on the 2026-12-03 read) or carry no citation. The "reviewer barred from a conference" example was NOT found on the pages re-read 2026-12-03 (practice 9 mentions only confidential manuscripts and declaring AI use in peer review). We did not check any cited source.
 
 ## What the course took, and where
 
@@ -52,4 +53,6 @@ Not adopted: practice 2 (make resources agent-accessible) and practice 6 (design
 
 ## Review 2026-11-20
 
-An independent reviewer re-fetched the nine pages we used, again through a summarising tool (no verbatim text), so nothing here has been read word for word. Not confirmed by that second read, and softened or labelled in the quests: "test that refusals work", "running code on a live system" and "driving an instrument" (practice 10; replaced by "commanding physical equipment" and a General practice label), the full detail of the shared-server example (practice 4), and "approve, edit, veto and stop" (practice 9). Open the pages and check these wordings before relying on them.
+An independent reviewer re-fetched the nine pages we used, again through a summarising tool (no verbatim text), so nothing here has been read word for word. Not confirmed by that second read, and softened or labelled in the quests: "test that refusals work", "running code on a live system" and "driving an instrument" (practice 10; replaced by "commanding physical equipment" and a General practice label), the full detail of the shared-server example (practice 4), and "approve, edit, veto and stop" (practice 9).
+
+Re-read 2026-12-03 (also a summarising tool): practice 10 does say refusals should be "tested, not assumed" and names "ordering, code-execution, or instrument-control capabilities"; practice 4's shared-server example (scoped account, snapshot, named owner) and practice 9's "approve, edit, veto, and stop" are on the pages. Practice 4 also records an Amazon spend-overrun case as "Qualifies".

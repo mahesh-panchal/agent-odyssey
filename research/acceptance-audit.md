@@ -1,5 +1,7 @@
 # Acceptance audit, 2026-12-03
 
+Checked 2026-12-03.
+
 Four no-context reader agents each read a group of quest pages, ran the commands they could without an agent or paid calls, and named for each page the step that shows its claim. Reports covered all 47 quests, with the Worries page skimmed. They did not run the agent-dependent steps (anything needing `claude` or `opencode`), so those were judged by reading.
 
 ## Fixed after the audit

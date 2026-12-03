@@ -2,6 +2,9 @@
 
 Read 2026-11-20 by a fetch subagent; used by `zones/prompts-and-context/keep-an-llm-wiki.qmd`. Labels: (a) the source states it, (c) our inference.
 
+Checked 2026-12-03.
+(gist, qmd README and the Anthropic context-engineering post re-read).
+
 ## Source
 - https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f : Andrej Karpathy, gist file `llm-wiki.md`, created 2026-04-04, one revision. The body was read in full from the raw file (about 11,900 characters, not truncated). The comments under the gist (third-party, several promoting their own products) were not evaluated and are not used.
 - (a) Subtitle: "A pattern for building personal knowledge bases using LLMs." Described as an "idea file" to give to an agent (Codex, Claude Code, OpenCode named); it says it describes the idea, not an implementation.
@@ -11,7 +14,7 @@ Read 2026-11-20 by a fetch subagent; used by `zones/prompts-and-context/keep-an-
 - (a) `index.md` (catalogue read first; "works surprisingly well at moderate scale (~100 sources, ~hundreds of pages)" per the author) and `log.md` (append-only, consistent entry prefix so `grep` works).
 - (a) Tooling named: Obsidian ("Obsidian is the IDE; the LLM is the programmer; the wiki is the codebase"), Obsidian Web Clipper, graph view, Dataview, Marp, attachment-folder setting and a download-images hotkey (image handling called clunky), git, and `qmd` (https://github.com/tobi/qmd, local Markdown search with hybrid BM25 and vector search; named in the gist, NOT read by us).
 - (a) Use cases listed: personal, research, reading a book, business or team, competitive analysis, due diligence, trip planning, course notes, hobby deep-dives.
-- (a) Rationale: the bottleneck of keeping a wiki is bookkeeping; the LLM "doesn't get bored" and can touch many files in one pass.
+- (a) Rationale: the bottleneck of keeping a wiki is bookkeeping; "LLMs don't get bored" (raw file wording) and can touch many files in one pass.
 
 ## More gist details used on the page (all from the raw file, per the fetch report)
 - (a) The schema is called "the key configuration file". The index "avoids embedding-based RAG infrastructure" at moderate scale, per the author. The author prefers one source at a time and says batch ingest with less supervision is also possible.

@@ -1,5 +1,7 @@
 # Lore extra: kennel and crypt
 
+Checked 2026-12-03. All ten URLs re-fetched 2026-12-03; titles unchanged.
+
 URLs expanded from the base letters in other research files for the Lore blocks of the kennel and crypt quests. Each was fetched with WebFetch on 2026-11-17 and the title below is the page title seen then.
 
 - https://code.claude.com/docs/en/model-config : Model configuration : fetched 2026-11-17; expanded from research/model-and-effort.md base C

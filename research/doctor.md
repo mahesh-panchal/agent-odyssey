@@ -1,6 +1,7 @@
 # Doctor zone: /doctor, claude doctor, and the "which command shows what" set
 
-Read 2026-11-16. Official docs only. Local `claude --version`: 2.1.325. No model-calling command and no `claude doctor` run (docs say it is local, but not needed).
+Checked 2026-12-03.
+Notes: (all C pages and O cli/ + tui re-read). Read 2026-11-16. Official docs only. Local `claude --version`: 2.1.325 (2026-11-16); 2.1.335 on 2026-12-03. No model-calling command and no `claude doctor` run (docs say it is local, but not needed).
 Method: pages fetched via a summarising fetch tool. Base: C = https://code.claude.com/docs/en/ ; O = https://opencode.ai/docs/
 Decision fed: accuracy of the Doctor quest and its command table.
 
@@ -40,7 +41,7 @@ Decision fed: accuracy of the Doctor quest and its command table.
 
 ## 4. OpenCode
 - CONFIRMED: CLI page lists no doctor/status command. Only diagnostic: `opencode debug paths [selector]` (prints db, home, data, config, cache, state, tmp, bin, log, repos paths; no server, no DB open). O cli/
-- UNCONFIRMED: TUI slash commands (e.g. /status): not on the CLI page; the TUI page was not read. Do not claim `opencode doctor` exists.
+- CONFIRMED 2026-12-03 (TUI page): slash commands are /new /sessions /models /agents /undo /redo /editor /highlights /btw. No /status, /doctor or /init. The CLI page points to a Troubleshooting page for service diagnostics and lists `opencode service` subcommands (set disabled, unset disabled, start), no status command. Do not claim `opencode doctor` exists.
 
 ## 5. Names NOT documented (do not use)
 - No `/doctor` options other than `prompt-audit [path]`; no `claude doctor` flags (not checked with `--help`); no `/doctor --fix`; no `/health`.

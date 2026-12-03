@@ -1,13 +1,14 @@
 # Wade In: chat windows, uploads and how much to hand over
 
-Date read 2026-11-23. Official Anthropic pages only, read by a subagent through a fetch tool that summarises, so quotes are as returned and the wording should be re-checked on the live page before anyone relies on it.
+Checked 2026-12-03.
+Date read 2026-11-23; all sources re-read 2026-12-03 (changes below). Pages show a date under the title that is not always labelled "updated". Official Anthropic pages only, read by a subagent through a fetch tool that summarises, so quotes are as returned and the wording should be re-checked on the live page before anyone relies on it.
 Question: for a non-agent route (a chat window, with or without uploads), what do the docs say about training use, retention and review, so the quest "Wade In" can say what leaves the machine at each rung. Feeds: zones/agents-and-models/choose-what-to-hand-over.qmd. Complements `research/privacy-and-unpublished-work.md`, which covers Claude Code only.
 
 Page prefixes: P = https://privacy.claude.com/en/articles/ , S = https://support.claude.com/en/articles/
 
 ## Training use
-- CONFIRMED, consumer (Free, Pro, Max): a user setting. P10023580-is-my-data-used-for-model-training (updated 2026-03-16): "We will use your chats and coding sessions (including to improve our models) if: You choose to allow us to use your chats and coding sessions to improve Claude". The page states no default. Opt-in wording suggests off until enabled: that is our inference, not stated.
-- CONFIRMED, commercial: P7996868-is-my-data-used-for-model-training (updated 2026-08-18): "we will not use your inputs or outputs from our commercial products". Names Claude for Work, the API and Claude Gov. Exceptions: feedback or bug reports, or an explicit opt-in.
+- CONFIRMED, consumer (Free, Pro, Max): a user setting. P10023580-is-my-data-used-for-model-training (updated 2026-03-16): "We will use your chats and coding sessions (including to improve our models) if: You choose to allow us to use your chats and coding sessions to improve Claude". The page states no default. Opt-in wording suggests off until enabled: that is our inference, not stated. Page (2026-12-03) lists two more conditions: conversations flagged for safety review, and explicit opt-in such as a Trusted Tester Program. It excludes Incognito chats. It does not address uploaded files; connector content may be included if copied into the conversation.
+- CONFIRMED, commercial: P7996868-is-my-data-used-for-model-training (updated 2026-08-18): "By default, we will not use your inputs or outputs from our commercial products" (the live page now says "By default"). Names "Claude for Work, Anthropic API, Claude Gov, etc.". Exceptions: you explicitly report feedback or bugs, or choose to allow use of your data.
 - NOT FOUND: any statement about uploaded files separate from chats.
 
 ## Retention
@@ -20,7 +21,7 @@ Page prefixes: P = https://privacy.claude.com/en/articles/ , S = https://support
 
 ## Incognito chats
 - CONFIRMED: S12260368-use-incognito-chats: "Incognito chats are not used for training." Not saved to history or memory. Kept 30 days by default, or longer under an Enterprise organisation's custom retention setting. P7996866 says incognito chats are deleted within 30 days unless flagged as a Usage Policy violation.
-- Not verified: whether Team or Enterprise exports include them.
+- CONFIRMED 2026-12-03: "Incognito chats are included in organizational data exports available to account Owners."
 
 ## Human review
 - CONFIRMED, consumer: P10458704-how-does-anthropic-protect-the-personal-data-of-claude-users (updated 2026-03-16): "By default, Anthropic employees cannot access your conversations unless: You explicitly consent to share your data with us as a part of giving us feedback", and "only designated members of our Trust & Safety team may access this data on a need-to-know basis."
@@ -44,7 +45,7 @@ Page prefixes: P = https://privacy.claude.com/en/articles/ , S = https://support
 - https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data (consumer retention)
 - https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data (commercial retention)
 - https://support.claude.com/en/articles/12260368-use-incognito-chats (incognito)
-- 2026-11-26 fact-check (Wade In): commercial retention reworded per privacy.claude.com 7996866 and code.claude.com/docs/en/data-usage (API 30 days; Team/Enterprise keep saved chats until deleted). Sycophancy paper venue ICLR 2024 not stated on the arXiv page; kept from general knowledge, re-check.
+- 2026-11-26 fact-check (Wade In): commercial retention reworded per privacy.claude.com 7996866 and code.claude.com/docs/en/data-usage (API 30 days; for saved chats, 7996866 names Claude for Work, Claude for Enterprise and the Console, not "Team", and says they are retained to provide a consistent product experience; code.claude.com data-usage lists commercial Team, Enterprise and API Claude Code data at a 30-day standard retention). Sycophancy paper venue ICLR 2024 not stated on the arXiv page; kept from general knowledge, re-check.
 - 2026-11-26: sycophancy paper (arXiv 2310.13548) venue CONFIRMED as ICLR 2024 by https://iclr.cc/virtual/2024/poster/17593 and the ICLR proceedings entry https://proceedings.iclr.cc/paper_files/paper/2024/hash/0105f7972202c1d4fb817da9f21a9663-Abstract-Conference.html (search result summaries, pages not opened by us). arXiv v1 abstract says 'negligible', later versions 'non-negligible' for preferred-over-correct; the course quotes neither.
 
 2026-11-26: the mock database exercise (make_db.py, run_query.py, SQL files, 22 versus 11 join check) was removed. Wade In now has four persona scenes and a decision exercise (pick the step, what leaves, one check). The retention and privacy facts above are unchanged.

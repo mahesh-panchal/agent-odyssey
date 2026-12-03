@@ -49,7 +49,7 @@ To share, a **marketplace** is a repository with `.claude-plugin/marketplace.jso
 
 ## OpenCode + Ollama
 
-OpenCode has its own plugins: code (`.ts` or `.js`) that adds tools and hooks, loaded from `.opencode/plugins/` or `~/.config/opencode/plugins/`, or listed in its config as npm packages, git repositories or local directories. Check the current OpenCode docs for the exact config key, and for whether OpenCode reads a Claude `plugin.json`.
+OpenCode has its own plugins: code (`.ts` or `.js`) that adds tools and hooks, loaded from `.opencode/plugins/` or `~/.config/opencode/plugins/`, or listed under `plugins` in its config as npm packages or local directories. Check the current OpenCode docs for whether OpenCode reads a Claude `plugin.json`.
 
 A plain `SKILL.md` under `.claude/skills/` is found by OpenCode too. If your group uses both tools, shipping the Skill that way is the portable route.
 

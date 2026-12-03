@@ -3,7 +3,8 @@
 Question: what do official docs say about instruction files, skills, context management, plan mode and subagents in Claude Code and OpenCode?
 Decision it feeds: accuracy of the "Forest" and "Reef" zone content in Agent Odyssey.
 
-Read on 2026-11-13. Local `claude --version`: 2.1.323. The doc pages show no "last updated" date; the version read is "live site as of 2026-11-13". OpenCode version was not recorded and its GitHub repo was NOT read (docs site only). OpenCode docs describe some V2 behaviour ("accepted in V2"), so verify against the installed version.
+Checked 2026-12-03.
+Re-read 2026-12-03 (all cited pages fetched; the fetch tool truncated the skills, sub-agents and permission-modes pages after ~100k characters, same limitation as before). Originally read on 2026-11-13. Local `claude --version`: 2.1.323. The doc pages show no "last updated" date; the version read is "live site as of 2026-11-13". OpenCode version was not recorded and its GitHub repo was NOT read (docs site only). (Section 4 and 3 OpenCode command claims corrected 2026-12-03.) OpenCode docs describe some V2 behaviour ("accepted in V2"), so verify against the installed version.
 Note: the fetch tool summarises pages with a small model; quotes marked "..." are as returned, long pages (skills, sub-agents, permission-modes) had their last ~15% unread.
 
 ## 1. Claude Code: CLAUDE.md  (source: https://code.claude.com/docs/en/memory)
@@ -38,9 +39,9 @@ Note: the fetch tool summarises pages with a small model; quotes marked "..." ar
 ## 3. OpenCode  (sources: https://opencode.ai/docs/rules/, /skills/, /agents/, /config/, /tui/, /commands/)
 
 - CONFIRMED AGENTS.md: project root `AGENTS.md` (applies to that directory and subdirectories); global `~/.config/opencode/AGENTS.md`.
-- CONFIRMED `/init`: "Guided setup for creating or updating `AGENTS.md`" (tui page); scans repo, may ask questions; improves an existing file in place (rules page).
+- UNCONFIRMED `/init` in OpenCode (rechecked 2026-12-03): the tui, rules and docs-home pages no longer mention `/init`. The old claim ("Guided setup for creating or updating `AGENTS.md`", improves a file in place) is not on those pages now.
 - CONFIRMED Extra instructions: `instructions` array in `opencode.json` (project) or `~/.config/opencode/opencode.json`; globs and remote URLs (5 s timeout) supported; loaded alongside AGENTS.md.
-- CONFIRMED Claude Code compatibility: falls back to project `CLAUDE.md` if no `AGENTS.md`, and to `~/.claude/CLAUDE.md` if no global AGENTS.md; first match wins per category (AGENTS.md beats CLAUDE.md). Env variables can disable the fallbacks (names not captured; see rules page).
+- CONFIRMED Claude Code compatibility: falls back to project `CLAUDE.md` if no `AGENTS.md`, and to `~/.claude/CLAUDE.md` if no global AGENTS.md; first match wins per category (AGENTS.md beats CLAUDE.md). Env variables that disable the fallbacks (rules page, 2026-12-03): `OPENCODE_DISABLE_CLAUDE_CODE_PROMPT=1` skips all CLAUDE.md files; `OPENCODE_DISABLE_CLAUDE_CODE=1` skips CLAUDE.md files and `.claude` skills.
 - CONFIRMED Skills locations: global `~/.config/opencode/skills`, plus `~/.claude/skills` and `~/.agents/skills`; project `.opencode/skills`, plus `.claude/skills` and `.agents/skills`; extra dirs/HTTP catalogs via `skills` array in config. Directory name is plural `skills` (not `.opencode/skill`).
 - CONFIRMED Skill format: file named `SKILL.md`; the file path determines the skill ID, frontmatter `name` is only a display label; skills without `description` are not advertised; `disable-model-invocation: true` or `metadata.opencode/autoinvoke: false` hides from model.
 - CONFIRMED Skill loading: model sees ID/name/description list, then calls the `skill` tool to load the body (plus base dir and up to ten supporting file paths); supporting files read only when the skill directs. Permissions via `skill` rules allow/ask/deny; user can mention `@skill-id`.
@@ -60,9 +61,9 @@ Claude Code (https://code.claude.com/docs/en/context-window, best-practices):
 - CONFIRMED Window size: best-practices says "Most current models have a 1M-token window and compaction happens on its own, so running out is rare" and lists "manage context aggressively" as an outdated tip, while `/clear` between tasks is still worth doing.
 
 OpenCode (https://opencode.ai/docs/tui/, /config/):
-- CONFIRMED `/compact` (alias `/summarize`): "Compact the current session." `/new` (alias `/clear`): "Start a new session." `/undo` and `/redo` need Git. `/sessions` (aliases `/resume`, `/continue`) switches sessions.
-- CONFIRMED Config `compaction`: `auto` on/off, `keep.tokens` (recent context kept), `buffer` (share of context window kept free before auto-compaction starts). "Automatic compaction uses the selected model's usable input budget."
-- UNCONFIRMED OpenCode has no `/context` equivalent in the TUI doc fetched (not listed); `prune`/`reserved` options (from older versions) not on config page.
+- CONFIRMED (tui page, 2026-12-03): `/new` starts a new session, `/sessions` returns to an existing one, `/undo` reverts the latest user message and the work after it, `/redo` restores it, plus `/models`, `/agents`, `/editor`, `/btw <question>`, `/highlights`. UNCONFIRMED: the page lists no `/compact`, `/summarize`, `/clear`, `/resume`, `/continue` or `/context`, lists no aliases, and states no Git requirement for `/undo`/`/redo` (it says only that a Git repository is one project). Earlier note claimed all of these.
+- CONFIRMED Config `compaction`: `auto` on/off, `keep.tokens` (recent context kept; example 15000), `buffer` (share of context window kept free before auto-compaction starts; example "15%"). "Automatic compaction uses the selected model's usable input budget."
+- UNCONFIRMED OpenCode has no `/context` equivalent in the TUI doc fetched (not listed); `prune`/`reserved` options (from older versions) not on config page (rechecked 2026-12-03, still absent).
 - UNCONFIRMED OpenCode docs' stated reason why long sessions degrade; none found.
 
 ## 5. Plan mode and workflow  (https://code.claude.com/docs/en/permission-modes, best-practices)
@@ -77,7 +78,7 @@ OpenCode (https://opencode.ai/docs/tui/, /config/):
 
 ## 6. Subagents
 
-Claude Code (https://code.claude.com/docs/en/sub-agents): "Subagents are specialized AI assistants that handle specific types of tasks." Each "runs in its own context window with a custom system prompt, specific tool access, and independent permissions." Use one when a side task "would flood your main conversation with search results, logs, or file contents you won't reference again: the subagent does that work in its own context and returns only the summary." A non-fork subagent does not see the conversation history, invoked skills or files already read. Defined as Markdown with YAML frontmatter (`name`, `description` required) in `.claude/agents/` or `~/.claude/agents/`. Cost caveat (best-practices): each subagent spends its own tokens and can be slower than doing it inline; a fresh reviewer helps because it has not seen your reasoning, but delegating does not itself improve the answer. CONFIRMED.
+Claude Code (https://code.claude.com/docs/en/sub-agents): "Subagents are specialized AI assistants that handle specific types of tasks." Each "runs in its own context window with a custom system prompt, specific tool access, and independent permissions." Use one when a side task "would flood your main conversation with search results, logs, or file contents you won't reference again: the subagent does that work in its own context and returns only the summary." A non-fork subagent does not see the conversation history, invoked skills or files already read. Quote correction 2026-12-03: the page says "Each subagent runs in its own context window with a custom system prompt, specific tool access, and your permission rules"; the earlier "independent permissions" wording is not on the page, and a subagent inherits the main session's permission mode in bypassPermissions, acceptEdits and auto modes. Defined as Markdown with YAML frontmatter (`name`, `description` required) in `.claude/agents/` or `~/.claude/agents/`. Cost caveat (best-practices): each subagent spends its own tokens and can be slower than doing it inline; a fresh reviewer helps because it has not seen your reasoning, but delegating does not itself improve the answer. CONFIRMED.
 
 OpenCode (https://opencode.ai/docs/agents/): subagents "run with fresh context in their own child sessions", launched via the `subagent` tool; they run in the background and the parent receives a report when the child goes idle. Built-ins: `general` (broad tools, cannot launch more subagents) and `explore` (read-only search). CONFIRMED.
 
@@ -88,7 +89,6 @@ OpenCode (https://opencode.ai/docs/agents/): subagents "run with fresh context i
 ## Unconfirmed / not checked
 
 - OpenCode GitHub repo and installed version not read; the docs mention V2, so some behaviour may differ per version.
-- Names of the OpenCode env vars that disable Claude compatibility.
 - Per-model default auto-compact thresholds (model-config page not read).
 - Final ~15% of the skills, sub-agents and permission-modes pages was not read by the fetch tool.
 - Explicit explore-plan-code recipe in current Claude Code best-practices (see section 5).

@@ -2,6 +2,9 @@
 
 Added 2026-11-26 from a follow-up the user queued on 2026-11-23.
 
+Checked 2026-12-03.
+(the one cited source re-read; the `claude -p "/context"` run in the last line was not re-run, and the installed version is now 2.1.335).
+
 ## Sources
 
 - https://huggingface.co/blog/not-lain/kv-caching : Hafedh Hichri, "KV Caching Explained: Optimizing Transformer Inference Efficiency", Hugging Face blog, published 2025-01-30. Read in full by a fetch subagent (about 22,000 characters, no truncation notice). Short quotes only; the rest is paraphrase.

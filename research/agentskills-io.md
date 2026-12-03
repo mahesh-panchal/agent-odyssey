@@ -1,5 +1,7 @@
 # agentskills.io (forge-a-skill)
 
+Checked 2026-12-03.
+
 Added 2026-11-26 from a follow-up the user queued on 2026-11-23.
 
 ## Sources

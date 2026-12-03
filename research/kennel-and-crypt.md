@@ -1,10 +1,11 @@
 # Kennel and crypt: primary-source research
 
-All sources read 2026-11-13. Only official docs, official GitHub repos and release APIs. Doc pages were fetched via a summarising fetch tool; quoted commands/keys come from that output. Anything not confirmed is marked UNCONFIRMED.
+All sources read 2026-11-13 and re-read 2026-12-03. Checked 2026-12-03.
+Re-read corrections are marked 2026-12-03 below. Only official docs, official GitHub repos and release APIs. Doc pages were fetched via a summarising fetch tool; quoted commands/keys come from that output. Anything not confirmed is marked UNCONFIRMED.
 
 ## 1. Claude Code: install, login, version
 
-**Latest version.** v2.1.323, published 2026-11-12T22:12Z (`gh api repos/anthropics/claude-code/releases/latest`; https://github.com/anthropics/claude-code/releases/latest, read 2026-11-13).
+**Latest version.** v2.1.335, published 2026-12-03T00:17Z (`gh api repos/anthropics/claude-code/releases/latest`, re-read 2026-12-03). On 2026-11-13 it was v2.1.323 (2026-11-12T22:12Z).
 
 **Install (native installer is the recommended path).** Source: https://code.claude.com/docs/en/setup (2026-11-13).
 - macOS (Apple Silicon), Linux, WSL: `curl -fsSL https://claude.ai/install.sh | bash`
@@ -36,12 +37,12 @@ Sources: https://code.claude.com/docs/en/permissions, /permission-modes, /settin
 | Value | Meaning |
 |---|---|
 | `default` (labelled Manual; alias `manual`) | prompts on first use of each tool |
-| `acceptEdits` | auto-accepts file edits and common fs commands (`mkdir`, `touch`, `mv`, `cp`) in working dir |
-| `plan` | reads files and runs read-only shell commands; does not edit source files |
+| `acceptEdits` | auto-accepts file edits and common fs commands (`mkdir`, `touch`, `mv`, `cp`, also `rm`, `rmdir`; critical-path removals still prompt) in working dir |
+| `plan` | reads, plus classifier-approved commands when auto mode is available; built-in read-only shell commands run, other shell commands go through the regular permission flow; no source edits |
 | `auto` | background classifier approves actions; only appears when available |
 | `dontAsk` | auto-denies anything that would prompt; pre-approved tools still run |
 | `bypassPermissions` | skips prompts; also `--dangerously-skip-permissions`; docs say use only in containers/VMs |
-- Switch in session: `Shift+Tab` cycles `default` -> `acceptEdits` -> `plan` (auto appears if available; `dontAsk` never in cycle; bypass only if started with a bypass flag). Status bar shows e.g. `⏸ plan mode on`.
+- Switch in session: `Shift+Tab` cycles `default` -> `acceptEdits` -> `plan`; enabled optional modes slot in after `plan` (`bypassPermissions` first, `auto` last); `dontAsk` is never in the cycle. From `auto`, the first press goes to `default`. Status bar shows `⏸ plan mode on` (plan) and `⏸ manual mode on` (default).
 - Start read-only style: `claude --permission-mode plan`, or `{"permissions": {"defaultMode": "plan"}}`.
 - `defaultMode` of `auto` or `bypassPermissions` has no effect from project/local settings files (user or managed only).
 
@@ -70,28 +71,29 @@ Further examples from the permissions page:
 - Third list key is `ask` (e.g. `Bash(git clean *)` prompts).
 - `Bash` alone or `Bash(*)` = all Bash; as a deny it removes the tool entirely.
 - Space before trailing `*` matters: `Bash(ls *)` matches `ls -la` but not `lsof`; `Bash(ls*)` matches both. `Bash(ls:*)` equals `Bash(ls *)`.
-- Compound commands are split on `&&`, `||`, `;`, `|`, `|&`, `&`, newline; every part must be allowed. Wrappers `timeout`, `time`, `nice`, `nohup`, `stdbuf` are stripped before matching.
+- Compound commands are split on `&&`, `||`, `;`, `|`, `|&`, `&`, newline; every part must be allowed. Wrappers `timeout`, `time`, `nice`, `nohup`, `stdbuf`, plus builtins `command`, `builtin` and zsh `noglob`, are stripped before matching.
 - Read/Edit paths: `Read(./secrets/**)`, `Read(~/Documents/*.pdf)`, `Read(//Users/alice/secrets/**)` (`//` = absolute, `~/` = home, bare or `./` = relative to cwd). `Read(.env)` matches `.env` at any depth. Use `Read`/`Edit` rules, not `Grep`/`Glob`/`Write` rules (those do not match). `.claudeignore` has no effect.
 - Deny rules apply when either a symlink or its target matches.
 - Caveats (docs): Bash patterns constraining arguments are fragile, e.g. `Bash(curl http://github.com/ *)` misses variants; `Bash(rm *)` does not match `/bin/rm` or `bash -c 'rm ...'`; `Bash(git push *)` does not match `git -C . push`. Read-deny is "best-effort" across built-in tools. Rules are enforced by Claude Code, not the model; CLAUDE.md instructions do not change what is allowed. A PreToolUse hook can add enforcement.
 - Built-in read-only commands (`ls`, `cat`, `grep`, `find`, `head`, `wc`, read-only `git`...) run without prompt in every mode; not configurable except via ask/deny rules.
-- v2.1.323 release notes: wildcard-attached allow rules like `Bash(ls*)` now prompt in some cases (tightened checks).
+- v2.1.323 release notes (re-read 2026-12-03): fixed Bash allow rules with an attached wildcard, such as `Bash(ls*)`, skipping the permission prompt in some cases; a rule that names a variable, such as `Bash(NODE_ENV*)`, now asks. Also a startup warning for allow rules with `*` in a variable's value (`Bash(PORT=* npm run dev)`). The permissions page still lists `Bash(ls*)` as matching `lsof`.
 
 **Sandbox** (https://code.claude.com/docs/en/sandboxing):
 - OS-enforced boundary for shell commands (Bash, PowerShell, Monitor and child processes) only. File tools (Read/Edit/Write/WebFetch), MCP servers, hooks run OUTSIDE it.
 - macOS: Seatbelt (nothing to install). Linux/WSL2: bubblewrap + socat (`sudo apt-get install bubblewrap socat`). Native Windows and WSL1: unsupported.
 - Off by default. Enable via `/sandbox`, or `~/.claude/settings.json`: `{"sandbox": {"enabled": true}}`, or `claude --settings '{"sandbox": {"enabled": true, "allowUnsandboxedCommands": false}}'`.
-- Keys: `sandbox.enabled`, `failIfUnavailable`, `allowUnsandboxedCommands`, `autoAllowBashIfSandboxed` (default true), `filesystem.allowWrite/denyWrite/denyRead/allowRead`, `network.allowedDomains/deniedDomains`, `excludedCommands`, `credentials.files/envVars`.
+- Keys: `sandbox.enabled`, `failIfUnavailable`, `allowUnsandboxedCommands`, `autoAllowBashIfSandboxed` (default NOT stated on the sandboxing or settings-reference page read; the sandboxing page says `sandbox.enabled` alone gives regular permissions mode and auto-allow mode needs this key set to `true`), `filesystem.allowWrite/denyWrite/denyRead/allowRead`, `network.allowedDomains/deniedDomains`, `excludedCommands`, `credentials.files/envVars`.
 - Defaults: writes limited to working dir and temp; reads cover most of the machine INCLUDING `~/.ssh` and `~/.aws/credentials` unless `denyRead` set; network via proxy with empty `allowedDomains`; environment (secrets) inherited.
+- Sandbox modes named on the page: regular permissions mode and auto-allow mode. WSL1: the page says upgrade to WSL2.
 - Teach: failed commands may retry unsandboxed via `dangerouslyDisableSandbox` unless `allowUnsandboxedCommands: false`. `!` shell-mode commands usually run unsandboxed. `docker` does not work inside. Docs say it is one layer; for stronger isolation use a container or VM.
 
 ## 3. OpenCode
 
-**Repo and version.** Repo is now https://github.com/anomalyco/opencode (the sst/opencode URL was not tested; UNCONFIRMED redirect). Latest release by API: `v2.3.0`, 2026-11-13T08:55Z (`gh api repos/anomalyco/opencode/releases`). Note: GitHub's "Latest" flag still points at `v1.19.5` (2026-10-28), so `/releases/latest` is misleading. Docs at https://opencode.ai/docs/ describe "V2".
+**Repo and version.** Repo is now https://github.com/anomalyco/opencode (sst/opencode redirects). Latest release by API: `v2.4.4`, 2026-12-03T00:37Z (`gh api repos/anomalyco/opencode/releases`; was `v2.3.0` on 2026-11-13). Note: GitHub's "Latest" flag still points at `v1.19.6` (2026-11-17; was `v1.19.5`), so `/releases/latest` is misleading. `sst/opencode` resolves to `anomalyco/opencode` (confirmed 2026-12-03 via `gh api repos/sst/opencode`). Docs at https://opencode.ai/docs/ describe "V2".
 
 **Install** (https://opencode.ai/docs/ and repo README, 2026-11-13):
-- `curl -fsSL https://opencode.ai/v2/install | bash` (macOS, Linux, WSL; installs to `$HOME/.opencode/bin`)
-- `brew install anomalyco/tap/opencode-v2` (README: recommended); `brew install opencode` (official formula, "updated less", version UNCONFIRMED)
+- `curl -fsSL https://opencode.ai/v2/install | bash` (macOS, Linux, WSL; the README says it installs to `$HOME/.opencode/bin`; the docs page does not state the directory)
+- `brew install anomalyco/tap/opencode-v2` (README: recommended); `brew install opencode` (official formula, "updated less", version UNCONFIRMED; repo README only, not on the docs install page)
 - `npm install -g @opencode/cli` (docs page) / `npm i -g @opencode/cli@latest` (README)
 - mise: `mise use -g opencode` (needs mise 2026.10.9+, otherwise installs OpenCode 1)
 - Windows: docs say "Windows package managers are not supported"; standalone zip or desktop installer. WSL: no special notes on the page; use the Linux curl script inside WSL (inference).
@@ -173,19 +175,19 @@ Migration guide: "Existing supported V1 configuration is intended to keep workin
 - Pattern: `*` matches zero or more characters including `/`; `?` one char; trailing `" *"` also matches the bare command.
 - DEFAULT is permissive: base policy `{ "action": "*", "resource": "*", "effect": "allow" }`, with `read` of `*.env` and `*.env.*` set to `ask` (`*.env.example` allow). The built-in `plan` agent denies `edit` except under `~/.opencode/plan`.
 - `external_directory` is allowed by default in V2 (V1 asked). To restore: `{ "action": "external_directory", "resource": "*", "effect": "ask" }`.
-- Docs: "Shell is not a sandbox. It runs with the host user's authority."
+- Permissions page wording (2026-12-03): "`shell` runs with the host user's filesystem, process, and network authority." The sentence "Shell is not a sandbox" was NOT found on that page; do not quote it.
 - Org hard-deny block: `"policies": [{ "action": "tool.use", "resource": "shell:sudo *", "effect": "deny" }]`.
 - V1 form (from migration guide): `"permission": {"bash": {"git push *": "ask"}, "edit": "allow"}`; V2 names: `bash`->`shell`, `task`->`subagent`, `write`/`patch`->`edit`.
 - Teaching implication: a safe-by-default starter needs an explicit `{ "action": "*", "resource": "*", "effect": "ask" }` first, then narrow allows, then denies last (last match wins).
 
 ## 4. Ollama
 
-**Latest version.** v0.40.16, 2026-11-09 (stable; `gh api repos/ollama/ollama/releases/latest`). `v0.40.17-rc0` (2026-11-10) is a pre-release.
+**Latest version.** v0.40.19, 2026-11-26 (stable; `gh api repos/ollama/ollama/releases/latest`, re-read 2026-12-03; was v0.40.16 on 2026-11-13). `v0.40.20-rc1` (2026-11-28) is a pre-release.
 
 **Install** (https://github.com/ollama/ollama README; https://docs.ollama.com/linux, 2026-11-13):
 - macOS: `curl -fsSL https://ollama.com/install.sh | sh` or the `.dmg` from ollama.com/download/Ollama.dmg
 - Linux: `curl -fsSL https://ollama.com/install.sh | sh`. Manual: `curl -fsSL https://ollama.com/download/ollama-linux-amd64.tar.zst | sudo tar x -C /usr`, then `ollama serve`; verify with `ollama -v`. Systemd unit uses `ExecStart=/usr/bin/ollama serve`.
-- Windows: `irm https://ollama.com/install.ps1 | iex` or `OllamaSetup.exe`. The Windows page serves the API on `http://localhost:11434` and does not mention WSL.
+- Windows: `irm https://ollama.com/install.ps1 | iex` (README only; the docs Windows page documents only `OllamaSetup.exe`). The Windows page serves the API on `http://localhost:11434` and does not mention WSL.
 - WSL: no dedicated primary-source guidance found. UNCONFIRMED. Options are the Linux installer inside WSL, or Windows Ollama reached from WSL (networking not documented).
 
 **CLI** (https://docs.ollama.com/cli): `ollama pull <model>`, `ollama run <model> [prompt]`, `ollama ls`, `ollama ps` (running models), `ollama rm <model>`, `ollama stop <model>`, `ollama serve` (`--help` lists env vars). `ollama show` was not on the CLI page.
@@ -206,8 +208,8 @@ Migration guide: "Existing supported V1 configuration is intended to keep workin
 | `qwen3.5:4b` | 3.3-4.0 GB | 256K | family: vision, tools, thinking | ollama.com/library/qwen3.5 |
 | `qwen3.5:9b` (latest) | 6.6-7.6 GB | 256K | same | same |
 | `gemma4:e4b` | 6.6-9.5 GB | 128K | tools (family) | ollama.com/library/gemma4 |
-- Also in the tools-filtered listing: `bonsai-2` (4b, 9b) and `ornith` (9b). Sizes in GB not read. UNCONFIRMED for fit.
-- Do not recommend `qwen3-coder` here: only 30b (19 GB) and 480b tags exist.
+- Also in the tools-filtered listing (re-read 2026-12-03): `bonsai-2` (sizes 2b 4b 9b 27b; vision, tools, thinking) and `ornith` (9b 35b; tools, thinking). Sizes in GB not read. UNCONFIRMED for fit. The listing fetched did not show qwen3, llama3.1, granite4, qwen3.5 or gemma4; their badges come from their library pages.
+- Do not recommend `qwen3-coder` here: tags are `30b` (19 GB; q8_0 32 GB, fp16 61 GB) and `480b` (290 GB and up), all 256K context; nothing small.
 - "Fits 16 GB" is my inference from file size only (KV cache and OS need extra headroom); the docs read did not state per-model RAM needs. Download size here is for the default quant listed on the page.
 - The Ollama OpenCode page uses `qwen3.5` in its example; the OpenCode providers page uses `ollama pull qwen3:8b`.
 
@@ -216,7 +218,7 @@ Migration guide: "Existing supported V1 configuration is intended to keep workin
 From primary sources:
 - Default 4k context on a 16 GB machine is far below the 64k that Ollama says agents need and OpenCode "requires". Symptom is an agent that forgets instructions or tool results. Raising context costs memory and can force CPU offload (`ollama ps`).
 - Tool calling is a model capability flag; the Ollama tool-calling docs list no model guarantees. Models can return multiple tool calls per reply, and streaming needs chunk assembly. Docs hint that telling the model it is in a loop helps.
-- Local-model safety is the tool's, not the model's: OpenCode's default policy is allow-all and "Shell is not a sandbox"; Claude Code's rules are best-effort for reads and fragile for argument patterns. Neither stops a weak model from running a destructive command that your rules fail to match.
+- Local-model safety is the tool's, not the model's: OpenCode's default policy is allow-all and shell runs with the host user's authority; Claude Code's rules are best-effort for reads and fragile for argument patterns. Neither stops a weak model from running a destructive command that your rules fail to match.
 - Claude Code sandbox leaves `~/.ssh` readable and secrets in the environment by default.
 General (NOT backed by a primary source I read; mark as teaching opinion or test yourself): 3B-8B models are more prone to malformed tool-call JSON, looping, hallucinated flags and file paths, losing the task on long sessions, and weaker multi-file edits than hosted frontier models. Verify before stating as fact.
 

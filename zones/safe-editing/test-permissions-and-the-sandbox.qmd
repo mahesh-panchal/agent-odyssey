@@ -107,7 +107,7 @@ A **permission mode** sets what the harness asks about. `Shift+Tab` cycles the c
 | Mode | Behaviour |
 |---|---|
 | `default` | asks before edits, shell commands and network requests |
-| `acceptEdits` | auto-accepts file edits and common file commands (`mkdir`, `touch`, `mv`, `cp`) |
+| `acceptEdits` | auto-accepts file edits and common file commands (`mkdir`, `touch`, `rm`, `rmdir`, `mv`, `cp`) |
 | `plan` | reads and proposes; no edits until you approve a plan |
 | `bypassPermissions` | skips most prompts; for isolated containers and virtual machines only |
 
