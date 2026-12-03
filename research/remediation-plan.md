@@ -93,7 +93,8 @@ Changes from the plan:
 Still open:
 
 - Test the Skill: captured with-versus-without report and a grader that checks the output. Needs a paid `claude plugin eval --scaffold --allow-tools Bash` run (cap the cost, use `--no-publish`). The case file format is in the docs agent's answer: `case.yaml` with `schema_version: "1.1"`, `name` and `context.scaffold_script`; a `regex` grader with `pattern`, `match` and `target`.
-- Done since: Where Machines Fail (repeat and pushback) and Spot Hallucinations (five-claim check). No trunk quest is `pending:`.
+- Done since: Where Machines Fail, Spot Hallucinations, Too Many Tools, Turn Mistakes into Tests, Spend Fewer Tokens, Carry Context, Park Ideas, Keep a Paper Trail, Choose What to Hand Over, Pick Your Model, Claude in the Cloud, Login Node Manners (laptop steps). No trunk quest is `pending:`. OpenCode tabs now state what the docs say (`research/opencode-docs-read.md`). Commands are one per line, and `pixi run learner` rejects `&&` chains and long command lines.
+- Still open: Test the Skill (paid eval, needs the maintainer's OK). Test Permissions container route (optional, OpenCode-only). Two OpenCode steps are marked "did not run" because `qwen3:4b` is not installed here. Login Node Manners `sbatch --test-only` needs Slurm.
 - The open items above, then slice C (branches).
 - Acceptance audit with fresh readers, and `pixi run e2e` (needs headless Chrome).
 - Research files still undated: see `pixi run dated`.
