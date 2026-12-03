@@ -9,7 +9,7 @@ At the Automata Factory, a talkative creature sits in the middle of the line and
 ::: {.quest-dialog}
 - **Goal:** you will decide whether an LLM belongs inside a pipeline, and keep the pipeline reproducible if it does.
 - **Before you start:** [Script, Model, or LLM](../agents-and-models/script-model-or-llm.html).
-- **Time:** about 15 minutes.
+- **Time:** about 25 minutes.
 :::
 
 You need this before you put a model inside a pipeline. A pipeline earns trust by giving the same answer from the same input. An LLM call can return different text from run to run, so an LLM inside a step changes the pipeline's behaviour.
@@ -44,6 +44,36 @@ def label_sample(text):
 - **Log:** each fresh call records the model name, the prompt version and a short fingerprint of the input. Pin the model (one fixed version, never "latest"), though a pinned model may still return different text.
 - **Keep a human-check sample:** look at a random handful on every run.
 - **Keep restricted data away from external models.** Data you may not share must not reach an outside API (a service your code calls over the network).
+
+## Exercise: run the cache, with a stub that varies (laptop, no model)
+
+[label_sample.py](../../exercises/pipelines/label_sample.py) holds the function above. Its `call_model` stub picks a random label, which stands in for a model that varies between runs. Save it in an empty folder and run the commands there.
+
+1. Call the stub four times with the cache off, and write down the four labels:
+
+   ```bash
+   python3 label_sample.py --no-cache
+   python3 label_sample.py --no-cache
+   python3 label_sample.py --no-cache
+   python3 label_sample.py --no-cache
+   ```
+
+   The same input gives different labels. A pipeline built on this gives a different table on every run.
+2. Delete the cache folder, then run the normal way four times. The first run asks the stub and saves the label. The next three read it:
+
+   ```bash
+   rm -rf cache
+   python3 label_sample.py
+   python3 label_sample.py
+   python3 label_sample.py
+   python3 label_sample.py
+   ```
+
+   Only the first run prints a log line (the model, the prompt version and a fingerprint of the input). All four print the same label.
+3. Change `PROMPT_VERSION` to `"v4"` in the file and run once more. The key changes, so the stub is asked again and the log line shows the new version.
+4. Delete the cache again and run with a reply outside the label set: `rm -rf cache`, then `python3 label_sample.py --bad`. The run stops with a `ValueError` and saves nothing.
+
+The cache fixes a label once it exists. A wrong label is also fixed, so the human-check sample (a random handful looked at on every run) is the step that catches it.
 
 ## Battle: reproducible runs
 
