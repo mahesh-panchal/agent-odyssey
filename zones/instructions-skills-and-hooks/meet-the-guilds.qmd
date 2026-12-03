@@ -29,7 +29,7 @@ Archivist Elowen counts which of the three can reach the raw data.
 ::: {.quest-dialog}
 - **Goal:** you will say what a Skill, an MCP server and a hook each are, give one example of each, and tell which job each does for an agent.
 - **Before you start:** [Know Your Tools](../agents-and-models/know-your-tools.html). An **extension** is a part you add to the agent program (the **harness**) to change what it can do or how it behaves.
-- **Time:** about 15 minutes.
+- **Time:** about 20 minutes.
 :::
 
 Three kinds of extension come up again and again when you work with an agent: a Skill, an MCP server and a hook. Each does a different job. After this lesson you can say which one to reach for, and which one makes a rule hold.
@@ -69,7 +69,48 @@ A **hook** is a command you write that the harness runs automatically at a set p
 
 An instructions file is a text file the harness loads at the start of every session, so it advises too. When a rule must never be broken, use a hook. When a procedure repeats, use a Skill. When the agent needs a system it cannot reach, connect a server, and treat the server as software you are installing.
 
-## Do it: see what your own setup has
+## Do it: install one of each
+
+The course folder holds one working example of each kind. Each is explained in more detail in a later lesson, so here you only install them and read what the agent reports. These steps use Claude Code. Use a throwaway folder.
+
+1. Get the examples and make a folder to work in:
+
+    ```bash
+    git clone https://github.com/mahesh-panchal/agent-odyssey.git ~/agent-odyssey
+    mkdir -p ~/odyssey-scratch/guilds
+    cd ~/odyssey-scratch/guilds
+    EX=~/agent-odyssey/exercises/instructions-skills-and-hooks
+    ```
+
+2. Connect the demo MCP server (`$EX` is the folder you set in step 1; keep the same terminal) (a small program that offers one tool) and list the servers:
+
+    ```bash
+    claude mcp add demo -- python3 $EX/demo-mcp/server.py
+    claude mcp list
+    ```
+
+    The list ends with a line for `demo` and a status. Your other servers appear too.
+
+3. Print what each of the two example plugins contains. A plugin is a folder that bundles extensions. One holds the Skill and one holds the hook:
+
+    ```bash
+    claude --plugin-dir $EX/fasta-tools plugin details fasta-tools
+    claude --plugin-dir $EX/hello-hook plugin details hello-hook
+    ```
+
+    Each report has a component inventory. `fasta-tools` shows one Skill, `check-fasta`. `hello-hook` shows one hook, on `SessionStart`, and says it costs no model context. The Skill costs a few tokens in every session, because its short description is always loaded.
+
+4. Take the server out again. It lives in your Claude Code configuration until you do:
+
+    ```bash
+    claude mcp remove demo
+    ```
+
+You now have one Skill, one server and one hook, each reported by the agent itself. The table above says what each guarantees.
+
+On 2026-12-03, on Claude Code 2.1.336, `claude mcp list` showed `demo` as connected, and the two `plugin details` reports listed what is described in step 3. One run.
+
+## Optional: see what your own setup has
 
 This needs an agent installed as in Set Up Your Agent. Open it in a throwaway folder (never a real project). Each command below only lists what is set up. An empty list is a normal result on a fresh install.
 
