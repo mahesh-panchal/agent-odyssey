@@ -22,9 +22,14 @@ You have a Skill and need to know that the agent actually uses it. A Skill that 
 fasta-tools/
 ├── .claude-plugin/plugin.json
 ├── skills/check-fasta/SKILL.md
-└── evals/skill-triggers/
+├── evals/skill-triggers/
+│   ├── prompt.md
+│   └── graders/skill-fired.md
+└── evals/duplicate-reported/       (checks the answer, see below)
+    ├── case.yaml
+    ├── make-isolates.sh
     ├── prompt.md
-    └── graders/skill-fired.md
+    └── graders/{names-the-duplicate,skill-fired}.md
 ```
 
 ::: {.panel-tabset group="companion"}
