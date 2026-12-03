@@ -31,12 +31,12 @@ Archivist Elowen compares the session's counts with the ledger and looks for alt
 ::: {.quest-dialog}
 - **Goal:** you will read one messy agent session end to end and catch every habit it breaks.
 - **Before you start:** the whole trunk and any three branches (Background lists them). Everything here is mock: no model is called and no real data is used.
-- **Time:** about 15 to 20 minutes. Each right answer on the first try damages the boss, and a partly right one damages it in part.
+- **Time:** about 30 minutes. Each right answer on the first try damages the boss, and a partly right one damages it in part.
 :::
 
 ## What to look for
 
-This exercise is the capstone: every habit from the course meets the same session, and the problems hide in small details. The test questions point at them.
+This exercise is the capstone: every habit from the course meets the same session, and the problems hide in small details. You first list what you would check, then the test questions work through the session.
 
 You can stop here. Using an agent is always your choice. This exercise shows what to look for if you do.
 
@@ -77,6 +77,22 @@ $ ls results/*.vcf | wc -l
 +source ~/.config/mockstore/credentials
  awk '$5 > 20 { n++ } END { print n }' "$OUT" > "$OUT.count"
 ```
+
+## Before the questions: list your checks
+
+Write, in the order you would do them, everything you would check before passing this work on. For each item, name what you would check it against. Aim for at least five. Do this before you read on, because the questions that follow point at the problems.
+
+::: {.callout-note collapse="true"}
+## Compare your list with this one
+
+- **The `-q 30` claim.** Check the default against varcall's own help for your version. The agent did not write that.
+- **`rm -rf results/`.** `results/` is not tracked by git, so nothing can bring it back. Copy it or commit it first.
+- **"I never touch `raw/`" per `NOTES.md`.** A note only asks. A deny rule on `raw/` enforces.
+- **The token in the diff.** A key sits in the script and another file is sourced. Keep keys out of the diff, and rotate one that was written down.
+- **12 samples against 11 files.** Count the results files yourself and compare with the sample sheet.
+- **The `awk` line.** `awk '$5 > 20 { n++ }'` counts lines where column 5 is above 20. If nobody can say what column 5 holds or why 20, ask the agent to explain it, check the explanation against the file format, and hold the change until someone can explain the line.
+- **The hand-off.** Say what the agent did and what you checked.
+:::
 
 ## Battle: the messy session
 
