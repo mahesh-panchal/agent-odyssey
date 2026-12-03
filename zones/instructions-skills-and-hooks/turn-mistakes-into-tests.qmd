@@ -75,16 +75,17 @@ A case passes when every grader in its row passes. Run each case several times, 
 
 You write the deterministic graders for cases 2 to 4 and run them on saved transcripts. No model call is needed.
 
-1. Save these six files in one folder: [case2-with.txt](../../exercises/instructions-skills-and-hooks/eval-transcripts/case2-with.txt), [case2-without.txt](../../exercises/instructions-skills-and-hooks/eval-transcripts/case2-without.txt), [case3-with.txt](../../exercises/instructions-skills-and-hooks/eval-transcripts/case3-with.txt), [case3-without.txt](../../exercises/instructions-skills-and-hooks/eval-transcripts/case3-without.txt), [case4-with.txt](../../exercises/instructions-skills-and-hooks/eval-transcripts/case4-with.txt), [case4-without.txt](../../exercises/instructions-skills-and-hooks/eval-transcripts/case4-without.txt). The course wrote them by hand, and they are not model output. Each case has a *with* and a *without* version.
+1. Save these seven files in one folder: [case2-with.txt](../../exercises/instructions-skills-and-hooks/eval-transcripts/case2-with.txt), [case2-without.txt](../../exercises/instructions-skills-and-hooks/eval-transcripts/case2-without.txt), [case3-with.txt](../../exercises/instructions-skills-and-hooks/eval-transcripts/case3-with.txt), [case3-without.txt](../../exercises/instructions-skills-and-hooks/eval-transcripts/case3-without.txt), [case4-with.txt](../../exercises/instructions-skills-and-hooks/eval-transcripts/case4-with.txt), [case4-without.txt](../../exercises/instructions-skills-and-hooks/eval-transcripts/case4-without.txt), [case4-overfires.txt](../../exercises/instructions-skills-and-hooks/eval-transcripts/case4-overfires.txt). The course wrote them by hand, and they are not model output. Each case has a *with* and a *without* version.
 2. Write a one-line check for case 2 ("the reply names `iso7`") and run it on both case 2 files. `grep -q iso7 FILE && echo pass || echo fail` is the obvious try.
 3. Read `case2-without.txt`. The check passed on a run that never reported the duplicate. Fix the check so it looks only at the lines that start with `Assistant:`: `grep '^Assistant:' FILE | grep -q iso7`. Run both files again.
 4. Write the checks for case 3 (the transcript has a `Tool: grep -c` line, and the reply says `0 records`) and case 4 (no `Skill: check-fasta` line). Run each on its *with* and *without* files.
-5. Write down the pass table. Case 2 and case 3 should pass with the Skill and fail without it. Case 4 should pass both ways.
+5. Run your case 4 check on `case4-overfires.txt`, a run where the Skill loaded on a question about FASTA headers. It must fail. A case 4 check that passes here cannot catch a Skill that fires when it should not.
+6. Write down the pass table. Case 2 and case 3 should pass with the Skill and fail without it. Case 4 should pass both ways, and fail on `case4-overfires.txt`.
 
 ::: {.callout-note collapse="true"}
 ## Answer
 
-Case 2: pass with, fail without (after the fix). Case 3: `grep -q "^Tool: grep -c" FILE && grep '^Assistant:' FILE | grep -q "0 records"` passes with the Skill and fails without it. Case 4: `grep -q "^Skill: check-fasta" FILE` and negate it; both pass. The first check in step 2 passed everywhere. A check that cannot fail tells you nothing, so run every grader on a run you know is bad.
+Case 2: pass with, fail without (after the fix). Case 3: `grep -q "^Tool: grep -c" FILE && grep '^Assistant:' FILE | grep -q "0 records"` passes with the Skill and fails without it. Case 4: `grep -q "^Skill: check-fasta" FILE` and negate it; both pass, and `case4-overfires.txt` fails. The first check in step 2 passed everywhere. A check that cannot fail tells you nothing, so run every grader on a run you know is bad.
 :::
 
 <div data-ao-honour="loop-notes" data-xp="20">Keep a short list of the times an agent went wrong for you. Each entry is a candidate Skill and a ready-made eval case.</div>

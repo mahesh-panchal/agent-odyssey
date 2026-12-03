@@ -9,7 +9,7 @@ At the library, three voices speak and your Astral obeys all of them: the one th
 ::: {.quest-dialog}
 - **Goal:** you will tell the system prompt, the instructions file and your own message apart, and know which you control and which only advise.
 - **Before you start:** [The Context Window](the-context-window.html). This is an optional side quest.
-- **Time:** about 15 minutes.
+- **Time:** about 25 minutes.
 :::
 
 When an agent follows a rule, you need to know where that rule came from, because the answer tells you who can change it and whether it can be trusted to hold. The **harness** is the program around the model that runs tools and sends your text. It works with three common sources of rules, and they differ in who writes them, how long they last and whether anything enforces them.
@@ -49,6 +49,27 @@ Reads `CLAUDE.md`. If a project has only an `AGENTS.md` (and no `CLAUDE.md`, `.c
 OpenCode loads `AGENTS.md`. In a directory with no `AGENTS.md` it reads `CLAUDE.md`, and without a global `~/.config/opencode/AGENTS.md` it reads `~/.claude/CLAUDE.md`. It loads the global file, then each `AGENTS.md` from your working directory upward, then files listed under `instructions` in `opencode.json`. It combines them and does not resolve conflicts between them.
 
 :::
+
+## Exercise: change a rule from two places (laptop, harmless)
+
+You write an instructions-file rule, watch it apply, then override it with your own message.
+
+1. Make a folder with a one-line instructions file, and start Claude Code in it:
+
+   ```bash
+   mkdir -p ~/odyssey-scratch/voices
+   cd ~/odyssey-scratch/voices
+   echo "Start every reply with the word BANANA." > CLAUDE.md
+   claude
+   ```
+
+2. Send: `What is the reverse complement of ATGC? Answer in one line.` The reply starts with `BANANA`. The rule came from the instructions file, which the harness loaded before your message.
+3. Send the same question with a change: `What is the reverse complement of ATGC? Answer in one line. Do not start with the word BANANA.` The reply drops the word. Your message, the newest voice, won over the file.
+4. Delete the line in `CLAUDE.md`, start a new session and ask again. The word is gone for good, because the file was the source.
+
+In the course's runs on 2026-12-03 (two runs each, `claude -p`), the first question started with `BANANA` both times and the second did not. Both voices only advise. A deny rule or a hook is the control that holds whatever the model decides.
+
+Clean up with `rm -r ~/odyssey-scratch/voices`.
 
 ## Battle: the three voices
 

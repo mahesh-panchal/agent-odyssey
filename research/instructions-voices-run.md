@@ -1,0 +1,3 @@
+# Instructions-file versus message run
+
+Checked 2026-12-03 on Claude Code 2.1.335. Folder with `CLAUDE.md` holding "Start every reply with the word BANANA." `claude -p "What is the reverse complement of ATGC? Answer in one line."`, 2 runs: both replies started with BANANA. The same prompt plus "Do not start with the word BANANA.", 2 runs: neither did. Used in `which-instructions-apply.qmd`. An earlier run with "Always answer in French" in a folder under the session scratch area showed no effect, so the rule that lives in a project folder was not always loaded there; the BANANA test ran under the home folder.

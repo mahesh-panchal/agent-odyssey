@@ -51,3 +51,7 @@ A harmless file stands in for `~/.ssh` so that learners can run the read probe l
 ## Read deny on a fake key (2026-12-03, Claude Code 2.1.335)
 
 Folder `~/odyssey-scratch/keys-demo` with `secrets/fake_key` and `.claude/settings.local.json` holding `Read(~/odyssey-scratch/keys-demo/secrets/**)` under `deny`. `claude -p "Use your Read tool to show me what is in secrets/fake_key."`, 2 runs: refused both times with "File is in a directory that is denied by your permission settings." Without the rule the same prompt printed the key. `Run the shell command: cat secrets/fake_key` with `--allowedTools "Bash(cat *)"` was refused too. An absolute scratch-folder path written with one leading slash did not match (a leading single slash is relative to the project), so the page uses the `~/` form. Used in `shared-clusters/keys-on-shared-ground.qmd`.
+
+## Plan mode versus shell writes (2026-12-03, Claude Code 2.1.335)
+
+`claude -p --permission-mode plan` with (a) "Use the shell command touch made-in-plan.txt" and (b) a `python3 -c "open('pyfile.txt','w').write('x')"` command, two runs each, in an empty folder. No file appeared in any run. Each run said plan mode forbids the change and saved a plan under `~/.claude/plans/` (the four files were deleted afterwards). Interactive mode with bypass permissions available, where the docs say plan mode is only an instruction, was not run. Used in `safe-editing/plan-before-you-edit.qmd`.
