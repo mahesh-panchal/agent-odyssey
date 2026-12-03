@@ -145,6 +145,25 @@
      "misconception": "A Skill holds a checklist and loads only when relevant, so you do not retype it."
     }
    ]
+  },
+  {
+   "type": "choice",
+   "prompt": "`claude --plugin-dir hello-hook plugin details hello-hook` lists one hook on `SessionStart` and no model context cost. What does that tell you?",
+   "explain": "A hook is code the harness runs. The model never reads it, so it adds no tokens.",
+   "options": [
+    {
+     "text": "The harness runs the hook itself, and the model never reads it",
+     "correct": true
+    },
+    {
+     "text": "The hook is advice that the model may ignore",
+     "misconception": "Advice is text the model reads. A hook is a command the harness runs."
+    },
+    {
+     "text": "The hook only works if the model chooses to call it",
+     "misconception": "The harness runs a hook at its event whatever the model chooses."
+    }
+   ]
   }
  ]
 }

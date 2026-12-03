@@ -26,6 +26,41 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 </style>
 
 
@@ -132,7 +167,7 @@ ul.task-list li input[type="checkbox"] {
 <ul>
 <li><strong>Goal:</strong> you will say what a Skill, an MCP server and a hook each are, give one example of each, and tell which job each does for an agent.</li>
 <li><strong>Before you start:</strong> <a href="../agents-and-models/know-your-tools.html">Know Your Tools</a>. An <strong>extension</strong> is a part you add to the agent program (the <strong>harness</strong>) to change what it can do or how it behaves.</li>
-<li><strong>Time:</strong> about 15 minutes.</li>
+<li><strong>Time:</strong> about 20 minutes.</li>
 </ul>
 </div>
 <p>Three kinds of extension come up again and again when you work with an agent: a Skill, an MCP server and a hook. Each does a different job. After this lesson you can say which one to reach for, and which one makes a rule hold.</p>
@@ -209,8 +244,31 @@ ul.task-list li input[type="checkbox"] {
 </table>
 <p>An instructions file is a text file the harness loads at the start of every session, so it advises too. When a rule must never be broken, use a hook. When a procedure repeats, use a Skill. When the agent needs a system it cannot reach, connect a server, and treat the server as software you are installing.</p>
 </section>
-<section id="do-it-see-what-your-own-setup-has" class="level2">
-<h2 class="anchored" data-anchor-id="do-it-see-what-your-own-setup-has">Do it: see what your own setup has</h2>
+<section id="do-it-install-one-of-each" class="level2">
+<h2 class="anchored" data-anchor-id="do-it-install-one-of-each">Do it: install one of each</h2>
+<p>The course folder holds one working example of each kind. Each is explained in more detail in a later lesson, so here you only install them and read what the agent reports. These steps use Claude Code. Use a throwaway folder.</p>
+<ol type="1">
+<li><p>Get the examples and make a folder to work in:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/mahesh-panchal/agent-odyssey.git ~/agent-odyssey</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> ~/odyssey-scratch/guilds</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/odyssey-scratch/guilds</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="va">EX</span><span class="op">=</span>~/agent-odyssey/exercises/instructions-skills-and-hooks</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
+<li><p>Connect the demo MCP server (<code>$EX</code> is the folder you set in step 1; keep the same terminal) (a small program that offers one tool) and list the servers:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">claude</span> mcp add demo <span class="at">--</span> python3 <span class="va">$EX</span>/demo-mcp/server.py</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="ex">claude</span> mcp list</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The list ends with a line for <code>demo</code> and a status. Your other servers appear too.</p></li>
+<li><p>Print what each of the two example plugins contains. A plugin is a folder that bundles extensions. One holds the Skill and one holds the hook:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">claude</span> <span class="at">--plugin-dir</span> <span class="va">$EX</span>/fasta-tools plugin details fasta-tools</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="ex">claude</span> <span class="at">--plugin-dir</span> <span class="va">$EX</span>/hello-hook plugin details hello-hook</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Each report has a component inventory. <code>fasta-tools</code> shows one Skill, <code>check-fasta</code>. <code>hello-hook</code> shows one hook, on <code>SessionStart</code>, and says it costs no model context. The Skill costs a few tokens in every session, because its short description is always loaded.</p></li>
+<li><p>Take the server out again. It lives in your Claude Code configuration until you do:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">claude</span> mcp remove demo</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
+</ol>
+<p>You now have one Skill, one server and one hook, each reported by the agent itself. The table above says what each guarantees.</p>
+<p>On 2026-12-03, on Claude Code 2.1.336, <code>claude mcp list</code> showed <code>demo</code> as connected, and the two <code>plugin details</code> reports listed what is described in step 3. One run.</p>
+</section>
+<section id="optional-see-what-your-own-setup-has" class="level2">
+<h2 class="anchored" data-anchor-id="optional-see-what-your-own-setup-has">Optional: see what your own setup has</h2>
 <p>This needs an agent installed as in Set Up Your Agent. Open it in a throwaway folder (never a real project). Each command below only lists what is set up. An empty list is a normal result on a fresh install.</p>
 <div class="tabset-margin-container"></div><div class="panel-tabset" data-group="companion">
 <ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-2-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-1" role="tab" aria-controls="tabset-2-1" aria-selected="true" href="">Claude Code</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-2" role="tab" aria-controls="tabset-2-2" aria-selected="false" href="">OpenCode + Ollama</a></li></ul>
