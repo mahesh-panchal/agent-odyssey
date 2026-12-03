@@ -71,3 +71,29 @@ The audit found these and the plan has no fix for them yet. Their `practice.yml`
 - Claude in the Cloud: removing a file from git history is not taught.
 - Login Node Manners: the main hands-on command needs Slurm.
 - The OpenCode route is thin or untested on several pages.
+
+## Status (2026-12-03)
+
+Branch `remediation-evidence-steps`. Done and committed:
+
+- Slice A: `practice.yml`, `pixi run practice`, `pixi run dated`.
+- B1 Prompts and Context: Tokens, Not Letters, Write the Brief, RAG and Its Cousins, and the Knowledge Graph caveats.
+- B2 Training Grounds: Save Point, Test Permissions, Write Permission Rules, Keep Secrets.
+- B3 Instructions, Skills and Hooks: Block Actions with a Hook, Write an Instructions File, Advice or Enforcement.
+- B4: Boss: Review Large Output (fixture `exercises/checking-output/agent-change.diff`), finale.
+- B5: Set Up Your Agent, Send Small Changes, Review Agent-Written Work. Know Your Tools stays `reading`.
+
+Changes from the plan:
+
+- Save Point has no agent yet, so the learner plays the agent with shell commands.
+- Test Permissions keeps its own `~/odyssey-scratch/leash` folder. It needs a clean folder with no git history.
+- The `~/.ssh` read gap uses a harmless probe file in the home folder instead of a captured transcript. The probe is safe to run live.
+- Write Permission Rules lost its `/bin/rm` and `bash -c` claim, which failed on Claude Code 2.1.335.
+
+Still open:
+
+- Test the Skill: captured with-versus-without report and a grader that checks the output. Needs a paid `claude plugin eval --scaffold --allow-tools Bash` run (cap the cost, use `--no-publish`). The case file format is in the docs agent's answer: `case.yaml` with `schema_version: "1.1"`, `name` and `context.scaffold_script`; a `regex` grader with `pattern`, `match` and `target`.
+- Two trunk quests marked `pending:` in `practice.yml`: Where Machines Fail, Spot Hallucinations.
+- The open items above, then slice C (branches).
+- Acceptance audit with fresh readers, and `pixi run e2e` (needs headless Chrome).
+- Research files still undated: see `pixi run dated`.
