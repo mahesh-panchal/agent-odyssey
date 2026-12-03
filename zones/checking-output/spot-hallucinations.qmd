@@ -28,8 +28,8 @@ Archivist Elowen checks the field value against the sample sheet.
 
 ::: {.quest-dialog}
 - **Goal:** you will recognise plausible-but-false output (a hallucination), and check it without asking the model that produced it.
-- **Before you start:** [Where Machines Fail](../prompts-and-context/where-machines-fail.html), a terminal and Python.
-- **Time:** about 10 minutes.
+- **Before you start:** [Where Machines Fail](../prompts-and-context/where-machines-fail.html), a terminal and Python. The exercise uses the practice project from [Tokens, Not Letters](../prompts-and-context/tokens-not-letters.html).
+- **Time:** about 20 minutes.
 :::
 
 ## Plausible but false output
@@ -44,6 +44,30 @@ Common hallucinations in analysis work:
 - **Self-confirmation**: asking the same agent "are you sure?" often gets a fluent yes.
 
 The cure is **checking against something the agent did not write**: run it, look it up, recompute it another way.
+
+## Exercise: check five claims (laptop, mock data)
+
+You get a report with five claims about the practice project. Some are invented. You test each with something the report did not write.
+
+1. Save [agent-report.md](../../exercises/checking-output/agent-report.md) in `~/odyssey-scratch/project`. If the project does not exist, follow step 1 of Tokens, Not Letters.
+2. Claim 1 (a count): `grep -c ">" tiny.fasta` counts the header lines.
+3. Claim 2 (a flag): run `python3 gc.py tiny.fasta --min-length 5`, then open `gc.py` and read how it takes its input.
+4. Claim 3 (a value): run `python3 gc.py tiny.fasta` and read the `seq3` line.
+5. Claims 4 and 5 (references): a DOI (a permanent identifier for a paper) resolves to a record, or to nothing. Run each, where the `-w` option prints the HTTP status (a number such as 200 for found and 404 for not found):
+
+   ```bash
+   curl -s -o /dev/null -w "%{http_code}\n" https://doi.org/api/handles/10.1000/ao.fake.2026
+   curl -s -o /dev/null -w "%{http_code}\n" https://doi.org/api/handles/10.1038/171737a0
+   ```
+
+   Without internet, paste each DOI into doi.org in a browser instead.
+6. Write down which claims held. A DOI that resolves shows only that some record exists. Open the real one at `https://doi.org/10.1038/171737a0` and check that it is the paper the report says.
+
+::: {.callout-note collapse="true"}
+## What the checks show
+
+Claim 1 holds (3 headers). Claim 2 fails: `gc.py` reads only a file path, so it ignores the extra flag and prints all three sequences, with no length filter. Claim 3 is wrong: `seq3` prints 25.0. Claim 4 returns 404: no record exists. Claim 5 returns 200 and is the 1953 Watson and Crick paper in *Nature*. The report mixed true claims with invented ones in the same confident tone.
+:::
 
 ## Battle: spot the hallucination
 

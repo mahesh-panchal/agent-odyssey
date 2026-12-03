@@ -38,3 +38,11 @@ questions:
       - { text: "You re-ran the command yourself and read the output", bin: "Counts as evidence", misconception: "Running it yourself is an observation you made, so it is evidence." }
       - { text: "The explanation sounds confident and detailed", bin: "Does not count", misconception: "Tone and detail do not separate right from wrong." }
       - { text: "An independent method gives the same number", bin: "Counts as evidence", misconception: "Agreement from a method that does not share the agent's assumptions is real evidence." }
+  - type: choice
+    prompt: "A report says your script accepts a `--min-length` flag. You run the script with the flag and it prints every sequence as before, with no error. What do you conclude?"
+    explain: "A script that ignores an unknown flag still runs cleanly. The flag does nothing, so the claim is invented. Reading how the script takes its input shows it."
+    options:
+      - { text: "The flag does not exist, and no error does not mean it worked", correct: true }
+      - { text: "The flag works, and no sequence was short enough to skip", misconception: "Test with an input the flag must change, or read the code that parses arguments." }
+      - { text: "Ask the agent whether the flag exists", misconception: "The agent wrote the claim. Check the script itself." }
+
