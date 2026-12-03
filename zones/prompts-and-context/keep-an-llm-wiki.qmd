@@ -7,7 +7,7 @@ Scribe Linnea keeps a catalogue in the library that tidies itself. Each new crat
 :::
 
 ::: {.quest-dialog}
-- **Goal:** you will build a small agent-kept wiki from three sources, check its pages against the sources, and judge whether the pattern suits your own material.
+- **Goal:** you will build a small agent-kept wiki from the sources in an exercise folder, check its pages against the sources, and judge whether the pattern suits your own material.
 - **Before you start:** [RAG and Its Cousins](rag-and-its-cousins.html), [Save Point](../safe-editing/save-point.html) and [Set Up Your Agent](../agents-and-models/set-up-your-agent.html). This is an optional side quest.
 - **Time:** about 35 minutes. A local model takes 3 to 6 minutes per step, so start the steps and read while they run.
 :::
@@ -43,7 +43,7 @@ Two small files keep the wiki navigable:
 
 ## Build a small wiki
 
-The exercise folder holds three invented notes: the READMEs of two read aligners (`fastmap` and `slowmap`) and a lab meeting note. One claim in the meeting note disagrees with a README. You ingest the notes, check the wiki against them and see whether the agent catches the disagreement.
+The exercise folder holds three invented notes: the READMEs of two short-read aligners (`fastmap` and `slowmap`) and a lab meeting note. The meeting note gives a different default for `fastmap` than its README does. You ingest the README and the note, check the wiki against them and see whether the agent keeps both claims. Ingest the `slowmap` README the same way if you have time.
 
 1. Build the folder. Clone the course repository and run the setup script, which creates `~/odyssey-scratch/wiki`, puts the sources in `raw/` and makes the first git commit:
 
@@ -101,20 +101,23 @@ The exercise folder holds three invented notes: the READMEs of two read aligners
     git commit -m "ingest fastmap readme"
     ```
 
+    If git says it does not know who you are, run `git config user.name "Your Name"` and `git config user.email "you@example.com"`, then commit again.
+
 6. Ingest the meeting note, the source that disagrees with the README:
 
     ```text
     Read raw/lab-benchmark-2026.md. Create wiki/sources/lab-benchmark-2026.md summarising it, then update wiki/fastmap.md with what it says about fastmap. Follow the rules in AGENTS.md.
     ```
 
-7. Check the wiki against the sources. Find every statement of the mapping-quality default, then read the diff:
+7. Check the wiki against the sources. Find every statement of the mapping-quality default, then read what changed (`git diff` alone skips new files, so add them first):
 
     ```bash
-    grep -rn "mapping quality" raw wiki
-    git diff
+    grep -rni "mapping quality" raw wiki
+    git add -A
+    git diff --staged
     ```
 
-    The README says 20 and the meeting note says 30. The schema says to keep both claims and mark the page `(contradiction)`. Look for both claims, their source names and the mark.
+    The `fastmap` README (version 1.4) says 20. The meeting note says release 2.0 has 30. The schema says to keep both claims and mark the page `(contradiction)`. Look for both claims, the version each is about, their source names and the mark. The `grep` also lists the `slowmap` default and the benchmark setting, which are not `fastmap` defaults.
 
 8. Ask the agent to lint:
 
@@ -126,7 +129,7 @@ The exercise folder holds three invented notes: the READMEs of two read aligners
 
 ### What a run showed
 
-On 2026-12-03, OpenCode v2.4.1 with `qwen3:4b` read the first source and listed takeaways without writing a file. Asked for one file at a time, it wrote the source summary. The meeting-note step then wrote a `wiki/fastmap.md` that held only the 30, with no source link, and said "previously documented as 40 in the README". The README says 20. The lint step reported "No contradictions, unsourced claims, or orphan pages". This was one run, and yours may differ. If it differs, your check in step 7 is what tells you. A lint pass is another model reading the wiki, so it needs the same check.
+On 2026-12-03, OpenCode v2.4.1 with `qwen3:4b` read the first source and listed takeaways without writing a file. Asked for one file at a time, it wrote the source summary. The meeting-note step then wrote a `wiki/fastmap.md` that held only the 30, with no source link, and said "previously documented as 40 in the README". The README says 20. The lint step reported "No contradictions, unsourced claims, or orphan pages". The run did not cover the index, the log or a question to the wiki. This was one run, and yours may differ. If it differs, your check in step 7 is what tells you. A lint pass is another model reading the wiki, so it needs the same check.
 
 ## Why you might want this, and what it costs
 

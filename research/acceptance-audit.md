@@ -34,3 +34,11 @@ Four no-context reader agents each read a group of quest pages, ran the commands
 - OpenCode routes: still unrun on several pages.
 - Spend Fewer Tokens: cache lifetimes are told only.
 - The Context Window: compaction and context rot are told only (Spend Fewer Tokens shows compaction).
+
+## Second audit (2026-12-03): the pages that gained steps this session
+
+Five fresh readers (one per page, page and quiz bank only) listed each central claim and the step that shows it. Pages: Name the Fears, Script Model or LLM, Know Your Tools, Teach and Share the Load, Keep an LLM Wiki.
+
+Fixed from the reports: Name the Fears (habit defined, tally and agreement format named, solo route); Script Model or LLM (Ollama must be running, `diff`, `awk` and the blank last line explained, the repeat-run claim stated as no guarantee); Know Your Tools (expected refusal shown, a small model may invent, flags explained, "next part" reference removed); Teach and Share the Load (clone path and `--reset`, soft-masked defined, all three output lines, the empty-file crash added, a decision-log step); Keep an LLM Wiki (the version difference in the fixture stated, `grep -i`, `git add -A` with `git diff --staged`, git identity, the unrun index, log and query stated, goal reworded).
+
+Left open, by decision or scope: Know Your Tools sections 2 to 5 (harness, hook, effort, evals) are told and not shown; Script Model or LLM claims about counting and arithmetic are in a table with no step; Keep an LLM Wiki has no query step and no RAG comparison; some quiz questions on these pages test one-line definitions (vector search, GFF and BED, wrong calculations); Name the Fears habits are not shown to work on that page (the linked lessons do that). Not re-run: the wiki exercise with the amended wording.

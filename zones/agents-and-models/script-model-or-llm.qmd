@@ -55,7 +55,7 @@ Harder tasks become possible once the model can call tools or produce structured
 
 The job: rewrite a list of species names as full scientific names. You do it with a script and with the local model, then compare. Nothing here needs an account.
 
-1. Make the input, with three names the script will not know:
+1. Make the input. The last three names are ones the script will not know (`awk` is a text-processing command):
 
     ```bash
     mkdir -p ~/odyssey-scratch/sorting
@@ -101,9 +101,9 @@ The job: rewrite a list of species names as full scientific names. You do it wit
     diff names.txt script1.txt
     ```
 
-    The first `diff` prints nothing, so the runs match. The second `diff` shows which lines changed. The three lines you added are not among them, and you can see exactly which names the script did not handle.
+    The first `diff` prints nothing, so the runs match. The second `diff` shows which lines changed. The last three lines are not among them, and you can see exactly which names the script did not handle. (`diff` prints the lines where two files differ.)
 
-4. Give the same job to the model. `--hidethinking` hides the model's reasoning, and `2>/dev/null` hides the progress bar:
+4. Give the same job to the model. Ollama must be running: open the Ollama app, and if `ollama list` prints an error, it is not running. `--hidethinking` hides the model's reasoning, and `2>/dev/null` hides the progress bar (and any error, so run `ollama list` if nothing prints):
 
     ```bash
     cat names.txt | ollama run qwen3:4b --hidethinking \
@@ -117,13 +117,13 @@ The job: rewrite a list of species names as full scientific names. You do it wit
     paste names.txt script1.txt model1.txt
     ```
 
-    Look at the last three rows. Ask of each: did the model keep what the input said, and can you tell from the output alone whether it guessed?
+    A blank last line from the model is normal. Look at the last three rows. Ask of each: did the model keep what the input said, and can you tell from the output alone whether it guessed?
 
 6. Write down three jobs from your own work. For each, name the tool that fits (program, trained model or LLM with checking) and the check you would run on its output.
 
 ### What a run showed
 
-On 2026-12-03, `qwen3:4b` took about 75 seconds per run, against well under a second for the script. It gave the same answer on three runs of the first eight names, with one extra blank line at the end. For the three extra names it wrote `Danio rerio`, `Escherichia coli` (the strain `K-12` is gone) and `Drosophila melanogaster` (a guess from `D. mel`). The script printed all three unchanged. One run each, so yours may differ.
+On 2026-12-03, `qwen3:4b` took about 75 seconds per run, against well under a second for the script. It gave the same answer on three runs of the first eight names, with one extra blank line at the end. For the three extra names it wrote `Danio rerio`, `Escherichia coli` (the strain `K-12` is gone) and `Drosophila melanogaster` (a guess from `D. mel`). The script printed all three unchanged. One run each, so yours may differ. The same answer three times does not make the step deterministic: nothing guarantees the fourth run, so record the model and version.
 
 ## Battle: pick the right machine
 

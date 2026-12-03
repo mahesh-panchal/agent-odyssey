@@ -50,7 +50,7 @@ ollama run qwen3:4b --hidethinking \
   "Read the file note.txt in the current folder and tell me what it says." 2>/dev/null
 ```
 
-The model says it cannot read your files and asks you to paste the text. Now paste the text yourself:
+Ollama must be running (open the Ollama app). `--hidethinking` hides the model's reasoning, and `2>/dev/null` hides the progress bar and any error. The model replies along the lines of "I can't access files on your computer; paste the contents". A small model may instead invent contents for the file. Either result shows that it never read the file. Now paste the text yourself:
 
 ```bash
 cat > pasted.txt <<'EOF'
@@ -64,7 +64,7 @@ EOF
 ollama run qwen3:4b --hidethinking < pasted.txt 2>/dev/null
 ```
 
-With the text in the prompt, it answers. A model sees only the text it is sent. Reading `note.txt` for it is the work of the next part.
+With the text in the prompt, it answers. A model sees only the text it is sent. Reading `note.txt` for it takes a tool, and tools belong to the harness described next.
 
 On 2026-12-03, `qwen3:4b` refused the first request in about 12 seconds and answered the second in about 9. One run each.
 
