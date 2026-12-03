@@ -26,6 +26,41 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 </style>
 
 
@@ -113,9 +148,9 @@ ul.task-list li input[type="checkbox"] {
 </div>
 <div class="quest-dialog">
 <ul>
-<li><strong>Goal:</strong> you will pass on what you learned without leaving anyone behind, and keep your own skills and workload healthy.</li>
-<li><strong>Before you start:</strong> <a href="review-agent-written-work.html">Review Agent-Written Work</a>.</li>
-<li><strong>Time:</strong> about 15 minutes.</li>
+<li><strong>Goal:</strong> you will teach a colleague one check by letting them predict first, and keep your own skills and workload healthy.</li>
+<li><strong>Before you start:</strong> <a href="review-agent-written-work.html">Review Agent-Written Work</a>. For the exercise, bring one colleague and the scratch project from <code>exercises/scratch-project/setup.sh</code>.</li>
+<li><strong>Time:</strong> about 25 minutes.</li>
 </ul>
 </div>
 <p>You need this once you use agents with others around you: they change how you teach, how you learn and how much you take on. This quest covers each.</p>
@@ -167,6 +202,23 @@ ul.task-list li input[type="checkbox"] {
 <li><strong>Decide first and write your call down</strong>, then ask for a second opinion. Afterwards note where your call held up and where the agent saw something you missed.</li>
 <li><strong>Schedule checking as real work</strong>, with time in your calendar.</li>
 </ul>
+</section>
+<section id="practise-teach-one-check-in-pairs" class="level2">
+<h2 class="anchored" data-anchor-id="practise-teach-one-check-in-pairs">Practise: teach one check in pairs</h2>
+<p>You teach, your colleague learns, and then you swap the roles if there is time. The script <code>gc.py</code> came from an agent that said “done, tested”. It has a fault that you find by predicting.</p>
+<ol type="1">
+<li><p>Build the project and look at the data. The teacher has not run the script yet:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> agent-odyssey/exercises/scratch-project/setup.sh</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/odyssey-scratch/project</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> tiny.fasta</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
+<li><p>The colleague predicts. Ask: “What GC percentage should <code>seq2</code> get?” (GC percentage is the share of bases that are G or C.) The colleague counts <code>atgcgcATGC</code> by hand and writes the number down before anything runs.</p></li>
+<li><p>Reveal. Run the script:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> gc.py tiny.fasta</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The hand count is 60 and the script prints 20. Let the colleague say what they notice before you say anything.</p></li>
+<li><p>The colleague explains back. Ask them to say in their own words what went wrong and which check would have caught it. The script counts only upper-case <code>G</code> and <code>C</code>, and <code>seq2</code> is soft-masked (written in lower case). A hand count of one sequence is the check.</p></li>
+<li><p>Agree one estimate together. Imagine the agent wrote <code>gc.py</code> in ten minutes. Write down how long it would take to read it, test it on masked and empty input, and explain it to a colleague. That total is the honest time for the task.</p></li>
+</ol>
+<p>If you work alone, do steps 1 to 4 yourself: predict <code>seq2</code> on paper before you run the script.</p>
 </section>
 <section id="battle-working-with-others" class="level2">
 <h2 class="anchored" data-anchor-id="battle-working-with-others">Battle: working with others</h2>

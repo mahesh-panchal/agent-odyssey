@@ -26,6 +26,41 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 </style>
 
 
@@ -114,8 +149,8 @@ ul.task-list li input[type="checkbox"] {
 <div class="quest-dialog">
 <ul>
 <li><strong>Goal:</strong> you will use the words this site relies on (model, harness, skill, MCP, hook, plugin, effort, eval and the context terms below) and say how they fit together.</li>
-<li><strong>Before you start:</strong> <a href="script-model-or-llm.html">Script, Model, or LLM</a>.</li>
-<li><strong>Time:</strong> about 15 minutes.</li>
+<li><strong>Before you start:</strong> <a href="script-model-or-llm.html">Script, Model, or LLM</a>. The model step needs the local model: <code>ollama pull qwen3:4b</code>.</li>
+<li><strong>Time:</strong> about 20 minutes.</li>
 </ul>
 </div>
 <p>People mix these words up, and the mix-ups cause real mistakes, such as blaming “the model” for something a setting did. The pictures below start with one part and add one more each time.</p>
@@ -136,6 +171,24 @@ The model reads text and writes text. Effort is a setting on it.
 <li><strong>Model.</strong> The large language model (LLM) that reads and writes text (for example a Claude model, a Mistral model, or a local model through Ollama, a program that runs models on your own computer). Aliases such as <code>sonnet</code> move to newer versions over time, so use the full model name when a result must be reproducible.</li>
 <li><strong>Effort.</strong> A setting for how much the model reasons before it answers, from <code>low</code> to <code>max</code> in Claude Code (<code>/effort</code>, <code>--effort</code>; a <code>/command</code> is typed inside the running tool, a <code>--flag</code> when you start it). Low is faster and cheaper; high thinks longer and checks more. It steers how much the model reasons per step. <code>max</code> can show diminishing returns and overthink, so raise it only where you measure a gain.</li>
 </ul>
+<section id="try-it-the-model-on-its-own" class="level3">
+<h3 class="anchored" data-anchor-id="try-it-the-model-on-its-own">Try it: the model on its own</h3>
+<p>A model alone cannot open a file. Make a one-line file, then ask for it:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> ~/odyssey-scratch/model-alone</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/odyssey-scratch/model-alone</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"The freezer code for rack 4 is 7391."</span> <span class="op">&gt;</span> note.txt</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">ollama</span> run qwen3:4b <span class="at">--hidethinking</span> <span class="dt">\</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Read the file note.txt in the current folder and tell me what it says."</span> <span class="dv">2</span><span class="op">&gt;</span>/dev/null</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The model says it cannot read your files and asks you to paste the text. Now paste the text yourself:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> <span class="op">&gt;</span> pasted.txt <span class="op">&lt;&lt;'EOF'</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="st">The freezer code for rack 4 is 7391.</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="st">Above is the contents of a file. What does it say about rack 4?</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="op">EOF</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">ollama</span> run qwen3:4b <span class="at">--hidethinking</span> <span class="op">&lt;</span> pasted.txt <span class="dv">2</span><span class="op">&gt;</span>/dev/null</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>With the text in the prompt, it answers. A model sees only the text it is sent. Reading <code>note.txt</code> for it is the work of the next part.</p>
+<p>On 2026-12-03, <code>qwen3:4b</code> refused the first request in about 12 seconds and answered the second in about 9. One run each.</p>
+</section>
 </section>
 <section id="the-harness" class="level2">
 <h2 class="anchored" data-anchor-id="the-harness">2. The harness</h2>
