@@ -148,9 +148,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <div class="quest-dialog">
 <ul>
-<li><strong>Goal:</strong> you will describe the three layers and three jobs of an agent-kept wiki, match the pattern to a use case from your own work, and know where it can mislead you.</li>
-<li><strong>Before you start:</strong> <a href="rag-and-its-cousins.html">RAG and Its Cousins</a>. This is an optional side quest.</li>
-<li><strong>Time:</strong> about 25 minutes. Reading and planning only; you choose whether to build anything afterwards.</li>
+<li><strong>Goal:</strong> you will build a small agent-kept wiki from three sources, check its pages against the sources, and judge whether the pattern suits your own material.</li>
+<li><strong>Before you start:</strong> <a href="rag-and-its-cousins.html">RAG and Its Cousins</a>, <a href="../safe-editing/save-point.html">Save Point</a> and <a href="../agents-and-models/set-up-your-agent.html">Set Up Your Agent</a>. This is an optional side quest.</li>
+<li><strong>Time:</strong> about 35 minutes. A local model takes 3 to 6 minutes per step, so start the steps and read while they run.</li>
 </ul>
 </div>
 <section id="the-problem-understanding-that-does-not-accumulate" class="level2">
@@ -181,13 +181,48 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><strong><code>index.md</code>:</strong> a catalogue with each page, a link and a one-line summary, grouped by category and updated on every ingest. To answer a question, the agent reads the index first and then opens the pages that look relevant. The gist says this avoids building an embedding index at moderate scale (the author’s experience). As the wiki grows, add a search tool.</li>
 <li><strong><code>log.md</code>:</strong> an append-only diary of ingests, queries and lint passes. Give every entry the same prefix so a simple <code>grep</code> can list the recent ones.</li>
 </ul>
-<p>An example schema. Paste it into the instruction file (<code>CLAUDE.md</code> or <code>AGENTS.md</code>) in the wiki folder’s top level, then edit it with your agent:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># Wiki rules</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="in">`raw/`</span> holds sources. Never edit or delete anything in <span class="in">`raw/`</span>.</span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="in">`wiki/`</span> holds pages you write. One page per entity or concept; one summary page per source in <span class="in">`wiki/sources/`</span>.</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Every claim on a wiki page ends with a link to the source file it came from. If no source supports it, mark it <span class="in">`(unsourced)`</span>.</span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>On ingest: read the source, tell me the three main takeaways and wait for my reply, then write the summary page, update affected pages, update <span class="in">`wiki/index.md`</span>, and append <span class="in">`## [YYYY-MM-DD] ingest | &lt;title&gt;`</span> to <span class="in">`wiki/log.md`</span>.</span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>On lint: list contradictions, unsourced claims, orphan pages and missing pages. Do not fix anything until I say which.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="build-a-small-wiki" class="level2">
+<h2 class="anchored" data-anchor-id="build-a-small-wiki">Build a small wiki</h2>
+<p>The exercise folder holds three invented notes: the READMEs of two read aligners (<code>fastmap</code> and <code>slowmap</code>) and a lab meeting note. One claim in the meeting note disagrees with a README. You ingest the notes, check the wiki against them and see whether the agent catches the disagreement.</p>
+<ol type="1">
+<li><p>Build the folder. Clone the course repository and run the setup script, which creates <code>~/odyssey-scratch/wiki</code>, puts the sources in <code>raw/</code> and makes the first git commit:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/mahesh-panchal/agent-odyssey.git</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> agent-odyssey/exercises/prompts-and-context/mini-wiki/setup.sh</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/odyssey-scratch/wiki</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
+<li><p>Read the schema. The folder holds the same file twice, as <code>CLAUDE.md</code> for Claude Code and <code>AGENTS.md</code> for OpenCode:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> AGENTS.md</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>It is six rules: never edit <code>raw/</code>, put pages in <code>wiki/</code>, end every claim with its source file, ingest in a set order, keep both sides when sources disagree, and lint without fixing.</p></li>
+<li><p>Start the agent in the folder.</p>
+<p>::: {.panel-tabset group=“companion”}</p>
+<p>## Claude Code</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">claude</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>## OpenCode + Ollama</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">opencode</span> <span class="at">-m</span> ollama/qwen3:4b</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>:::</p></li>
+<li><p>Ingest the first source. Ask for one file at a time, which a small local model needs:</p>
+<pre class="text"><code>Create wiki/sources/fastmap-readme.md, a summary of raw/fastmap-readme.md, following the rules in AGENTS.md.</code></pre>
+<p>Then ask for the tool page:</p>
+<pre class="text"><code>Create wiki/fastmap.md from wiki/sources/fastmap-readme.md, following the rules in AGENTS.md.</code></pre>
+<p>The schema tells the agent to state the takeaways and wait for you. Reply “yes, go ahead”.</p></li>
+<li><p>Commit, so the next step has a diff to read. In a second terminal:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/odyssey-scratch/wiki</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> add <span class="at">-A</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">-m</span> <span class="st">"ingest fastmap readme"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
+<li><p>Ingest the meeting note, the source that disagrees with the README:</p>
+<pre class="text"><code>Read raw/lab-benchmark-2026.md. Create wiki/sources/lab-benchmark-2026.md summarising it, then update wiki/fastmap.md with what it says about fastmap. Follow the rules in AGENTS.md.</code></pre></li>
+<li><p>Check the wiki against the sources. Find every statement of the mapping-quality default, then read the diff:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> <span class="at">-rn</span> <span class="st">"mapping quality"</span> raw wiki</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> diff</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The README says 20 and the meeting note says 30. The schema says to keep both claims and mark the page <code>(contradiction)</code>. Look for both claims, their source names and the mark.</p></li>
+<li><p>Ask the agent to lint:</p>
+<pre class="text"><code>Lint the wiki following the rules in AGENTS.md. Do not change any file.</code></pre>
+<p>Compare its answer with what step 7 found.</p></li>
+</ol>
+<section id="what-a-run-showed" class="level3">
+<h3 class="anchored" data-anchor-id="what-a-run-showed">What a run showed</h3>
+<p>On 2026-12-03, OpenCode v2.4.1 with <code>qwen3:4b</code> read the first source and listed takeaways without writing a file. Asked for one file at a time, it wrote the source summary. The meeting-note step then wrote a <code>wiki/fastmap.md</code> that held only the 30, with no source link, and said “previously documented as 40 in the README”. The README says 20. The lint step reported “No contradictions, unsourced claims, or orphan pages”. This was one run, and yours may differ. If it differs, your check in step 7 is what tells you. A lint pass is another model reading the wiki, so it needs the same check.</p>
+</section>
 </section>
 <section id="why-you-might-want-this-and-what-it-costs" class="level2">
 <h2 class="anchored" data-anchor-id="why-you-might-want-this-and-what-it-costs">Why you might want this, and what it costs</h2>
@@ -201,7 +236,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="use-cases-you-may-recognise" class="level2">
 <h2 class="anchored" data-anchor-id="use-cases-you-may-recognise">Use cases you may recognise</h2>
-<p>Two examples close to a bioinformatics desk. The gist lists many more.</p>
+<p>One example close to a bioinformatics desk. The gist lists many more.</p>
 <ul>
 <li><strong>Literature on one method</strong> (say, long-read assemblers or variant callers)
 <ul>
@@ -209,13 +244,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li>Pages: one per tool and dataset, a comparison table, a page of open disagreements.</li>
 <li>A question: “Which papers compare tool A and B on the same data, and do they agree?”</li>
 <li>Watch out: preprints mixed with peer-reviewed papers. Ask the agent to record the kind of source on every page.</li>
-</ul></li>
-<li><strong>The lab’s pipeline handbook</strong>
-<ul>
-<li>Raw sources: release notes, run logs, meeting minutes.</li>
-<li>Pages: one per pipeline release, one per known issue, a decision log.</li>
-<li>A question: “Which runs used release 2.3, and what was wrong with it?”</li>
-<li>Watch out: private or unpublished material. Exact counts belong to a query tool.</li>
 </ul></li>
 </ul>
 <p>To size your own idea, answer four questions in a sentence each:</p>
@@ -250,20 +278,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><strong>Exact answers.</strong> Counts, filters and joins over tables belong in a query tool.</li>
 </ul>
 </section>
-<section id="choose-your-setup" class="level2">
-<h2 class="anchored" data-anchor-id="choose-your-setup">Choose your setup</h2>
-<div class="tabset-margin-container"></div><div class="panel-tabset" data-group="companion">
-<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">Claude Code</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">OpenCode + Ollama</a></li></ul>
-<div class="tab-content" data-group="companion">
-<div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
-<p>Put the schema in <code>CLAUDE.md</code> at the root of the wiki folder. Start a session there, and ask the agent to read the schema and propose the folder layout before it writes anything. For the first ingest, ask for a plan and approve it before the agent writes. Tighten the schema with whatever you correct. Keep ingest, query and lint as separate short sessions, since the wiki itself is the memory that carries over.</p>
-</div>
-<div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
-<p>Put the schema in <code>AGENTS.md</code> at the root of the wiki folder (OpenCode also falls back to <code>CLAUDE.md</code>). With a local model, start with a handful of short, non-sensitive sources and check each page against its source, because a small model is more likely to drop or garble details. If a model struggles with the multi-file edit, ask it to do the ingest in steps: summary page first, then one entity page at a time.</p>
-</div>
-</div>
-</div>
-</section>
 <section id="battle-the-wiki" class="level2">
 <h2 class="anchored" data-anchor-id="battle-the-wiki">Battle: the wiki</h2>
 <div data-ao-test="prompts-and-context-keep-an-llm-wiki" data-xp="60">
@@ -273,7 +287,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 Answer the four sizing questions for one real collection of yours (sources, how often they change, the question you will ask in a month, who may read them and where they may be sent). Write one sentence saying whether a wiki, RAG, a single prompt or a query tool fits best.
 </div>
 <div data-ao-honour="wiki-write-schema" data-xp="20">
-Draft a schema (instruction file) of five lines or fewer for that collection: what the agent must never edit, what every claim must carry, and what it must ask you before writing. Do not run it yet; read it aloud to a colleague and see what they would add.
+Draft a schema (instruction file) of five lines or fewer for that collection: what the agent must never edit, what every claim must carry, and what it must ask you before writing. Read it aloud to a colleague and see what they would add.
 </div>
 </section>
 <section id="related-lessons" class="level2 ao-related">
@@ -282,7 +296,6 @@ Draft a schema (instruction file) of five lines or fewer for that collection: wh
 <li><a href="rag-and-its-cousins.html">RAG and Its Cousins</a>: for more on RAG, and a table of when to paste, retrieve or query.</li>
 <li><a href="../instructions-skills-and-hooks/write-an-instructions-file.html">Write an Instructions File</a>: for more on how instruction files such as <code>CLAUDE.md</code> work.</li>
 <li><a href="../safe-editing/plan-before-you-edit.html">Plan Before You Edit</a>: ask for a plan before the first ingest.</li>
-<li><a href="../safe-editing/save-point.html">Save Point</a>: commit before each ingest and undo what the agent changed.</li>
 <li><a href="../instructions-skills-and-hooks/advice-or-enforcement.html">Advice or Enforcement</a>: why file permissions hold where an instruction file only advises.</li>
 <li><a href="../safe-editing/keep-secrets-out-of-reach.html">Keep Secrets Out of Reach</a>: what may leave your machine when you use a hosted model.</li>
 </ul>

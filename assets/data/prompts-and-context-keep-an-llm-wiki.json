@@ -167,6 +167,25 @@
      "misconception": "Size does not explain a specific instruction. Check the clipped source for text addressed to the agent."
     }
    ]
+  },
+  {
+   "type": "choice",
+   "prompt": "In the exercise, the wiki page says the README documented a default of 40. How do you find out whether that is true?",
+   "explain": "Search the raw sources for the claim. A page the agent wrote, and a lint pass by the agent, are both agent output.",
+   "options": [
+    {
+     "text": "Search `raw/` for the claim and read the line the page cites",
+     "correct": true
+    },
+    {
+     "text": "Ask the agent to lint the wiki and trust a clean report",
+     "misconception": "A lint pass is another model reading the pages, and in the run it reported no problems on a page with an invented claim."
+    },
+    {
+     "text": "Trust it, because the schema requires a source on every claim",
+     "misconception": "The schema is advice. The page in the run had no source link and a wrong number."
+    }
+   ]
   }
  ]
 }
