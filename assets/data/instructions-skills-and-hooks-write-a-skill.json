@@ -108,8 +108,8 @@
   },
   {
    "type": "choice",
-   "prompt": "A skill sits in your listing, but Claude never uses it. Which command shows whether it has ever been invoked, and what it costs in context?",
-   "explain": "/skill-doctor reports per-skill context cost and usage and flags never-invoked skills. /skills lists them and sorts by token count. /reload-skills re-reads the folders.",
+   "prompt": "A skill sits in your listing, but Claude never uses it. Which command shows how often each skill is invoked, and what it costs in context?",
+   "explain": "/skill-doctor reports per-skill context cost and how often each skill is used. /skills lists them and sorts by token count. /reload-skills re-reads the folders.",
    "options": [
     {
      "text": "/skill-doctor",

@@ -179,7 +179,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>To share, a <strong>marketplace</strong> is a repository with <code>.claude-plugin/marketplace.json</code> listing plugins and where to fetch them. People add it once and install by name.</p>
 </div>
 <div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
-<p>OpenCode has its own plugins: code (<code>.ts</code> or <code>.js</code>) that adds tools and hooks, loaded from <code>.opencode/plugins/</code> or <code>~/.config/opencode/plugins/</code>, or listed in its config as npm packages, git repositories or local directories. Check the current OpenCode docs for the exact config key, and for whether OpenCode reads a Claude <code>plugin.json</code>.</p>
+<p>OpenCode has its own plugins: code (<code>.ts</code> or <code>.js</code>) that adds tools and hooks, loaded from <code>.opencode/plugins/</code> or <code>~/.config/opencode/plugins/</code>, or listed under <code>plugins</code> in its config as npm packages or local directories. Check the current OpenCode docs for whether OpenCode reads a Claude <code>plugin.json</code>.</p>
 <p>A plain <code>SKILL.md</code> under <code>.claude/skills/</code> is found by OpenCode too. If your group uses both tools, shipping the Skill that way is the portable route.</p>
 </div>
 </div>

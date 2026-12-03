@@ -167,7 +167,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>Files in the working directory and above are loaded at launch, and ones in subdirectories are loaded when needed. <code>/init</code> (a command typed inside the session) drafts one from your project. <code>/memory</code> lists the instruction files that loaded and opens them for editing. <code>@path</code> inside the file imports another file (for example <code>@docs/conventions.md</code>), and the imported text still uses context. If a project has only an <code>AGENTS.md</code>, Claude Code reads that instead. If both files exist, only <code>CLAUDE.md</code> loads, so import the other with <code>@AGENTS.md</code>.</p>
 </div>
 <div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
-<p>The file is <code>AGENTS.md</code> in the project root (or <code>~/.config/opencode/AGENTS.md</code> for all projects). <code>/init</code> (a command typed inside the session) creates or updates it. The <code>instructions</code> array in <code>opencode.json</code> adds more files. OpenCode also falls back to <code>CLAUDE.md</code> if there is no <code>AGENTS.md</code>.</p>
+<p>The file is <code>AGENTS.md</code> in the project root (or <code>~/.config/opencode/AGENTS.md</code> for all projects). The <code>instructions</code> array in <code>opencode.json</code> adds more files. OpenCode also falls back to <code>CLAUDE.md</code> if there is no <code>AGENTS.md</code>.</p>
 </div>
 </div>
 </div>

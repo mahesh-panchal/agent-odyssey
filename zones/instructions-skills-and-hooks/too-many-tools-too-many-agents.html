@@ -182,7 +182,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="single-call-workflow-agent-or-script" class="level2">
 <h2 class="anchored" data-anchor-id="single-call-workflow-agent-or-script">Single call, workflow, agent, or script</h2>
-<p>A <strong>workflow</strong> orchestrates models and tools through paths fixed in code. An <strong>agent</strong> is a system where the model directs its own process and tool use. Anthropic’s article “Building effective agents” advises starting with the simplest solution that works, and for many uses one well-prepared call is enough. Agents trade speed and cost for performance, and their mistakes compound, so test with limits such as a <strong>stopping condition</strong> (a maximum number of steps).</p>
+<p>A <strong>workflow</strong> orchestrates models and tools through paths fixed in code. An <strong>agent</strong> is a system where the model directs its own process and tool use. Anthropic’s article “Building effective AI agents” advises starting with the simplest solution that works, and for many uses one well-prepared call is enough. Agents trade speed and cost for performance, and their mistakes compound, so test with limits such as a <strong>stopping condition</strong> (a maximum number of steps).</p>
 <ul>
 <li><strong>A plain script:</strong> use it when the rule is known. Counting reads, converting a format, running fastqc then trim then align in a fixed order. A pipeline written in a workflow manager such as Nextflow is already a workflow.</li>
 <li><strong>A single call:</strong> use it when you paste the input and want a text answer, such as an explanation of an error.</li>
@@ -229,7 +229,7 @@ Take one task you gave an agent that had a known rule. Write down the script tha
 <li><a href="https://code.claude.com/docs/en/mcp">Connect Claude Code to tools via MCP</a>: Anthropic, docs. Why read: it explains how MCP tools load and how to scale or limit them in Claude Code.</li>
 <li><a href="https://modelcontextprotocol.io/docs/getting-started/intro">Introduction to the Model Context Protocol</a>: Model Context Protocol, docs. Why read: it explains what MCP is before you decide which servers to connect.</li>
 <li><a href="https://arxiv.org/abs/2512.08296">Towards a Science of Scaling Agent Systems</a>: Kim et al., arXiv (2025), paper. Why read: it measures when extra agents help and when they hurt; a preprint, and its figures changed between versions.</li>
-<li><a href="https://www.anthropic.com/engineering/building-effective-agents">Building effective agents</a>: Anthropic, article. Why read: it separates fixed workflows from agents and argues for the simplest option, which is the choice this quest asks you to make.</li>
+<li><a href="https://www.anthropic.com/engineering/building-effective-agents">Building effective AI agents</a>: Anthropic, article. Why read: it separates fixed workflows from agents and argues for the simplest option, which is the choice this quest asks you to make.</li>
 </ul>
 </section>
 

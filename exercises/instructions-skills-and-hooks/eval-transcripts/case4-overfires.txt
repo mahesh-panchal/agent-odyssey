@@ -1,0 +1,5 @@
+User: What is a FASTA header line?
+Skill: check-fasta loaded
+Tool: grep -c '>' notes.txt
+Output: 0
+Assistant: A header line starts with > and holds the sequence name. I checked notes.txt and found 0 records.

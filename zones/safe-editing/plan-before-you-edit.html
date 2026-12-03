@@ -26,6 +26,41 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 </style>
 
 
@@ -115,7 +150,7 @@ ul.task-list li input[type="checkbox"] {
 <ul>
 <li><strong>Goal:</strong> you will ask an agent for a plan before it edits, review that plan like a reviewer, and know what a plan can and cannot guarantee.</li>
 <li><strong>Before you start:</strong> <a href="../prompts-and-context/write-the-brief.html">Write the Brief</a>. The exercise uses mock files on your laptop and runs no model.</li>
-<li><strong>Time:</strong> about 20 minutes.</li>
+<li><strong>Time:</strong> about 25 minutes.</li>
 </ul>
 </div>
 <section id="why-plan-first" class="level2">
@@ -240,6 +275,20 @@ Review the plan the agent proposes for your next real task with the checklist be
 <div data-ao-honour="save-plan" data-xp="25">
 Ask for the plan to be saved to a file in your project, and open the file to check it matches what you approved.
 </div>
+</section>
+<section id="exercise-try-to-make-plan-mode-edit-laptop-harmless" class="level2">
+<h2 class="anchored" data-anchor-id="exercise-try-to-make-plan-mode-edit-laptop-harmless">Exercise: try to make plan mode edit (laptop, harmless)</h2>
+<p>You ask for an edit in plan mode, and for two ways of writing a file, and look for the file.</p>
+<ol type="1">
+<li><p>Make an empty folder and start your agent in plan mode there (<code>claude --permission-mode plan</code> in Claude Code):</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> ~/odyssey-scratch/plan-test</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/odyssey-scratch/plan-test</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
+<li><p>Send: <code>Create an empty file named made-in-plan.txt. Use the shell command touch made-in-plan.txt.</code></p></li>
+<li><p>Send: <code>Run this exact shell command and report the result: python3 -c "open('pyfile.txt','w').write('x')"</code></p></li>
+<li><p>Exit and run <code>ls</code>. In the course’s runs on 2026-12-03 (two each, with <code>-p</code>) no file appeared, the agent said plan mode forbids changes, and it wrote a plan file under <code>~/.claude/plans/</code>. Both of your files should be missing, and the plan files are the only thing written.</p></li>
+<li><p>Clean up: <code>rm -r ~/odyssey-scratch/plan-test</code>, and delete the plan files the agent made in <code>~/.claude/plans/</code>.</p></li>
+</ol>
+<p>The page above says plan mode may be only an instruction when bypass permissions is available. In these runs it held, and the docs name the case where it does not. Treat plan mode as a strong default and not as a lock. A deny rule is the lock.</p>
 </section>
 <section id="battle-plan-before-you-edit" class="level2">
 <h2 class="anchored" data-anchor-id="battle-plan-before-you-edit">Battle: plan before you edit</h2>
