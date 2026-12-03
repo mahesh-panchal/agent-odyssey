@@ -7,9 +7,9 @@ In Tidewrack, younger villagers ask what you know, and your Astral could answer 
 :::
 
 ::: {.quest-dialog}
-- **Goal:** you will pass on what you learned without leaving anyone behind, and keep your own skills and workload healthy.
-- **Before you start:** [Review Agent-Written Work](review-agent-written-work.html).
-- **Time:** about 15 minutes.
+- **Goal:** you will teach a colleague one check by letting them predict first, and keep your own skills and workload healthy.
+- **Before you start:** [Review Agent-Written Work](review-agent-written-work.html). For the exercise, bring one colleague and the scratch project from `exercises/scratch-project/setup.sh`.
+- **Time:** about 25 minutes.
 :::
 
 You need this once you use agents with others around you: they change how you teach, how you learn and how much you take on. This quest covers each.
@@ -58,6 +58,34 @@ Heavy use of an agent can smooth your writing into a general style, crowd out th
 - **Keep the question, the design and the interpretation** for yourself. Give the agent routine drafting, such as boilerplate, formatting and first-pass summaries, or structure and consistency checks.
 - **Decide first and write your call down**, then ask for a second opinion. Afterwards note where your call held up and where the agent saw something you missed.
 - **Schedule checking as real work**, with time in your calendar.
+
+## Practise: teach one check in pairs
+
+You teach, your colleague learns, and then you swap the roles if there is time. The script `gc.py` came from an agent that said "done, tested". It has a fault that you find by predicting.
+
+1. Build the project and look at the data. The teacher has not run the script yet:
+
+    ```bash
+    bash agent-odyssey/exercises/scratch-project/setup.sh
+    cd ~/odyssey-scratch/project
+    cat tiny.fasta
+    ```
+
+2. The colleague predicts. Ask: "What GC percentage should `seq2` get?" (GC percentage is the share of bases that are G or C.) The colleague counts `atgcgcATGC` by hand and writes the number down before anything runs.
+
+3. Reveal. Run the script:
+
+    ```bash
+    python3 gc.py tiny.fasta
+    ```
+
+    The hand count is 60 and the script prints 20. Let the colleague say what they notice before you say anything.
+
+4. The colleague explains back. Ask them to say in their own words what went wrong and which check would have caught it. The script counts only upper-case `G` and `C`, and `seq2` is soft-masked (written in lower case). A hand count of one sequence is the check.
+
+5. Agree one estimate together. Imagine the agent wrote `gc.py` in ten minutes. Write down how long it would take to read it, test it on masked and empty input, and explain it to a colleague. That total is the honest time for the task.
+
+If you work alone, do steps 1 to 4 yourself: predict `seq2` on paper before you run the script.
 
 ## Battle: working with others
 

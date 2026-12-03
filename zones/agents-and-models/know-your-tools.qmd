@@ -8,8 +8,8 @@ In the sages' college, Sage Maelis lays the Summoning Scroll open across her des
 
 ::: {.quest-dialog}
 - **Goal:** you will use the words this site relies on (model, harness, skill, MCP, hook, plugin, effort, eval and the context terms below) and say how they fit together.
-- **Before you start:** [Script, Model, or LLM](script-model-or-llm.html).
-- **Time:** about 15 minutes.
+- **Before you start:** [Script, Model, or LLM](script-model-or-llm.html). The model step needs the local model: `ollama pull qwen3:4b`.
+- **Time:** about 20 minutes.
 :::
 
 People mix these words up, and the mix-ups cause real mistakes, such as blaming "the model" for something a setting did. The pictures below start with one part and add one more each time.
@@ -34,6 +34,39 @@ People mix these words up, and the mix-ups cause real mistakes, such as blaming 
 
 - **Model.** The large language model (LLM) that reads and writes text (for example a Claude model, a Mistral model, or a local model through Ollama, a program that runs models on your own computer). Aliases such as `sonnet` move to newer versions over time, so use the full model name when a result must be reproducible.
 - **Effort.** A setting for how much the model reasons before it answers, from `low` to `max` in Claude Code (`/effort`, `--effort`; a `/command` is typed inside the running tool, a `--flag` when you start it). Low is faster and cheaper; high thinks longer and checks more. It steers how much the model reasons per step. `max` can show diminishing returns and overthink, so raise it only where you measure a gain.
+
+### Try it: the model on its own
+
+A model alone cannot open a file. Make a one-line file, then ask for it:
+
+```bash
+mkdir -p ~/odyssey-scratch/model-alone
+cd ~/odyssey-scratch/model-alone
+echo "The freezer code for rack 4 is 7391." > note.txt
+```
+
+```bash
+ollama run qwen3:4b --hidethinking \
+  "Read the file note.txt in the current folder and tell me what it says." 2>/dev/null
+```
+
+The model says it cannot read your files and asks you to paste the text. Now paste the text yourself:
+
+```bash
+cat > pasted.txt <<'EOF'
+The freezer code for rack 4 is 7391.
+
+Above is the contents of a file. What does it say about rack 4?
+EOF
+```
+
+```bash
+ollama run qwen3:4b --hidethinking < pasted.txt 2>/dev/null
+```
+
+With the text in the prompt, it answers. A model sees only the text it is sent. Reading `note.txt` for it is the work of the next part.
+
+On 2026-12-03, `qwen3:4b` refused the first request in about 12 seconds and answered the second in about 9. One run each.
 
 ## 2. The harness
 

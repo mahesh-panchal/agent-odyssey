@@ -54,3 +54,10 @@ questions:
       - { left: "Subagent", right: "A helper with its own context window that returns a summary", misconception: "A subagent has a separate window, so only its summary comes back to the main session." }
       - { left: "Prompt injection", right: "Text from a file or page that the model treats as an instruction", misconception: "Injection arrives through content the model reads, not through a bug in the harness." }
       - { left: "Hallucination", right: "A plausible statement that is false, such as an invented DOI", misconception: "A hallucination is a confident false output, not a crash or a slow reply." }
+  - type: choice
+    prompt: "You ask a model on its own, with no harness, to read `note.txt` in your folder. What happens?"
+    explain: "The model sees only the text it is sent. A harness supplies a tool that reads files and sends the contents."
+    options:
+      - { text: "It cannot read the file, and answers only once you paste the text", correct: true }
+      - { text: "It opens the file, because models can read any file on your computer", misconception: "A model reads and writes text. File access comes from a tool the harness runs." }
+      - { text: "It makes up what the file says, and always does", misconception: "A model may invent contents, though this one said it could not read the file." }

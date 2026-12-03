@@ -64,3 +64,10 @@ questions:
       - { text: "Respect it, and make your work reviewable without any tool", correct: true }
       - { text: "Keep explaining the benefits until they are ready to try it", misconception: "Pressure damages trust." }
       - { text: "Route your reviews to LLM users, who can better judge the work", misconception: "Reviewing does not need the tool. Their review is valuable, and excluding them removes a good independent check." }
+  - type: choice
+    prompt: "In the pair exercise, why does the colleague count `seq2` by hand before the script runs?"
+    explain: "A prediction made first shows the colleague where their expectation and the output differ."
+    options:
+      - { text: "A prediction made first makes the difference between hand count and output visible", correct: true }
+      - { text: "It saves time, because the script then needs no run", misconception: "The script still runs. The hand count is what you compare it with." }
+      - { text: "It proves the colleague can count faster than an agent", misconception: "Speed is not the point. The prediction gives them something to check the output against." }
