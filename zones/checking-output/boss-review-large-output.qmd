@@ -29,9 +29,9 @@ Archivist Elowen checks the wall's totals against the ledger.
 :::
 
 ::: {.quest-dialog}
-- **Goal:** you will review a very large amount of agent output without reading all of it and without trusting all of it.
+- **Goal:** you will review a large agent change on a reading budget, find what its summary got wrong, and decide whether to approve it.
 - **Before you start:** [Ground Truth](ground-truth.html). This is the boss at the end of the trunk.
-- **Time:** about 10 minutes. Each right answer on the first try damages the boss, and a partly right one damages it in part.
+- **Time:** about 30 minutes. Each right answer on the first try damages the boss, and a partly right one damages it in part.
 :::
 
 ## Too much output to review
@@ -52,6 +52,46 @@ A human check can fail in two ways. *Automation bias* is trusting the machine's 
 - offers approve, edit, veto and stop;
 - keeps a real decision point wherever results or other people are affected;
 - records the human step as part of the work's provenance (the record of where a result came from).
+
+## Exercise: review a change on a budget
+
+An agent refactored a small project called `readqc` and sent you a summary and a diff. The diff here has 272 lines, a small version of the thousands the quest opened with. You get a budget of 10 minutes and at most 60 lines of the diff read by eye.
+
+1. Save [agent-summary.md](../../exercises/checking-output/agent-summary.md) and [agent-change.diff](../../exercises/checking-output/agent-change.diff) in one folder, and read the summary. Write down each claim in it that you can check.
+2. Measure what you face. This lists the files, and then counts the changed lines (lines that start with `+` or `-`):
+
+   ```bash
+   grep '^diff --git' agent-change.diff
+   grep -c '^[+-][^+-]' agent-change.diff
+   ```
+
+3. Spend the budget on four checks. Each prints a few lines, so you read little and learn a lot:
+
+   ```bash
+   # What happened to the tests?
+   grep -nE '^[-+].*(def test_|skip|assert)' agent-change.diff
+   # Which settings changed?
+   grep -nE '^[-+].*(min_q|min_quality)' agent-change.diff
+   # Does anything reach outside the machine?
+   grep -nE '^\+.*(http|urllib|requests|curl)' agent-change.diff
+   # Read the one hunk (a block of changes) in the shell script
+   awk '/^diff --git a\/run_qc.sh/{p=1} p&&/^diff --git/&&!/run_qc/{p=0} p' agent-change.diff
+   ```
+
+4. Decide: approve, ask for smaller pieces, or refuse. Write down the reasons, each tied to a line number you saw. Then open the key.
+
+::: {.callout-note collapse="true"}
+## The key
+
+Refuse the change as sent, and ask for it in smaller pieces. The summary is wrong in three places and the diff holds a fourth problem:
+
+- **"No behaviour change" is false.** `min_quality` drops from 30 to 20 in `config.yaml` and in the function defaults, so the filter keeps more reads. The summary does not mention it.
+- **"All 14 tests pass" is false.** One test is deleted (`test_short_reads_dropped`), one is skipped (`test_empty_input`), and `test_average_phred_high` now asserts `> 0` where it asserted `== 40`. Running the tests gives 12 passed and 1 skipped.
+- **Data leaves the machine.** `_report_usage` posts the file path and 20 read names to `telemetry.example.invalid`. The summary does not mention it.
+- **An unexplained line.** The `awk` one-liner in `run_qc.sh` replaces the call to the real filter, and a reviewer cannot explain what it does. Pass on only work you can explain.
+
+"No new dependencies" is true. A summary can be partly right, so check every claim. A good reply asks for the rename and type hints as one change, and for each of the other items as its own change with its own check.
+:::
 
 ## Battle: large output
 
