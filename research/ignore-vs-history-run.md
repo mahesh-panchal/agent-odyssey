@@ -1,0 +1,3 @@
+# Ignore versus history run
+
+Checked 2026-12-03 with the system git. In a new repository: commit a fake `.env`, then `git rm --cached .env` and add `.env` to `.gitignore`, and commit. `git status` is clean. `git log --oneline -- .env` lists both commits and `git show <first commit>:.env` prints the key. `git filter-branch --index-filter 'git rm --cached --ignore-unmatch .env' -- --all` rewrote both commits, but the old commits stayed reachable through `refs/original/` until that ref was deleted and the reflog expired, so removal takes more than one command. The lesson therefore names the removal tool and teaches only the demonstration plus key replacement. Used in `claude-in-the-cloud.qmd`.

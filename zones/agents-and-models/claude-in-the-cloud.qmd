@@ -9,7 +9,7 @@ In the Collegium's tower, the Claude Astral can work on a borrowed machine that 
 ::: {.quest-dialog}
 - **Goal:** you will say what a cloud session is, what leaves your machine when you start one, which jobs suit it, and how to review what comes back.
 - **Before you start:** [Know Your Tools](know-your-tools.html), [Set Up Your Agent](set-up-your-agent.html) and [Keep Secrets Out of Reach](../safe-editing/keep-secrets-out-of-reach.html). You need git and a GitHub account only if you later start a session.
-- **Time:** about 15 minutes. The exercise is a worksheet on a mock file tree and needs no cloud account or model.
+- **Time:** about 25 minutes. The exercises need no cloud account or model: a worksheet on a mock file tree and a throwaway git repository.
 :::
 
 ## The rule for this page
@@ -189,6 +189,30 @@ Check: the example command in the new section runs on data/mock/counts_mock.tsv.
 A prompt line is a request to the model. The safe version of this repository has no real data folders to read.
 
 </details>
+
+## Exercise: ignoring a committed file does not remove it (laptop, fake key)
+
+You make the mistake in a throwaway repository and see that the key stays.
+
+1. Build a repository with a fake key committed, then add the ignore rule:
+
+   ```bash
+   mkdir ~/history-test && cd ~/history-test && git init -q .
+   echo 'API_KEY=fake-key-0000-not-a-real-key' > .env
+   git add .env && git commit -qm "first"
+   echo ".env" > .gitignore && git rm -q --cached .env
+   git add .gitignore && git commit -qm "ignore .env"
+   ```
+
+2. Check `git status`. It shows nothing to do, so the repository looks clean.
+3. Find the key anyway. `git log --oneline -- .env` lists both commits, and this prints the key from the first commit:
+
+   ```bash
+   git show $(git rev-list --max-parents=0 HEAD):.env
+   ```
+
+4. A bundle or a clone takes this history with it. Removing the file from every commit is a careful job (a tool such as `git filter-repo`, then a force-push). Replacing the key is the step that always works, because a key that leaked once is no longer secret.
+5. Delete the test folder: `rm -r ~/history-test`.
 
 ## What to remember
 
