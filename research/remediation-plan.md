@@ -98,3 +98,12 @@ Still open:
 - The open items above, then slice C (branches).
 - Acceptance audit with fresh readers, and `pixi run e2e` (needs headless Chrome).
 - Research files still undated: see `pixi run dated`.
+
+## Update (2026-12-03, later)
+
+- Test the Skill: the `duplicate-reported` eval ran (6 runs, $0.69). WITH 1.00, W/OUT 1.00, Δ 0.00, so the Skill adds nothing on that task. The quest now reads the captured report (`exercises/instructions-skills-and-hooks/eval-report/report.html`) and the quiz asks what a zero delta means. Record: `research/skill-eval-run.md`.
+- Slice C (branches) done by adding evidence steps in place of softening: Connect an MCP Server (demo server with an injected note), Dry Run First (Snakemake dry run passes a wrong command), Same Every Time (cache against a varying stub), Jobs, Not Jam (fake `scancel` and the deny rule). Jobs, Not Jam also lost a false `/bin/rm` claim.
+- Still reading or paper by design: Which Instructions Apply, Keep an LLM Wiki, Teach and Share the Load (branch); Review Agent-Written Work and the finale (paper); the trunk reading quests with reasons.
+- Not run: the `scancel 101` approval prompt (needs an interactive session), `sbatch --test-only` (needs Slurm), the two OpenCode steps.
+- Next: acceptance audit with fresh readers, then date the 23 research files after re-reading their sources.
+
