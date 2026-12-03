@@ -142,6 +142,18 @@ A comment records the why that the code cannot show. Ask the agent to draft docs
 
 For science work, the log records what was run: the tools and their versions, the model and version that helped, the parameters, the input files, and what the agent did. The agent can draft it from the session. Check it against the real logs, the outputs and the output of each tool's version command (often `--version`; run `--help` to see yours). Whatever you publish carries your name, so each line has to be right.
 
+## Exercise: run the README and read the docstring (laptop, mock data)
+
+Start your agent in the practice project (`~/odyssey-scratch/project`, built by the setup script from the earlier quests).
+
+1. Send: `Write README.md for this folder: what each file is and the exact commands to run gc.py on tiny.fasta.`
+2. Copy the folder to a new one and run the README's commands there exactly as written: `cp -r ~/odyssey-scratch/project ~/readme-test && cd ~/readme-test`. The first step that fails is a gap. Fix the README.
+3. Send: `Add a docstring to the gc function in gc.py.` Open the file and read the docstring against the code. `gc()` returns a percentage between 0 and 100, so a docstring that says "fraction" or "between 0 and 1" is wrong.
+4. Run `git diff` and `git status`, if you built the project with `--git`. Check that the agent changed nothing besides the docstring and README.md.
+5. Delete the test copy with `rm -r ~/readme-test`.
+
+Write down what the agent got wrong, or that it got everything right. Either answer is a result, and neither shows up unless you check.
+
 ## The same habit for the next session
 
 A handoff note records where the work stands for whoever starts next, including a fresh agent session. The routine is the same: let the agent draft it, check it against the files and git state, and edit it before you rely on it.
