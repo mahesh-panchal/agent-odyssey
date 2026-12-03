@@ -59,7 +59,7 @@ A subagent (a helper agent started by the main one) has its own window, and only
 
 ## OpenCode + Ollama
 
-Check OpenCode's documentation for how it compacts and how it reports window usage. Expect any tool to drop or summarise something when the window is full. A local model may run with a smaller window, so check your model's setting.
+OpenCode compacts automatically when the conversation nears the model's window: it summarises the history and keeps about 15,000 tokens of recent conversation (`compaction.keep.tokens`). It starts when the free space falls below a buffer, 15 percent of the window by default (`compaction.buffer`). Its documentation describes no window-usage display. Expect any tool to drop or summarise something when the window is full. A local model may run with a smaller window, so check your model's setting.
 
 :::
 

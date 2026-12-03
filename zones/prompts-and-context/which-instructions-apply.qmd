@@ -46,7 +46,7 @@ Reads `CLAUDE.md`. If a project has only an `AGENTS.md` (and no `CLAUDE.md`, `.c
 
 ## OpenCode + Ollama
 
-Check OpenCode's documentation for which instruction file names it loads, and in what order.
+OpenCode loads `AGENTS.md`. In a directory with no `AGENTS.md` it reads `CLAUDE.md`, and without a global `~/.config/opencode/AGENTS.md` it reads `~/.claude/CLAUDE.md`. It loads the global file, then each `AGENTS.md` from your working directory upward, then files listed under `instructions` in `opencode.json`. It combines them and does not resolve conflicts between them.
 
 :::
 

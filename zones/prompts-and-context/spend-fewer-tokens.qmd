@@ -70,7 +70,7 @@ If `/usage` says "rate limited until ...", Claude Code could not fetch your plan
 
 ## OpenCode + Ollama
 
-(Skip this tab if you use Claude Code.) A local Ollama model has no per-token bill, and its window is still finite. Run `ollama ps` while the model is loaded: **CONTEXT** is the window the server set aside, and **SIZE** is the memory it uses. Habits 1 to 3 and 6 apply to any tool. OpenCode sets automatic compaction under `compaction` in `opencode.jsonc` (`auto`, `keep.tokens` and `buffer`). Check OpenCode's documentation for your version's commands for starting a new session and compacting.
+(Skip this tab if you use Claude Code.) A local Ollama model has no per-token bill, and its window is still finite. Run `ollama ps` while the model is loaded: **CONTEXT** is the window the server set aside, and **SIZE** is the memory it uses. Habits 1 to 3 and 6 apply to any tool. OpenCode sets automatic compaction under `compaction` in `opencode.jsonc` (`auto`, `keep.tokens` and `buffer`). OpenCode starts a new session with `/new`. Its documentation describes no slash command for compacting by hand.
 
 :::
 

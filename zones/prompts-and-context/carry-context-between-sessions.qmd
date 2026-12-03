@@ -180,7 +180,7 @@ Commands:
 
 ## OpenCode + Ollama
 
-Commands: `/new` starts a new session and `/sessions` lists earlier ones. Check OpenCode's documentation for compacting and export. The handoff note itself is just a file, so the practice carries over. Check OpenCode's documentation for how it loads project instructions and memory. A local model with a small window means starting fresh sooner, so keep the note short.
+Commands: `/new` starts a new session and `/sessions` lists earlier ones. OpenCode compacts automatically, and its documentation describes no slash command for compacting by hand or for exporting a session. The handoff note is a file, so the practice carries over. OpenCode loads `AGENTS.md` (and falls back to `CLAUDE.md`) as its project instructions. A local model with a small window means starting fresh sooner, so keep the note short.
 
 :::
 
