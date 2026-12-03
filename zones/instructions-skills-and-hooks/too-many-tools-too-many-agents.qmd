@@ -28,6 +28,19 @@ Tool search (the feature above, which loads a definition only when the agent nee
 
 To count your tools, run `/mcp` to list your connected servers and `/context` to see how much of the window tools and skills take. Choose your tool set before you start a task.
 
+Measure what tool search saves. It takes two minutes.
+
+1. In a new session, run `/context`. Write down the total tokens, and the rows for system tools, MCP tools and the "(deferred)" rows. Deferred rows are definitions that stay out of the window until needed.
+2. Exit, and start again with tool search off:
+
+   ```bash
+   ENABLE_TOOL_SEARCH=false claude
+   ```
+
+3. Run `/context` again and compare the totals.
+
+On the course author's machine (Claude Code 2.1.335, several connected servers), the total went from 17.4k to 61.4k tokens. Your numbers depend on your servers. With no MCP servers connected, the difference is small.
+
 ## OpenCode + Ollama
 
 Check OpenCode's docs for how it loads tool definitions. Until you know, assume definitions cost context and keep the set small, especially on a local model with a small window.
