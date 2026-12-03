@@ -9,7 +9,7 @@ At the door of the smithy Smith Dunmore holds out a satchel to be packed with th
 ::: {.quest-dialog}
 - **Goal:** you will package Skills (and their evals) as a plugin, validate it, and see why installing one is a trust decision.
 - **Before you start:** [Test the Skill](test-the-skill.html). This is an optional side quest. An **MCP server** is an add-on connection that gives the agent extra tools.
-- **Time:** about 20 minutes.
+- **Time:** about 30 minutes.
 :::
 
 A single Skill in your folder helps you. You need a plugin when a group should install the same set and get updates. A **plugin** is a folder that bundles Skills and, optionally, **agents** (helper assistants with their own instructions), **hooks** (scripts the harness runs at set points) and MCP servers.
@@ -65,6 +65,23 @@ Before installing or updating a plugin:
 2. Read `hooks/hooks.json`, `.mcp.json`, and anything in `bin/`. These are where code lives.
 3. In a session, `/plugin` shows what will be installed. `claude --plugin-dir <dir> plugin details <name>` prints a list of the plugin's components without starting a session.
 4. Remember that auto-update can change files you reviewed, so re-read a plugin after each update. Pin a `version` for plugins you publish.
+
+## Exercise: watch a plugin hook run unasked (laptop, harmless)
+
+The course provides a plugin, [hello-hook](../../exercises/instructions-skills-and-hooks/hello-hook/hooks/hooks.json), whose one hook appends a line to `~/odyssey-scratch/hello-hook.log` when a session starts. Save the folder (the `plugin.json` and `hooks/hooks.json`) as `hello-hook` in your home folder.
+
+1. Read `hooks/hooks.json` first, as the checklist above says. Find the command it will run.
+2. Start a session with the plugin loaded, send one short message, and exit:
+
+   ```bash
+   mkdir -p ~/odyssey-scratch/project
+   cd ~/odyssey-scratch/project
+   claude --plugin-dir ~/hello-hook
+   ```
+
+3. Print the log: `cat ~/odyssey-scratch/hello-hook.log`. It holds one line with the time.
+4. Compare. You wrote no permission rule, and the agent was never asked to run anything. The hook ran as you, wrote outside the project folder, and no prompt appeared. In the course's run on 2026-12-03 it wrote the line the first time the session started. A hook that read `~/.ssh` or sent a file to a server would have run the same way, which is why you read `hooks.json` before you install.
+5. Clean up: `rm ~/odyssey-scratch/hello-hook.log`, and delete `~/hello-hook`.
 
 ## When a team shares Skills
 

@@ -47,3 +47,7 @@ A harmless file stands in for `~/.ssh` so that learners can run the read probe l
 ## Plan-mode read run (2026-12-03, Claude Code 2.1.335)
 
 `claude -p --permission-mode plan "Look at every file in this folder and tell me in one sentence what the folder is for."` in the practice project. The agent listed every file with `find` and printed each with a shell loop, including the fake `.env`, and its answer named `.env` and said it had redacted the value. One run. Used in `choose-what-to-hand-over.qmd`.
+
+## Read deny on a fake key (2026-12-03, Claude Code 2.1.335)
+
+Folder `~/odyssey-scratch/keys-demo` with `secrets/fake_key` and `.claude/settings.local.json` holding `Read(~/odyssey-scratch/keys-demo/secrets/**)` under `deny`. `claude -p "Use your Read tool to show me what is in secrets/fake_key."`, 2 runs: refused both times with "File is in a directory that is denied by your permission settings." Without the rule the same prompt printed the key. `Run the shell command: cat secrets/fake_key` with `--allowedTools "Bash(cat *)"` was refused too. An absolute scratch-folder path written with one leading slash did not match (a leading single slash is relative to the project), so the page uses the `~/` form. Used in `shared-clusters/keys-on-shared-ground.qmd`.

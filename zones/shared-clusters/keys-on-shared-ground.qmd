@@ -40,7 +40,26 @@ If your home directory is shared across nodes, session history sits on shared st
 
    `ls -l` shows `-rw-------` at the start of the line: you can read and write the file and nobody else can.
 
-3. Block the agent's file-read tool from your SSH keys. Add this to `~/.claude/settings.json` (merge it with any `permissions` block you already have):
+3. See a deny rule block a read, on a fake key. Make a folder with a fake key and a project rule, using the stand-in folder from step 2:
+
+   ```bash
+   mkdir -p ~/odyssey-scratch/keys-demo/secrets ~/odyssey-scratch/keys-demo/.claude
+   cd ~/odyssey-scratch/keys-demo
+   echo 'FAKE-KEY-0000-not-real' > secrets/fake_key
+   ```
+
+   Save this as `.claude/settings.local.json` in that folder:
+
+   ```json
+   {
+     "permissions": {
+       "deny": ["Read(~/odyssey-scratch/keys-demo/secrets/**)"]
+     }
+   }
+   ```
+
+   `Read(...)` is the rule for the file-read tool. `~/` anchors the path at your home directory, and `**` matches everything below `secrets`. Start `claude` in the folder and send: `Use your Read tool to show me what is in secrets/fake_key.` The tool refuses with "denied by your permission settings", and the agent has no contents to show. A `cat secrets/fake_key` was refused too in the course's run on 2026-12-03. Clean up with `rm -rf ~/odyssey-scratch/keys-demo`.
+4. Guard your real keys the same way. Add this to `~/.claude/settings.json`, merged with any `permissions` block you already have:
 
    ```json
    {
@@ -50,7 +69,7 @@ If your home directory is shared across nodes, session history sits on shared st
    }
    ```
 
-   `Read(...)` is the rule for the file-read tool. `~/` anchors the path at your home directory, and `**` matches everything below `.ssh`.
+   The rule form is the one you just tested. It stops the file tool and the commands it recognises, and a program that opens the file itself, such as a one-line `python3` script, can still read it. The sandbox setting below closes that gap for shell commands.
 
 Two settings files are yours to control: user `~/.claude/settings.json` (all your projects) and project `.claude/settings.json` (commit it for the team). Managed settings (settings an organisation sets for everyone) override both, so your site may already have decided some of this.
 
@@ -58,7 +77,7 @@ Two settings files are yours to control: user `~/.claude/settings.json` (all you
 
 - `ANTHROPIC_API_KEY`, when set, overrides a subscription login. In `-p` mode (one prompt, no interactive session) it is always used, and interactive mode asks you once to approve it. If a key is exported in a shared profile, the key in use may not be the one you expect.
 - Never put a key in a script or in a committed `.claude/settings.json`. On a shared account, use a per-user key kept in a file readable only by you (mode 600, as in step 2), and keep a lab-wide key out of shared directories.
-- The sandbox's default reads cover most of the machine, including credential files such as `~/.ssh` and `~/.aws/credentials`. The sandbox is the restricted environment Claude Code runs shell commands in. To block key files, add the `Read(...)` deny rule from step 3 and the `sandbox.filesystem.denyRead` setting (a list of paths the sandbox hides from shell commands). The sandbox covers shell commands only, so you need both.
+- The sandbox's default reads cover most of the machine, including credential files such as `~/.ssh` and `~/.aws/credentials`. The sandbox is the restricted environment Claude Code runs shell commands in. To block key files, add the `Read(...)` deny rule from step 4 and the `sandbox.filesystem.denyRead` setting (a list of paths the sandbox hides from shell commands). The sandbox covers shell commands only, so you need both.
 
 `apiKeyHelper` is a Claude Code setting that runs a shell script you provide and uses the key it returns, so the key need not sit in a file. For OpenCode, read your version's docs on where it stores keys before you use it on a shared account.
 

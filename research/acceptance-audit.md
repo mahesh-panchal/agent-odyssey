@@ -17,12 +17,15 @@ Four no-context reader agents each read a group of quest pages, ran the commands
 - Connect an MCP Server: the step now points at the injected line in the tool output the learner can see.
 - Knowledge graph: added the `hops=1` result, which shows the graph's answer matches simple RAG at `-k 5` on this small collection.
 
+## Fixed in a second pass
+
+- Bundle a Plugin: a `hello-hook` plugin whose hook writes a file with no prompt (`research/plugin-hook-run.md`).
+- Keys on Shared Ground: a deny rule on a fake key blocks the Read tool, tested on the course's own fake folder instead of the learner's real settings (`research/permission-rule-tests.md`).
+
 ## Still open
 
 - Which Instructions Apply: no step. Claims about the system prompt, the instructions file and hooks are told only. Keep as reading.
 - Know Your Tools, Script Model or LLM, Keep an LLM Wiki, Teach and Share the Load, Name the Fears, Meet the Guilds: explanation pages with no step. Deliberate for the first four trunk and branch pages (reasons in `practice.yml`).
-- Bundle a Plugin: no step shows a plugin hook running outside the permission rules.
-- Keys on Shared Ground: the `Read(~/.ssh/**)` deny and the sandbox `denyRead` are never shown blocking anything. The step also edits the learner's real `~/.claude/settings.json`.
 - Plan Before You Edit: "plan mode may be only an instruction" is told, not shown.
 - Where Machines Fail, Tokens Not Letters, Write the Brief, Keep a Paper Trail, Choose What to Hand Over, Pick Your Model, Write an Instructions File, Advice or Enforcement, Connect an MCP Server: the live step shows the claim only if the model errs on that run. Each page says so and gives the course's own run.
 - Turn Mistakes into Tests: the transcripts are hand-written, so "with beats without" is shown on made-up data. Case 4 cannot fail.
