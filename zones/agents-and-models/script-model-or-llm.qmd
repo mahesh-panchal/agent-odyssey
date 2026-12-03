@@ -18,8 +18,8 @@ From left to right: an Automaton, a Familiar and an Astral.
 
 ::: {.quest-dialog}
 - **Goal:** you will tell apart a deterministic program, a trained model and an LLM, and pick the right one for a job.
-- **Before you start:** [Name the Fears](../worries/name-the-fears.html).
-- **Time:** about 10 minutes.
+- **Before you start:** [Name the Fears](../worries/name-the-fears.html). The steps need a terminal and the local model from [Prerequisites](../prerequisites.html): `ollama pull qwen3:4b`.
+- **Time:** about 20 minutes. The model takes about a minute per run.
 :::
 
 Before you pick a tool for a job, you need to know what kinds exist. Tools differ in how predictable they are and in how you check them.
@@ -50,6 +50,80 @@ A language model with no tools suits some jobs and struggles with others. A larg
 | Generating tags, short creative writing | Writing code (for a small model that runs on your own device) |
 
 Harder tasks become possible once the model can call tools or produce structured output. That is the idea behind an agent: the model reads and writes, and the program around it (called the harness) gives it tools, such as a shell, a file editor and a script runner, for the parts it finds hard. Counting and arithmetic are good work to hand to a script.
+
+## Try it: one job, two tools
+
+The job: rewrite a list of species names as full scientific names. You do it with a script and with the local model, then compare. Nothing here needs an account.
+
+1. Make the input, with three names the script will not know:
+
+    ```bash
+    mkdir -p ~/odyssey-scratch/sorting
+    cd ~/odyssey-scratch/sorting
+    ```
+
+    ```bash
+    cat > names.txt <<'EOF'
+    E. coli
+    e.coli
+    H. sapiens
+    human
+    M. musculus
+    mouse
+    S. cerevisiae
+    baker's yeast
+    zebrafish
+    E. coli K-12
+    D. mel
+    EOF
+    ```
+
+2. Write the rule down as a script. It maps eight known spellings and leaves any other line unchanged:
+
+    ```bash
+    cat > clean.awk <<'EOF'
+    BEGIN {
+      m["E. coli"] = "Escherichia coli"; m["e.coli"] = "Escherichia coli"
+      m["H. sapiens"] = "Homo sapiens"; m["human"] = "Homo sapiens"
+      m["M. musculus"] = "Mus musculus"; m["mouse"] = "Mus musculus"
+      m["S. cerevisiae"] = "Saccharomyces cerevisiae"; m["baker's yeast"] = "Saccharomyces cerevisiae"
+    }
+    { print ($0 in m) ? m[$0] : $0 }
+    EOF
+    ```
+
+3. Run it twice and compare the runs, then compare the output with the input:
+
+    ```bash
+    awk -f clean.awk names.txt > script1.txt
+    awk -f clean.awk names.txt > script2.txt
+    diff script1.txt script2.txt
+    diff names.txt script1.txt
+    ```
+
+    The first `diff` prints nothing, so the runs match. The second `diff` shows which lines changed. The three lines you added are not among them, and you can see exactly which names the script did not handle.
+
+4. Give the same job to the model. `--hidethinking` hides the model's reasoning, and `2>/dev/null` hides the progress bar:
+
+    ```bash
+    cat names.txt | ollama run qwen3:4b --hidethinking \
+      "Rewrite each input line as the full scientific species name. Print one name per line and nothing else." \
+      2>/dev/null > model1.txt
+    ```
+
+5. Compare it with the script, line by line:
+
+    ```bash
+    paste names.txt script1.txt model1.txt
+    ```
+
+    Look at the last three rows. Ask of each: did the model keep what the input said, and can you tell from the output alone whether it guessed?
+
+6. Write down three jobs from your own work. For each, name the tool that fits (program, trained model or LLM with checking) and the check you would run on its output.
+
+### What a run showed
+
+On 2026-12-03, `qwen3:4b` took about 75 seconds per run, against well under a second for the script. It gave the same answer on three runs of the first eight names, with one extra blank line at the end. For the three extra names it wrote `Danio rerio`, `Escherichia coli` (the strain `K-12` is gone) and `Drosophila melanogaster` (a guess from `D. mel`). The script printed all three unchanged. One run each, so yours may differ.
 
 ## Battle: pick the right machine
 

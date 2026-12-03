@@ -38,3 +38,10 @@ questions:
       - { text: "A large hosted model with a carefully written prompt", misconception: "A large model costs more per run, can vary between runs, and may change when the provider updates it." }
       - { text: "An agent that can run commands in the folder", misconception: "An agent adds risk and cost for a task whose rule is already known." }
       - { text: "A fine-tuned model trained on a few sample renames", misconception: "Training is a heavy step for a rule you can already write down exactly." }
+  - type: choice
+    prompt: "In the exercise, the model turns `E. coli K-12` into `Escherichia coli`. What is the lesson?"
+    explain: "The output looks right and has lost the strain. Compare the output with the input, as `paste` does."
+    options:
+      - { text: "The output can look correct and drop information, so compare it with the input", correct: true }
+      - { text: "The script is always better, because it never needs checking", misconception: "A script also needs a check. Here its unchanged lines showed you what it did not handle." }
+      - { text: "A second run of the model will catch the lost strain", misconception: "The model gave the same answer on repeat runs, so a rerun shows nothing new." }
