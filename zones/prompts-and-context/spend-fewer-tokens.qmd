@@ -80,6 +80,12 @@ If `/usage` says "rate limited until ...", Claude Code could not fetch your plan
 2. Pick one habit above that targets it. Examples: disable an unused tool server, shorten `CLAUDE.md`, or `/clear` before an unrelated task.
 3. Do your next task with that habit. Then run `/context` in the fresh or trimmed session and compare the starting load.
 
+Then watch history and compaction in a session with a throwaway task:
+
+4. Run `/context` and write down the **Messages** row, which is the conversation so far.
+5. Ask the agent to read a long file or run `ls -R` on a large folder. Run `/context` again. The Messages row grows by the size of the output.
+6. Run `/compact keep nothing but the folder name`, then `/context` again. The Messages row shrinks to a summary. Run `/clear` and `/context` once more: the row drops to almost nothing.
+
 ## Battle: spend fewer tokens
 
 <div data-ao-test="prompts-and-context-spend-fewer-tokens" data-xp="50"></div>
