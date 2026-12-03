@@ -43,4 +43,4 @@ questions:
       - { text: "Right answer", correct: true }
       - { text: "Wrong answer", misconception: "Say which misconception this reveals." }
 ''')
-print(f"created {q} and {y}\nNext: add id '{zone}-{slug}' to zones.yml, then `pixi run render`.")
+print(f"created {q} and {y}\nNext: add id '{zone}-{slug}' to zones.yml and an entry to practice.yml, then `pixi run render`.")

@@ -1,0 +1,78 @@
+# What the learner does on each quest. Checked by `pixi run practice`; maintainer-only, never shipped to the site.
+#   hands-on: the learner runs something and sees a result that shows the quest's central claim.
+#   paper:    the learner works an artefact (a mock plan, a tree, a worksheet) and checks it against a key.
+#   reading:  the learner reads and takes the test. A trunk quest marked reading needs a `reason`.
+# A reason that starts "pending:" marks a quest research/remediation-plan.md will change. `pixi run practice --require` fails on any.
+# Describe what is true today. Change the entry in the same commit that adds the step.
+
+# --- Trunk ---
+worries-name-the-fears:
+  { practice: reading, reason: "Orientation: names the worries the later quests answer." }
+agents-and-models-script-model-or-llm:
+  { practice: reading, reason: "Orientation: sorts jobs into script, model and LLM before any tool is installed." }
+agents-and-models-know-your-tools:
+  { practice: reading, reason: "pending: replace the unchecked redraw with /status and /skills (slice B5)." }
+agents-and-models-choose-what-to-hand-over: { practice: paper }
+agents-and-models-set-up-your-agent: { practice: hands-on }
+safe-editing-save-point: { practice: hands-on }
+safe-editing-test-permissions-and-the-sandbox: { practice: hands-on }
+safe-editing-write-permission-rules: { practice: hands-on }
+safe-editing-keep-secrets-out-of-reach: { practice: hands-on }
+safe-editing-plan-before-you-edit: { practice: paper }
+prompts-and-context-tokens-not-letters: { practice: hands-on }
+prompts-and-context-where-machines-fail:
+  { practice: reading, reason: "pending: open item, sycophancy and non-determinism are asserted and never shown." }
+prompts-and-context-the-context-window: { practice: hands-on }
+prompts-and-context-write-the-brief: { practice: hands-on }
+prompts-and-context-rag-and-its-cousins: { practice: hands-on }
+checking-output-spot-hallucinations:
+  { practice: reading, reason: "pending: open item, the learner never meets an invented reference or value." }
+checking-output-ground-truth: { practice: hands-on }
+checking-output-keep-a-paper-trail: { practice: paper }
+checking-output-boss-review-large-output:
+  { practice: reading, reason: "pending: about 300-line diff with planted problems and a review budget (slice B4)." }
+instructions-skills-and-hooks-meet-the-guilds: { practice: hands-on }
+instructions-skills-and-hooks-too-many-tools-too-many-agents: { practice: hands-on }
+instructions-skills-and-hooks-write-an-instructions-file: { practice: hands-on }
+instructions-skills-and-hooks-write-a-skill: { practice: hands-on }
+instructions-skills-and-hooks-turn-mistakes-into-tests:
+  { practice: reading, reason: "Concept page for the eval loop; the next quest builds the case." }
+instructions-skills-and-hooks-test-the-skill: { practice: paper }
+instructions-skills-and-hooks-block-actions-with-a-hook: { practice: hands-on }
+instructions-skills-and-hooks-advice-or-enforcement: { practice: paper }
+collaboration-send-small-changes:
+  { practice: reading, reason: "pending: sample change with a weak and a good hand-off message (slice B5)." }
+collaboration-review-agent-written-work:
+  { practice: reading, reason: "pending: sample change to review, and remove the missing notebook lesson promise (slice B5)." }
+
+# --- Finale ---
+final-review-review-a-messy-session: { practice: paper }
+
+# --- Branch: Sessions and memory ---
+prompts-and-context-spend-fewer-tokens: { practice: hands-on }
+prompts-and-context-carry-context-between-sessions: { practice: reading }
+prompts-and-context-park-ideas-for-later: { practice: reading }
+prompts-and-context-which-instructions-apply: { practice: reading }
+prompts-and-context-build-a-knowledge-graph-with-ollama: { practice: hands-on }
+prompts-and-context-keep-an-llm-wiki: { practice: reading }
+
+# --- Branch: Skills and tools ---
+instructions-skills-and-hooks-connect-an-mcp-server: { practice: reading }
+instructions-skills-and-hooks-bundle-a-plugin: { practice: hands-on }
+
+# --- Branch: Pipelines ---
+pipelines-dry-run-first: { practice: reading }
+pipelines-same-every-time: { practice: reading }
+
+# --- Branch: Shared clusters ---
+shared-clusters-login-node-manners: { practice: hands-on }
+shared-clusters-jobs-not-jam: { practice: reading }
+shared-clusters-keys-on-shared-ground: { practice: hands-on }
+
+# --- Branch: People ---
+collaboration-teach-and-share-the-load: { practice: reading }
+
+# --- Branch: Models and cloud ---
+agents-and-models-pick-your-model: { practice: paper }
+agents-and-models-claude-in-the-cloud: { practice: paper }
+agents-and-models-free-is-not-free: { practice: hands-on }

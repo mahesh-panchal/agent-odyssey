@@ -42,9 +42,17 @@ description = "Lint lesson prose: no maintainer labels, caveat boxes or mid-text
 cmd = "python tools/lint_story.py --warn --chain"
 description = "Story continuity: guide named, travel marked, cast consistent, sentence count (run after any story change)"
 
+[tasks.practice]
+cmd = "python tools/lint_practice.py"
+description = "Lint practice.yml: every quest declares hands-on, paper or reading; trunk reading needs a reason (--require fails on pending work)"
+
+[tasks.dated]
+cmd = "python tools/lint_dated.py"
+description = "Warn on research files with no Checked date or one older than 183 days (--require makes it an error)"
+
 [tasks.e2e]
 cmd = "python tools/e2e.py"
-depends-on = ["lore", "render"]
+depends-on = ["lore", "practice", "dated", "render"]
 description = "Drive the built site with real key presses (needs: quarto install chrome-headless-shell)"
 
 [tasks.shots]
