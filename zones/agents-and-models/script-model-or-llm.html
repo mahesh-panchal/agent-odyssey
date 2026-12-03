@@ -26,6 +26,41 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 </style>
 
 
@@ -120,8 +155,8 @@ ul.task-list li input[type="checkbox"] {
 <div class="quest-dialog">
 <ul>
 <li><strong>Goal:</strong> you will tell apart a deterministic program, a trained model and an LLM, and pick the right one for a job.</li>
-<li><strong>Before you start:</strong> <a href="../worries/name-the-fears.html">Name the Fears</a>.</li>
-<li><strong>Time:</strong> about 10 minutes.</li>
+<li><strong>Before you start:</strong> <a href="../worries/name-the-fears.html">Name the Fears</a>. The steps need a terminal and the local model from <a href="../prerequisites.html">Prerequisites</a>: <code>ollama pull qwen3:4b</code>.</li>
+<li><strong>Time:</strong> about 20 minutes. The model takes about a minute per run.</li>
 </ul>
 </div>
 <p>Before you pick a tool for a job, you need to know what kinds exist. Tools differ in how predictable they are and in how you check them.</p>
@@ -171,6 +206,56 @@ ul.task-list li input[type="checkbox"] {
 </tbody>
 </table>
 <p>Harder tasks become possible once the model can call tools or produce structured output. That is the idea behind an agent: the model reads and writes, and the program around it (called the harness) gives it tools, such as a shell, a file editor and a script runner, for the parts it finds hard. Counting and arithmetic are good work to hand to a script.</p>
+</section>
+<section id="try-it-one-job-two-tools" class="level2">
+<h2 class="anchored" data-anchor-id="try-it-one-job-two-tools">Try it: one job, two tools</h2>
+<p>The job: rewrite a list of species names as full scientific names. You do it with a script and with the local model, then compare. Nothing here needs an account.</p>
+<ol type="1">
+<li><p>Make the input, with three names the script will not know:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> ~/odyssey-scratch/sorting</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/odyssey-scratch/sorting</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> <span class="op">&gt;</span> names.txt <span class="op">&lt;&lt;'EOF'</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="st">E. coli</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="st">e.coli</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="st">H. sapiens</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="st">human</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="st">M. musculus</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="st">mouse</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="st">S. cerevisiae</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="st">baker's yeast</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="st">zebrafish</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="st">E. coli K-12</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a><span class="st">D. mel</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a><span class="op">EOF</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
+<li><p>Write the rule down as a script. It maps eight known spellings and leaves any other line unchanged:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> <span class="op">&gt;</span> clean.awk <span class="op">&lt;&lt;'EOF'</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="st">BEGIN {</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="st">  m["E. coli"] = "Escherichia coli"; m["e.coli"] = "Escherichia coli"</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="st">  m["H. sapiens"] = "Homo sapiens"; m["human"] = "Homo sapiens"</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="st">  m["M. musculus"] = "Mus musculus"; m["mouse"] = "Mus musculus"</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="st">  m["S. cerevisiae"] = "Saccharomyces cerevisiae"; m["baker's yeast"] = "Saccharomyces cerevisiae"</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="st">}</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="st">{ print ($0 in m) ? m[$0] : $0 }</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="op">EOF</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
+<li><p>Run it twice and compare the runs, then compare the output with the input:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">awk</span> <span class="at">-f</span> clean.awk names.txt <span class="op">&gt;</span> script1.txt</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">awk</span> <span class="at">-f</span> clean.awk names.txt <span class="op">&gt;</span> script2.txt</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="fu">diff</span> script1.txt script2.txt</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="fu">diff</span> names.txt script1.txt</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The first <code>diff</code> prints nothing, so the runs match. The second <code>diff</code> shows which lines changed. The three lines you added are not among them, and you can see exactly which names the script did not handle.</p></li>
+<li><p>Give the same job to the model. <code>--hidethinking</code> hides the model’s reasoning, and <code>2&gt;/dev/null</code> hides the progress bar:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> names.txt <span class="kw">|</span> <span class="ex">ollama</span> run qwen3:4b <span class="at">--hidethinking</span> <span class="dt">\</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Rewrite each input line as the full scientific species name. Print one name per line and nothing else."</span> <span class="dt">\</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  <span class="dv">2</span><span class="op">&gt;</span>/dev/null <span class="op">&gt;</span> model1.txt</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
+<li><p>Compare it with the script, line by line:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">paste</span> names.txt script1.txt model1.txt</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Look at the last three rows. Ask of each: did the model keep what the input said, and can you tell from the output alone whether it guessed?</p></li>
+<li><p>Write down three jobs from your own work. For each, name the tool that fits (program, trained model or LLM with checking) and the check you would run on its output.</p></li>
+</ol>
+<section id="what-a-run-showed" class="level3">
+<h3 class="anchored" data-anchor-id="what-a-run-showed">What a run showed</h3>
+<p>On 2026-12-03, <code>qwen3:4b</code> took about 75 seconds per run, against well under a second for the script. It gave the same answer on three runs of the first eight names, with one extra blank line at the end. For the three extra names it wrote <code>Danio rerio</code>, <code>Escherichia coli</code> (the strain <code>K-12</code> is gone) and <code>Drosophila melanogaster</code> (a guess from <code>D. mel</code>). The script printed all three unchanged. One run each, so yours may differ.</p>
+</section>
 </section>
 <section id="battle-pick-the-right-machine" class="level2">
 <h2 class="anchored" data-anchor-id="battle-pick-the-right-machine">Battle: pick the right machine</h2>
