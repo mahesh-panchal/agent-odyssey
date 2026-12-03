@@ -120,7 +120,7 @@ With `gemma4:12b-mlx` for chat and `nomic-embed-text` for embeddings:
 
 - **Simple RAG missed at k=3 and succeeded at k=5.** The run log was not among the top three notes. Raising *k* fixed it, at the price of more text in the prompt.
 - **Putting everything in the prompt also worked,** because the collection is tiny.
-- **The graph walk reached the run log without a bigger *k*,** because the link from Heron's samples to run R7 is an edge. It also pulled in 40 of the 67 facts and 8 of the 12 notes. A bigger collection needs a smaller hop count or a ranking step.
+- **The graph walk reached the run log without a bigger *k*,** because the link from Heron's samples to run R7 is an edge. It also pulled in 40 of the 67 facts and 8 of the 12 notes. A bigger collection needs a smaller hop count or a ranking step. A separate run with `hops=1` collected 16 facts from 5 notes and also answered correctly, so on this small collection the graph's gain is reaching the run log without choosing *k*, and its answer is no better than simple RAG at `-k 5`.
 - **The graph took a minute and twenty seconds to build** for 233 words and needs a model good enough to extract facts. Embedding twelve notes for simple RAG takes seconds. Build cost grows with the size of the collection, and Microsoft's Graph RAG paper describes indexing a large corpus as slow.
 - **A whole-collection question failed in all three setups.** "Who works in this group, and what does each person do?" got "the notes do not contain the answer" from simple RAG, `--all` and the graph walk. No note lists a roster. Microsoft's Graph RAG builds community summaries for such questions; this toy graph builds none.
 

@@ -19,7 +19,7 @@ Files: [tiny.fasta](../../exercises/checking-output/tiny.fasta) (three short DNA
 An agent gave you `gc.py`, which reports the GC content of each sequence (the percentage of its bases that are G or C), and said "tested, works". Run it yourself:
 
 ```bash
-python gc.py tiny.fasta
+python3 gc.py tiny.fasta
 ```
 
 You should see:

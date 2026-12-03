@@ -60,17 +60,21 @@ Free endpoints often speak an **OpenAI-compatible** protocol (the request format
 
 ## 5. Try one, safely
 
-Pick one free tier from a provider you have read about. Create the key in the provider's console and keep it out of chat and out of files in your project. Then make one call with a harmless prompt. The shape below is the common OpenAI-compatible one. Set `BASE_URL` to the API address (base URL) and `MODEL_NAME` to a model name, both from the provider's API documentation, for example `export BASE_URL="https://api.example.com/v1"` (an invented address). A reply with a short greeting inside the JSON means it worked. An error message about the key or the model name means one of those values is wrong.
+Pick one free tier from a provider you have read about. Create the key in the provider's console and keep it out of chat and out of files in your project. Then make one call with a harmless prompt. The shape below is the common OpenAI-compatible one. Replace the two example values with the API address (base URL) and a model name from the provider's API documentation. The address shown is invented. A reply with a short greeting inside the JSON means it worked. An error message about the key or the model name means one of those values is wrong.
 
 ```bash
 export FREE_API_KEY="..."          # set it in your shell, not in a file you commit
+export BASE_URL="https://api.example.com/v1"   # from the provider's documentation
+export MODEL_NAME="a-model-name"               # from the provider's documentation
 curl -sS "$BASE_URL/chat/completions" \
   -H "Authorization: Bearer $FREE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{
-    "model": "MODEL_NAME",
-    "messages": [{"role": "user", "content": "Say hello in one sentence."}]
-  }'
+  -d @- <<EOF
+{
+  "model": "$MODEL_NAME",
+  "messages": [{"role": "user", "content": "Say hello in one sentence."}]
+}
+EOF
 ```
 
 Then fill in one row:

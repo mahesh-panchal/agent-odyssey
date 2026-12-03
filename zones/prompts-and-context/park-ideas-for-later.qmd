@@ -93,7 +93,7 @@ The main session ends with the parser fixed, a short history and three parked li
 
 1. Start your agent in the practice project (`~/odyssey-scratch/project`). Send: `Read gc.py and explain what it does in two sentences.`
 2. Treat these as thoughts that arrive while you work, and handle each as the triage says. Write down which step you chose:
-   - "`gc.py` crashes on an empty sequence." It blocks the task, so ask the agent to fix it now.
+   - "`gc.py` crashes on an empty sequence" (run `python3 gc.py empty.fa` to see it). It blocks the task, so ask the agent to fix it now.
    - "Maybe `gc.py` should also report N counts." Park it. Create `IDEAS.md` with one line holding the five parts.
    - "What does `grep -c` do?" Send it as a `/btw` question in Claude Code. In OpenCode, ask it in a second terminal.
    - "Which file in this folder holds a duplicate ID?" Ask a subagent in plain words.

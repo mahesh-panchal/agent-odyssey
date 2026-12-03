@@ -73,7 +73,14 @@ def label_sample(text):
 3. Change `PROMPT_VERSION` to `"v4"` in the file and run once more. The key changes, so the stub is asked again and the log line shows the new version.
 4. Delete the cache again and run with a reply outside the label set: `rm -rf cache`, then `python3 label_sample.py --bad`. The run stops with a `ValueError` and saves nothing.
 
-The cache fixes a label once it exists. A wrong label is also fixed, so the human-check sample (a random handful looked at on every run) is the step that catches it.
+5. Put a wrong but valid label into the cache by hand, then run once more. `cache/*.json` matches the one saved file:
+
+   ```bash
+   echo '{"label": "normal"}' > cache/*.json
+   python3 label_sample.py
+   ```
+
+   The run prints `normal` for a liver carcinoma sample, and nothing in the run objects. Validation checks that a label is in the set, and a cached wrong label also comes back every time. A human check of a random handful on every run is the step that catches it.
 
 ## Battle: reproducible runs
 

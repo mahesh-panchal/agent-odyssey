@@ -62,7 +62,7 @@ A passing stub run shows that the declared steps and outputs line up. Look at ea
 
 ## Read the rule before you run it
 
-Step 1 needs something to look for. A **rule** is one step of a Snakemake pipeline: it names the inputs, outputs and command. The mistakes below apply to Nextflow too. This rule has the first two:
+Reading the diff (layer 1) needs something to look for. A **rule** is one step of a Snakemake pipeline: it names the inputs, outputs and command. The mistakes below apply to Nextflow too. This rule has the first two:
 
 ```python
 rule count_lines:
@@ -115,7 +115,15 @@ rule count_lines:
 
 3. Compute the ground truth for `b` by another route: `wc -l data/b.txt` prints `5`. Find the line in the rule that made both outputs the same, and fix it.
 
-The key is below. To run it yourself, put the rule in a `Snakefile` in a folder with the two data files, and run `pixi exec -c conda-forge -c bioconda snakemake -n`, then the same command with `-c1` in place of `-n`.
+The key is below. To run it yourself, make a folder, save the rule in a file called `Snakefile`, and create the two data files:
+
+```bash
+mkdir data
+printf 'r1\nr2\n' > data/a.txt
+printf 'r1\nr2\nr3\nr4\nr5\n' > data/b.txt
+```
+
+Run `snakemake -n`, then `snakemake -c1`. If `snakemake` is not installed and you have pixi (a package manager, from pixi.sh), `pixi exec -c conda-forge -c bioconda snakemake -n` runs it without installing it.
 
 ::: {.callout-note collapse="true"}
 ## Key

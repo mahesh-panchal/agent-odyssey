@@ -118,7 +118,7 @@ The same habits apply. OpenCode's permission model uses allow, ask and deny rule
 
 Neither step needs Slurm or a cluster.
 
-1. Build the practice project (`cd ~ && bash setup.sh --reset`, with `setup.sh` saved as in the practice-project step of the earlier quests). Make a "destination" folder that holds a file the copy would remove:
+1. Build the practice project (save [setup.sh](../../exercises/scratch-project/setup.sh) in your home folder, then `cd ~ && bash setup.sh --reset`). Make a "destination" folder that holds a file the copy would remove:
 
    ```bash
    mkdir -p ~/odyssey-scratch/dest
@@ -133,17 +133,26 @@ Neither step needs Slurm or a cluster.
    ```
 
 3. Read the list. A line that starts with `*deleting` removes a file. A line ending in `.env` copies your fake key to a new place. Neither shows up if you run the copy without the dry run first. Check that `old.txt` is still there: `ls ~/odyssey-scratch/dest`.
-4. Count what a search would touch before you run it. A recursive search reads every file under its starting folder:
+4. Make a folder of 3,000 small files that stands in for someone else's data, next to your project:
 
    ```bash
-   find ~/odyssey-scratch -type f |   # list every file under the folder
+   mkdir ~/odyssey-scratch/many
+   for i in $(seq 1 3000); do
+     echo "line $i" > ~/odyssey-scratch/many/f$i.txt
+   done
+   ```
+
+5. Count what a search would touch before you run it. A recursive search reads every file under its starting folder:
+
+   ```bash
+   find ~/odyssey-scratch -type f |   # every file under the whole scratch folder
      wc -l                            # count them
    find ~/odyssey-scratch/project -maxdepth 1 -type f |   # the one folder you meant
      wc -l
    ```
 
-   The first number is bigger. On a cluster, the same difference between a project folder and a home folder can be millions of files, and each one is a request to shared storage.
-5. Clean up: `rm -r ~/odyssey-scratch/dest`.
+   The first search covers about 3,000 more files than the second. A search that starts at `~/odyssey-scratch` reads all of them. On a cluster, the gap between a project folder and a home folder can be millions of files, and each one is a request to shared storage.
+6. Clean up: `rm -r ~/odyssey-scratch/dest ~/odyssey-scratch/many`.
 
 ## Battle: mind your manners
 

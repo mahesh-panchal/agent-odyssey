@@ -141,8 +141,8 @@ You can ask the agent to draft the note at the end of a session. Review it yours
 
 ## Exercise: hand a task across a clear (laptop, mock data)
 
-1. Build the practice project with git: run `cd ~ && bash setup.sh --reset --git` (or `bash setup.sh --git` the first time, with `setup.sh` saved as in the practice-project step of the earlier quest). Start your agent in `~/odyssey-scratch/project`.
-2. Send: `gc.py crashes with a ZeroDivisionError on an empty sequence. Read gc.py and tell me your plan to fix it. Do not edit anything yet.`
+1. Build the practice project with git: run `cd ~ && bash setup.sh --reset --git` (or `bash setup.sh --git` the first time). Save [setup.sh](../../exercises/scratch-project/setup.sh) in your home folder first. Start your agent in `~/odyssey-scratch/project`.
+2. See the crash first: run `python3 gc.py empty.fa` in the project. It ends with a `ZeroDivisionError`. Then send: `gc.py crashes with a ZeroDivisionError on empty.fa. Read gc.py and tell me your plan to fix it. Do not edit anything yet.`
 3. Send: `Draft a handoff note for this task as HANDOFF.local.md, using the headings goal, state, decisions, verified, not verified, next steps.` Read the draft. Find any line under **verified** that the session did not check, and correct it.
 4. Clear the conversation (`/clear` in Claude Code, `/new` in OpenCode). In the fresh session, send the prompt from the section above.
 5. Compare the agent's restatement with the task. Note anything it got wrong or left out, and add it to the note.

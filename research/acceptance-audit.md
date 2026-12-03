@@ -1,0 +1,31 @@
+# Acceptance audit, 2026-12-03
+
+Four no-context reader agents each read a group of quest pages, ran the commands they could without an agent or paid calls, and named for each page the step that shows its claim. Reports covered all 47 quests, with the Worries page skimmed. They did not run the agent-dependent steps (anything needing `claude` or `opencode`), so those were judged by reading.
+
+## Fixed after the audit
+
+- Free Is Not Free: the `curl` body held a literal `MODEL_NAME` that `export` never filled. It now uses a heredoc that expands `$MODEL_NAME`.
+- Keep Secrets Out of Reach: dropped a promised "worked reading of Mistral's terms" that no page holds.
+- `setup.sh` was never linked where later quests used it. Nine pages now link it.
+- Carry Context and Park Ideas asked the agent to fix a `ZeroDivisionError` the learner never saw. `setup.sh` now builds `empty.fa`, and the steps run `python3 gc.py empty.fa` first.
+- Ground Truth used `python`, which is missing on many machines. Now `python3`.
+- Test the Skill: `skill-triggers` refers to `reads.fa`, which no scaffold made. It now has `case.yaml` and `make-reads.sh`. Run once: score 1.00, Skill fired, $0.11.
+- Login Node Manners: the file-count step compared 9 with 7. It now builds 3,000 small files.
+- Same Every Time: added a step that plants a wrong but valid label in the cache.
+- Dry Run First: names the layer it means, lists the commands that create the data files, and explains pixi in one line.
+- Jobs, Not Jam: removed "this quest is read-only" beside an exercise that uses a live agent.
+- Connect an MCP Server: the step now points at the injected line in the tool output the learner can see.
+- Knowledge graph: added the `hops=1` result, which shows the graph's answer matches simple RAG at `-k 5` on this small collection.
+
+## Still open
+
+- Which Instructions Apply: no step. Claims about the system prompt, the instructions file and hooks are told only. Keep as reading.
+- Know Your Tools, Script Model or LLM, Keep an LLM Wiki, Teach and Share the Load, Name the Fears, Meet the Guilds: explanation pages with no step. Deliberate for the first four trunk and branch pages (reasons in `practice.yml`).
+- Bundle a Plugin: no step shows a plugin hook running outside the permission rules.
+- Keys on Shared Ground: the `Read(~/.ssh/**)` deny and the sandbox `denyRead` are never shown blocking anything. The step also edits the learner's real `~/.claude/settings.json`.
+- Plan Before You Edit: "plan mode may be only an instruction" is told, not shown.
+- Where Machines Fail, Tokens Not Letters, Write the Brief, Keep a Paper Trail, Choose What to Hand Over, Pick Your Model, Write an Instructions File, Advice or Enforcement, Connect an MCP Server: the live step shows the claim only if the model errs on that run. Each page says so and gives the course's own run.
+- Turn Mistakes into Tests: the transcripts are hand-written, so "with beats without" is shown on made-up data. Case 4 cannot fail.
+- OpenCode routes: still unrun on several pages.
+- Spend Fewer Tokens: cache lifetimes are told only.
+- The Context Window: compaction and context rot are told only (Spend Fewer Tokens shows compaction).

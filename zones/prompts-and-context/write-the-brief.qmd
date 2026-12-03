@@ -58,7 +58,7 @@ So:
 
 A script in the practice project has a bug. You ask an agent to fix it twice, once vaguely and once with a brief, and read the two plans.
 
-1. Rebuild the project with `cd ~ && bash setup.sh --reset` (the script you saved in Tokens, Not Letters). Then run the script in it:
+1. Rebuild the project with `cd ~ && bash setup.sh --reset` ([setup.sh](../../exercises/scratch-project/setup.sh), saved in your home folder). Then run the script in it:
 
    ```bash
    cd ~/odyssey-scratch/project

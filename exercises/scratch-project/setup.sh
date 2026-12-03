@@ -71,6 +71,9 @@ for name, seq in read_fasta(sys.argv[1]).items():
     print(f"{name}\t{gc(seq):.1f}")
 EOF
 
+# A header with no sequence. gc.py divides by the length, so it crashes on this file.
+printf '>empty\n' > empty.fa
+
 # Two records with the same ID, for the check-fasta Skill.
 printf '>a\nACGT\n>a\nGGCC\n' > reads.fa
 

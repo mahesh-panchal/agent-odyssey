@@ -23,6 +23,8 @@ fasta-tools/
 ├── .claude-plugin/plugin.json
 ├── skills/check-fasta/SKILL.md
 ├── evals/skill-triggers/
+│   ├── case.yaml
+│   ├── make-reads.sh
 │   ├── prompt.md
 │   └── graders/skill-fired.md
 └── evals/duplicate-reported/       (checks the answer, see below)
@@ -61,15 +63,17 @@ Run it cheaply while you iterate: one case, one run, and `--ablation none`, whic
 ```bash
 claude plugin eval . \
   --case skill-triggers \
+  --scaffold \
+  --allow-tools Bash \
   --runs 1 \
   --ablation none \
   --max-cost-usd 1
 ```
 
-The full comparison runs each case three times by default, with the plugin (**WITH**) and without it (**W/OUT**), and reports the difference (**Δ**). The cost ceiling is `--max-cost-usd`, in US dollars:
+`--scaffold` runs the case's `make-reads.sh`, which builds `reads.fa` in the run's empty workspace so the prompt refers to a file that exists. `--allow-tools Bash` lets the Skill run `grep`. The full comparison runs each case three times by default, with the plugin (**WITH**) and without it (**W/OUT**), and reports the difference (**Δ**). The cost ceiling is `--max-cost-usd`, in US dollars:
 
 ```bash
-claude plugin eval . --max-cost-usd 2
+claude plugin eval . --scaffold --allow-tools Bash --max-cost-usd 2
 ```
 
 The run stops at the ceiling. Results land in `evals/results/<timestamp>/` with a `report.html`. When you are signed in with a claude.ai subscription, Claude Code also uploads the report as a private artifact and prints `Published: <url>`. The report holds your prompts and outputs, so add `--no-publish` for data that must stay local.

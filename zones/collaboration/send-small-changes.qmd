@@ -45,7 +45,7 @@ A colleague who does not use LLMs can review work sent this way without learning
 
 An agent found the cause of the `gc.py` bug from Write the Brief, and you send the fix to a collaborator. You write the hand-off.
 
-1. Rebuild the project with a baseline commit: `cd ~ && bash setup.sh --reset --git`. Then `cd ~/odyssey-scratch/project`.
+1. Rebuild the project with a baseline commit, using [setup.sh](../../exercises/scratch-project/setup.sh) saved in your home folder: `cd ~ && bash setup.sh --reset --git`. Then `cd ~/odyssey-scratch/project`.
 2. Make the agent's one-line fix. In `gc.py`, change the return line of `gc()` to:
 
    ```python

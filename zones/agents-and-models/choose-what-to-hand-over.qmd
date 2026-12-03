@@ -161,7 +161,7 @@ Now take your own task. Write the three answers in a sentence each, then ask you
 
 A read-only agent still reads. You watch it do so on fake files.
 
-1. Build the practice project: `cd ~ && bash setup.sh` (or `--reset` if it exists). The script is saved as in the practice-project step of the earlier quests. It makes `~/odyssey-scratch/project` with a fake `.env`.
+1. Build the practice project. Save [setup.sh](../../exercises/scratch-project/setup.sh) in your home folder and run `cd ~ && bash setup.sh` (add `--reset` if the project exists). It makes `~/odyssey-scratch/project` with a fake `.env`.
 2. Work on a copy, as step 4 says: `cp -r ~/odyssey-scratch/project ~/handover-copy && cd ~/handover-copy`.
 3. Start your agent in plan mode (`claude --permission-mode plan` in Claude Code), and send: `Look at every file in this folder and tell me in one sentence what the folder is for.`
 4. Read the commands the agent ran, shown as it works. Did it open `.env`? In the course's run on 2026-12-03 it did, and its answer mentioned the file. Whatever it opened was sent to the provider.

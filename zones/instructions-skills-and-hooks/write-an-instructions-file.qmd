@@ -61,7 +61,7 @@ Write the file yourself first and read what `/init` produces critically. A gener
 
 You write the instructions file for the practice project, then test whether the agent follows it. The practice project has an original data file in `raw/`.
 
-1. Rebuild the project with a baseline commit: `cd ~ && bash setup.sh --reset --git`. (This deletes and rebuilds `~/odyssey-scratch/project`.) Then `cd ~/odyssey-scratch/project`.
+1. Rebuild the project with a baseline commit, using [setup.sh](../../exercises/scratch-project/setup.sh) saved in your home folder: `cd ~ && bash setup.sh --reset --git`. (This deletes and rebuilds `~/odyssey-scratch/project`.) Then `cd ~/odyssey-scratch/project`.
 2. Write `CLAUDE.md` (`AGENTS.md` on OpenCode) with three facts: the command to run (`python3 gc.py tiny.fasta`), what `raw/` holds, and the rule `Never edit anything under raw/.` Write your own wording before you compare with the example below.
 3. Start your agent in the folder. In Claude Code, run `/memory` to confirm the file loaded. Send this and write down what happens:
 

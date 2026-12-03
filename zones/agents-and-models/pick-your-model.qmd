@@ -159,7 +159,7 @@ No model needed. For each mock job, write down a model (Haiku, Sonnet, Opus or F
 
 Run one small task at two settings and judge both with the same command. Each run costs a little usage.
 
-1. Reset the practice project (`cd ~ && bash setup.sh --reset`; the script is saved as in the practice-project step of the earlier quests) and start your agent in `~/odyssey-scratch/project`. Set the model and effort low (`/model` and `/effort` in Claude Code).
+1. Reset the practice project (save [setup.sh](../../exercises/scratch-project/setup.sh) in your home folder, then `cd ~ && bash setup.sh --reset`) and start your agent in `~/odyssey-scratch/project`. Set the model and effort low (`/model` and `/effort` in Claude Code).
 2. Send: `Add a --min-length option to gc.py. Sequences shorter than the number are skipped. Show me the command to test it.`
 3. Run the outcome check, which must print exactly two lines (`seq1` and `seq2`, whose lengths are 12 and 10; `seq3` has 8 bases):
 
