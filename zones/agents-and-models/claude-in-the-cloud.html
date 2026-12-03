@@ -26,6 +26,41 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 </style>
 
 
@@ -115,7 +150,7 @@ ul.task-list li input[type="checkbox"] {
 <ul>
 <li><strong>Goal:</strong> you will say what a cloud session is, what leaves your machine when you start one, which jobs suit it, and how to review what comes back.</li>
 <li><strong>Before you start:</strong> <a href="know-your-tools.html">Know Your Tools</a>, <a href="set-up-your-agent.html">Set Up Your Agent</a> and <a href="../safe-editing/keep-secrets-out-of-reach.html">Keep Secrets Out of Reach</a>. You need git and a GitHub account only if you later start a session.</li>
-<li><strong>Time:</strong> about 15 minutes. The exercise is a worksheet on a mock file tree and needs no cloud account or model.</li>
+<li><strong>Time:</strong> about 25 minutes. The exercises need no cloud account or model: a worksheet on a mock file tree and a throwaway git repository.</li>
 </ul>
 </div>
 <section id="the-rule-for-this-page" class="level2">
@@ -337,6 +372,30 @@ command using data/mock/ only.
 Check: the example command in the new section runs on data/mock/counts_mock.tsv. Only edit docs/usage.md.</code></pre>
 <p>A prompt line is a request to the model. The safe version of this repository has no real data folders to read.</p>
 </details>
+</section>
+<section id="exercise-ignoring-a-committed-file-does-not-remove-it-laptop-fake-key" class="level2">
+<h2 class="anchored" data-anchor-id="exercise-ignoring-a-committed-file-does-not-remove-it-laptop-fake-key">Exercise: ignoring a committed file does not remove it (laptop, fake key)</h2>
+<p>You make the mistake in a throwaway repository and see that the key stays.</p>
+<ol type="1">
+<li><p>Build a repository with a fake key committed, then add the ignore rule:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> ~/history-test</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/history-test</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> init <span class="at">-q</span> .</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">'API_KEY=fake-key-0000-not-a-real-key'</span> <span class="op">&gt;</span> .env</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> add .env</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">-qm</span> <span class="st">"first"</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">".env"</span> <span class="op">&gt;</span> .gitignore</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> rm <span class="at">-q</span> <span class="at">--cached</span> .env</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> add .gitignore</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">-qm</span> <span class="st">"ignore .env"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
+<li><p>Check <code>git status</code>. It shows nothing to do, so the repository looks clean.</p></li>
+<li><p>Find the key anyway. <code>git log --oneline -- .env</code> lists both commits, newest first. Copy the hash on the last line (the first commit), and print the file as it was then:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> log <span class="at">--oneline</span> <span class="at">--</span> .env</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> show HASH:.env</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Replace <code>HASH</code> with the one you copied.</p></li>
+<li><p>A bundle or a clone takes this history with it. Removing the file from every commit is a careful job (a tool such as <code>git filter-repo</code>, then a force-push). Replacing the key is the step that always works, because a key that leaked once is no longer secret.</p></li>
+<li><p>Delete the test folder: <code>rm -r ~/history-test</code>.</p></li>
+</ol>
 </section>
 <section id="what-to-remember" class="level2">
 <h2 class="anchored" data-anchor-id="what-to-remember">What to remember</h2>

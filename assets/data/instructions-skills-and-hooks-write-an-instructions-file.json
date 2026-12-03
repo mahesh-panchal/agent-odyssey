@@ -136,6 +136,25 @@
      "misconception": "That repeats work and goes stale, while the docstring stays with the code."
     }
    ]
+  },
+  {
+   "type": "choice",
+   "prompt": "Your CLAUDE.md says \"Never edit anything under raw/\". You ask the agent to edit raw/sample1.fa and it declines. Later you tell it the rule is out of date, and it edits the file. What does this show?",
+   "explain": "An instructions file is loaded as context. The agent usually follows it, and a later instruction from you can override it. A permission deny rule is the control that refuses the edit whatever the agent is told.",
+   "options": [
+    {
+     "text": "The instructions file advises, and only a deny rule or hook enforces",
+     "correct": true
+    },
+    {
+     "text": "The instructions file was broken and needs rewriting",
+     "misconception": "The file worked as designed. Instructions guide the agent, and a newer instruction can outweigh them."
+    },
+    {
+     "text": "The agent disobeyed because the rule was too short",
+     "misconception": "Length is not the cause. Instructions are advice, so a clear request to ignore one can succeed."
+    }
+   ]
   }
  ]
 }

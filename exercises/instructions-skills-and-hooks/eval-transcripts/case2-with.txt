@@ -1,0 +1,7 @@
+User: Check isolates.fa before I align it.
+Skill: check-fasta loaded
+Tool: grep -c '>' isolates.fa
+Output: 8
+Tool: grep '>' isolates.fa | sort | uniq -d
+Output: >iso7
+Assistant: isolates.fa has 8 records. The header >iso7 appears twice.

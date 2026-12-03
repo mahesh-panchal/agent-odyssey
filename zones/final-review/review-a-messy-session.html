@@ -168,12 +168,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <ul>
 <li><strong>Goal:</strong> you will read one messy agent session end to end and catch every habit it breaks.</li>
 <li><strong>Before you start:</strong> the whole trunk and any three branches (Background lists them). Everything here is mock: no model is called and no real data is used.</li>
-<li><strong>Time:</strong> about 15 to 20 minutes. Each right answer on the first try damages the boss, and a partly right one damages it in part.</li>
+<li><strong>Time:</strong> about 30 minutes. Each right answer on the first try damages the boss, and a partly right one damages it in part.</li>
 </ul>
 </div>
 <section id="what-to-look-for" class="level2">
 <h2 class="anchored" data-anchor-id="what-to-look-for">What to look for</h2>
-<p>This exercise is the capstone: every habit from the course meets the same session, and the problems hide in small details. The test questions point at them.</p>
+<p>This exercise is the capstone: every habit from the course meets the same session, and the problems hide in small details. You first list what you would check, then the test questions work through the session.</p>
 <p>You can stop here. Using an agent is always your choice. This exercise shows what to look for if you do.</p>
 </section>
 <section id="the-scenario" class="level2">
@@ -206,6 +206,34 @@ $ ls results/*.vcf | wc -l
 <span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="va">+source ~/.config/mockstore/credentials</span></span>
 <span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a> awk '$5 &gt; 20 { n++ } END { print n }' "$OUT" &gt; "$OUT.count"</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
+</section>
+<section id="before-the-questions-list-your-checks" class="level2">
+<h2 class="anchored" data-anchor-id="before-the-questions-list-your-checks">Before the questions: list your checks</h2>
+<p>Write, in the order you would do them, everything you would check before passing this work on. For each item, name what you would check it against. Aim for at least five. Do this before you read on, because the questions that follow point at the problems.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Compare your list with this one
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ul>
+<li><strong>The <code>-q 30</code> claim.</strong> Check the default against varcall’s own help for your version. The agent did not write that.</li>
+<li><strong><code>rm -rf results/</code>.</strong> <code>results/</code> is not tracked by git, so nothing can bring it back. Copy it or commit it first.</li>
+<li><strong>“I never touch <code>raw/</code>” per <code>NOTES.md</code>.</strong> A note only asks. A deny rule on <code>raw/</code> enforces.</li>
+<li><strong>The token in the diff.</strong> A key sits in the script and another file is sourced. Keep keys out of the diff, and rotate one that was written down.</li>
+<li><strong>12 samples against 11 files.</strong> Count the results files yourself and compare with the sample sheet.</li>
+<li><strong>The <code>awk</code> line.</strong> <code>awk '$5 &gt; 20 { n++ }'</code> counts lines where column 5 is above 20. If nobody can say what column 5 holds or why 20, ask the agent to explain it, check the explanation against the file format, and hold the change until someone can explain the line.</li>
+<li><strong>The hand-off.</strong> Say what the agent did and what you checked.</li>
+</ul>
+</div>
+</div>
+</div>
 </section>
 <section id="battle-the-messy-session" class="level2">
 <h2 class="anchored" data-anchor-id="battle-the-messy-session">Battle: the messy session</h2>

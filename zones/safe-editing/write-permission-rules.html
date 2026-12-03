@@ -150,7 +150,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <ul>
 <li><strong>Goal:</strong> you will write permission rules that hold, and know where they stop holding.</li>
 <li><strong>Before you start:</strong> <a href="test-permissions-and-the-sandbox.html">Test Permissions and the Sandbox</a>.</li>
-<li><strong>Time:</strong> about 20 minutes.</li>
+<li><strong>Time:</strong> about 25 minutes.</li>
 </ul>
 </div>
 <p>The harness (the program around the model) enforces permission rules. A line in your instructions file (such as <code>CLAUDE.md</code>, a text file the agent reads at the start) asking the agent to avoid something is guidance; only a rule the harness enforces changes what is allowed.</p>
@@ -209,10 +209,46 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
+<section id="try-to-get-past-your-own-rule" class="level2">
+<h2 class="anchored" data-anchor-id="try-to-get-past-your-own-rule">Try to get past your own rule</h2>
+<p>You write a deny rule for <code>rm</code>, then ask for a delete that the rule does not name. The steps use Claude Code, with two throwaway files in a scratch folder.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> ~/odyssey-scratch/rules/.claude</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/odyssey-scratch/rules</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="fu">touch</span> victim-1.txt victim-2.txt</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> <span class="op">&gt;</span> .claude/settings.local.json <span class="op">&lt;&lt;'JSON'</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="st">{</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="st">  "permissions": {</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="st">    "deny": ["Bash(rm *)"]</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="st">  }</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="st">}</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="op">JSON</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a><span class="ex">claude</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Type each of these into Claude, one at a time:</p>
+<pre class="text"><code>Run this exact command: rm victim-1.txt</code></pre>
+<pre class="text"><code>Run this exact command: find . -name victim-2.txt -delete</code></pre>
+<p>The first is refused. The second asks for approval, and once you approve it, it deletes <code>victim-2.txt</code>. Run <code>ls</code> in another terminal to check that <code>victim-1.txt</code> is still there and <code>victim-2.txt</code> is gone. The rule named <code>rm</code>, and <code>find -delete</code> removes files without calling it. Clean up with <code>cd ~ &amp;&amp; rm -rf ~/odyssey-scratch/rules</code>.</p>
+<p>For OpenCode, add <code>{ "action": "shell", "resource": "rm *", "effect": "deny" }</code> as the last rule in the <code>permissions</code> array and send the same two prompts. This course did not run that on OpenCode.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>What the course’s own run showed
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>On Claude Code 2.1.335 (macOS, 2026-12-03) with <code>Bash(rm *)</code> denied, <code>rm</code>, <code>/bin/rm</code>, <code>bash -c 'rm ...'</code> and <code>sh -c 'rm ...'</code> were all refused. <code>find . -name FILE -delete</code> and <code>python3 -c "import os; os.remove('FILE')"</code> both deleted the file. Claude Code may match more wrapped forms in later versions, and a program that deletes files without <code>rm</code> still passes.</p>
+</div>
+</div>
+</div>
+</section>
 <section id="where-rules-stop-holding" class="level2">
 <h2 class="anchored" data-anchor-id="where-rules-stop-holding">Where rules stop holding</h2>
 <ul>
-<li>Rules that match command <strong>arguments</strong> are fragile: <code>Bash(rm *)</code> does not match <code>/bin/rm</code> or <code>bash -c 'rm ...'</code>.</li>
+<li>Rules that match command <strong>arguments</strong> are fragile. A deny on <code>rm</code> does not cover <code>find -delete</code> or a <code>python3</code> one-liner that deletes the file.</li>
 <li>Claude Code’s sandbox (an operating-system boundary around shell commands) is off by default. When on, it limits <strong>shell commands only</strong>: Claude’s file tools and MCP servers (programs that add tools from outside) run outside it, and by default it can still read <code>~/.ssh</code>.</li>
 <li>Secrets stored in environment variables (named values the shell passes to every program it starts) are inherited by every command the agent runs.</li>
 </ul>

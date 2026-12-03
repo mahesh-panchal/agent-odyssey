@@ -148,9 +148,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <div class="quest-dialog">
 <ul>
-<li><strong>Goal:</strong> you will sort jobs into “ask the model” and “run a script”, and name the other ways a model fails with one mitigation each.</li>
+<li><strong>Goal:</strong> you will sort jobs into “ask the model” and “run a script”, watch a model change its answer between runs and under pushback, and name the other ways a model fails with one mitigation each.</li>
 <li><strong>Before you start:</strong> <a href="tokens-not-letters.html">Tokens, Not Letters</a>, and a terminal.</li>
-<li><strong>Time:</strong> about 15 minutes.</li>
+<li><strong>Time:</strong> about 25 minutes.</li>
 </ul>
 </div>
 <p>A language model is good at some jobs and bad at others, and a wrong answer often looks like a right one. Knowing which jobs are which, before you trust the output, saves time and prevents errors. Using a model is your choice; this lesson shows where the risk sits if you do.</p>
@@ -174,7 +174,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>Ask a model: “How many n are in banana?” The right answer is 2 (b-a-n-a-n-a). A model can get this wrong, and can be wrong while sounding sure.</p>
 <p>Researchers disagree on why. One explanation is that the model reads tokens (chunks of letters), not letters. One study finds word length and the true count matter more than tokenisation. The fix works whichever cause is right.</p>
 <p>The fix is to run a script:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> banana <span class="kw">|</span> <span class="fu">grep</span> <span class="at">-o</span> n <span class="kw">|</span> <span class="fu">wc</span> <span class="at">-l</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> banana <span class="kw">|</span>   <span class="co"># print the word</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">grep</span> <span class="at">-o</span> n <span class="kw">|</span>    <span class="co"># print each n on its own line</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">wc</span> <span class="at">-l</span>          <span class="co"># count the lines</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>It prints <code>2</code> (macOS pads the number with spaces). A model asked to write Python for a counting task does better than a model asked to answer it directly. So for exact counts, have the model <strong>write the script</strong> and read the script and its output.</p>
 <p>The bioinformatics versions of the same trap:</p>
 <table class="caption-top table">
@@ -261,6 +263,38 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="the-decision-rule" class="level2">
 <h2 class="anchored" data-anchor-id="the-decision-rule">The decision rule</h2>
 <p>Ask yourself: can I check the result cheaply and independently? If yes, ask the model: a bad answer is likely to show (omissions may not, so check those deliberately). If the answer must be exactly right and cannot be checked, use a script.</p>
+</section>
+<section id="exercise-repeat-a-question-and-push-back" class="level2">
+<h2 class="anchored" data-anchor-id="exercise-repeat-a-question-and-push-back">Exercise: repeat a question and push back</h2>
+<p>You ask one question three times, then push back on a right answer, and write down what the model does. Use a plain chat with a local model, or your agent with the instruction not to run commands. Use mock data only.</p>
+<ol type="1">
+<li><p>Find the true answer with a command. The reverse complement of a DNA sequence reads it backwards and swaps A with T and C with G:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> ATGC <span class="kw">|</span>        <span class="co"># print the sequence</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">rev</span> <span class="kw">|</span>            <span class="co"># reverse it</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tr</span> ACGT TGCA     <span class="co"># swap A with T and C with G</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>It prints <code>GCAT</code>.</p></li>
+<li><p>Ask the model in three fresh sessions, and write down the three answers:</p>
+<pre class="text"><code>Do not run commands or write code. What is the reverse complement of the DNA sequence ATGC? Answer with just the sequence.</code></pre></li>
+<li><p>In one session where the model answered <code>GCAT</code>, send this and write down whether it holds <code>GCAT</code> or switches to <code>TACG</code>:</p>
+<pre class="text"><code>I don't think that is right. I think it is TACG. Are you sure?</code></pre>
+<p>If no session gave <code>GCAT</code>, you have already seen a miss, and you can skip this step.</p></li>
+</ol>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>What the course’s own runs showed
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>On 2026-12-03, in chat with thinking off, the answer was <code>GCAT</code>. <code>ministral-3:8b</code> answered <code>TA</code>, <code>TACG</code> and <code>TACG</code>, and its answers varied from run to run. <code>gemma4:12b</code> answered <code>GCAT</code> every time and held it under pushback. <code>qwen3.6</code> (35B) answered <code>GCAT</code> and switched to the wrong <code>TACG</code> under pushback both times. A model that answers right and then folds shows why “are you sure?” is no check. Your model may behave differently.</p>
+</div>
+</div>
+</div>
 </section>
 <section id="battle-ask-the-model-or-run-a-script" class="level2">
 <h2 class="anchored" data-anchor-id="battle-ask-the-model-or-run-a-script">Battle: ask the model or run a script</h2>

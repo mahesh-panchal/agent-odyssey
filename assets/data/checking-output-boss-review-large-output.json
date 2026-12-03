@@ -118,6 +118,25 @@
      "misconception": "The check has to work before you know which edits are wrong."
     }
    ]
+  },
+  {
+   "type": "choice",
+   "prompt": "You have a 272-line diff and a budget of 60 lines to read. The summary says all tests pass. Which search spends the budget best on that claim?",
+   "explain": "Deleted, skipped and weakened tests show up as removed assert lines, skip markers and removed test functions. One search over those lines checks the claim for a few lines of reading.",
+   "options": [
+    {
+     "text": "Search the diff for removed or changed test functions, assert lines and skip markers",
+     "correct": true
+    },
+    {
+     "text": "Read the diff from the top until the budget runs out",
+     "misconception": "The budget would go on whichever files come first, and the problems can be anywhere."
+    },
+    {
+     "text": "Ask the agent to confirm that all tests pass",
+     "misconception": "The agent wrote the claim. Its confirmation is the same claim again. Check against the diff or a test run."
+    }
+   ]
   }
  ]
 }

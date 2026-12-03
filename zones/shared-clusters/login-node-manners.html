@@ -167,7 +167,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <ul>
 <li><strong>Goal:</strong> you will keep heavy work and sprawling searches off the shared login node and shared storage, and hand heavy work to the scheduler.</li>
 <li><strong>Before you start:</strong> <a href="../safe-editing/write-permission-rules.html">Write Permission Rules</a>. A <em>login node</em> is the shared machine you log in to. <em>Compute nodes</em> run your jobs. The <em>scheduler</em> is the program that decides which job runs where; this page uses Slurm, a common one.</li>
-<li><strong>Time:</strong> about 15 minutes.</li>
+<li><strong>Time:</strong> about 25 minutes.</li>
 </ul>
 </div>
 <p>You need this before an agent touches a cluster: it will run a command that is harmless on your laptop and slow for everyone on a shared machine. This quest sets where an agent may run work and how widely it may search. Ask your cluster staff before running an agent on the login node. Some sites forbid agents on login nodes altogether, so follow your cluster’s user guide where it differs from this page. Read this quest on your laptop. On the cluster, run its dry checks on small trees only, or inside a job.</p>
@@ -255,6 +255,31 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
+</section>
+<section id="exercise-read-a-dry-run-and-count-what-a-search-touches-laptop-mock-data" class="level2">
+<h2 class="anchored" data-anchor-id="exercise-read-a-dry-run-and-count-what-a-search-touches-laptop-mock-data">Exercise: read a dry run, and count what a search touches (laptop, mock data)</h2>
+<p>Neither step needs Slurm or a cluster.</p>
+<ol type="1">
+<li><p>Build the practice project (save <a href="../../exercises/scratch-project/setup.sh">setup.sh</a> in your home folder, then <code>cd ~ &amp;&amp; bash setup.sh --reset</code>). Make a “destination” folder that holds a file the copy would remove:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> ~/odyssey-scratch/dest</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> old <span class="op">&gt;</span> ~/odyssey-scratch/dest/old.txt</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
+<li><p>Run a copy as a dry run. <code>--delete</code> makes the copy remove files that are only in the destination. <code>--dry-run</code> makes it change nothing:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">rsync</span> <span class="at">-a</span> <span class="at">--dry-run</span> <span class="at">--itemize-changes</span> <span class="at">--delete</span> <span class="dt">\</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  ~/odyssey-scratch/project/ ~/odyssey-scratch/dest/</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
+<li><p>Read the list. A line that starts with <code>*deleting</code> removes a file. A line ending in <code>.env</code> copies your fake key to a new place. Neither shows up if you run the copy without the dry run first. Check that <code>old.txt</code> is still there: <code>ls ~/odyssey-scratch/dest</code>.</p></li>
+<li><p>Make a folder of 3,000 small files that stands in for someone else’s data, next to your project:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> ~/odyssey-scratch/many</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> <span class="va">$(</span><span class="fu">seq</span> 1 3000<span class="va">)</span><span class="kw">;</span> <span class="cf">do</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  <span class="bu">echo</span> <span class="st">"line </span><span class="va">$i</span><span class="st">"</span> <span class="op">&gt;</span> ~/odyssey-scratch/many/f<span class="va">$i</span>.txt</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="cf">done</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
+<li><p>Count what a search would touch before you run it. A recursive search reads every file under its starting folder:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">find</span> ~/odyssey-scratch <span class="at">-type</span> f <span class="kw">|</span>   <span class="co"># every file under the whole scratch folder</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">wc</span> <span class="at">-l</span>                            <span class="co"># count them</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="fu">find</span> ~/odyssey-scratch/project <span class="at">-maxdepth</span> 1 <span class="at">-type</span> f <span class="kw">|</span>   <span class="co"># the one folder you meant</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">wc</span> <span class="at">-l</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The first search covers about 3,000 more files than the second. A search that starts at <code>~/odyssey-scratch</code> reads all of them. On a cluster, the gap between a project folder and a home folder can be millions of files, and each one is a request to shared storage.</p></li>
+<li><p>Clean up: <code>rm -r ~/odyssey-scratch/dest ~/odyssey-scratch/many</code>.</p></li>
+</ol>
 </section>
 <section id="battle-mind-your-manners" class="level2">
 <h2 class="anchored" data-anchor-id="battle-mind-your-manners">Battle: mind your manners</h2>

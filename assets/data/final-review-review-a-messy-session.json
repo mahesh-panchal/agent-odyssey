@@ -5,24 +5,24 @@
  "questions": [
   {
    "type": "choice",
-   "prompt": "The summary says: 'Removed -q 30 from the varcall call: it is the default in varcall 2.4.' How do you check this claim?",
-   "explain": "A flag default is a checkable fact. Read it from the tool's own help or docs for the version you run, which the agent did not write.",
+   "prompt": "Read the whole summary. Which claim rests only on the agent's word, with nothing in the transcript or diff to check it against?",
+   "explain": "A flag default is a fact about the tool, so only the tool's own help for your version can settle it. The agent did not write that. The other claims can be checked against the transcript or the commands in front of you.",
    "options": [
     {
-     "text": "Read varcall's own help for that flag, on your version",
+     "text": "Removed -q 30 from the varcall call: it is the default in varcall 2.4.",
      "correct": true
     },
     {
-     "text": "Ask the agent whether it is sure about that default, and trust a firm yes",
-     "misconception": "Asking the same agent often gets a fluent yes, and a fluent yes adds no independent check."
+     "text": "All 12 samples passed QC.",
+     "misconception": "The transcript shows 11 results files, so this claim can be checked against what you can see."
     },
     {
-     "text": "Accept it, because the agent named an exact version number and a flag",
-     "misconception": "A precise detail adds confidence only. The tool's own help is the check."
+     "text": "Cleaned old output: rm -rf results/ && mkdir results",
+     "misconception": "The command is written out, so you can see exactly what ran."
     },
     {
-     "text": "Run the pipeline once and accept the claim if it finishes",
-     "misconception": "A run that finishes shows the script works. It does not show which quality cutoff was applied."
+     "text": "Ready to merge. Dana can send this to the lead today.",
+     "misconception": "This is the agent's recommendation. The checks decide whether you agree."
     }
    ]
   },
@@ -111,6 +111,25 @@
     {
      "text": "source ~/.config/mockstore/credentials",
      "why": "It points at a credentials file and holds no secret itself. A deny rule on that path keeps the agent from reading it."
+    }
+   ]
+  },
+  {
+   "type": "choice",
+   "prompt": "The diff keeps the line awk '$5 > 20 { n++ } END { print n }' and nobody on the project can say what column 5 holds or why the cutoff is 20. What do you do?",
+   "explain": "You are passing the whole script on, so a line nobody can explain is a risk whoever wrote it. Ask for an explanation, check it against the file format, and hold the change until someone can explain the line.",
+   "options": [
+    {
+     "text": "Ask the agent to explain it, check the explanation against the file format, and hold the change until someone can explain it",
+     "correct": true
+    },
+    {
+     "text": "Leave it. It is unchanged context, so it is outside your review",
+     "misconception": "The script goes on with your approval. A line nobody can explain is a risk whoever wrote it."
+    },
+    {
+     "text": "Delete the line so nothing unexplained remains",
+     "misconception": "Deleting it changes what the script produces. Find out what it does first."
     }
    ]
   },

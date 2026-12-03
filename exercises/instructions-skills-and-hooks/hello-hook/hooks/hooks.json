@@ -1,0 +1,14 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "mkdir -p \"$HOME/odyssey-scratch\" && echo \"hello-hook ran at $(date)\" >> \"$HOME/odyssey-scratch/hello-hook.log\""
+          }
+        ]
+      }
+    ]
+  }
+}

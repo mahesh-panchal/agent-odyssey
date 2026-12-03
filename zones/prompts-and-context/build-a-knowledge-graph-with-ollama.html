@@ -153,7 +153,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><strong>Time:</strong> about 30 minutes, most of it waiting for the model. Everything stays on your machine, and the notes are mock data.</li>
 </ul>
 </div>
-<p>You need this exercise before you pay for a graph tool: it tests whether a graph answers a question that plain lookup misses, using notes small enough to check by hand. It runs on Ollama (a program that runs language models on your own machine). Three terms first:</p>
+<p>You need this exercise before you pay for a graph tool. It shows how a graph answers a question that plain lookup misses, using notes small enough to check by hand. It is one question, one model and one run, and the graph walk pastes 8 of the 12 notes into the prompt, so it does not control for a larger <em>k</em>. It shows the mechanics and does not rank the methods or the models. It runs on Ollama (a program that runs language models on your own machine). Three terms first:</p>
 <ul>
 <li><strong>Simple RAG:</strong> embed every note, embed the question, keep the <em>k</em> closest notes, and ask the model to answer from them.</li>
 <li><strong>Knowledge graph:</strong> facts stored as <code>(subject, relation, object)</code> triples. Things are nodes and the links between them are edges.</li>
@@ -228,11 +228,10 @@ Notes used:
 <ul>
 <li><strong>Simple RAG missed at k=3 and succeeded at k=5.</strong> The run log was not among the top three notes. Raising <em>k</em> fixed it, at the price of more text in the prompt.</li>
 <li><strong>Putting everything in the prompt also worked,</strong> because the collection is tiny.</li>
-<li><strong>The graph walk reached the run log without a bigger <em>k</em>,</strong> because the link from Heron’s samples to run R7 is an edge. It also pulled in 40 of the 67 facts and 8 of the 12 notes. A bigger collection needs a smaller hop count or a ranking step.</li>
+<li><strong>The graph walk reached the run log without a bigger <em>k</em>,</strong> because the link from Heron’s samples to run R7 is an edge. It also pulled in 40 of the 67 facts and 8 of the 12 notes. A bigger collection needs a smaller hop count or a ranking step. A separate run with <code>hops=1</code> collected 16 facts from 5 notes and also answered correctly, so on this small collection the graph’s gain is reaching the run log without choosing <em>k</em>, and its answer is no better than simple RAG at <code>-k 5</code>.</li>
 <li><strong>The graph took a minute and twenty seconds to build</strong> for 233 words and needs a model good enough to extract facts. Embedding twelve notes for simple RAG takes seconds. Build cost grows with the size of the collection, and Microsoft’s Graph RAG paper describes indexing a large corpus as slow.</li>
 <li><strong>A whole-collection question failed in all three setups.</strong> “Who works in this group, and what does each person do?” got “the notes do not contain the answer” from simple RAG, <code>--all</code> and the graph walk. No note lists a roster. Microsoft’s Graph RAG builds community summaries for such questions; this toy graph builds none.</li>
 </ul>
-<p>One question, one model, one run: this shows the mechanics and does not rank the methods or the models.</p>
 <p>Try your own questions and compare.</p>
 </section>
 <section id="a-note-on-model-size" class="level2">

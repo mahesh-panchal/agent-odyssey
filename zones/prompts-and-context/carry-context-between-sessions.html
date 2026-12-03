@@ -149,7 +149,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="quest-dialog">
 <ul>
 <li><strong>Goal:</strong> you will decide when to start a fresh session, and write a short handoff note and memory entry that a fresh session can act on, with what was checked kept apart from what was not.</li>
-<li><strong>Before you start:</strong> <a href="the-context-window.html">The Context Window</a>. Commands here are Claude Code commands.</li>
+<li><strong>Before you start:</strong> <a href="the-context-window.html">The Context Window</a> and <a href="tokens-not-letters.html">Tokens, Not Letters</a>, which builds the practice project. Commands here are Claude Code commands.</li>
 <li><strong>Time:</strong> about 25 minutes.</li>
 </ul>
 </div>
@@ -349,6 +349,17 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </blockquote>
 <p>The agent restates the goal and state in its own words, and you compare that with what you know. This is a cheap comprehension check that can catch a misreading of the note. The restatement comes from the same model that read it, so the note’s claims still need checking against the source.</p>
 <p>You can ask the agent to draft the note at the end of a session. Review it yourself, since a draft can overstate what was verified (“all tests pass” when none were run in that session).</p>
+</section>
+<section id="exercise-hand-a-task-across-a-clear-laptop-mock-data" class="level2">
+<h2 class="anchored" data-anchor-id="exercise-hand-a-task-across-a-clear-laptop-mock-data">Exercise: hand a task across a clear (laptop, mock data)</h2>
+<ol type="1">
+<li>Build the practice project with git: run <code>cd ~ &amp;&amp; bash setup.sh --reset --git</code> (or <code>bash setup.sh --git</code> the first time). Save <a href="../../exercises/scratch-project/setup.sh">setup.sh</a> in your home folder first. Start your agent in <code>~/odyssey-scratch/project</code>.</li>
+<li>See the crash first: run <code>python3 gc.py empty.fa</code> in the project. It ends with a <code>ZeroDivisionError</code>. Then send: <code>gc.py crashes with a ZeroDivisionError on empty.fa. Read gc.py and tell me your plan to fix it. Do not edit anything yet.</code></li>
+<li>Send: <code>Draft a handoff note for this task as HANDOFF.local.md, using the headings goal, state, decisions, verified, not verified, next steps.</code> Read the draft. Find any line under <strong>verified</strong> that the session did not check, and correct it.</li>
+<li>Clear the conversation (<code>/clear</code> in Claude Code, <code>/new</code> in OpenCode). In the fresh session, send the prompt from the section above.</li>
+<li>Compare the agent’s restatement with the task. Note anything it got wrong or left out, and add it to the note.</li>
+</ol>
+<p>The restatement in step 5 is the test. A note that the next session misreads needs a fix, and you find that out here at no cost.</p>
 <p>Two more habits help a long task: make git commits with descriptive messages so bad changes can be reverted, and begin each session by reading the progress file and the recent git log, then run the project’s tests as a quick check before new work.</p>
 </section>
 <section id="when-a-wrong-claim-gets-in" class="level2">
@@ -398,7 +409,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </ul>
 </div>
 <div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
-<p>Commands: <code>/new</code> starts a new session and <code>/sessions</code> lists earlier ones. Check OpenCode’s documentation for compacting and export. The handoff note itself is just a file, so the practice carries over. Check OpenCode’s documentation for how it loads project instructions and memory. A local model with a small window means starting fresh sooner, so keep the note short.</p>
+<p>Commands: <code>/new</code> starts a new session and <code>/sessions</code> lists earlier ones. OpenCode compacts automatically, and its documentation describes no slash command for compacting by hand or for exporting a session. The handoff note is a file, so the practice carries over. OpenCode loads <code>AGENTS.md</code> (and falls back to <code>CLAUDE.md</code>) as its project instructions. A local model with a small window means starting fresh sooner, so keep the note short.</p>
 </div>
 </div>
 </div>

@@ -160,7 +160,7 @@ ul.task-list li input[type="checkbox"] {
 <p>A subagent (a helper agent started by the main one) has its own window, and only a summary comes back. If one file or output is so big that the window refills after every summary, auto-compaction stops with an error.</p>
 </div>
 <div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
-<p>Check OpenCode’s documentation for how it compacts and how it reports window usage. Expect any tool to drop or summarise something when the window is full. A local model may run with a smaller window, so check your model’s setting.</p>
+<p>OpenCode compacts automatically when the conversation nears the model’s window: it summarises the history and keeps about 15,000 tokens of recent conversation (<code>compaction.keep.tokens</code>). It starts when the free space falls below a buffer, 15 percent of the window by default (<code>compaction.buffer</code>). Its documentation describes no window-usage display. Expect any tool to drop or summarise something when the window is full. A local model may run with a smaller window, so check your model’s setting.</p>
 </div>
 </div>
 </div>

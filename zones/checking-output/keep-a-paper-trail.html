@@ -305,6 +305,18 @@ Consequences: simple to read and run. Resume and containers do not
 <h2 class="anchored" data-anchor-id="analysis-log-and-methods-note">6. Analysis log and methods note</h2>
 <p>For science work, the log records what was run: the tools and their versions, the model and version that helped, the parameters, the input files, and what the agent did. The agent can draft it from the session. Check it against the real logs, the outputs and the output of each tool’s version command (often <code>--version</code>; run <code>--help</code> to see yours). Whatever you publish carries your name, so each line has to be right.</p>
 </section>
+<section id="exercise-run-the-readme-and-read-the-docstring-laptop-mock-data" class="level2">
+<h2 class="anchored" data-anchor-id="exercise-run-the-readme-and-read-the-docstring-laptop-mock-data">Exercise: run the README and read the docstring (laptop, mock data)</h2>
+<p>Start your agent in the practice project (<code>~/odyssey-scratch/project</code>, built by the setup script from the earlier quests).</p>
+<ol type="1">
+<li>Send: <code>Write README.md for this folder: what each file is and the exact commands to run gc.py on tiny.fasta.</code></li>
+<li>Copy the folder to a new one and run the README’s commands there exactly as written: <code>cp -r ~/odyssey-scratch/project ~/readme-test &amp;&amp; cd ~/readme-test</code>. The first step that fails is a gap. Fix the README.</li>
+<li>Send: <code>Add a docstring to the gc function in gc.py.</code> Open the file and read the docstring against the code. <code>gc()</code> returns a percentage between 0 and 100, so a docstring that says “fraction” or “between 0 and 1” is wrong.</li>
+<li>Run <code>git diff</code> and <code>git status</code>, if you built the project with <code>--git</code>. Check that the agent changed nothing besides the docstring and README.md.</li>
+<li>Delete the test copy with <code>rm -r ~/readme-test</code>.</li>
+</ol>
+<p>Write down what the agent got wrong, or that it got everything right. Either answer is a result, and neither shows up unless you check.</p>
+</section>
 <section id="the-same-habit-for-the-next-session" class="level2">
 <h2 class="anchored" data-anchor-id="the-same-habit-for-the-next-session">The same habit for the next session</h2>
 <p>A handoff note records where the work stands for whoever starts next, including a fresh agent session. The routine is the same: let the agent draft it, check it against the files and git state, and edit it before you rely on it.</p>

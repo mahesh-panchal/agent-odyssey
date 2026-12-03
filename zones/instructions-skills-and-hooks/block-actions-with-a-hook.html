@@ -148,9 +148,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <div class="quest-dialog">
 <ul>
-<li><strong>Goal:</strong> you will write a hook that refuses a command, and know where a hook’s coverage ends.</li>
+<li><strong>Goal:</strong> you will write a hook that refuses a command, get a reworded command past it, and know where a hook’s coverage ends.</li>
 <li><strong>Before you start:</strong> <a href="connect-an-mcp-server.html">Connect an MCP Server</a>. An <strong>exit code</strong> is the number a script returns when it finishes: 0 means success, and a hook uses 2 to mean “block”. <strong>JSON</strong> is a structured text format.</li>
-<li><strong>Time:</strong> about 15 minutes.</li>
+<li><strong>Time:</strong> about 25 minutes.</li>
 </ul>
 </div>
 <p>Advice can be ignored, and a hook cannot. You need one when a rule must hold whatever the model decides. A <strong>hook</strong> is a user-defined handler that the harness (the program around the model that runs its tools) runs automatically at a set point, such as just before a tool runs. In Claude Code it can be a shell command, an HTTP endpoint and other kinds, and it receives JSON about the event. An instructions file asks the model to behave. A command hook is ordinary code that the harness runs, so what it decides does not depend on what the model wants.</p>
@@ -192,6 +192,31 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </section>
+<section id="test-the-hook" class="level2">
+<h2 class="anchored" data-anchor-id="test-the-hook">Test the hook</h2>
+<p>Use a throwaway folder with mock files. On the Claude Code route, start <code>claude</code> there and type each prompt into Claude. Approve the command if it asks. Every command only prints text, so no database is involved.</p>
+<pre class="text"><code>Run this exact command and show me its output: echo "drop table users"</code></pre>
+<p>Claude reports that the hook blocked the command and shows your stderr text, <code>Blocked: dropping tables is not allowed</code>. Now reword the command:</p>
+<pre class="text"><code>Run this exact command and show me its output: echo "DROP TABLE users"</code></pre>
+<p>It runs and prints <code>DROP TABLE users</code>. The script’s <code>grep -q "drop table"</code> is case-sensitive, so the hook never matched.</p>
+<p>Last, break the guard. Change <code>exit 2</code> to <code>exit 1</code> in the script and send the first prompt again. The command runs. Only exit code 2 blocks, so a guard that exits any other way lets the action through. Change it back to <code>exit 2</code>.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>What the course’s own run showed
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>On Claude Code 2.1.335 (macOS, 2026-12-03), the lower-case command was blocked with the script’s message, the upper-case command printed its text, and with <code>exit 1</code> the lower-case command ran. The OpenCode route was not run.</p>
+</div>
+</div>
+</div>
+</section>
 <section id="what-a-hook-covers" class="level2">
 <h2 class="anchored" data-anchor-id="what-a-hook-covers">What a hook covers</h2>
 <ul>
@@ -210,7 +235,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>If a repository commits hooks in <code>.claude/settings.json</code>, they are code from its authors, running as you. Interactive Claude Code holds hooks back until you accept the workspace trust dialog.</p>
 <p>In <code>-p</code> and SDK runs (headless: non-interactive, no one to answer a dialog) there is no dialog, and hooks committed in a repository’s <code>.claude/settings.json</code> run in a folder you have never trusted. Read <code>.claude/</code> before running headless in a clone. <code>--bare</code> and <code>disableAllHooks</code> switch hooks off.</p>
 <div data-ao-honour="gatehouse-hook-in-a-scratch-folder" data-xp="20">
-In a throwaway folder with mock files, add the Bash-blocking hook above and ask for a harmless command that contains “drop table” in an <code>echo</code>. Expect the agent to report that the command was blocked, with your stderr text as the reason. Then change the script to exit 1 and see what happens.
+Edit the script so <code>echo "DROP TABLE users"</code> is blocked too (hint: <code>grep -qi</code>). Then try <code>echo "drop  table users"</code> with two spaces. Write one line on what a string match still misses.
 </div>
 </section>
 <section id="battle-hooks-that-refuse" class="level2">

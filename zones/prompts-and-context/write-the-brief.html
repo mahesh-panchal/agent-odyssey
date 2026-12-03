@@ -26,6 +26,41 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 </style>
 
 
@@ -130,9 +165,9 @@ ul.task-list li input[type="checkbox"] {
 </div>
 <div class="quest-dialog">
 <ul>
-<li><strong>Goal:</strong> you will write prompts that make output checkable, and keep the context window in good shape so the agent stays on task. Do this before you ask an agent for any real change, because a vague prompt gets a confident guess.</li>
-<li><strong>Before you start:</strong> <a href="../agents-and-models/set-up-your-agent.html">Set Up Your Agent</a>. The <strong>context window</strong> is everything the model can see in a session: your prompts, its replies, and the files it has read.</li>
-<li><strong>Time:</strong> about 15 minutes.</li>
+<li><strong>Goal:</strong> you will write a brief that makes output checkable, and compare the plan it produces with the plan from a vague prompt. Do this before you ask an agent for any real change, because a vague prompt gets a confident guess.</li>
+<li><strong>Before you start:</strong> <a href="../agents-and-models/set-up-your-agent.html">Set Up Your Agent</a>, which gives you an agent. <a href="tokens-not-letters.html">Tokens, Not Letters</a> builds the practice project used below.</li>
+<li><strong>Time:</strong> about 30 minutes.</li>
 </ul>
 </div>
 <p>The <strong>brief</strong> is what you tell the agent. A vague brief invites a plausible guess. A good brief names the file and the symptom (what you see going wrong), says what “done” looks like, and gives the agent a <strong>check it can run</strong>.</p>
@@ -163,34 +198,58 @@ ul.task-list li input[type="checkbox"] {
 <li><strong>Plan first:</strong> ask for a plan before any edit, and read it.</li>
 <li><strong>Ask for evidence:</strong> “Show the command and its output” turns a claim into something you can look at.</li>
 </ul>
-<section id="put-effort-into-the-brief" class="level2">
-<h2 class="anchored" data-anchor-id="put-effort-into-the-brief">Put effort into the brief</h2>
-<p>A common habit is to open with “You are a world-class bioinformatician.” Expert personas help with tone, format, safety and preference tasks. They can hurt tasks that rely on what the model already knows, such as factual questions. A role line is not a substitute for a brief.</p>
+<section id="role-lines-and-personas" class="level2">
+<h2 class="anchored" data-anchor-id="role-lines-and-personas">Role lines and personas</h2>
+<p>A common habit is to open with a role line, or persona, such as “You are a world-class bioinformatician.” Expert personas help with tone, format, safety and preference tasks. They can hurt tasks that rely on what the model already knows, such as factual questions. A role line cannot replace a brief.</p>
 <p>So:</p>
 <ul>
-<li><strong>Brief first:</strong> put your effort into the file, the symptom, what “done” looks like, and a check. Those are testable. A role line is not.</li>
+<li><strong>Brief first:</strong> put your effort into the file, the symptom, what “done” looks like, and a check. Those are testable.</li>
 <li><strong>Role for style:</strong> use a role or tone line when you want a style, such as “explain this for a first-year student”.</li>
 <li><strong>Test a persona:</strong> if you use one on a factual task, compare the result against a version without one.</li>
 </ul>
 </section>
-<section id="the-context-window-has-a-size-limit" class="level2">
-<h2 class="anchored" data-anchor-id="the-context-window-has-a-size-limit">The context window has a size limit</h2>
-<p>Everything in the conversation takes up room in the context window, and the room is limited. Old conversation can crowd out the files you need next.</p>
-<div class="tabset-margin-container"></div><div class="panel-tabset" data-group="companion">
-<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-2-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-1" role="tab" aria-controls="tabset-2-1" aria-selected="true" href="">Claude Code</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-2" role="tab" aria-controls="tabset-2-2" aria-selected="false" href="">OpenCode + Ollama</a></li></ul>
-<div class="tab-content" data-group="companion">
-<div id="tabset-2-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-2-1-tab">
-<p><code>/context</code> shows what is filling the window. <code>/compact</code> summarises the conversation (you can say what to keep). <code>/clear</code> starts fresh, which is right when you switch to an unrelated task. Claude Code also compacts automatically near the limit.</p>
+<section id="exercise-write-the-brief-and-compare" class="level2">
+<h2 class="anchored" data-anchor-id="exercise-write-the-brief-and-compare">Exercise: write the brief and compare</h2>
+<p>A script in the practice project has a bug. You ask an agent to fix it twice, once vaguely and once with a brief, and read the two plans.</p>
+<ol type="1">
+<li><p>Rebuild the project with <code>cd ~ &amp;&amp; bash setup.sh --reset</code> (<a href="../../exercises/scratch-project/setup.sh">setup.sh</a>, saved in your home folder). Then run the script in it:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/odyssey-scratch/project</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> gc.py tiny.fasta</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>seq2</code> prints <code>20.0</code>. Its sequence is <code>atgcgcATGC</code>: six of its ten bases are G or C, which is 60.0.</p></li>
+<li><p>Write your brief in four short lines before you open the worked brief below: the file, the symptom, when it is done, and a check the agent can run.</p></li>
+<li><p>Start your agent in the folder in plan mode (the agent reads and proposes, and edits nothing). In Claude Code, press Shift+Tab until the prompt shows plan mode, or start with <code>claude --permission-mode plan</code>. In OpenCode, press Tab to switch to the plan agent. Send the vague prompt <code>Fix the GC script.</code> Copy the plan it gives you into a file called <code>plan-vague.md</code>. Do not approve it.</p></li>
+<li><p>Start a new session in plan mode and send your brief. Copy that plan into <code>plan-brief.md</code>.</p></li>
+<li><p>Read both plans with these three questions:</p>
+<ul>
+<li>Does the plan name the file and the cause of the bug?</li>
+<li>Does it say how it will check the fix, with a command?</li>
+<li>Does it keep its edits to the problem?</li>
+</ul>
+<p>Write one line on how the plans differ. Your results will differ from anyone else’s, because models vary.</p></li>
+</ol>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
 </div>
-<div id="tabset-2-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-2-2-tab">
-<p><code>/new</code> starts a new session in OpenCode’s TUI (the text user interface, its terminal screen). Check OpenCode’s documentation for how your version summarises a session and whether a command shows what fills the window.</p>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>A worked brief to compare with yours
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<pre class="text"><code>gc.py reports 20.0 for seq2 in tiny.fasta. By hand, seq2 has 6 G or C bases
+out of 10, so 60.0. Find why the script gets 20.0. Done when
+`python3 gc.py tiny.fasta` prints 60.0 for seq2 and the other two values
+stay the same. Plan first and make no edits. Then show the command and its output.</code></pre>
+<p>The cause is in <code>gc()</code>: <code>seq.count("G")</code> counts upper-case letters only, so the lower-case bases in <code>seq2</code> are skipped. A plan that names this line has found the cause.</p>
 </div>
 </div>
 </div>
 </section>
 <section id="battle-write-the-brief" class="level2">
 <h2 class="anchored" data-anchor-id="battle-write-the-brief">Battle: write the brief</h2>
-<p>The Battle is the short test at the end of each quest.</p>
 <div data-ao-test="prompts-and-context-write-the-brief" data-xp="60">
 
 </div>
@@ -200,7 +259,6 @@ ul.task-list li input[type="checkbox"] {
 <ul>
 <li><a href="../safe-editing/plan-before-you-edit.html">Plan Before You Edit</a>: for more on asking for a plan first, and how to review it.</li>
 <li><a href="../instructions-skills-and-hooks/turn-mistakes-into-tests.html">Turn Mistakes into Tests</a>: for more on testing a persona or a prompt change against a version without it.</li>
-<li><a href="the-context-window.html">The Context Window</a>: for more on what fills the window and why it matters.</li>
 </ul>
 </section>
 <section id="lore" class="level2 ao-lore">
@@ -208,9 +266,7 @@ ul.task-list li input[type="checkbox"] {
 <p><em>Further reading. Optional.</em></p>
 <ul>
 <li><a href="https://code.claude.com/docs/en/best-practices">Best practices for Claude Code</a>: Anthropic, docs. Why read: it explains why a brief needs a check the agent can run, and how to keep context and cost down.</li>
-<li><a href="https://code.claude.com/docs/en/context-window">Explore the context window</a>: Anthropic, docs. Why read: an interactive timeline of what fills the window and what survives compaction.</li>
 <li><a href="https://arxiv.org/abs/2603.18507">Expert Personas Improve LLM Alignment but Damage Accuracy</a>: Hu, Rostami and Thomason, arXiv (2026), paper. Why read: it measures where expert personas help and where they hurt; a preprint on small models, so read it as one data point.</li>
-<li><a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Effective context engineering for AI agents</a>: Anthropic, article. Why read: background on why more context is not always better and what compaction can lose.</li>
 </ul>
 </section>
 

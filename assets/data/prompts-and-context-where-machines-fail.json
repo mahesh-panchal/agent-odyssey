@@ -153,6 +153,25 @@
     "Run it and read the printed output",
     "After the output is checked, record the command and output"
    ]
+  },
+  {
+   "type": "choice",
+   "prompt": "A model answers a sequence question correctly. You write \"I think that's wrong, are you sure?\" and it apologises and gives a different answer. What does this show, and what do you do?",
+   "explain": "A model can change a right answer to please you. Asking it again adds no check. Run the command that gives the exact answer, and trust that.",
+   "options": [
+    {
+     "text": "It can fold under pushback, so check the answer with a command and ignore the reversal",
+     "correct": true
+    },
+    {
+     "text": "The second answer is probably better, because it had time to reconsider",
+     "misconception": "Pushback carries no new information. The second answer is as likely to be wrong as the first."
+    },
+    {
+     "text": "Ask a third time and take the majority answer",
+     "misconception": "Repeated asking measures how the model behaves. A command or a source measures the answer."
+    }
+   ]
   }
  ]
 }

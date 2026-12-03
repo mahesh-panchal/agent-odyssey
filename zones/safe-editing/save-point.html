@@ -26,6 +26,41 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 </style>
 
 
@@ -130,19 +165,27 @@ ul.task-list li input[type="checkbox"] {
 </div>
 <div class="quest-dialog">
 <ul>
-<li><strong>Goal:</strong> you will make any change reversible before an agent touches it.</li>
+<li><strong>Goal:</strong> you will make any change reversible before an agent touches it, and see what a restore brings back and what it leaves.</li>
 <li><strong>Before you start:</strong> <a href="../agents-and-models/choose-what-to-hand-over.html">Choose What to Hand Over</a>, a terminal and <code>git</code> (the version control tool). A <strong>commit</strong> is a saved snapshot of your project; a <strong>tracked</strong> file is one git already follows.</li>
-<li><strong>Time:</strong> about 10 minutes.</li>
+<li><strong>Time:</strong> about 20 minutes.</li>
 </ul>
 </div>
-<p>An agent can edit many files in seconds, and you may want them back as they were. Before any agent edits your files, put them under version control (a record of every saved state of a project):</p>
+<p>An agent can edit many files in seconds, and you may want them back as they were. Before any agent edits your files, put them under version control (a record of every saved state of a project). You do it on a practice project, then play the agent yourself and undo the damage.</p>
 <ol type="1">
-<li>In the folder the agent will work in, run <code>git init</code> once. Tell git who you are, once: <code>git config user.name "Your Name"</code> and <code>git config user.email "you@example.org"</code>.</li>
-<li>List large data files and secrets in a <code>.gitignore</code> file first (for example the lines <code>*.fastq.gz</code> and <code>.env</code>), or git stores a copy of each. Then run <code>git add -A &amp;&amp; git commit -m "before agent"</code>.</li>
-<li>Check it worked: <code>git status</code> says the working tree is clean, and <code>git log --oneline</code> shows your commit.</li>
-<li>Let the agent work. If it breaks something, run <code>git restore --staged --worktree .</code> to return every <strong>tracked</strong> file to that commit. (Plain <code>git restore .</code> copies from the staging area, so it keeps anything you or the agent staged with <code>git add</code>.)</li>
+<li><p>Build the practice project. Save <a href="../../exercises/scratch-project/setup.sh">setup.sh</a> in your home folder (right-click the link and choose to save the linked file), then run <code>cd ~ &amp;&amp; bash setup.sh</code>. It makes <code>~/odyssey-scratch/project</code>, a folder of fake files that includes a fake key in <code>.env</code>. Move into it with <code>cd ~/odyssey-scratch/project</code>.</p></li>
+<li><p>Run <code>git init</code> once (it needs <code>git</code> and <code>python3</code> installed). Tell git who you are, once, because git writes a name and email into every commit: <code>git config user.name "Your Name"</code> and <code>git config user.email "you@example.org"</code>. These settings apply to this folder only.</p></li>
+<li><p>List large data files and secrets in a <code>.gitignore</code> file first, or git stores a copy of each in its history. Run <code>printf '*.fastq.gz\n.env\n' &gt; .gitignore</code>. Then run <code>git add -A &amp;&amp; git commit -m "before agent"</code>.</p></li>
+<li><p>Check it worked. <code>git status</code> says <code>nothing to commit, working tree clean</code>, and <code>git log --oneline</code> shows your commit. <code>git ls-files</code> lists the files git follows. <code>.env</code> is not among them, because <code>.gitignore</code> names it.</p></li>
+<li><p>Play the agent. These commands edit one tracked file, delete another and create a new file. The last one is an edit of your own that you did not commit:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"# agent was here"</span> <span class="op">&gt;&gt;</span> gc.py</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">rm</span> tiny.fasta</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"scratch"</span> <span class="op">&gt;</span> notes-scratch.txt</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"my own edit"</span> <span class="op">&gt;&gt;</span> reads.fa</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> status <span class="at">--short</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>git status --short</code> lists <code>M</code> (modified) for <code>gc.py</code> and <code>reads.fa</code>, <code>D</code> (deleted) for <code>tiny.fasta</code>, and <code>??</code> (untracked) for <code>notes-scratch.txt</code>.</p></li>
+<li><p>Return every <strong>tracked</strong> file to the commit: <code>git restore --staged --worktree .</code>. (The staging area is where <code>git add</code> puts changes before a commit. Plain <code>git restore .</code> copies from it, so it keeps anything staged.) Run <code>git status --short</code> again. It lists only <code>?? notes-scratch.txt</code>. Then run <code>python3 gc.py tiny.fasta</code>. It prints three lines, <code>seq1 50.0</code>, <code>seq2 20.0</code> and <code>seq3 25.0</code>, which shows the deleted file is back.</p></li>
 </ol>
-<p><code>git restore --staged --worktree .</code> has two limits:</p>
+<p>Look at what the restore did. <code>gc.py</code> and <code>tiny.fasta</code> are back. Your own edit to <code>reads.fa</code> is gone, and <code>notes-scratch.txt</code> is still there. Delete it yourself with <code>rm notes-scratch.txt</code>. Those are the two limits of <code>git restore --staged --worktree .</code>:</p>
 <ul>
 <li>It also throws away <strong>your own</strong> uncommitted edits to tracked files, so commit before you start.</li>
 <li>It leaves <strong>new, untracked</strong> files the agent created where they are. <code>git status</code> shows them, and you delete them yourself.</li>

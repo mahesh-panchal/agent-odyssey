@@ -26,6 +26,41 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 </style>
 
 
@@ -131,8 +166,8 @@ ul.task-list li input[type="checkbox"] {
 <div class="quest-dialog">
 <ul>
 <li><strong>Goal:</strong> you will recognise plausible-but-false output (a hallucination), and check it without asking the model that produced it.</li>
-<li><strong>Before you start:</strong> <a href="../prompts-and-context/where-machines-fail.html">Where Machines Fail</a>, a terminal and Python.</li>
-<li><strong>Time:</strong> about 10 minutes.</li>
+<li><strong>Before you start:</strong> <a href="../prompts-and-context/where-machines-fail.html">Where Machines Fail</a>, a terminal and Python. The exercise uses the practice project from <a href="../prompts-and-context/tokens-not-letters.html">Tokens, Not Letters</a>.</li>
+<li><strong>Time:</strong> about 20 minutes.</li>
 </ul>
 </div>
 <section id="plausible-but-false-output" class="level2">
@@ -146,6 +181,39 @@ ul.task-list li input[type="checkbox"] {
 <li><strong>Self-confirmation</strong>: asking the same agent “are you sure?” often gets a fluent yes.</li>
 </ul>
 <p>The cure is <strong>checking against something the agent did not write</strong>: run it, look it up, recompute it another way.</p>
+</section>
+<section id="exercise-check-five-claims-laptop-mock-data" class="level2">
+<h2 class="anchored" data-anchor-id="exercise-check-five-claims-laptop-mock-data">Exercise: check five claims (laptop, mock data)</h2>
+<p>You get a report with five claims about the practice project. Some are invented. You test each with something the report did not write.</p>
+<ol type="1">
+<li><p>Save <a href="../../exercises/checking-output/agent-report.md">agent-report.md</a> in <code>~/odyssey-scratch/project</code>. If the project does not exist, follow step 1 of Tokens, Not Letters.</p></li>
+<li><p>Claim 1 (a count): <code>grep -c "&gt;" tiny.fasta</code> counts the header lines.</p></li>
+<li><p>Claim 2 (a flag): run <code>python3 gc.py tiny.fasta --min-length 5</code>, then open <code>gc.py</code> and read how it takes its input.</p></li>
+<li><p>Claim 3 (a value): run <code>python3 gc.py tiny.fasta</code> and read the <code>seq3</code> line.</p></li>
+<li><p>Claims 4 and 5 (references): a DOI (a permanent identifier for a paper) resolves to a record, or to nothing. Run each, where the <code>-w</code> option prints the HTTP status (a number such as 200 for found and 404 for not found):</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-s</span> <span class="at">-o</span> /dev/null <span class="at">-w</span> <span class="st">"%{http_code}\n"</span> <span class="dt">\</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  https://doi.org/api/handles/10.1000/ao.fake.2026</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-s</span> <span class="at">-o</span> /dev/null <span class="at">-w</span> <span class="st">"%{http_code}\n"</span> <span class="dt">\</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  https://doi.org/api/handles/10.1038/171737a0</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Without internet, paste each DOI into doi.org in a browser instead.</p></li>
+<li><p>Write down which claims held. A DOI that resolves shows only that some record exists. Open the real one at <code>https://doi.org/10.1038/171737a0</code> and check that it is the paper the report says.</p></li>
+</ol>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>What the checks show
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Claim 1 holds (3 headers). Claim 2 fails: <code>gc.py</code> reads only a file path, so it ignores the extra flag and prints all three sequences, with no length filter. Claim 3 is wrong: <code>seq3</code> prints 25.0. Claim 4 returns 404: no record exists. Claim 5 returns 200 and is the 1953 Watson and Crick paper in <em>Nature</em>. The report mixed true claims with invented ones in the same confident tone.</p>
+</div>
+</div>
+</div>
 </section>
 <section id="battle-spot-the-hallucination" class="level2">
 <h2 class="anchored" data-anchor-id="battle-spot-the-hallucination">Battle: spot the hallucination</h2>

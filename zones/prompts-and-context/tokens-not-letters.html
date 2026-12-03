@@ -26,6 +26,41 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 </style>
 
 
@@ -130,9 +165,9 @@ ul.task-list li input[type="checkbox"] {
 </div>
 <div class="quest-dialog">
 <ul>
-<li><strong>Goal:</strong> you will explain that a model reads tokens (chunks of text) and decide which sequence jobs belong to a script.</li>
+<li><strong>Goal:</strong> you will explain that a model reads tokens (chunks of text), watch it miscount letters, and decide which sequence jobs belong to a script.</li>
 <li><strong>Before you start:</strong> <a href="../agents-and-models/set-up-your-agent.html">Set Up Your Agent</a>, which gives you an agent to try the exercise with.</li>
-<li><strong>Time:</strong> about 15 minutes.</li>
+<li><strong>Time:</strong> about 20 minutes.</li>
 </ul>
 </div>
 <p>You read a sequencing read as letters: A, C, G, T. A language model reads tokens. Before your text reaches the model, it is cut into <strong>tokens</strong>, and the model works with those. Sequence work needs exact letters, so you need to know when this difference matters.</p>
@@ -141,7 +176,7 @@ ul.task-list li input[type="checkbox"] {
 <p>A token is the smallest unit a model works with. It can be a whole word, part of a word, a single character or a byte. Common strings get larger tokens. Rare or unseen words are broken into smaller pieces so the model can still handle them.</p>
 <p>Three consequences:</p>
 <ul>
-<li><strong>Tokens are not words.</strong> A sentence of ten words rarely comes to ten tokens; the count depends on the model and the language.</li>
+<li><strong>Token counts differ from word counts.</strong> A sentence of ten words rarely comes to ten tokens; the count depends on the model and the language.</li>
 <li><strong>The count changes between models.</strong> A newer model generation can use a newer tokenizer (the part that cuts text into tokens), and the same text can then give noticeably more tokens. Count again for each model you use.</li>
 <li><strong>Limits and cost are measured in tokens.</strong> The context window (all the text a model can look at when it writes its next piece of output) is counted in tokens, and the same prompt can cost different amounts on different models. The API (programmatic access to the model, billed per token) has a free token-counting endpoint. Its answer is an estimate.</li>
 </ul>
@@ -150,26 +185,46 @@ ul.task-list li input[type="checkbox"] {
 <h2 class="anchored" data-anchor-id="why-this-matters-for-sequences">Why this matters for sequences</h2>
 <p>The model sees chunks of letters, so jobs that depend on every single letter are risky:</p>
 <ul>
-<li><strong>Counting letters</strong> (“how many Gs in this read”) means counting inside chunks the model cannot see into. Answers are often close and sometimes wrong.</li>
+<li><strong>Counting letters</strong> (“how many Gs in this read”) means counting inside chunks the model cannot see into. You will watch it miscount in the exercise below.</li>
 <li><strong>Copying exactly</strong> a long string, such as a barcode or an accession, needs a check against the source.</li>
 <li><strong>Positions, reverse complements and checksums</strong> depend on every single letter.</li>
 </ul>
 <p>So the rule: if the answer has to be exact and a rule for it exists, have the agent <strong>run a script or a tool</strong> and report what it printed. Check any sequence the model retyped against the source file.</p>
-<div class="tabset-margin-container"></div><div class="panel-tabset" data-group="companion">
-<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-2-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-1" role="tab" aria-controls="tabset-2-1" aria-selected="true" href="">Claude Code</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-2" role="tab" aria-controls="tabset-2-2" aria-selected="false" href="">OpenCode + Ollama</a></li></ul>
-<div class="tab-content" data-group="companion">
-<div id="tabset-2-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-2-1-tab">
-<p>Ask Claude Code to write and run the counting command and show its output. Then read both the command and the output yourself.</p>
-</div>
-<div id="tabset-2-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-2-2-tab">
-<p>Same advice: ask for the command and read its output. Try the exercise below with your own model and compare.</p>
-</div>
-</div>
-</div>
 </section>
-<section id="optional-exercise-laptop-no-real-data" class="level2">
-<h2 class="anchored" data-anchor-id="optional-exercise-laptop-no-real-data">Optional exercise (laptop, no real data)</h2>
-<p>Take this mock line: <code>&gt;read1 ACGTTGCAAGGCTTAGGCCATTAGC</code>. Count the letters yourself with a command you already have, for example <code>echo ACGTTGCAAGGCTTAGGCCATTAGC | grep -o G | wc -l</code>. Then paste the same line and a plain English sentence of similar length into any tokenizer page you trust (a web page that shows how text is cut into tokens), or a token counter you have. Compare the token counts. Keep real or sensitive sequences out of web tools.</p>
+<section id="exercise-watch-a-model-miscount-laptop-mock-data" class="level2">
+<h2 class="anchored" data-anchor-id="exercise-watch-a-model-miscount-laptop-mock-data">Exercise: watch a model miscount (laptop, mock data)</h2>
+<p>You count a mock sequence with a command, ask a model to count it by reading, and compare.</p>
+<ol type="1">
+<li><p>Build the practice project. Save <a href="../../exercises/scratch-project/setup.sh">setup.sh</a> in your home folder (right-click the link and choose to save the linked file), then run <code>cd ~ &amp;&amp; bash setup.sh</code>. If <code>~/odyssey-scratch/project</code> already exists from an earlier quest, run <code>cd ~ &amp;&amp; bash setup.sh --reset</code> instead. The script makes a folder of fake files, including <code>long-read.txt</code>, a mock sequence of 200 bases.</p></li>
+<li><p>Count the Gs with a command (<code>grep -o G</code> prints each match on its own line, and <code>wc -l</code> counts the lines):</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/odyssey-scratch/project</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> <span class="at">-o</span> G long-read.txt <span class="kw">|</span>   <span class="co"># print each G on its own line</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">wc</span> <span class="at">-l</span>                     <span class="co"># count the lines</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>It prints <code>45</code>. Every run prints the same number.</p></li>
+<li><p>Start your agent in that folder and send this. If the agent asks to run a command, answer no and repeat the instruction. In a plain chat window, paste the contents of <code>long-read.txt</code> after the question.</p>
+<pre class="text"><code>Do not run commands or write code. Read the sequence in long-read.txt
+and tell me how many times the letter G appears. Reply with only the number.</code></pre></li>
+<li><p>Send the same question twice more. Start a new session first each time (<code>/clear</code> in Claude Code, <code>/new</code> in OpenCode), so every try starts fresh. Write down the three answers.</p></li>
+<li><p>Now send: <code>Count the Gs in long-read.txt by running a command. Show me the command and its output.</code> Read the command it ran, and compare its output with 45.</p></li>
+</ol>
+<p>Compare your answers. The three counts by reading usually disagree with <code>45</code> and with each other, and in the course’s own runs none of them came with a warning. The command gives <code>45</code>, and it gives <code>45</code> every time.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>What the course’s own test runs gave
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>On 2026-12-03, in chat with thinking off (the step-by-step reasoning mode switched off), the true count was 45. <code>ministral-3:8b</code> answered 11, 12 and 13. <code>gemma4:12b</code> answered 33, 29 and 28. <code>qwen3.6</code> (35B) answered 12 and 20. Your model will differ, and the answers change from run to run.</p>
+</div>
+</div>
+</div>
+<p>If your model counts it right, repeat steps 3 to 5 with <code>long-read-400.txt</code> (105 Gs). A longer sequence gives the model more chances to slip. Models that reason step by step before answering were not tested here, so they may do better on 200 bases.</p>
 </section>
 <section id="battle-tokens-and-scripts" class="level2">
 <h2 class="anchored" data-anchor-id="battle-tokens-and-scripts">Battle: tokens and scripts</h2>

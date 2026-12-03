@@ -101,6 +101,25 @@
      "misconception": "An apology signals doubt without telling readers what was done or checked."
     }
    ]
+  },
+  {
+   "type": "choice",
+   "prompt": "An agent fixed a one-line bug in gc.py and you hand it to a collaborator. Which message gives the reviewer what they need?",
+   "explain": "It names the cause, says who did what, gives a command to re-run and says what was left unchecked. The others make claims the reviewer cannot check.",
+   "options": [
+    {
+     "text": "Fixes the lower-case bug. The agent drafted the one-line change and I checked seq2 by hand (6 of 10 is 60.0). Run python3 gc.py tiny.fasta to see the output. I did not check how N bases count.",
+     "correct": true
+    },
+    {
+     "text": "Fixed the GC bug with the agent. Should be fine now, all tests pass.",
+     "misconception": "The project has no tests, so the claim cannot be checked, and nothing says what was verified."
+    },
+    {
+     "text": "Small fix to gc.py, please merge.",
+     "misconception": "The reviewer learns nothing about the cause, who wrote it or how to check it."
+    }
+   ]
   }
  ]
 }

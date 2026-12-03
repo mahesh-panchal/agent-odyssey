@@ -150,7 +150,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <ul>
 <li><strong>Goal:</strong> you will set the model and the effort on purpose, including for a subagent, and compare two settings on your own task.</li>
 <li><strong>Before you start:</strong> <a href="know-your-tools.html">Know Your Tools</a> and <a href="set-up-your-agent.html">Set Up Your Agent</a>, including the OpenCode route if you use it.</li>
-<li><strong>Time:</strong> about 15 minutes. The exercise is a worksheet and needs no model.</li>
+<li><strong>Time:</strong> about 30 minutes. The first exercise is a worksheet and needs no model. The second needs an agent and the practice project.</li>
 </ul>
 </div>
 <p>Every session starts with a model and an effort level, and the defaults do not suit every job. A model that is too small skips checks and loses the thread. One that is too large costs more and runs slower, and you may not notice because the answer looks fine. This page covers how to choose both, so you can run later quests without overspending or under-powering them and how to check the choice. Model names, aliases and defaults change often, so check your own tool for the current ones.</p>
@@ -375,6 +375,19 @@ Answer key (several answers are defensible)
 <li><strong>Sonnet, <code>low</code> or <code>medium</code>, no subagent.</strong> It is a short, checkable question: try the suggested fix. Escalate when the explanation does not hold up.</li>
 </ol>
 </details>
+</section>
+<section id="exercise-compare-two-settings-on-one-task-laptop-mock-data" class="level2">
+<h2 class="anchored" data-anchor-id="exercise-compare-two-settings-on-one-task-laptop-mock-data">Exercise: compare two settings on one task (laptop, mock data)</h2>
+<p>Run one small task at two settings and judge both with the same command. Each run costs a little usage.</p>
+<ol type="1">
+<li><p>Reset the practice project (save <a href="../../exercises/scratch-project/setup.sh">setup.sh</a> in your home folder, then <code>cd ~ &amp;&amp; bash setup.sh --reset</code>) and start your agent in <code>~/odyssey-scratch/project</code>. Set the model and effort low (<code>/model</code> and <code>/effort</code> in Claude Code).</p></li>
+<li><p>Send: <code>Add a --min-length option to gc.py. Sequences shorter than the number are skipped. Show me the command to test it.</code></p></li>
+<li><p>Run the outcome check, which must print exactly two lines (<code>seq1</code> and <code>seq2</code>, whose lengths are 12 and 10; <code>seq3</code> has 8 bases):</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> gc.py tiny.fasta <span class="at">--min-length</span> 9</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Write down pass or fail, and run <code>/usage</code>.</p></li>
+<li><p>Reset the project, start a fresh session, set the effort or model higher, and send the same message. Run the same check and <code>/usage</code>.</p></li>
+<li><p>Compare the two runs on the pass or fail result and on the cost. One run each is a tiny sample. A difference here is a hint, and the three-run method above gives a fairer answer.</p></li>
+</ol>
 <div data-ao-honour="check-model-effort" data-xp="25">
 Check what model and effort your tool is using right now (<code>/model</code>, <code>/effort</code>) and write them down.
 </div>

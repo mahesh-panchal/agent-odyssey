@@ -176,7 +176,7 @@ ul.task-list li input[type="checkbox"] {
 <p>Reads <code>CLAUDE.md</code>. If a project has only an <code>AGENTS.md</code> (and no <code>CLAUDE.md</code>, <code>.claude/CLAUDE.md</code> or <code>CLAUDE.local.md</code> in or above the working directory) it is read instead in recent versions (check your version). To share one file, import it from <code>CLAUDE.md</code> with <code>@AGENTS.md</code>.</p>
 </div>
 <div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
-<p>Check OpenCode’s documentation for which instruction file names it loads, and in what order.</p>
+<p>OpenCode loads <code>AGENTS.md</code>. In a directory with no <code>AGENTS.md</code> it reads <code>CLAUDE.md</code>, and without a global <code>~/.config/opencode/AGENTS.md</code> it reads <code>~/.claude/CLAUDE.md</code>. It loads the global file, then each <code>AGENTS.md</code> from your working directory upward, then files listed under <code>instructions</code> in <code>opencode.json</code>. It combines them and does not resolve conflicts between them.</p>
 </div>
 </div>
 </div>

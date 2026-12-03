@@ -150,7 +150,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <ul>
 <li><strong>Goal:</strong> you will decide whether an LLM belongs inside a pipeline, and keep the pipeline reproducible if it does.</li>
 <li><strong>Before you start:</strong> <a href="../agents-and-models/script-model-or-llm.html">Script, Model, or LLM</a>.</li>
-<li><strong>Time:</strong> about 15 minutes.</li>
+<li><strong>Time:</strong> about 25 minutes.</li>
 </ul>
 </div>
 <p>You need this before you put a model inside a pipeline. A pipeline earns trust by giving the same answer from the same input. An LLM call can return different text from run to run, so an LLM inside a step changes the pipeline’s behaviour.</p>
@@ -181,6 +181,31 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><strong>Keep a human-check sample:</strong> look at a random handful on every run.</li>
 <li><strong>Keep restricted data away from external models.</strong> Data you may not share must not reach an outside API (a service your code calls over the network).</li>
 </ul>
+<section id="exercise-run-the-cache-with-a-stub-that-varies-laptop-no-model" class="level2">
+<h2 class="anchored" data-anchor-id="exercise-run-the-cache-with-a-stub-that-varies-laptop-no-model">Exercise: run the cache, with a stub that varies (laptop, no model)</h2>
+<p><a href="../../exercises/pipelines/label_sample.py">label_sample.py</a> holds the function above. Its <code>call_model</code> stub picks a random label, which stands in for a model that varies between runs. Save it in an empty folder and run the commands there.</p>
+<ol type="1">
+<li><p>Call the stub four times with the cache off, and write down the four labels:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> label_sample.py <span class="at">--no-cache</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> label_sample.py <span class="at">--no-cache</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> label_sample.py <span class="at">--no-cache</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> label_sample.py <span class="at">--no-cache</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The same input gives different labels. A pipeline built on this gives a different table on every run.</p></li>
+<li><p>Delete the cache folder, then run the normal way four times. The first run asks the stub and saves the label. The next three read it:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">rm</span> <span class="at">-rf</span> cache</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> label_sample.py</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> label_sample.py</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> label_sample.py</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> label_sample.py</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Only the first run prints a log line (the model, the prompt version and a fingerprint of the input). All four print the same label.</p></li>
+<li><p>Change <code>PROMPT_VERSION</code> to <code>"v4"</code> in the file and run once more. The key changes, so the stub is asked again and the log line shows the new version.</p></li>
+<li><p>Delete the cache again and run with a reply outside the label set: <code>rm -rf cache</code>, then <code>python3 label_sample.py --bad</code>. The run stops with a <code>ValueError</code> and saves nothing.</p></li>
+<li><p>Put a wrong but valid label into the cache by hand, then run once more. <code>cache/*.json</code> matches the one saved file:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">'{"label": "normal"}'</span> <span class="op">&gt;</span> cache/<span class="pp">*</span>.json</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> label_sample.py</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The run prints <code>normal</code> for a liver carcinoma sample, and nothing in the run objects. Validation checks that a label is in the set, and a cached wrong label also comes back every time. A human check of a random handful on every run is the step that catches it.</p></li>
+</ol>
+</section>
 <section id="battle-reproducible-runs" class="level2">
 <h2 class="anchored" data-anchor-id="battle-reproducible-runs">Battle: reproducible runs</h2>
 <div data-ao-test="pipelines-same-every-time" data-xp="60">

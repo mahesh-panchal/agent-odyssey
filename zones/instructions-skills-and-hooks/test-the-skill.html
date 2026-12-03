@@ -150,7 +150,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <ul>
 <li><strong>Goal:</strong> you will read and write a small Claude Code eval case that checks a Skill is triggered, and know what running it costs.</li>
 <li><strong>Before you start:</strong> <a href="turn-mistakes-into-tests.html">Turn Mistakes into Tests</a>. Words used below: a <strong>grader</strong> is a check that marks a run pass or fail; an <strong>arm</strong> is one condition of the comparison (with the plugin, or without); a <strong>judge model</strong> is a second model that marks the answer; the <strong>baseline</strong> is the run without the change.</li>
-<li><strong>Time:</strong> about 20 minutes.</li>
+<li><strong>Time:</strong> about 25 minutes.</li>
 </ul>
 </div>
 <p>You have a Skill and need to know that the agent actually uses it. A Skill that never fires does nothing, and an eval case is how you find out. Running an eval costs money. Every eval run and every judge-model grader is a real model call on your account. Reading this page and writing the files costs nothing. Running the eval is optional here and gives bonus XP only. Check what your institution allows before you spend.</p>
@@ -160,9 +160,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <pre class="text"><code>fasta-tools/
 ├── .claude-plugin/plugin.json
 ├── skills/check-fasta/SKILL.md
-└── evals/skill-triggers/
+├── evals/skill-triggers/
+│   ├── case.yaml
+│   ├── make-reads.sh
+│   ├── prompt.md
+│   └── graders/skill-fired.md
+└── evals/duplicate-reported/       (checks the answer, see below)
+    ├── case.yaml
+    ├── make-isolates.sh
     ├── prompt.md
-    └── graders/skill-fired.md</code></pre>
+    └── graders/{names-the-duplicate,skill-fired}.md</code></pre>
 <div class="tabset-margin-container"></div><div class="panel-tabset" data-group="companion">
 <ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">Claude Code</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">OpenCode + Ollama</a></li></ul>
 <div class="tab-content" data-group="companion">
@@ -180,9 +187,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
 <span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>The check-fasta skill should be used when the user asks to check a new FASTA file, without naming the skill.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Run it cheaply while you iterate: one case, one run, and <code>--ablation none</code>, which skips the without-plugin run (an <strong>ablation</strong> removes a part to see what it adds):</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">claude</span> plugin eval . <span class="at">--case</span> skill-triggers <span class="at">--runs</span> 1 <span class="at">--ablation</span> none <span class="at">--max-cost-usd</span> 1</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>The full comparison runs each case three times by default, with the plugin (<strong>WITH</strong>) and without it (<strong>W/OUT</strong>), and reports the difference (<strong>Δ</strong>). The cost ceiling is <code>--max-cost-usd</code>, in US dollars:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">claude</span> plugin eval . <span class="at">--max-cost-usd</span> 2</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">claude</span> plugin eval . <span class="dt">\</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">--case</span> skill-triggers <span class="dt">\</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">--scaffold</span> <span class="dt">\</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">--allow-tools</span> Bash <span class="dt">\</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">--runs</span> 1 <span class="dt">\</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">--ablation</span> none <span class="dt">\</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">--max-cost-usd</span> 1</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>--scaffold</code> runs the case’s <code>make-reads.sh</code>, which builds <code>reads.fa</code> in the run’s empty workspace so the prompt refers to a file that exists. <code>--allow-tools Bash</code> lets the Skill run <code>grep</code>. The full comparison runs each case three times by default, with the plugin (<strong>WITH</strong>) and without it (<strong>W/OUT</strong>), and reports the difference (<strong>Δ</strong>). The cost ceiling is <code>--max-cost-usd</code>, in US dollars:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">claude</span> plugin eval . <span class="at">--scaffold</span> <span class="at">--allow-tools</span> Bash <span class="at">--max-cost-usd</span> 2</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>The run stops at the ceiling. Results land in <code>evals/results/&lt;timestamp&gt;/</code> with a <code>report.html</code>. When you are signed in with a claude.ai subscription, Claude Code also uploads the report as a private artifact and prints <code>Published: &lt;url&gt;</code>. The report holds your prompts and outputs, so add <code>--no-publish</code> for data that must stay local.</p>
 </div>
 <div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
@@ -201,6 +214,32 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </ul>
 <p>Graders that suit a first case: one on the result and one on the process (such as <code>tool_used</code>). In a two-arm run, <code>tool_used: Skill</code> is shown only as an <strong>indicator</strong> (a pass or fail chip that does not count towards the score), because it can never pass without the plugin. Set <code>arm: both</code> on the grader to score it in both arms. <code>claude plugin validate &lt;folder&gt;</code> checks that the plugin’s files are well formed. Four grader types are free (<code>regex</code>, <code>tool_used</code>, <code>tool_order</code>, <code>file_exists</code>) and two call a judge model (<code>llm</code>, <code>baseline</code>).</p>
 <p>Running an eval is the same trust decision as loading the plugin yourself (<code>--plugin-dir</code> loads a local plugin folder for one session): hooks you did not write still run code. Review the plugin for safety, since a passing eval does not cover that.</p>
+</section>
+<section id="exercise-read-a-captured-report-no-cost" class="level2">
+<h2 class="anchored" data-anchor-id="exercise-read-a-captured-report-no-cost">Exercise: read a captured report (no cost)</h2>
+<p>The course ran the <code>duplicate-reported</code> case on 2026-12-03 with <code>claude plugin eval . --case duplicate-reported --scaffold --allow-tools Bash --runs 3 --no-publish</code>. It cost $0.69. The case builds a file <code>isolates.fa</code> in which the header <code>iso7</code> appears twice, asks “Is it OK to align?” without naming the Skill, and has two graders: the reply must name <code>iso7</code> as duplicated (a check on the answer), and the Skill must load (a check on the process).</p>
+<ol type="1">
+<li>Download and open <a href="../../exercises/instructions-skills-and-hooks/eval-report/report.html">report.html</a> in a browser.</li>
+<li>Find the score for <strong>WITH</strong> and <strong>W/OUT</strong>, and the <strong>Δ</strong>.</li>
+<li>Find the <code>skill-fired</code> chip. In how many with-plugin runs did the Skill load?</li>
+<li>Decide what the result says about this Skill. Then open the key.</li>
+</ol>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Key
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>All six runs passed: <strong>WITH</strong> 1.00, <strong>W/OUT</strong> 1.00, <strong>Δ</strong> 0.00. The Skill loaded in all three with-plugin runs. The model also found the duplicate without it, by running <code>grep</code> itself. On this task the Skill adds nothing the model lacked, so it earns no place until you find a task where the without-plugin runs fail. A case where the baseline already passes cannot show that a Skill helps. Make the next case harder, for example a large file or a rule the model would not guess, and compare again.</p>
+</div>
+</div>
+</div>
 </section>
 <section id="who-checks-the-work" class="level2">
 <h2 class="anchored" data-anchor-id="who-checks-the-work">Who checks the work</h2>

@@ -147,6 +147,25 @@
      "misconception": "References written afterwards drift towards what the outputs said. Fix them first."
     }
    ]
+  },
+  {
+   "type": "choice",
+   "prompt": "Your check for \"the reply names iso7\" passes on a run that never mentioned the duplicate, because the file listing in the transcript contains iso7. What do you do?",
+   "explain": "A check that passes on a bad run cannot tell good from bad. Narrow it to the reply, and run every check on a run you know is bad.",
+   "options": [
+    {
+     "text": "Narrow the check to the reply lines, and test it on a known-bad run",
+     "correct": true
+    },
+    {
+     "text": "Keep it, since a pass is a pass",
+     "misconception": "A grader that passes everywhere gives no information about the Skill."
+    },
+    {
+     "text": "Replace it with a judge model that reads the whole transcript",
+     "misconception": "A judge can be wrong too. A one-line check on the right lines is cheaper and exact."
+    }
+   ]
   }
  ]
 }

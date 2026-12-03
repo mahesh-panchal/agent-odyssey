@@ -167,7 +167,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <ul>
 <li><strong>Goal:</strong> you will check pipeline code an agent wrote cheaply, before it touches real data or a cluster queue (the <strong>scheduler</strong> on a shared computing cluster, which decides when each job runs).</li>
 <li><strong>Before you start:</strong> <a href="../checking-output/ground-truth.html">Ground Truth</a>. A <em>dry run</em> asks a workflow manager what it would run; a <em>stub run</em> runs placeholder steps.</li>
-<li><strong>Time:</strong> about 15 minutes.</li>
+<li><strong>Time:</strong> about 25 minutes.</li>
 </ul>
 </div>
 <p>When an agent writes or edits a pipeline, a rule can look right and wire the wrong inputs. Hours of compute are then wasted, or finish with a plausible wrong result.</p>
@@ -205,7 +205,7 @@ Note
 </div>
 <section id="read-the-rule-before-you-run-it" class="level2">
 <h2 class="anchored" data-anchor-id="read-the-rule-before-you-run-it">Read the rule before you run it</h2>
-<p>Step 1 needs something to look for. A <strong>rule</strong> is one step of a Snakemake pipeline: it names the inputs, outputs and command. The mistakes below apply to Nextflow too. This rule has the first two:</p>
+<p>Reading the diff (layer 1) needs something to look for. A <strong>rule</strong> is one step of a Snakemake pipeline: it names the inputs, outputs and command. The mistakes below apply to Nextflow too. This rule has the first two:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>rule count_lines:</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>    <span class="bu">input</span>: <span class="st">"/home/alice/data/sample1.fastq"</span></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    shell: <span class="st">"wc -l </span><span class="sc">{input}</span><span class="st"> &gt; counts.txt"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -217,6 +217,53 @@ Note
 <li><strong>Overwritten input:</strong> a step changes its input in place, so there is no way back.</li>
 </ul>
 <p>A rule can run and still give the wrong result, so you catch these by reading.</p>
+</section>
+<section id="exercise-a-dry-run-that-passes-a-wrong-pipeline" class="level2">
+<h2 class="anchored" data-anchor-id="exercise-a-dry-run-that-passes-a-wrong-pipeline">Exercise: a dry run that passes a wrong pipeline</h2>
+<p>An agent wrote this Snakemake pipeline to count the lines of each sample file (mock data). <code>data/a.txt</code> has 2 lines and <code>data/b.txt</code> has 5.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>SAMPLES <span class="op">=</span> [<span class="st">"a"</span>, <span class="st">"b"</span>]</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>rule <span class="bu">all</span>:</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    <span class="bu">input</span>: expand(<span class="st">"counts/</span><span class="sc">{sample}</span><span class="st">.txt"</span>, sample<span class="op">=</span>SAMPLES)</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>rule count_lines:</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>    <span class="bu">input</span>: <span class="st">"data/</span><span class="sc">{sample}</span><span class="st">.txt"</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>    output: <span class="st">"counts/</span><span class="sc">{sample}</span><span class="st">.txt"</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>    shell: <span class="st">"wc -l data/a.txt &gt; </span><span class="sc">{output}</span><span class="st">"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<ol type="1">
+<li><p>Run the dry run, <code>snakemake -n</code>. It printed this, with the job table abbreviated:</p>
+<pre class="text"><code>job            count
+-----------  -------
+count_lines        2
+all                1
+total              3</code></pre>
+<p>Decide: does the plan look right? It lists one <code>count_lines</code> job per sample and one <code>all</code> job, which is what you meant.</p></li>
+<li><p>The real run, <code>snakemake -c1</code>, finished with no error. Print the results with <code>cat counts/*.txt</code>:</p>
+<pre class="text"><code>       2 data/a.txt
+       2 data/a.txt</code></pre></li>
+<li><p>Compute the ground truth for <code>b</code> by another route: <code>wc -l data/b.txt</code> prints <code>5</code>. Find the line in the rule that made both outputs the same, and fix it.</p></li>
+</ol>
+<p>The key is below. To run it yourself, make a folder, save the rule in a file called <code>Snakefile</code>, and create the two data files:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> data</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="bu">printf</span> <span class="st">'r1\nr2\n'</span> <span class="op">&gt;</span> data/a.txt</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="bu">printf</span> <span class="st">'r1\nr2\nr3\nr4\nr5\n'</span> <span class="op">&gt;</span> data/b.txt</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Run <code>snakemake -n</code>, then <code>snakemake -c1</code>. If <code>snakemake</code> is not installed and you have pixi (a package manager, from pixi.sh), <code>pixi exec -c conda-forge -c bioconda snakemake -n</code> runs it without installing it.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Key
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>The shell line names <code>data/a.txt</code> instead of <code>{input}</code>, so every job counts file <code>a</code>. The dry run showed the right number of jobs and could not show the wrong command. The tiny input with a hand-computed answer for <code>b</code> caught it. The fix is <code>shell: "wc -l {input} &gt; {output}"</code>.</p>
+</div>
+</div>
+</div>
 </section>
 <section id="battle-layers-of-checking" class="level2">
 <h2 class="anchored" data-anchor-id="battle-layers-of-checking">Battle: layers of checking</h2>

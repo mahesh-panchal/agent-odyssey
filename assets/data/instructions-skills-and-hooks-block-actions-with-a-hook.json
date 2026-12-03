@@ -136,6 +136,25 @@
      "misconception": "Whose account it is does not change what the order can do."
     }
    ]
+  },
+  {
+   "type": "choice",
+   "prompt": "Your hook blocks any Bash command containing the text \"drop table\" (case-sensitive). Which command does it let through?",
+   "explain": "The hook compares text. A different spelling is a different string, so the match fails and the command runs. A string match catches only the exact text it names.",
+   "options": [
+    {
+     "text": "echo \"DROP TABLE users\"",
+     "correct": true
+    },
+    {
+     "text": "echo \"drop table users\"",
+     "misconception": "This contains the exact text the hook looks for, so it is blocked."
+    },
+    {
+     "text": "None. A hook stops every dangerous command whatever its spelling",
+     "misconception": "A hook runs code you wrote, and your code decides what counts as a match. A different spelling can slip past a text match."
+    }
+   ]
   }
  ]
 }

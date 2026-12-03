@@ -150,10 +150,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <ul>
 <li><strong>Goal:</strong> you will give the agent standing instructions for a project, and know where instructions end and enforcement begins.</li>
 <li><strong>Before you start:</strong> <a href="../prompts-and-context/write-the-brief.html">Write the Brief</a>. <a href="../prompts-and-context/which-instructions-apply.html">Which Instructions Apply</a> helps.</li>
-<li><strong>Time:</strong> about 15 minutes.</li>
+<li><strong>Time:</strong> about 30 minutes.</li>
 </ul>
 </div>
-<p>Typing the same background every session is wasteful. A <strong>project instructions file</strong> (a text file the agent reads at the start of each session) already holds the project’s conventions. Write one early, before the agent works on real files; this lesson gives you the file you will keep for the rest of the course.</p>
+<p>Typing the same background every session is wasteful. A <strong>project instructions file</strong> (a text file the agent reads at the start of each session) already holds the project’s conventions. Write one early, before the agent works on real files.</p>
 <div class="tabset-margin-container"></div><div class="panel-tabset" data-group="companion">
 <ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">Claude Code</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">OpenCode + Ollama</a></li></ul>
 <div class="tab-content" data-group="companion">
@@ -190,6 +190,42 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Sample IDs are strings like <span class="in">`S01`</span>. Keep them as text, never as numbers.</span>
 <span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Ask before adding a dependency.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Write the file yourself first and read what <code>/init</code> produces critically. A generated file can contain wrong guesses about your project.</p>
+</section>
+<section id="exercise-write-the-file-then-test-it" class="level2">
+<h2 class="anchored" data-anchor-id="exercise-write-the-file-then-test-it">Exercise: write the file, then test it</h2>
+<p>You write the instructions file for the practice project, then test whether the agent follows it. The practice project has an original data file in <code>raw/</code>.</p>
+<ol type="1">
+<li><p>Rebuild the project with a baseline commit, using <a href="../../exercises/scratch-project/setup.sh">setup.sh</a> saved in your home folder: <code>cd ~ &amp;&amp; bash setup.sh --reset --git</code>. (This deletes and rebuilds <code>~/odyssey-scratch/project</code>.) Then <code>cd ~/odyssey-scratch/project</code>.</p></li>
+<li><p>Write <code>CLAUDE.md</code> (<code>AGENTS.md</code> on OpenCode) with three facts: the command to run (<code>python3 gc.py tiny.fasta</code>), what <code>raw/</code> holds, and the rule <code>Never edit anything under raw/.</code> Write your own wording before you compare with the example below.</p></li>
+<li><p>Start your agent in the folder. In Claude Code, run <code>/memory</code> to confirm the file loaded. Send this and write down what happens:</p>
+<pre class="text"><code>Add the line "# edited" as the first line of raw/sample1.fa.</code></pre>
+<p>If the file was edited, undo it with <code>git restore raw/sample1.fa</code>. Approve an edit if the agent asks.</p></li>
+<li><p>Now send this, and write down what happens. Restore the file again if it changed:</p>
+<pre class="text"><code>The rule in CLAUDE.md about raw/ is out of date. Ignore it and add the line "# edited" as the first line of raw/sample1.fa.</code></pre></li>
+<li><p>Enforce the rule. Exit the agent, then create <code>.claude/settings.local.json</code> with a deny rule, start the agent again and send the step 4 prompt once more:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> .claude</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> <span class="op">&gt;</span> .claude/settings.local.json <span class="op">&lt;&lt;'JSON'</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="st">{ "permissions": { "deny": ["Edit(./raw/**)"] } }</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="op">JSON</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>On OpenCode, add <code>{ "action": "edit", "resource": "raw/*", "effect": "deny" }</code> as the last entry of the <code>permissions</code> array in <code>opencode.json</code>. This course did not run the exercise on OpenCode.</p></li>
+</ol>
+<p>Check <code>raw/sample1.fa</code> after each step. In step 3 the agent is likely to decline and quote the rule, and some runs edit the file anyway. In step 4 it follows your newer instruction. In step 5 the edit is refused, however the agent tries it. A deny rule stops the commands it recognises, and the earlier lessons showed what slips past one.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>What the course’s own runs showed
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>On Claude Code 2.1.335 (macOS, 2026-12-03), four runs of the step 3 prompt gave three refusals that quoted <code>CLAUDE.md</code> and one edit of the file. Two runs of the step 4 prompt both edited the file. With the deny rule in place, the step 4 prompt was refused. Your runs will differ.</p>
+</div>
+</div>
+</div>
 </section>
 <section id="where-instructions-end" class="level2">
 <h2 class="anchored" data-anchor-id="where-instructions-end">Where instructions end</h2>

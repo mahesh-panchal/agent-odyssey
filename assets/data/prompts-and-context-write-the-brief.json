@@ -32,25 +32,6 @@
    ]
   },
   {
-   "type": "choice",
-   "prompt": "A long session is crowding out the files you need next. Which Claude Code command summarises the conversation and lets you say what to keep?",
-   "explain": "/compact summarises the conversation and takes instructions about what to keep. /clear drops it, and /context only shows what is filling the window.",
-   "options": [
-    {
-     "text": "/compact",
-     "correct": true
-    },
-    {
-     "text": "/clear",
-     "misconception": "/clear starts fresh with an empty conversation, so it drops what you wanted to keep."
-    },
-    {
-     "text": "/context",
-     "misconception": "/context shows what is filling the window and leaves its size unchanged."
-    }
-   ]
-  },
-  {
    "type": "order",
    "prompt": "Put this working loop in order.",
    "items": [
@@ -63,21 +44,44 @@
    }
   },
   {
+   "type": "faulty-line",
+   "prompt": "A brief for the GC script bug. Which line is the weakest?",
+   "explain": "'Make it work properly' gives the agent no test of success. The other lines name the symptom, the finish condition and a plan-first step.",
+   "lines": [
+    {
+     "text": "gc.py reports 20.0 for seq2 in tiny.fasta; counting by hand gives 60.0.",
+     "why": "A concrete symptom and a number to check against."
+    },
+    {
+     "text": "Make it work properly.",
+     "faulty": true
+    },
+    {
+     "text": "Done when seq2 prints 60.0 and the other two values stay the same.",
+     "why": "A finish condition you can test."
+    },
+    {
+     "text": "Plan first with no edits, then show the command and its output.",
+     "why": "A plan to review and evidence to inspect."
+    }
+   ]
+  },
+  {
    "type": "choice",
-   "prompt": "You finish one task and start an unrelated one in the same long session. What is the sensible move?",
-   "explain": "Starting fresh avoids carrying irrelevant context. The docs describe clearing for exactly this.",
+   "prompt": "You open a factual task with 'You are a world-class bioinformatician.' What does the course advise?",
+   "explain": "A role line can help tone and style, and it can hurt tasks that rely on what the model already knows. The brief carries the testable parts, and a persona is worth comparing against a version without one.",
    "options": [
     {
-     "text": "Clear or start a new session for the new task",
+     "text": "Put the effort into the file, symptom, finish condition and check, and compare against a version without the role line",
      "correct": true
     },
     {
-     "text": "Keep going so the agent remembers everything",
-     "misconception": "Old, unrelated material can crowd out what matters now."
+     "text": "Keep the role line, because it makes the model more accurate on facts",
+     "misconception": "Personas can lower accuracy on factual tasks. Test one against a version without it."
     },
     {
-     "text": "Repeat the whole old conversation in the new prompt",
-     "misconception": "That carries the same clutter into the new task."
+     "text": "Replace the brief with a longer role line",
+     "misconception": "A role line has nothing to test. The file, symptom and check do."
     }
    ]
   },

@@ -149,8 +149,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="quest-dialog">
 <ul>
 <li><strong>Goal:</strong> you will sort each new idea during a task into act now or park, and park it in a file or memory entry that a later session can act on.</li>
-<li><strong>Before you start:</strong> <a href="the-context-window.html">The Context Window</a>. Commands here are Claude Code commands.</li>
-<li><strong>Time:</strong> about 15 minutes.</li>
+<li><strong>Before you start:</strong> <a href="the-context-window.html">The Context Window</a> and <a href="tokens-not-letters.html">Tokens, Not Letters</a>, which builds the practice project. Commands here are Claude Code commands.</li>
+<li><strong>Time:</strong> about 25 minutes.</li>
 </ul>
 </div>
 <p>You will finish a task with its side ideas written down for later, and your session stays short. You need this now because a longer conversation uses more of your usage allowance on every turn, and the task loses room to the side tracks.</p>
@@ -289,6 +289,21 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li>“I should also tidy the figures for the other project.” is a different task for after the parser is done: commit, then <code>/rename</code>, <code>/clear</code> and start a named session.</li>
 </ul>
 <p>The main session ends with the parser fixed, a short history and three parked lines.</p>
+</section>
+<section id="exercise-triage-five-thoughts-in-a-live-session-laptop-mock-data" class="level2">
+<h2 class="anchored" data-anchor-id="exercise-triage-five-thoughts-in-a-live-session-laptop-mock-data">Exercise: triage five thoughts in a live session (laptop, mock data)</h2>
+<ol type="1">
+<li>Start your agent in the practice project (<code>~/odyssey-scratch/project</code>). Send: <code>Read gc.py and explain what it does in two sentences.</code></li>
+<li>Treat these as thoughts that arrive while you work, and handle each as the triage says. Write down which step you chose:
+<ul>
+<li>“<code>gc.py</code> crashes on an empty sequence” (run <code>python3 gc.py empty.fa</code> to see it). It blocks the task, so ask the agent to fix it now.</li>
+<li>“Maybe <code>gc.py</code> should also report N counts.” Park it. Create <code>IDEAS.md</code> with one line holding the five parts.</li>
+<li>“What does <code>grep -c</code> do?” Send it as a <code>/btw</code> question in Claude Code. In OpenCode, ask it in a second terminal.</li>
+<li>“Which file in this folder holds a duplicate ID?” Ask a subagent in plain words.</li>
+</ul></li>
+<li>Run <code>/context</code> before and after the <code>/btw</code> question. The Messages row does not change, because a <code>/btw</code> answer never enters the history. Run it after the subagent question as well and note how much entered the history.</li>
+<li>Read your <code>IDEAS.md</code> line. Can a stranger act on it? If a part is missing, add it.</li>
+</ol>
 <div class="tabset-margin-container"></div><div class="panel-tabset" data-group="companion">
 <ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">Claude Code</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">OpenCode + Ollama</a></li></ul>
 <div class="tab-content" data-group="companion">
@@ -296,7 +311,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>Commands: <code>/btw</code>, <code>/subtask</code>, <code>/branch</code>, <code>/rename</code>, <code>/clear</code>, <code>/resume</code>, <code>/memory</code>, <code>claude -n &lt;name&gt;</code>. Ask Claude to “remember that …” to save a follow-up to auto memory, or “add this to CLAUDE.md” to write the instructions file.</p>
 </div>
 <div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
-<p>Check OpenCode’s documentation for its side-question and branch features. Its terminal page lists <code>/new</code> for a fresh session and <code>/sessions</code> to return to one. OpenCode loads <code>AGENTS.md</code> as its instructions file, so put the pointer line there. In any tool, local models included, keep a parking-lot file and commit before exploring.</p>
+<p>OpenCode’s documentation lists <code>/btw &lt;question&gt;</code> for a side question (the answer is not added to the conversation), <code>/new</code> for a fresh session and <code>/sessions</code> to return to one. It documents no branch command, so commit and start a new session instead. OpenCode loads <code>AGENTS.md</code> as its instructions file, so put the pointer line there. In any tool, local models included, keep a parking-lot file and commit before exploring.</p>
 </div>
 </div>
 </div>

@@ -26,6 +26,41 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 </style>
 
 
@@ -132,7 +167,7 @@ ul.task-list li input[type="checkbox"] {
 <ul>
 <li><strong>Goal:</strong> you will hand work to collaborators, whether or not they use LLMs, without passing them your review burden.</li>
 <li><strong>Before you start:</strong> <a href="../checking-output/spot-hallucinations.html">Spot Hallucinations</a>.</li>
-<li><strong>Time:</strong> about 15 minutes.</li>
+<li><strong>Time:</strong> about 25 minutes.</li>
 </ul>
 </div>
 <p>Checking an agent’s output takes time. When the output reaches the next person without a word, that cost moves to them. You are about to hand work to a collaborator, so four habits keep the cost with the sender.</p>
@@ -143,6 +178,45 @@ ul.task-list li input[type="checkbox"] {
 <li><strong>Bring evidence.</strong> Include the test, the command, or the check that shows it works.</li>
 </ol>
 <p>A colleague who does not use LLMs can review work sent this way without learning a tool.</p>
+<section id="exercise-send-the-gc-fix" class="level2">
+<h2 class="anchored" data-anchor-id="exercise-send-the-gc-fix">Exercise: send the GC fix</h2>
+<p>An agent found the cause of the <code>gc.py</code> bug from Write the Brief, and you send the fix to a collaborator. You write the hand-off.</p>
+<ol type="1">
+<li><p>Rebuild the project with a baseline commit, using <a href="../../exercises/scratch-project/setup.sh">setup.sh</a> saved in your home folder: <code>cd ~ &amp;&amp; bash setup.sh --reset --git</code>. Then <code>cd ~/odyssey-scratch/project</code>.</p></li>
+<li><p>Make the agent’s one-line fix. In <code>gc.py</code>, change the return line of <code>gc()</code> to:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="cf">return</span> (seq.upper().count(<span class="st">"G"</span>) <span class="op">+</span> seq.upper().count(<span class="st">"C"</span>)) <span class="op">/</span> <span class="bu">len</span>(seq) <span class="op">*</span> <span class="dv">100</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
+<li><p>Check it, and look at the size of the change:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> gc.py tiny.fasta</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> diff <span class="at">--stat</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
+<li><p>Write your hand-off in four short parts before you open the key: what changed, who did what, the evidence, and what you did not check. This is the weak version to beat:</p>
+<pre class="text"><code>Fixed the GC bug with the agent. Should be fine now, all tests pass.</code></pre></li>
+</ol>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>A hand-off to compare with yours
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<pre class="text"><code>Fixes the lower-case bug in gc.py. gc() counted only upper-case G and C, so
+the soft-masked bases in seq2 were skipped. The agent found the cause and
+drafted the change. I read the one-line diff and checked it by hand: seq2 has
+6 G or C bases in 10, which is 60.0.
+
+Evidence: `python3 gc.py tiny.fasta` now prints seq1 50.0, seq2 60.0 and
+seq3 25.0. seq1 and seq3 are unchanged.
+
+I did not check how N bases should count. seq3 still counts them in the total.</code></pre>
+<p>The weak version says “all tests pass” and the project has no tests, so the reviewer cannot check the claim. The better version names the cause, says who did what, gives a command the reviewer can re-run, and says what was left out.</p>
+</div>
+</div>
+</div>
+</section>
 <section id="when-you-worry-about-looking-lazy" class="level2">
 <h2 class="anchored" data-anchor-id="when-you-worry-about-looking-lazy">When you worry about looking lazy</h2>
 <p>A common worry is that people will think you are lazy or unoriginal for using an agent. Make the facts easy to see.</p>

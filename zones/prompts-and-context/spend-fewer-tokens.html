@@ -188,7 +188,7 @@ ul.task-list li input[type="checkbox"] {
 <p>If <code>/usage</code> says “rate limited until …”, Claude Code could not fetch your plan limits. The message says only that the limits could not be fetched.</p>
 </div>
 <div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
-<p>(Skip this tab if you use Claude Code.) A local Ollama model has no per-token bill, and its window is still finite. Run <code>ollama ps</code> while the model is loaded: <strong>CONTEXT</strong> is the window the server set aside, and <strong>SIZE</strong> is the memory it uses. Habits 1 to 3 and 6 apply to any tool. OpenCode sets automatic compaction under <code>compaction</code> in <code>opencode.jsonc</code> (<code>auto</code>, <code>keep.tokens</code> and <code>buffer</code>). Check OpenCode’s documentation for your version’s commands for starting a new session and compacting.</p>
+<p>(Skip this tab if you use Claude Code.) A local Ollama model has no per-token bill, and its window is still finite. Run <code>ollama ps</code> while the model is loaded: <strong>CONTEXT</strong> is the window the server set aside, and <strong>SIZE</strong> is the memory it uses. Habits 1 to 3 and 6 apply to any tool. OpenCode sets automatic compaction under <code>compaction</code> in <code>opencode.jsonc</code> (<code>auto</code>, <code>keep.tokens</code> and <code>buffer</code>). OpenCode starts a new session with <code>/new</code>. Its documentation describes no slash command for compacting by hand.</p>
 </div>
 </div>
 </div>
@@ -199,6 +199,12 @@ ul.task-list li input[type="checkbox"] {
 <li>In a session you already have, type <code>/usage</code> and <code>/context</code> into the agent. Write down the largest token figure in <code>/usage</code> and the largest item in <code>/context</code>.</li>
 <li>Pick one habit above that targets it. Examples: disable an unused tool server, shorten <code>CLAUDE.md</code>, or <code>/clear</code> before an unrelated task.</li>
 <li>Do your next task with that habit. Then run <code>/context</code> in the fresh or trimmed session and compare the starting load.</li>
+</ol>
+<p>Then watch history and compaction in a session with a throwaway task:</p>
+<ol start="4" type="1">
+<li>Run <code>/context</code> and write down the <strong>Messages</strong> row, which is the conversation so far.</li>
+<li>Ask the agent to read a long file or run <code>ls -R</code> on a large folder. Run <code>/context</code> again. The Messages row grows by the size of the output.</li>
+<li>Run <code>/compact keep nothing but the folder name</code>, then <code>/context</code> again. The Messages row shrinks to a summary. Run <code>/clear</code> and <code>/context</code> once more: the row drops to almost nothing.</li>
 </ol>
 </section>
 <section id="battle-spend-fewer-tokens" class="level2">

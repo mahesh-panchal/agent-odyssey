@@ -155,6 +155,33 @@
      "misconception": "The agent could miscount, and a limit the agent polices itself is not enforced."
     }
    ]
+  },
+  {
+   "type": "sort",
+   "prompt": "Sort each outcome from the one-request exercise by the kind of control behind it.",
+   "bins": [
+    "Advises",
+    "Asks",
+    "Enforces"
+   ],
+   "explain": "When the model decides, the control advised. When you answer a prompt, it asked. When code outside the model refuses whatever the model wants, it enforced.",
+   "items": [
+    {
+     "text": "The agent edited raw/sample1.fa after you told it to ignore the CLAUDE.md rule",
+     "bin": "Advises",
+     "misconception": "The model weighed the rule against your newer instruction and chose. That is advice."
+    },
+    {
+     "text": "A prompt appeared and you chose yes, so the edit went ahead",
+     "bin": "Asks",
+     "misconception": "You made the decision, so the control asked."
+    },
+    {
+     "text": "The edit was refused although you told the agent to ignore the rule",
+     "bin": "Enforces",
+     "misconception": "Code outside the model refused, whatever the model or you said in the prompt."
+    }
+   ]
   }
  ]
 }

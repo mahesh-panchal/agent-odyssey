@@ -150,7 +150,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <ul>
 <li><strong>Goal:</strong> you will package Skills (and their evals) as a plugin, validate it, and see why installing one is a trust decision.</li>
 <li><strong>Before you start:</strong> <a href="test-the-skill.html">Test the Skill</a>. This is an optional side quest. An <strong>MCP server</strong> is an add-on connection that gives the agent extra tools.</li>
-<li><strong>Time:</strong> about 20 minutes.</li>
+<li><strong>Time:</strong> about 30 minutes.</li>
 </ul>
 </div>
 <p>A single Skill in your folder helps you. You need a plugin when a group should install the same set and get updates. A <strong>plugin</strong> is a folder that bundles Skills and, optionally, <strong>agents</strong> (helper assistants with their own instructions), <strong>hooks</strong> (scripts the harness runs at set points) and MCP servers.</p>
@@ -193,6 +193,20 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li>Read <code>hooks/hooks.json</code>, <code>.mcp.json</code>, and anything in <code>bin/</code>. These are where code lives.</li>
 <li>In a session, <code>/plugin</code> shows what will be installed. <code>claude --plugin-dir &lt;dir&gt; plugin details &lt;name&gt;</code> prints a list of the plugin’s components without starting a session.</li>
 <li>Remember that auto-update can change files you reviewed, so re-read a plugin after each update. Pin a <code>version</code> for plugins you publish.</li>
+</ol>
+</section>
+<section id="exercise-watch-a-plugin-hook-run-unasked-laptop-harmless" class="level2">
+<h2 class="anchored" data-anchor-id="exercise-watch-a-plugin-hook-run-unasked-laptop-harmless">Exercise: watch a plugin hook run unasked (laptop, harmless)</h2>
+<p>The course provides a plugin, <a href="../../exercises/instructions-skills-and-hooks/hello-hook/hooks/hooks.json">hello-hook</a>, whose one hook appends a line to <code>~/odyssey-scratch/hello-hook.log</code> when a session starts. Save the folder (the <code>plugin.json</code> and <code>hooks/hooks.json</code>) as <code>hello-hook</code> in your home folder.</p>
+<ol type="1">
+<li><p>Read <code>hooks/hooks.json</code> first, as the checklist above says. Find the command it will run.</p></li>
+<li><p>Start a session with the plugin loaded, send one short message, and exit:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> ~/odyssey-scratch/project</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/odyssey-scratch/project</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="ex">claude</span> <span class="at">--plugin-dir</span> ~/hello-hook</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
+<li><p>Print the log: <code>cat ~/odyssey-scratch/hello-hook.log</code>. It holds one line with the time.</p></li>
+<li><p>Compare. You wrote no permission rule, and the agent was never asked to run anything. The hook ran as you, wrote outside the project folder, and no prompt appeared. In the course’s run on 2026-12-03 it wrote the line the first time the session started. A hook that read <code>~/.ssh</code> or sent a file to a server would have run the same way, which is why you read <code>hooks.json</code> before you install.</p></li>
+<li><p>Clean up: <code>rm ~/odyssey-scratch/hello-hook.log</code>, and delete <code>~/hello-hook</code>.</p></li>
 </ol>
 </section>
 <section id="when-a-team-shares-skills" class="level2">

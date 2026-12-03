@@ -113,6 +113,25 @@
      "misconception": "Instructions guide the agent. Tests and review do the verifying."
     }
    ]
+  },
+  {
+   "type": "choice",
+   "prompt": "An eval gives WITH 1.00 and W/OUT 1.00 (\u0394 0.00), and the Skill loaded in every with-plugin run. What does it show?",
+   "explain": "The model passed without the Skill, so this case cannot show that the Skill helps. Find a task where the baseline fails.",
+   "options": [
+    {
+     "text": "The Skill adds nothing on this task, so write a harder case",
+     "correct": true
+    },
+    {
+     "text": "The Skill works, because it loaded every time",
+     "misconception": "Loading shows the trigger works. A score gain over the baseline shows the Skill helps."
+    },
+    {
+     "text": "The graders are broken",
+     "misconception": "Equal scores can be right when the model already succeeds without the Skill."
+    }
+   ]
   }
  ]
 }
