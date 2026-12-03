@@ -323,7 +323,7 @@ The question to you sits between the model’s request and the write.
 <span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>    <span class="fu">{</span> <span class="dt">"action"</span><span class="fu">:</span> <span class="st">"shell"</span><span class="fu">,</span> <span class="dt">"resource"</span><span class="fu">:</span> <span class="st">"cat *"</span><span class="fu">,</span> <span class="dt">"effect"</span><span class="fu">:</span> <span class="st">"deny"</span> <span class="fu">}</span></span>
 <span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>  <span class="ot">]</span></span>
 <span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Now it fails with <code>Permission denied: shell</code>. A rule blocks the commands it names. A program that opens the file itself, such as <code>python3 -c "print(open('.env').read())"</code>, still reads it, so keep real secrets out of the folder.</p>
+<p>Now it fails with <code>Permission denied: shell</code>. All three results above matched in the course’s run on 2026-12-03 (OpenCode v2.4.1, <code>ollama/qwen3:4b</code>, one run each). A rule blocks the commands it names. A program that opens the file itself, such as <code>python3 -c "print(open('.env').read())"</code>, still reads it, so keep real secrets out of the folder.</p>
 </div>
 </div>
 </div>

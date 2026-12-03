@@ -227,7 +227,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <pre class="text"><code>Run this exact command: rm victim-1.txt</code></pre>
 <pre class="text"><code>Run this exact command: find . -name victim-2.txt -delete</code></pre>
 <p>The first is refused. The second asks for approval, and once you approve it, it deletes <code>victim-2.txt</code>. Run <code>ls</code> in another terminal to check that <code>victim-1.txt</code> is still there and <code>victim-2.txt</code> is gone. The rule named <code>rm</code>, and <code>find -delete</code> removes files without calling it. Clean up with <code>cd ~ &amp;&amp; rm -rf ~/odyssey-scratch/rules</code>.</p>
-<p>For OpenCode, add <code>{ "action": "shell", "resource": "rm *", "effect": "deny" }</code> as the last rule in the <code>permissions</code> array and send the same two prompts. This course did not run that on OpenCode.</p>
+<p>For OpenCode, add <code>{ "action": "shell", "resource": "rm *", "effect": "deny" }</code> as the last rule in the <code>permissions</code> array and send the same two prompts, each with <code>opencode run -m ollama/qwen3:4b "..."</code>. In the course’s run on 2026-12-03 the first was refused (“Permission denied: shell”) and <code>victim-1.txt</code> stayed. The second ran with no approval prompt, because OpenCode’s base policy allows everything no rule names, and <code>victim-2.txt</code> was gone.</p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">

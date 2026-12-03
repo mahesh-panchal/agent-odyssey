@@ -229,7 +229,34 @@ Note
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">opencode</span> models     <span class="co"># includes a line such as ollama/qwen3:4b</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Agents need a long <strong>context length</strong> (how much text the model can see at once, counted in tokens, which are chunks of text). Ollama’s default can be as low as 4k tokens, and agents need at least 64k. If you use the Ollama app (macOS, or Windows with the app), open its settings and set the context length slider to 64k. On Linux or WSL 2 there is no app, so start the server yourself like this and leave that terminal open. Run every later command in a second terminal. If <code>ollama serve</code> says the address is already in use, Ollama is already running as a service: stop it first, or set the variable for that service as Ollama’s FAQ describes.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="va">OLLAMA_CONTEXT_LENGTH</span><span class="op">=</span>64000 <span class="ex">ollama</span> serve</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>A bigger context needs more memory. Run <code>ollama ps</code> while a model is loaded to see its size and whether it fits.</p>
+<p>A bigger context needs more memory, and the cost is large. The course measured <code>qwen3:4b</code> (a 2.5 GB download) with <code>ollama ps</code> on a Mac with 128 GB of memory:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Context length</th>
+<th>Memory the loaded model used</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>8k</td>
+<td>3.9 GB</td>
+</tr>
+<tr class="even">
+<td>32k</td>
+<td>7.6 GB</td>
+</tr>
+<tr class="odd">
+<td>64k</td>
+<td>12 GB</td>
+</tr>
+<tr class="even">
+<td>256k</td>
+<td>42 GB</td>
+</tr>
+</tbody>
+</table>
+<p>Ollama picks the default from your memory: 4k below 24 GiB, 32k from 24 to 48 GiB and 256k from 48 GiB up. A laptop with 16 GB gets 4k, which is too small for an agent, and the 64k setting above needs about 12 GB of it. Run <code>ollama ps</code> with the model loaded and read the SIZE column. If it takes more than about two thirds of your memory, close other programs, or try 32k and expect the agent to lose track sooner. Your numbers will differ with the model and the machine.</p>
 </div>
 </div>
 </div>
@@ -253,7 +280,7 @@ Note
 <p>OpenCode’s version of this is the <strong>plan agent</strong> (an agent is a preset bundle of instructions and permissions). It explores and plans without editing your project files. Send it one message:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="ex">opencode</span> run <span class="at">--agent</span> plan <span class="at">-m</span> ollama/qwen3:4b <span class="dt">\</span></span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  <span class="st">"List the files in this folder and say what you would do next. Change nothing."</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p><code>opencode run</code> sends one message, prints the reply and exits. The first run can take a minute while the model loads. Now ask the plan agent for an edit, and run <code>ls</code> afterwards to check that no file appeared. This course did not run that on OpenCode.</p>
+<p><code>opencode run</code> sends one message, prints the reply and exits. The first run can take a minute while the model loads. Now ask the plan agent for an edit, and run <code>ls</code> afterwards to check that no file appeared in your folder. In the course’s run on 2026-12-03, with <code>ollama/qwen3:4b</code>, the plan agent first failed to write <code>hello.txt</code> in the folder with “Cannot use write to modify files outside the Plan directory”, then wrote it into OpenCode’s own plan folder, <code>~/.opencode/plan/</code>. Your folder stayed empty. Delete that file afterwards.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="ex">opencode</span> run <span class="at">--agent</span> plan <span class="at">-m</span> ollama/qwen3:4b <span class="dt">\</span></span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Create a file called hello.txt that contains the word hello."</span></span>
 <span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
