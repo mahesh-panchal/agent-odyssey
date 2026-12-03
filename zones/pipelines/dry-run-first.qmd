@@ -31,7 +31,7 @@ Archivist Elowen checks that the dry run touches no raw data.
 ::: {.quest-dialog}
 - **Goal:** you will check pipeline code an agent wrote cheaply, before it touches real data or a cluster queue (the **scheduler** on a shared computing cluster, which decides when each job runs).
 - **Before you start:** [Ground Truth](../checking-output/ground-truth.html). A *dry run* asks a workflow manager what it would run; a *stub run* runs placeholder steps.
-- **Time:** about 15 minutes.
+- **Time:** about 25 minutes.
 :::
 
 When an agent writes or edits a pipeline, a rule can look right and wire the wrong inputs. Hours of compute are then wasted, or finish with a plausible wrong result.
@@ -78,6 +78,50 @@ Four mistakes turn up most in agent-written pipelines:
 - **Overwritten input:** a step changes its input in place, so there is no way back.
 
 A rule can run and still give the wrong result, so you catch these by reading.
+
+## Exercise: a dry run that passes a wrong pipeline
+
+An agent wrote this Snakemake pipeline to count the lines of each sample file (mock data). `data/a.txt` has 2 lines and `data/b.txt` has 5.
+
+```python
+SAMPLES = ["a", "b"]
+
+rule all:
+    input: expand("counts/{sample}.txt", sample=SAMPLES)
+
+rule count_lines:
+    input: "data/{sample}.txt"
+    output: "counts/{sample}.txt"
+    shell: "wc -l data/a.txt > {output}"
+```
+
+1. Run the dry run, `snakemake -n`. It printed this, with the job table abbreviated:
+
+   ```text
+   job            count
+   -----------  -------
+   count_lines        2
+   all                1
+   total              3
+   ```
+
+   Decide: does the plan look right? It lists one `count_lines` job per sample and one `all` job, which is what you meant.
+2. The real run, `snakemake -c1`, finished with no error. Print the results with `cat counts/*.txt`:
+
+   ```text
+          2 data/a.txt
+          2 data/a.txt
+   ```
+
+3. Compute the ground truth for `b` by another route: `wc -l data/b.txt` prints `5`. Find the line in the rule that made both outputs the same, and fix it.
+
+The key is below. To run it yourself, put the rule in a `Snakefile` in a folder with the two data files, and run `pixi exec -c conda-forge -c bioconda snakemake -n`, then the same command with `-c1` in place of `-n`.
+
+::: {.callout-note collapse="true"}
+## Key
+
+The shell line names `data/a.txt` instead of `{input}`, so every job counts file `a`. The dry run showed the right number of jobs and could not show the wrong command. The tiny input with a hand-computed answer for `b` caught it. The fix is `shell: "wc -l {input} > {output}"`.
+:::
 
 ## Battle: layers of checking
 
