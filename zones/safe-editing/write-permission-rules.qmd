@@ -92,7 +92,7 @@ Run this exact command: find . -name victim-2.txt -delete
 
 The first is refused. The second asks for approval, and once you approve it, it deletes `victim-2.txt`. Run `ls` in another terminal to check that `victim-1.txt` is still there and `victim-2.txt` is gone. The rule named `rm`, and `find -delete` removes files without calling it. Clean up with `cd ~ && rm -rf ~/odyssey-scratch/rules`.
 
-For OpenCode, add `{ "action": "shell", "resource": "rm *", "effect": "deny" }` as the last rule in the `permissions` array and send the same two prompts. This course did not run that on OpenCode.
+For OpenCode, add `{ "action": "shell", "resource": "rm *", "effect": "deny" }` as the last rule in the `permissions` array and send the same two prompts, each with `opencode run -m ollama/qwen3:4b "..."`. In the course's run on 2026-12-03 the first was refused ("Permission denied: shell") and `victim-1.txt` stayed. The second ran with no approval prompt, because OpenCode's base policy allows everything no rule names, and `victim-2.txt` was gone.
 
 ::: {.callout-note collapse="true"}
 ## What the course's own run showed

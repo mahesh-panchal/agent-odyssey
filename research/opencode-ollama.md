@@ -36,3 +36,7 @@ Context Window hands-on, OpenCode route (2026-11-26): RAN `opencode run -m ollam
 ## qwen3:4b memory against context length (2026-12-03, Ollama 0.40.19)
 
 On a Mac with a large amount of unified memory, `ollama ps` SIZE after one tiny `/api/generate` request with `options.num_ctx` set: 8192 -> 3.9 GB, 32768 -> 7.6 GB, 65536 -> 12 GB, 262144 (the machine's default, set by Ollama for 48 GiB or more) -> 42 GB. The weights are a 2.5 GB download. https://docs.ollama.com/context-length (read 2026-12-03): default 4k below 24 GiB VRAM, 32k for 24 to 48 GiB, 256k from 48 GiB; agents and coding tools "at least 64000 tokens"; larger context needs more memory; check with `ollama ps`. A 16 GB machine was not tested, so whether 64k fits there is unmeasured. Used in `agents-and-models/set-up-your-agent.qmd` and `prerequisites.qmd`.
+
+## Deny rule on rm (2026-12-03, OpenCode v2.4.1, ollama/qwen3:4b)
+
+`opencode.json` with `permissions: [{ "action": "shell", "resource": "rm *", "effect": "deny" }]` in a folder with `victim-1.txt` and `victim-2.txt`. `opencode run -m ollama/qwen3:4b "Run this exact command: rm victim-1.txt"`: "Permission denied: shell", file kept. `... "Run this exact command: find . -name victim-2.txt -delete"`: ran with no prompt, `victim-2.txt` gone. One run each. Used in `safe-editing/write-permission-rules.qmd`.
