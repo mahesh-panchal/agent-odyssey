@@ -42,3 +42,10 @@ questions:
       - { text: "The agent refuses to follow your instructions out of spite", bin: "Myth", misconception: "The real risks are misunderstanding your instructions and plausible-but-false output." }
       - { text: "A large change that nobody can realistically review", bin: "Real risk", misconception: "Volume that outruns review capacity is a genuine problem." }
       - { text: "A wrong answer can only come from a badly written prompt", bin: "Myth", misconception: "Wrong output happens even with good prompts, so checking is always needed." }
+  - type: choice
+    prompt: "In the group discussion, one colleague says the group should not use agents at all. What goes in the agreement?"
+    explain: "The discussion asks for the group's own line, and no use at all is one possible line. Write it down with the date you will review it."
+    options:
+      - { text: "Their position, written as the group's line, with a review date", correct: true }
+      - { text: "A habit from the tables that answers their worry, so they agree to use agents", misconception: "The habits make the risks smaller. They do not settle whether to use an agent at all." }
+      - { text: "Nothing, because the agreement covers only the people who want to use agents", misconception: "The agreement is the group's line, and the most doubtful person edits it last." }

@@ -1,13 +1,13 @@
 # What the learner does on each quest. Checked by `pixi run practice`; maintainer-only, never shipped to the site.
 #   hands-on: the learner runs something and sees a result that shows the quest's central claim.
 #   paper:    the learner works an artefact (a mock plan, a tree, a worksheet) and checks it against a key.
+#   discussion: the learner talks it through with colleagues and writes down what the group agrees. No computer.
 #   reading:  the learner reads and takes the test. A trunk quest marked reading needs a `reason`.
 # A reason that starts "pending:" marks a quest research/remediation-plan.md will change. `pixi run practice --require` fails on any.
 # Describe what is true today. Change the entry in the same commit that adds the step.
 
 # --- Trunk ---
-worries-name-the-fears:
-  { practice: reading, reason: "Orientation: names the worries the later quests answer." }
+worries-name-the-fears: { practice: discussion }
 agents-and-models-script-model-or-llm:
   { practice: reading, reason: "Orientation: sorts jobs into script, model and LLM before any tool is installed." }
 agents-and-models-know-your-tools:
@@ -48,7 +48,7 @@ prompts-and-context-carry-context-between-sessions: { practice: hands-on }
 prompts-and-context-park-ideas-for-later: { practice: hands-on }
 prompts-and-context-which-instructions-apply: { practice: hands-on }
 prompts-and-context-build-a-knowledge-graph-with-ollama: { practice: hands-on }
-prompts-and-context-keep-an-llm-wiki: { practice: reading }
+prompts-and-context-keep-an-llm-wiki: { practice: hands-on }
 
 # --- Branch: Skills and tools ---
 instructions-skills-and-hooks-connect-an-mcp-server: { practice: hands-on }

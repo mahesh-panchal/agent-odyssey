@@ -1,4 +1,4 @@
-"""Lint practice.yml: every quest says what the learner does (hands-on, paper or reading).
+"""Lint practice.yml: every quest says what the learner does (hands-on, paper, discussion or reading).
 Run: pixi run practice [--require].
 Errors: a quest missing from practice.yml, an id that is not a quest, an invalid value, a trunk quest marked
 `reading` with no `reason`. A reason starting "pending:" marks planned work (research/remediation-plan.md):
@@ -8,7 +8,7 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
-VALUES = ("hands-on", "paper", "reading")
+VALUES = ("hands-on", "paper", "discussion", "reading")
 
 def main(require):
     world = yaml.safe_load((ROOT / "zones.yml").read_text())
