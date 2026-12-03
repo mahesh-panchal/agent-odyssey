@@ -220,7 +220,7 @@ The first run fails with `Permission denied: read`. The second prints `FAKE_API_
 }
 ```
 
-Now it fails with `Permission denied: shell`. A rule blocks the commands it names. A program that opens the file itself, such as `python3 -c "print(open('.env').read())"`, still reads it, so keep real secrets out of the folder.
+Now it fails with `Permission denied: shell`. All three results above matched in the course's run on 2026-12-03 (OpenCode v2.4.1, `ollama/qwen3:4b`, one run each). A rule blocks the commands it names. A program that opens the file itself, such as `python3 -c "print(open('.env').read())"`, still reads it, so keep real secrets out of the folder.
 
 :::
 
