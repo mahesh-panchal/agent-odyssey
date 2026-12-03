@@ -56,8 +56,10 @@ You get a report with five claims about the practice project. Some are invented.
 5. Claims 4 and 5 (references): a DOI (a permanent identifier for a paper) resolves to a record, or to nothing. Run each, where the `-w` option prints the HTTP status (a number such as 200 for found and 404 for not found):
 
    ```bash
-   curl -s -o /dev/null -w "%{http_code}\n" https://doi.org/api/handles/10.1000/ao.fake.2026
-   curl -s -o /dev/null -w "%{http_code}\n" https://doi.org/api/handles/10.1038/171737a0
+   curl -s -o /dev/null -w "%{http_code}\n" \
+     https://doi.org/api/handles/10.1000/ao.fake.2026
+   curl -s -o /dev/null -w "%{http_code}\n" \
+     https://doi.org/api/handles/10.1038/171737a0
    ```
 
    Without internet, paste each DOI into doi.org in a browser instead.

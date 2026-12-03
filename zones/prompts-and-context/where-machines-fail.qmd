@@ -39,7 +39,9 @@ Researchers disagree on why. One explanation is that the model reads tokens (chu
 The fix is to run a script:
 
 ```bash
-echo banana | grep -o n | wc -l
+echo banana |   # print the word
+  grep -o n |    # print each n on its own line
+  wc -l          # count the lines
 ```
 
 It prints `2` (macOS pads the number with spaces). A model asked to write Python for a counting task does better than a model asked to answer it directly. So for exact counts, have the model **write the script** and read the script and its output.
@@ -116,7 +118,9 @@ You ask one question three times, then push back on a right answer, and write do
 1. Find the true answer with a command. The reverse complement of a DNA sequence reads it backwards and swaps A with T and C with G:
 
    ```bash
-   echo ATGC | rev | tr ACGT TGCA
+   echo ATGC |        # print the sequence
+     rev |            # reverse it
+     tr ACGT TGCA     # swap A with T and C with G
    ```
 
    It prints `GCAT`.

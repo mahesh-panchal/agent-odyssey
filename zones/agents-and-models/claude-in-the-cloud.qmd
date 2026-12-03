@@ -197,19 +197,27 @@ You make the mistake in a throwaway repository and see that the key stays.
 1. Build a repository with a fake key committed, then add the ignore rule:
 
    ```bash
-   mkdir ~/history-test && cd ~/history-test && git init -q .
+   mkdir ~/history-test
+   cd ~/history-test
+   git init -q .
    echo 'API_KEY=fake-key-0000-not-a-real-key' > .env
-   git add .env && git commit -qm "first"
-   echo ".env" > .gitignore && git rm -q --cached .env
-   git add .gitignore && git commit -qm "ignore .env"
+   git add .env
+   git commit -qm "first"
+   echo ".env" > .gitignore
+   git rm -q --cached .env
+   git add .gitignore
+   git commit -qm "ignore .env"
    ```
 
 2. Check `git status`. It shows nothing to do, so the repository looks clean.
-3. Find the key anyway. `git log --oneline -- .env` lists both commits, and this prints the key from the first commit:
+3. Find the key anyway. `git log --oneline -- .env` lists both commits, newest first. Copy the hash on the last line (the first commit), and print the file as it was then:
 
    ```bash
-   git show $(git rev-list --max-parents=0 HEAD):.env
+   git log --oneline -- .env
+   git show HASH:.env
    ```
+
+   Replace `HASH` with the one you copied.
 
 4. A bundle or a clone takes this history with it. Removing the file from every commit is a careful job (a tool such as `git filter-repo`, then a force-push). Replacing the key is the step that always works, because a key that leaked once is no longer secret.
 5. Delete the test folder: `rm -r ~/history-test`.

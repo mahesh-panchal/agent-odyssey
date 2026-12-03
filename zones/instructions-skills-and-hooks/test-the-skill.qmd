@@ -54,7 +54,11 @@ The check-fasta skill should be used when the user asks to check a new FASTA fil
 Run it cheaply while you iterate: one case, one run, and `--ablation none`, which skips the without-plugin run (an **ablation** removes a part to see what it adds):
 
 ```bash
-claude plugin eval . --case skill-triggers --runs 1 --ablation none --max-cost-usd 1
+claude plugin eval . \
+  --case skill-triggers \
+  --runs 1 \
+  --ablation none \
+  --max-cost-usd 1
 ```
 
 The full comparison runs each case three times by default, with the plugin (**WITH**) and without it (**W/OUT**), and reports the difference (**Δ**). The cost ceiling is `--max-cost-usd`, in US dollars:

@@ -121,7 +121,8 @@ A bigger context needs more memory. Run `ollama ps` while a model is loaded to s
 Make a throwaway folder first:
 
 ```bash
-mkdir -p ~/odyssey-scratch && cd ~/odyssey-scratch
+mkdir -p ~/odyssey-scratch
+cd ~/odyssey-scratch
 ```
 
 ::: {.panel-tabset group="companion"}
@@ -145,13 +146,15 @@ A **permission mode** sets what the agent asks about before it acts. In plan mod
 OpenCode's version of this is the **plan agent** (an agent is a preset bundle of instructions and permissions). It explores and plans without editing your project files. Send it one message:
 
 ```bash
-opencode run --agent plan -m ollama/qwen3:4b "List the files in this folder and say what you would do next. Change nothing."
+opencode run --agent plan -m ollama/qwen3:4b \
+  "List the files in this folder and say what you would do next. Change nothing."
 ```
 
 `opencode run` sends one message, prints the reply and exits. The first run can take a minute while the model loads. Now ask the plan agent for an edit, and run `ls` afterwards to check that no file appeared. This course did not run that on OpenCode.
 
 ```bash
-opencode run --agent plan -m ollama/qwen3:4b "Create a file called hello.txt that contains the word hello."
+opencode run --agent plan -m ollama/qwen3:4b \
+  "Create a file called hello.txt that contains the word hello."
 ls
 ```
 

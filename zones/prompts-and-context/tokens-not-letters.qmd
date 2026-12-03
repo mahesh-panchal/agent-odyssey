@@ -63,7 +63,8 @@ You count a mock sequence with a command, ask a model to count it by reading, an
 
    ```bash
    cd ~/odyssey-scratch/project
-   grep -o G long-read.txt | wc -l
+   grep -o G long-read.txt |   # print each G on its own line
+     wc -l                     # count the lines
    ```
 
    It prints `45`. Every run prints the same number.

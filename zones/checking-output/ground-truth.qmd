@@ -33,9 +33,19 @@ seq3	25.0
 Now measure the same thing a different way, with a tool the agent did not write. This `awk` command uppercases each line, counts G and C, and counts the total length:
 
 ```bash
-awk '/^>/{if(n)print n"\t"gc" GC of "t" total"; n=substr($1,2); gc=0; t=0; next}
-     {s=toupper($0); t+=length(s); gc+=gsub(/[GC]/,"",s)}
-     END{print n"\t"gc" GC of "t" total"}' tiny.fasta
+awk '
+  /^>/ {                                   # a header line starts a new sequence
+    if (n) print n"\t"gc" GC of "t" total"  # print the sequence before it
+    n = substr($1, 2); gc = 0; t = 0       # remember the name, reset counts
+    next
+  }
+  {
+    s = toupper($0)                        # ignore case
+    t += length(s)                         # count all bases
+    gc += gsub(/[GC]/, "", s)              # count G and C
+  }
+  END { print n"\t"gc" GC of "t" total" } # print the last sequence
+' tiny.fasta
 ```
 
 ```

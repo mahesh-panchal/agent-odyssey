@@ -75,7 +75,11 @@ An agent refactored a small project called `readqc` and sent you a summary and a
    # Does anything reach outside the machine?
    grep -nE '^\+.*(http|urllib|requests|curl)' agent-change.diff
    # Read the one hunk (a block of changes) in the shell script
-   awk '/^diff --git a\/run_qc.sh/{p=1} p&&/^diff --git/&&!/run_qc/{p=0} p' agent-change.diff
+   awk '
+     /^diff --git a\/run_qc.sh/ { p=1 }               # start printing at this file
+     p && /^diff --git/ && !/run_qc/ { p=0 }          # stop at the next file
+     p                                                # print while on
+   ' agent-change.diff
    ```
 
 4. Decide: approve, ask for smaller pieces, or refuse. Write down the reasons, each tied to a line number you saw. Then open the key.

@@ -67,7 +67,8 @@ Start with the ask-everything rule, then narrow, then put denies last.
 You write a deny rule for `rm`, then ask for a delete that the rule does not name. The steps use Claude Code, with two throwaway files in a scratch folder.
 
 ```bash
-mkdir -p ~/odyssey-scratch/rules/.claude && cd ~/odyssey-scratch/rules
+mkdir -p ~/odyssey-scratch/rules/.claude
+cd ~/odyssey-scratch/rules
 touch victim-1.txt victim-2.txt
 cat > .claude/settings.local.json <<'JSON'
 {

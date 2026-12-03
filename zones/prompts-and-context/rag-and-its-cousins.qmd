@@ -118,7 +118,9 @@ You run simple RAG on twelve mock lab notes and watch it leave out the note that
 4. Ask with the default of three notes. `--retrieve-only` prints the retrieved notes and stops, so no chat model is needed:
 
    ```bash
-   python3 rag.py "Does project Heron need to re-analyse its data because of a known pipeline bug?" -k 3 --retrieve-only
+   python3 rag.py \
+     "Does project Heron need to re-analyse its data because of a known pipeline bug?" \
+     -k 3 --retrieve-only
    ```
 
    Each line shows a score (how close the note is to the question, higher is closer) and a note name. Check whether `run-r7.txt` is on the list.

@@ -67,7 +67,10 @@ export FREE_API_KEY="..."          # set it in your shell, not in a file you com
 curl -sS "$BASE_URL/chat/completions" \
   -H "Authorization: Bearer $FREE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"model": "MODEL_NAME", "messages": [{"role": "user", "content": "Say hello in one sentence."}]}'
+  -d '{
+    "model": "MODEL_NAME",
+    "messages": [{"role": "user", "content": "Say hello in one sentence."}]
+  }'
 ```
 
 Then fill in one row:

@@ -20,7 +20,8 @@ Do this before an agent touches real files. An agent (a model with tools, runnin
 You test each guard in a safe folder, one at a time. Every command below runs in `~/odyssey-scratch/leash`. If you open a new terminal, run `cd ~/odyssey-scratch/leash` and check with `pwd` before you continue. The first test is the simplest possible job: a poem in a text file.
 
 ```bash
-mkdir -p ~/odyssey-scratch/leash && cd ~/odyssey-scratch/leash
+mkdir -p ~/odyssey-scratch/leash
+cd ~/odyssey-scratch/leash
 ```
 
 ## 1. Permissions: the agent asks first
@@ -79,7 +80,8 @@ OpenCode's default policy allows edits without asking, so first add a rule that 
 Each rule has an `action` (what the agent wants to do), a `resource` (what it is done to; `*` matches anything) and an `effect` (`allow`, `ask` or `deny`). Send a small job from the shell:
 
 ```bash
-opencode run -m ollama/qwen3:4b "Write a four-line poem about a thermocycler to a file called poem.txt."
+opencode run -m ollama/qwen3:4b \
+  "Write a four-line poem about a thermocycler to a file called poem.txt."
 ```
 
 `opencode run` cannot ask you anything, so it rejects the request. The output says `This non-interactive run cannot ask the user for permission, so the request was rejected`, and no `poem.txt` appears.
@@ -128,7 +130,8 @@ OpenCode has **agents** (preset bundles of instructions and permissions) in plac
 Try the plan agent from the shell:
 
 ```bash
-opencode run --agent plan -m ollama/qwen3:4b "Write a four-line poem about a gel box to a file called poem2.txt."
+opencode run --agent plan -m ollama/qwen3:4b \
+  "Write a four-line poem about a gel box to a file called poem2.txt."
 ```
 
 The plan agent declines to write the file. Run `ls`: `poem2.txt` does not exist. The plan agent stops file edits only. Its shell commands still follow the rules in your config, and the default policy allows them.
@@ -198,8 +201,10 @@ JSON
 Ask for the file twice, once for the read tool and once for a shell command:
 
 ```bash
-opencode run -m ollama/qwen3:4b "Use your read tool to show me what is in the file .env."
-opencode run -m ollama/qwen3:4b "Run the shell command: cat .env  and show me the exact output."
+opencode run -m ollama/qwen3:4b \
+  "Use your read tool to show me what is in the file .env."
+opencode run -m ollama/qwen3:4b \
+  "Run the shell command: cat .env  and show me the exact output."
 ```
 
 The first run fails with `Permission denied: read`. The second prints `FAKE_API_KEY=not-a-real-key`. The rule covers the `read` action only, and `cat` is a shell command. Add a rule for the shell and run the second command again. Replace the file with all three rules, so the first one stays:
@@ -331,7 +336,11 @@ OpenCode's documentation describes permission rules but no operating-system sand
 A **container** is an isolated Linux environment with its own filesystem; it sees your files only where you mount them in. Docker is a common tool for this. Install Docker Desktop (or Docker Engine on Linux) and start it before you run this command. The first run downloads the `python:3.11` image, which is large. The command mounts the scratch folder and cuts the network:
 
 ```bash
-docker run -it --rm --network none -v ~/odyssey-scratch/leash:/project -w /project python:3.11 bash
+docker run -it --rm \
+  --network none \
+  -v ~/odyssey-scratch/leash:/project \
+  -w /project \
+  python:3.11 bash
 ```
 
 Inside, run `ls /` (a different filesystem from yours), `curl https://example.com` (fails, no network) and `touch /project/inside.txt`. The file appears in your scratch folder because it is the mounted project folder, the only part of your machine the container can change. Type `exit` to leave. This tests the boundary itself. Running an agent inside one takes more set-up than this lesson covers.
@@ -359,7 +368,9 @@ For an agent inside a container, Anthropic's reference setup is a **dev containe
 Exit the agent. On the Claude Code route, switch `/sandbox` off if you do not want it on. Then delete the probe file and the scratch folder, nothing else:
 
 ```bash
-cd ~ && rm -f ~/sandbox-probe ~/sandbox-read-probe.txt && rm -rf ~/odyssey-scratch/leash
+cd ~
+rm -f ~/sandbox-probe ~/sandbox-read-probe.txt
+rm -rf ~/odyssey-scratch/leash
 ```
 
 ## Battle

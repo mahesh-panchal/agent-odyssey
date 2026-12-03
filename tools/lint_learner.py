@@ -77,6 +77,18 @@ def main():
                 for pat, why in WARN:
                     if re.search(pat, line):
                         print(f"warn  {rel}: {why}: {line.strip()[:110]}"); warns += 1
+        # Commands the reader must parse: one command per line, no long lines.
+        fence = None
+        for n, line in enumerate(f.read_text().splitlines(), 1):
+            m = re.match(r"\s*```(\w*)", line)
+            if m:
+                fence = None if fence is not None else (m.group(1) or "plain")
+                continue
+            if fence in ("bash", "sh", "shell") and not line.strip().startswith("#"):
+                if re.search(r" && ", line) and "{" not in line:  # braces: awk or JSON, not a shell chain
+                    print(f"ERROR {rel}: chained commands with && (one command per line): {line.strip()[:90]}"); errs += 1
+                elif len(line.strip()) > 110:
+                    print(f"ERROR {rel}: command line over 110 characters (wrap with a backslash): {line.strip()[:70]}"); errs += 1
     print(f"{errs} error(s), {warns} warning(s)")
     return 1 if errs else 0
 

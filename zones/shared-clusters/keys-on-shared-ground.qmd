@@ -31,7 +31,11 @@ If your home directory is shared across nodes, session history sits on shared st
 2. Practise the key-file mode on a throwaway file. In a scratch folder, make a stand-in file and lock it to you:
 
    ```bash
-   mkdir -p ~/odyssey-scratch/keys-demo && cd ~/odyssey-scratch/keys-demo && touch demo_key && chmod 600 demo_key && ls -l demo_key
+   mkdir -p ~/odyssey-scratch/keys-demo
+   cd ~/odyssey-scratch/keys-demo
+   touch demo_key
+   chmod 600 demo_key
+   ls -l demo_key
    ```
 
    `ls -l` shows `-rw-------` at the start of the line: you can read and write the file and nobody else can.
