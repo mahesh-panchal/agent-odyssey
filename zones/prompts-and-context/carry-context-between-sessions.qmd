@@ -8,7 +8,7 @@ You wake at the library with a fresh Astral and a half-finished job. It knows no
 
 ::: {.quest-dialog}
 - **Goal:** you will decide when to start a fresh session, and write a short handoff note and memory entry that a fresh session can act on, with what was checked kept apart from what was not.
-- **Before you start:** [The Context Window](the-context-window.html). Commands here are Claude Code commands.
+- **Before you start:** [The Context Window](the-context-window.html) and [Tokens, Not Letters](tokens-not-letters.html), which builds the practice project. Commands here are Claude Code commands.
 - **Time:** about 25 minutes.
 :::
 
@@ -138,6 +138,16 @@ Then start the new session with a prompt like this:
 The agent restates the goal and state in its own words, and you compare that with what you know. This is a cheap comprehension check that can catch a misreading of the note. The restatement comes from the same model that read it, so the note's claims still need checking against the source.
 
 You can ask the agent to draft the note at the end of a session. Review it yourself, since a draft can overstate what was verified ("all tests pass" when none were run in that session).
+
+## Exercise: hand a task across a clear (laptop, mock data)
+
+1. Build the practice project with git: run `cd ~ && bash setup.sh --reset --git` (or `bash setup.sh --git` the first time, with `setup.sh` saved as in the practice-project step of the earlier quest). Start your agent in `~/odyssey-scratch/project`.
+2. Send: `gc.py crashes with a ZeroDivisionError on an empty sequence. Read gc.py and tell me your plan to fix it. Do not edit anything yet.`
+3. Send: `Draft a handoff note for this task as HANDOFF.local.md, using the headings goal, state, decisions, verified, not verified, next steps.` Read the draft. Find any line under **verified** that the session did not check, and correct it.
+4. Clear the conversation (`/clear` in Claude Code, `/new` in OpenCode). In the fresh session, send the prompt from the section above.
+5. Compare the agent's restatement with the task. Note anything it got wrong or left out, and add it to the note.
+
+The restatement in step 5 is the test. A note that the next session misreads needs a fix, and you find that out here at no cost.
 
 Two more habits help a long task: make git commits with descriptive messages so bad changes can be reverted, and begin each session by reading the progress file and the recent git log, then run the project's tests as a quick check before new work.
 

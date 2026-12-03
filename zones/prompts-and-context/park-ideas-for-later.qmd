@@ -8,8 +8,8 @@ At the library, ideas keep arriving as you work beside your Astral: what about t
 
 ::: {.quest-dialog}
 - **Goal:** you will sort each new idea during a task into act now or park, and park it in a file or memory entry that a later session can act on.
-- **Before you start:** [The Context Window](the-context-window.html). Commands here are Claude Code commands.
-- **Time:** about 15 minutes.
+- **Before you start:** [The Context Window](the-context-window.html) and [Tokens, Not Letters](tokens-not-letters.html), which builds the practice project. Commands here are Claude Code commands.
+- **Time:** about 25 minutes.
 :::
 
 You will finish a task with its side ideas written down for later, and your session stays short. You need this now because a longer conversation uses more of your usage allowance on every turn, and the task loses room to the side tracks.
@@ -88,6 +88,17 @@ You are fixing a samplesheet parser that rejects sample IDs containing a dot.
 - "I should also tidy the figures for the other project." is a different task for after the parser is done: commit, then `/rename`, `/clear` and start a named session.
 
 The main session ends with the parser fixed, a short history and three parked lines.
+
+## Exercise: triage five thoughts in a live session (laptop, mock data)
+
+1. Start your agent in the practice project (`~/odyssey-scratch/project`). Send: `Read gc.py and explain what it does in two sentences.`
+2. Treat these as thoughts that arrive while you work, and handle each as the triage says. Write down which step you chose:
+   - "`gc.py` crashes on an empty sequence." It blocks the task, so ask the agent to fix it now.
+   - "Maybe `gc.py` should also report N counts." Park it. Create `IDEAS.md` with one line holding the five parts.
+   - "What does `grep -c` do?" Send it as a `/btw` question in Claude Code. In OpenCode, ask it in a second terminal.
+   - "Which file in this folder holds a duplicate ID?" Ask a subagent in plain words.
+3. Run `/context` before and after the `/btw` question. The Messages row does not change, because a `/btw` answer never enters the history. Run it after the subagent question as well and note how much entered the history.
+4. Read your `IDEAS.md` line. Can a stranger act on it? If a part is missing, add it.
 
 ::: {.panel-tabset group="companion"}
 
