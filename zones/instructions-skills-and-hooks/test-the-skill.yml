@@ -41,3 +41,11 @@ questions:
       - { text: "A separate verifier or script checks the files and cites evidence", correct: true }
       - { text: "Ask the same agent to read its answer again and confirm it", misconception: "The same agent can repeat its own mistake, so this is a self-check and falls short of an independent one." }
       - { text: "Trust the claim, because the Skill told the agent to verify its work", misconception: "Instructions guide the agent. Tests and review do the verifying." }
+  - type: choice
+    prompt: "An eval gives WITH 1.00 and W/OUT 1.00 (Δ 0.00), and the Skill loaded in every with-plugin run. What does it show?"
+    explain: "The model passed without the Skill, so this case cannot show that the Skill helps. Find a task where the baseline fails."
+    options:
+      - { text: "The Skill adds nothing on this task, so write a harder case", correct: true }
+      - { text: "The Skill works, because it loaded every time", misconception: "Loading shows the trigger works. A score gain over the baseline shows the Skill helps." }
+      - { text: "The graders are broken", misconception: "Equal scores can be right when the model already succeeds without the Skill." }
+
