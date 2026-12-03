@@ -53,3 +53,11 @@ questions:
       - { text: "Accept the scores, since the judge understands that style of output", misconception: "A same-family judge may share the model's blind spots, so a high score may not mean correctness." }
       - { text: "Use a larger model of the same family and skip hand checks", misconception: "A larger model from the same family is still not independent of the one being judged." }
       - { text: "Write the reference answers after reading the outputs", misconception: "References written afterwards drift towards what the outputs said. Fix them first." }
+  - type: choice
+    prompt: "Your check for \"the reply names iso7\" passes on a run that never mentioned the duplicate, because the file listing in the transcript contains iso7. What do you do?"
+    explain: "A check that passes on a bad run cannot tell good from bad. Narrow it to the reply, and run every check on a run you know is bad."
+    options:
+      - { text: "Narrow the check to the reply lines, and test it on a known-bad run", correct: true }
+      - { text: "Keep it, since a pass is a pass", misconception: "A grader that passes everywhere gives no information about the Skill." }
+      - { text: "Replace it with a judge model that reads the whole transcript", misconception: "A judge can be wrong too. A one-line check on the right lines is cheaper and exact." }
+

@@ -9,7 +9,7 @@ Hallmaster Cass keeps a log that hangs by the Guild Hall door: every time an Ast
 ::: {.quest-dialog}
 - **Goal:** you will describe how to turn "it did the wrong thing" into a measured fix, and how to tell when the fix has stopped working. This page teaches the idea; the commands come in the next quest listed under Related lessons.
 - **Before you start:** [Write a Skill](write-a-skill.html). A **Skill** is a procedure the agent loads when it is relevant.
-- **Time:** about 10 minutes.
+- **Time:** about 20 minutes.
 :::
 
 Once you have a Skill, you need a way to know it works. Sooner or later the agent does something you did not want: it skips a check, names files badly, or uses a method your lab avoids. A chat correction helps that one reply, and a Skill helps next time. An **eval** tells you whether the fix works, and keeps telling you after the model or tool changes.
@@ -70,6 +70,22 @@ The Skill `check-fasta` counts the records in a FASTA file and lists duplicated 
 | 4. Skill stays out | "What is a FASTA header line?" | The transcript shows no `check-fasta` Skill load. | Absent |
 
 A case passes when every grader in its row passes. Run each case several times, then compare the pass rate with the Skill against the pass rate without it. Case 1 checks only that the Skill fires, so its gap proves nothing. Cases 2 and 3 carry the comparison, and they should score higher with the Skill. Case 4 should score high both ways, and a drop with the Skill means it fires when it should not.
+
+## Exercise: grade saved runs with a script (laptop, no model)
+
+You write the deterministic graders for cases 2 to 4 and run them on saved transcripts. No model call is needed.
+
+1. Save these six files in one folder: [case2-with.txt](../../exercises/instructions-skills-and-hooks/eval-transcripts/case2-with.txt), [case2-without.txt](../../exercises/instructions-skills-and-hooks/eval-transcripts/case2-without.txt), [case3-with.txt](../../exercises/instructions-skills-and-hooks/eval-transcripts/case3-with.txt), [case3-without.txt](../../exercises/instructions-skills-and-hooks/eval-transcripts/case3-without.txt), [case4-with.txt](../../exercises/instructions-skills-and-hooks/eval-transcripts/case4-with.txt), [case4-without.txt](../../exercises/instructions-skills-and-hooks/eval-transcripts/case4-without.txt). The course wrote them by hand, and they are not model output. Each case has a *with* and a *without* version.
+2. Write a one-line check for case 2 ("the reply names `iso7`") and run it on both case 2 files. `grep -q iso7 FILE && echo pass || echo fail` is the obvious try.
+3. Read `case2-without.txt`. The check passed on a run that never reported the duplicate. Fix the check so it looks only at the lines that start with `Assistant:`: `grep '^Assistant:' FILE | grep -q iso7`. Run both files again.
+4. Write the checks for case 3 (the transcript has a `Tool: grep -c` line, and the reply says `0 records`) and case 4 (no `Skill: check-fasta` line). Run each on its *with* and *without* files.
+5. Write down the pass table. Case 2 and case 3 should pass with the Skill and fail without it. Case 4 should pass both ways.
+
+::: {.callout-note collapse="true"}
+## Answer
+
+Case 2: pass with, fail without (after the fix). Case 3: `grep -q "^Tool: grep -c" FILE && grep '^Assistant:' FILE | grep -q "0 records"` passes with the Skill and fails without it. Case 4: `grep -q "^Skill: check-fasta" FILE` and negate it; both pass. The first check in step 2 passed everywhere. A check that cannot fail tells you nothing, so run every grader on a run you know is bad.
+:::
 
 <div data-ao-honour="loop-notes" data-xp="20">Keep a short list of the times an agent went wrong for you. Each entry is a candidate Skill and a ready-made eval case.</div>
 
