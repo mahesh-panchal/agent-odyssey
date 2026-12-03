@@ -29,7 +29,7 @@ Archivist Elowen asks who can read the files left on shared ground.
 ::: {.quest-dialog}
 - **Goal:** you will keep heavy work and sprawling searches off the shared login node and shared storage, and hand heavy work to the scheduler.
 - **Before you start:** [Write Permission Rules](../safe-editing/write-permission-rules.html). A *login node* is the shared machine you log in to. *Compute nodes* run your jobs. The *scheduler* is the program that decides which job runs where; this page uses Slurm, a common one.
-- **Time:** about 15 minutes.
+- **Time:** about 25 minutes.
 :::
 
 You need this before an agent touches a cluster: it will run a command that is harmless on your laptop and slow for everyone on a shared machine. This quest sets where an agent may run work and how widely it may search. Ask your cluster staff before running an agent on the login node. Some sites forbid agents on login nodes altogether, so follow your cluster's user guide where it differs from this page. Read this quest on your laptop. On the cluster, run its dry checks on small trees only, or inside a job.
@@ -113,6 +113,37 @@ Foreground commands time out (default 2 minutes, maximum 10 by default). A heavy
 The same habits apply. OpenCode's permission model uses allow, ask and deny rules, and an unmatched action asks. Its base policy begins with an allow-all rule, so `sbatch` runs without a prompt until you add a rule. Add explicit rules for the cluster commands, and check your installed version's permission docs. A local model through Ollama runs on the node you are on and touches the filesystem the same way.
 
 :::
+
+## Exercise: read a dry run, and count what a search touches (laptop, mock data)
+
+Neither step needs Slurm or a cluster.
+
+1. Build the practice project (`cd ~ && bash setup.sh --reset`, with `setup.sh` saved as in the practice-project step of the earlier quests). Make a "destination" folder that holds a file the copy would remove:
+
+   ```bash
+   mkdir -p ~/odyssey-scratch/dest
+   echo old > ~/odyssey-scratch/dest/old.txt
+   ```
+
+2. Run a copy as a dry run. `--delete` makes the copy remove files that are only in the destination. `--dry-run` makes it change nothing:
+
+   ```bash
+   rsync -a --dry-run --itemize-changes --delete \
+     ~/odyssey-scratch/project/ ~/odyssey-scratch/dest/
+   ```
+
+3. Read the list. A line that starts with `*deleting` removes a file. A line ending in `.env` copies your fake key to a new place. Neither shows up if you run the copy without the dry run first. Check that `old.txt` is still there: `ls ~/odyssey-scratch/dest`.
+4. Count what a search would touch before you run it. A recursive search reads every file under its starting folder:
+
+   ```bash
+   find ~/odyssey-scratch -type f |   # list every file under the folder
+     wc -l                            # count them
+   find ~/odyssey-scratch/project -maxdepth 1 -type f |   # the one folder you meant
+     wc -l
+   ```
+
+   The first number is bigger. On a cluster, the same difference between a project folder and a home folder can be millions of files, and each one is a request to shared storage.
+5. Clean up: `rm -r ~/odyssey-scratch/dest`.
 
 ## Battle: mind your manners
 
