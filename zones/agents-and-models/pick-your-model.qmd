@@ -9,7 +9,7 @@ In the sages' auditorium, Sage Maelis shows you Astrals of every size float in s
 ::: {.quest-dialog}
 - **Goal:** you will set the model and the effort on purpose, including for a subagent, and compare two settings on your own task.
 - **Before you start:** [Know Your Tools](know-your-tools.html) and [Set Up Your Agent](set-up-your-agent.html), including the OpenCode route if you use it.
-- **Time:** about 15 minutes. The exercise is a worksheet and needs no model.
+- **Time:** about 30 minutes. The first exercise is a worksheet and needs no model. The second needs an agent and the practice project.
 :::
 
 Every session starts with a model and an effort level, and the defaults do not suit every job. A model that is too small skips checks and loses the thread. One that is too large costs more and runs slower, and you may not notice because the answer looks fine. This page covers how to choose both, so you can run later quests without overspending or under-powering them and how to check the choice. Model names, aliases and defaults change often, so check your own tool for the current ones.
@@ -154,6 +154,22 @@ No model needed. For each mock job, write down a model (Haiku, Sonnet, Opus or F
 6. **Sonnet, `low` or `medium`, no subagent.** It is a short, checkable question: try the suggested fix. Escalate when the explanation does not hold up.
 
 </details>
+
+## Exercise: compare two settings on one task (laptop, mock data)
+
+Run one small task at two settings and judge both with the same command. Each run costs a little usage.
+
+1. Reset the practice project (`cd ~ && bash setup.sh --reset`; the script is saved as in the practice-project step of the earlier quests) and start your agent in `~/odyssey-scratch/project`. Set the model and effort low (`/model` and `/effort` in Claude Code).
+2. Send: `Add a --min-length option to gc.py. Sequences shorter than the number are skipped. Show me the command to test it.`
+3. Run the outcome check, which must print exactly two lines (`seq1` and `seq2`, whose lengths are 12 and 10; `seq3` has 8 bases):
+
+   ```bash
+   python3 gc.py tiny.fasta --min-length 9
+   ```
+
+   Write down pass or fail, and run `/usage`.
+4. Reset the project, start a fresh session, set the effort or model higher, and send the same message. Run the same check and `/usage`.
+5. Compare the two runs on the pass or fail result and on the cost. One run each is a tiny sample. A difference here is a hint, and the three-run method above gives a fairer answer.
 
 <div data-ao-honour="check-model-effort" data-xp="25">Check what model and effort your tool is using right now (<code>/model</code>, <code>/effort</code>) and write them down.</div>
 <div data-ao-honour="compare-two-settings" data-xp="25">Run the same small task at two settings and compare the result and <code>/usage</code>.</div>
