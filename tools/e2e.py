@@ -200,6 +200,27 @@ try:
     B.js("[...document.querySelectorAll('select')].forEach(s=>{s.value=s.getAttribute('aria-label').includes('a')&&!s.getAttribute('aria-label').includes('b')?'B':'A'; })")
     B.click_text("Check matches")
     check("match: wrong pair shows its misconception", "a is A" in B.js("document.querySelector('.ao-fb').textContent"), B.js("document.querySelector('.ao-fb').textContent"))
+    # --- progress along the trunk: sidebar counts and the map pointer follow saved progress (issue 6) ---
+    W = json.loads(B.js("fetch('/assets/data/world.json').then(r=>r.json()).then(w=>JSON.stringify(w))"))
+    trunk, nodes = W["graph"]["trunk_order"], W["graph"]["quests"]
+    for idx in (0, 3, 4, trunk.index("prompts-and-context-tokens-not-letters"), len(trunk) - 1):
+        done = trunk[:idx]
+        B.js("localStorage.clear()"); B.go(base + "index.html", 0.6)
+        B.js("%s.forEach(id => AO.state.passed[id] = true); AO.save()" % json.dumps(done))
+        B.go(base + "index.html", 1.0)
+        want_gate = W["gates"][nodes[trunk[idx]]["gate"]]
+        pointer = B.js("document.getElementById('ao-next').textContent")
+        check("trunk step %d: map points to %s and the gate is open" % (idx, want_gate["name"]), want_gate["name"] in pointer and want_gate["status"] == "open", pointer)
+        summaries = B.js("[...document.querySelectorAll('#ao-log details > summary')].map(s => s.textContent)")
+        wrong = []
+        for g in W["gates"].values():
+            qs = [q["id"] for q in g.get("quests", [])]
+            if not qs or W["graph"]["finale"]["id"] in qs: continue      # the finale gate is locked by its own rule
+            req = [q for q in qs if not nodes[q].get("optional")]
+            n = sum(q in done for q in qs)
+            suffix = " ✔" if req and all(q in done for q in req) else (" (%d/%d cleared)" % (n, len(qs)) if n else "")
+            if g["name"] + suffix not in summaries: wrong.append((g["name"], suffix.strip(), [t for t in summaries if t.startswith(g["name"])]))
+        check("trunk step %d: every sidebar location count matches saved progress" % idx, not wrong, wrong)
 finally:
     B.close(); srv.shutdown(); shutil.rmtree(tmp, ignore_errors=True)
 
