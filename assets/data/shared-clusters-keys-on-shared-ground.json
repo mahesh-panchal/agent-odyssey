@@ -25,7 +25,7 @@
   },
   {
    "type": "choice",
-   "prompt": "The sandbox is on. Which of these can the agent's shell commands still read by default?",
+   "prompt": "In Claude Code, the sandbox is on. Which of these can the agent's shell commands still read by default?",
    "explain": "Default sandbox reads cover most of the machine, including ~/.ssh and ~/.aws/credentials, so key files need deny rules.",
    "options": [
     {

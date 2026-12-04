@@ -21,7 +21,7 @@
   },
   {
    "type": "choice",
-   "prompt": "The approval prompt is open. You are unsure about step 4 and reach for Shift+Tab to leave plan mode and think. What happens?",
+   "prompt": "In Claude Code, the approval prompt is open. You are unsure about step 4 and reach for Shift+Tab to leave plan mode and think. What happens?",
    "explain": "At the approval prompt Shift+Tab approves the plan. Press Esc first. With no prompt open, Shift+Tab leaves plan mode.",
    "options": [
     {
@@ -40,7 +40,7 @@
   },
   {
    "type": "choice",
-   "prompt": "You run an interactive terminal session where bypass permissions is available, and switch to plan mode. What does plan mode guarantee?",
+   "prompt": "In Claude Code, you run an interactive terminal session where bypass permissions is available, and switch to plan mode. What does plan mode guarantee?",
    "explain": "In that setup Claude is only instructed to plan without editing. Claude Code does not enforce it, and edits run without a prompt.",
    "options": [
     {

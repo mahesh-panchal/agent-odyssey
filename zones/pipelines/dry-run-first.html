@@ -174,7 +174,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>Check in layers, cheapest first:</p>
 <ol type="1">
 <li><strong>Read the diff.</strong> Ask for small changes so it stays readable.</li>
-<li><strong>Dry run:</strong> ask the workflow manager what it would run. It shows the plan, meaning which files feed which steps. Nothing runs, so it cannot show that the commands are correct.</li>
+<li><strong>Dry run:</strong> ask the workflow manager what it would run. It shows the plan, meaning which files feed which steps, and Snakemake stops with an error when a step needs an input that nothing produces. Nothing runs, so it cannot show that the commands are correct.</li>
 <li><strong>Stub run</strong> (Nextflow) or a <strong>tiny real input:</strong> run the whole graph in seconds on a few records.</li>
 <li><strong>Compare with ground truth</strong> (an answer you know is right) on that tiny input: compute the expected answer by another route and compare.</li>
 <li>Only then real data, through the scheduler if you are on a cluster.</li>

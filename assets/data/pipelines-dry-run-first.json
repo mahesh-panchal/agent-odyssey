@@ -84,7 +84,7 @@
   },
   {
    "type": "faulty-line",
-   "prompt": "A Snakemake rule an agent wrote. Which line will cause the quiet failure?",
+   "prompt": "A Snakemake rule an agent wrote. Which line will break the rule on another machine?",
    "explain": "The input is a hard-coded path to someone's home directory, so the rule fails on any machine without that path.",
    "lines": [
     {

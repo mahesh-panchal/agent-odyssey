@@ -130,7 +130,7 @@
   },
   {
    "type": "choice",
-   "prompt": "Your settings deny `Bash(rm *)`. Which request can still delete a file in the project?",
+   "prompt": "On the Claude Code version the course tested, your settings deny `Bash(rm *)`. Which request can still delete a file in the project?",
    "explain": "The rule matches commands that call rm. `find -delete` removes files without calling it, so the rule never applies. A rule limits the commands it names.",
    "options": [
     {

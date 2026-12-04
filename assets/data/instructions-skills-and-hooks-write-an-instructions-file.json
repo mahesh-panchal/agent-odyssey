@@ -65,12 +65,12 @@
      "misconception": "The local variant is for personal, uncommitted notes."
     },
     {
-     "left": "Generate a first draft",
+     "left": "Claude Code, draft a first file from the project",
      "right": "/init",
-     "misconception": "/init drafts the file in both tools."
+     "misconception": "/init drafts a first CLAUDE.md in Claude Code."
     }
    ],
-   "explain": "Each tool has its own project file, and both can draft one with /init."
+   "explain": "Each tool has its own project file, and Claude Code can draft one with /init."
   },
   {
    "type": "choice",

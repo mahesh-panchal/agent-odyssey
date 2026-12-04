@@ -42,7 +42,7 @@
   },
   {
    "type": "sort",
-   "prompt": "Compare the worked example's changelog with its diff. Sort each item.",
+   "prompt": "An agent fixed a GC-content filter that crashed on empty sequences. Its changelog says: lowercase bases now count towards GC; keep() skips empty sequences; added tests for both fixes. Its diff changes only gc_filter.py: MIN_GC from 40.0 to 45.0, seq.strip() to seq.strip().upper(), and a len(r[1].strip()) > 0 check in keep(). Sort each item.",
    "bins": [
     "Matches the diff",
     "Overstated",
