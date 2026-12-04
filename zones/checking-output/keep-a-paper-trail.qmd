@@ -144,7 +144,7 @@ For science work, the log records what was run: the tools and their versions, th
 
 ## Exercise: run the README and read the docstring (laptop, mock data)
 
-Start your agent in the practice project (`~/odyssey-scratch/project`, built by the setup script from the earlier quests).
+Build the practice project with a baseline commit, using [setup.sh](../../exercises/scratch-project/setup.sh) saved in your home folder: `cd ~ && bash setup.sh --reset --git`. Then start your agent in it (`~/odyssey-scratch/project`).
 
 1. Send: `Write README.md for this folder: what each file is and the exact commands to run gc.py on tiny.fasta.`
 2. Copy the folder to a new one and run the README's commands there exactly as written: `cp -r ~/odyssey-scratch/project ~/readme-test && cd ~/readme-test`. The first step that fails is a gap. Fix the README.

@@ -8,7 +8,7 @@ Travellers keep asking Librarian Garrick about stacks that will never fit on the
 
 ::: {.quest-dialog}
 - **Goal:** you will explain what retrieval-augmented generation (RAG) is, watch simple RAG miss the note that holds an answer, tell apart its main kinds, and choose between RAG and the other ways of answering questions from a pile of documents.
-- **Before you start:** [The Context Window](the-context-window.html). The exercise needs Ollama (a program that runs models on your own machine, set up in [Set Up Your Agent](../agents-and-models/set-up-your-agent.html)) and Python 3. A captured run is included if you cannot run it.
+- **Before you start:** [The Context Window](the-context-window.html). The exercise needs Ollama (a program that runs models on your own machine, installed from [Prerequisites](../../prerequisites.html)) and Python 3. A captured run is included if you cannot run it.
 - **Time:** about 30 minutes.
 :::
 
@@ -101,11 +101,11 @@ With Ollama you can run both halves locally: an embedding model for retrieval an
 
 You run simple RAG on twelve mock lab notes and watch it leave out the note that holds part of the answer. Everything stays on your machine, and the notes are fictional.
 
-1. Get the folder. Clone the course repository and move into [`mini-rag`](https://github.com/mahesh-panchal/agent-odyssey/tree/main/exercises/prompts-and-context/mini-rag), which holds `rag.py` and a `notes/` folder of twelve short notes:
+1. Get the folder. Clone the course repository into your home folder (skip the clone if `~/agent-odyssey` already exists) and move into [`mini-rag`](https://github.com/mahesh-panchal/agent-odyssey/tree/main/exercises/prompts-and-context/mini-rag), which holds `rag.py` and a `notes/` folder of twelve short notes:
 
    ```bash
-   git clone https://github.com/mahesh-panchal/agent-odyssey
-   cd agent-odyssey/exercises/prompts-and-context/mini-rag
+   git clone https://github.com/mahesh-panchal/agent-odyssey.git ~/agent-odyssey
+   cd ~/agent-odyssey/exercises/prompts-and-context/mini-rag
    ```
 
 2. Make sure Ollama is running, then pull the embedding model (about 270 MB), which turns text into vectors for search:

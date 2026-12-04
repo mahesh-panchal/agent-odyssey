@@ -52,7 +52,7 @@ OpenCode loads `AGENTS.md`. In a directory with no `AGENTS.md` it reads `CLAUDE.
 
 ## Exercise: change a rule from two places (laptop, harmless)
 
-You write an instructions-file rule, watch it apply, then override it with your own message.
+You write an instructions-file rule, watch it apply, then override it with your own message. The steps use Claude Code. OpenCode learners read the substitute after the clean-up line.
 
 1. Make a folder with a one-line instructions file, and start Claude Code in it:
 
@@ -70,6 +70,8 @@ You write an instructions-file rule, watch it apply, then override it with your 
 In the course's runs on 2026-12-03 (two runs each, `claude -p`), the first question started with `BANANA` both times and the second did not. Both voices only advise. A deny rule or a hook is the control that holds whatever the model decides.
 
 Clean up with `rm -r ~/odyssey-scratch/voices`.
+
+**On the OpenCode route**, read the OpenCode tab above instead of running the steps. Check one thing: in a folder holding only a `CLAUDE.md` with the BANANA rule, which file would OpenCode load (the tab says it falls back to `CLAUDE.md`), and which source would still win over it, your message or the file? The page's claim is the same: both advise, and only a deny rule or a hook enforces.
 
 ## Battle: the three voices
 

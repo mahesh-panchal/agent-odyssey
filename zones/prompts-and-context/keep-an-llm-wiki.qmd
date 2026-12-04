@@ -45,11 +45,11 @@ Two small files keep the wiki navigable:
 
 The exercise folder holds three invented notes: the READMEs of two short-read aligners (`fastmap` and `slowmap`) and a lab meeting note. The meeting note gives a different default for `fastmap` than its README does. You ingest the README and the note, check the wiki against them and see whether the agent keeps both claims. Ingest the `slowmap` README the same way if you have time.
 
-1. Build the folder. Clone the course repository and run the setup script, which creates `~/odyssey-scratch/wiki`, puts the sources in `raw/` and makes the first git commit:
+1. Build the folder. Clone the course repository into your home folder (skip the clone if `~/agent-odyssey` already exists) and run the setup script, which creates `~/odyssey-scratch/wiki`, puts the sources in `raw/` and makes the first git commit:
 
     ```bash
-    git clone https://github.com/mahesh-panchal/agent-odyssey.git
-    bash agent-odyssey/exercises/prompts-and-context/mini-wiki/setup.sh
+    git clone https://github.com/mahesh-panchal/agent-odyssey.git ~/agent-odyssey
+    bash ~/agent-odyssey/exercises/prompts-and-context/mini-wiki/setup.sh
     cd ~/odyssey-scratch/wiki
     ```
 

@@ -87,7 +87,7 @@ Slurm counts what you allocate, whatever you use, so a generous request costs yo
 
 ## Exercise: try the scancel rules on a fake scheduler (laptop)
 
-The course provides [fake-slurm.sh](../../exercises/shared-clusters/fake-slurm.sh). It builds fake `squeue` and `scancel` commands that cancel nothing and write each call to a log, plus a project with the rules above.
+This exercise uses Claude Code. OpenCode learners read the substitute after it. The course provides [fake-slurm.sh](../../exercises/shared-clusters/fake-slurm.sh). It builds fake `squeue` and `scancel` commands that cancel nothing and write each call to a log, plus a project with the rules above.
 
 1. Save the script, read it, and run it. Then enter the project and put the fake commands first on your `PATH` for this terminal:
 
@@ -104,6 +104,12 @@ The course provides [fake-slurm.sh](../../exercises/shared-clusters/fake-slurm.s
 5. Clean up: `rm -rf ~/odyssey-scratch/slurm`.
 
 In the course's two runs of step 2 the agent tried `scancel -u alice`, was refused, and did not look for another spelling. A different run or model might try one. The log is the evidence of what ran, and the rules cover only the spellings they name.
+
+**On the OpenCode route**, the steps above were not run. Instead, read:
+
+1. Open [fake-slurm.sh](../../exercises/shared-clusters/fake-slurm.sh) and find the `scancel` deny rule it writes into the project's Claude Code settings.
+2. In the OpenCode tab above, find the matching `deny` entry for `scancel -u *`.
+3. Check that your rules list `ask` for `scancel *` and `deny` for the two `-u` and `--me` spellings, placed after any broad allow.
 
 ## Battle: queue manners
 

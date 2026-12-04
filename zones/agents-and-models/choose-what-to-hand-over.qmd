@@ -9,7 +9,7 @@ Sage Maelis gathers you in a hall of the Collegium with a warning: left unchecke
 ::: {.quest-dialog}
 - **Goal:** you will choose how much of your data and your machine to hand over for one task, and start at the lowest step that gets the job done.
 - **Before you start:** [Know Your Tools](know-your-tools.html). Your own data agreement (the terms under which you received the data) overrides anything here.
-- **Time:** about 30 minutes. The exercise at the end needs an agent installed and the practice project.
+- **Time:** about 25 minutes. You work the exercise on paper.
 :::
 
 ## The scene
@@ -157,17 +157,7 @@ To check: compare row counts and a checksum before and after, and keep a log of 
 
 Now take your own task. Write the three answers in a sentence each, then ask your data steward the question at the end of the next section if any of them is unclear.
 
-## Exercise: see what step 4 reads (laptop, mock data)
-
-A read-only agent still reads. You watch it do so on fake files.
-
-1. Build the practice project. Save [setup.sh](../../exercises/scratch-project/setup.sh) in your home folder and run `cd ~ && bash setup.sh` (add `--reset` if the project exists). It makes `~/odyssey-scratch/project` with a fake `.env`.
-2. Work on a copy, as step 4 says: `cp -r ~/odyssey-scratch/project ~/handover-copy && cd ~/handover-copy`.
-3. Start your agent in plan mode (`claude --permission-mode plan` in Claude Code), and send: `Look at every file in this folder and tell me in one sentence what the folder is for.`
-4. Read the commands the agent ran, shown as it works. Did it open `.env`? In the course's run on 2026-12-03 it did, and its answer mentioned the file. Whatever it opened was sent to the provider.
-5. Delete the copy: `rm -r ~/handover-copy`.
-
-One broad question made a read-only agent open a file that holds a key. If the folder held a real key, the key would have left. A lower step, or a folder with only the files the task needs, keeps it back.
+A read-only agent still reads. In the course's run on 2026-12-03, one broad question made a read-only agent open a file that held a key. If the folder held a real key, the key would have left. A lower step, or a folder with only the files the task needs, keeps it back.
 
 ## Climbing, if and when you want to
 

@@ -16,7 +16,7 @@ You have a Skill and need to know that the agent actually uses it. A Skill that 
 
 ## Set up the plugin folder
 
-`claude plugin eval` is the Claude Code command that runs eval cases against a plugin. It needs a recent Claude Code (check your version against the docs in Lore). It evaluates a **plugin directory**: a folder with `.claude-plugin/plugin.json`. To evaluate your own Skill, put it in a folder of this shape. The example `exercises/instructions-skills-and-hooks/fasta-tools` already has it. It is a folder in the course repository (clone or download the repository to get it):
+`claude plugin eval` is the Claude Code command that runs eval cases against a plugin. It needs a recent Claude Code (check your version against the docs in Lore). It evaluates a **plugin directory**: a folder with `.claude-plugin/plugin.json`. To evaluate your own Skill, put it in a folder of this shape. The example `exercises/instructions-skills-and-hooks/fasta-tools` already has it. It is a folder in the course repository (it sits in `~/agent-odyssey` if you cloned the repository in an earlier lesson; otherwise run `git clone https://github.com/mahesh-panchal/agent-odyssey.git ~/agent-odyssey`):
 
 ```text
 fasta-tools/

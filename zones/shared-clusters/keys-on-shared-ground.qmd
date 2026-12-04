@@ -12,7 +12,7 @@ Your cargo sits in a warehouse that hundreds of others can reach, and Gatekeeper
 - **Time:** about 15 minutes.
 :::
 
-You need this before you run an agent under your cluster account: keys and agent settings live in ordinary files, and on a shared cluster other people may be able to read them. The file and settings steps cover Claude Code; the OpenCode tab gives the questions to ask your staff. Both routes cover keeping keys private and data within its agreement. Ask your cluster staff before sending any cluster data to an external model API, and follow your institution's data agreement. Step 1 below checks your cluster home, so run it on the cluster. Steps 2 and 3 are safe to practise on your laptop.
+You need this before you run an agent under your cluster account: keys and agent settings live in ordinary files, and on a shared cluster other people may be able to read them. The file and settings steps use Claude Code. OpenCode learners read the substitute after step 4 and use the OpenCode tab for the questions to ask staff. Both routes cover keeping keys private and data within its agreement. Ask your cluster staff before sending any cluster data to an external model API, and follow your institution's data agreement. Step 1 below checks your cluster home, so run it on the cluster. Steps 2 and 3 are safe to practise on your laptop.
 
 ## What lives where
 
@@ -70,6 +70,12 @@ If your home directory is shared across nodes, session history sits on shared st
    ```
 
    The rule form is the one you just tested. It stops the file tool and the commands it recognises, and a program that opens the file itself, such as a one-line `python3` script, can still read it. The sandbox setting below closes that gap for shell commands.
+
+**On the OpenCode route**, steps 1 and 2 apply unchanged, and steps 3 and 4 were not run. Instead, read:
+
+1. Run `opencode debug paths` and note the config and data folders.
+2. Run `ls -ld` on each folder and check that only you can read them (`drwx------`).
+3. Read your OpenCode version's permissions docs for a rule that denies reading `~/.ssh`.
 
 Two settings files are yours to control: user `~/.claude/settings.json` (all your projects) and project `.claude/settings.json` (commit it for the team). Managed settings (settings an organisation sets for everyone) override both, so your site may already have decided some of this.
 

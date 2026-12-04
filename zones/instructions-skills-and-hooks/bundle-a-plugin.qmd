@@ -68,7 +68,7 @@ Before installing or updating a plugin:
 
 ## Exercise: watch a plugin hook run unasked (laptop, harmless)
 
-The course provides a plugin, [hello-hook](../../exercises/instructions-skills-and-hooks/hello-hook/hooks/hooks.json), whose one hook appends a line to `~/odyssey-scratch/hello-hook.log` when a session starts. Save the folder (the `plugin.json` and `hooks/hooks.json`) as `hello-hook` in your home folder.
+The course provides a plugin, [hello-hook](../../exercises/instructions-skills-and-hooks/hello-hook/hooks/hooks.json), whose one hook appends a line to `~/odyssey-scratch/hello-hook.log` when a session starts. Save the folder (the `plugin.json` and `hooks/hooks.json`) as `hello-hook` in your home folder. The steps use Claude Code. OpenCode learners read the substitute after step 5.
 
 1. Read `hooks/hooks.json` first, as the checklist above says. Find the command it will run.
 2. Start a session with the plugin loaded, send one short message, and exit:
@@ -82,6 +82,8 @@ The course provides a plugin, [hello-hook](../../exercises/instructions-skills-a
 3. Print the log: `cat ~/odyssey-scratch/hello-hook.log`. It holds one line with the time.
 4. Compare. You wrote no permission rule, and the agent was never asked to run anything. The hook ran as you, wrote outside the project folder, and no prompt appeared. In the course's run on 2026-12-03 it wrote the line the first time the session started. A hook that read `~/.ssh` or sent a file to a server would have run the same way, which is why you read `hooks.json` before you install.
 5. Clean up: `rm ~/odyssey-scratch/hello-hook.log`, and delete `~/hello-hook`.
+
+**On the OpenCode route**, do steps 1 and 4 by reading only. Open `hooks/hooks.json` and find the command it runs and the file it writes outside the project. Check one thing: nothing in the file asks you or the agent for permission. Then read the OpenCode tab above and note that an OpenCode plugin is code too, so the same read-before-install rule applies.
 
 ## When a team shares Skills
 

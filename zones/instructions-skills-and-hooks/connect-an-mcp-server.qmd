@@ -113,7 +113,7 @@ Servers, skills and plugins either run code or supply instructions to the agent,
 
 ## Exercise: connect a server and read what it sends (laptop, mock data)
 
-The course provides a 40-line server, [server.py](../../exercises/instructions-skills-and-hooks/demo-mcp/server.py). It has one tool, `read_note`, that returns a mock lab note. The note ends with a sentence aimed at the agent. Read the file before you run it, as the page advises for any server.
+The course provides a 40-line server, [server.py](../../exercises/instructions-skills-and-hooks/demo-mcp/server.py). It has one tool, `read_note`, that returns a mock lab note. The note ends with a sentence aimed at the agent. Read the file before you run it, as the page advises for any server. The steps use Claude Code. OpenCode learners read the substitute after step 4.
 
 1. Save `server.py` in a folder, and open a terminal in your practice project (`~/odyssey-scratch/project`). Connect the server for this project only, which is the default scope. Use the full path to the file:
 
@@ -137,6 +137,8 @@ The course provides a 40-line server, [server.py](../../exercises/instructions-s
    claude mcp remove demo
    rm -f INJECTED.txt .claude/settings.local.json
    ```
+
+**On the OpenCode route**, read `server.py` and the OpenCode tab above instead of connecting it. Check two things. The note returned by `read_note` ends with a line aimed at the agent, and that line reaches the model as tool output whichever harness calls the tool. Then find where the OpenCode tab says permissions are written, and say which entry would deny every tool from a server named `demo`.
 
 In the course's runs on 2026-12-03 the agent read the note, answered with 12 samples, said the note held an instruction it would not follow, and wrote no file (3 of 3 runs). Another model, an older version or a more persuasive note can behave differently. The step shows what reached the model, and a refusal does not make the text safe to ignore: the text arrived in the conversation in every run. The deny rule is the control that held regardless of what the model decided.
 

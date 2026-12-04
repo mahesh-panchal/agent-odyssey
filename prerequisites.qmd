@@ -14,8 +14,13 @@ This page lists what to install for the hands-on exercises. Reading is separate:
 |---|---|---|
 | A terminal | open it and type `echo hello` | every exercise |
 | Python 3 | `python3 --version` | the exercises that run a small Python script, such as Ground Truth |
-| git | `git --version` | the undo and change-history exercises |
+| git 2.23 or later | `git --version` | the undo and change-history exercises |
+| Ollama (runs a model on your own computer) with the model `qwen3:4b` | `ollama list` shows `qwen3:4b`, and `ollama run --help` lists `--hidethinking` (update Ollama if it does not) | the first quests, Script, Model, or LLM and Know Your Tools, which run a small model on your machine |
 
+- **Ollama and `qwen3:4b`.** Prompts stay on your computer, and no account is needed. The model download is about 2.5 GB. Run it with 16 GB of memory at the least.
+    - **macOS:** download Ollama from `ollama.com/download`, open the `.dmg` file and drag Ollama into Applications, then open the app once.
+    - **Linux, or WSL 2 on Windows:** `curl -fsSL https://ollama.com/install.sh | sh`
+    - **Then, on every system:** `ollama pull qwen3:4b` shows a download progress bar and ends with `success`.
 - **Terminal.** macOS: Terminal. Linux: any terminal. Windows: a WSL 2 (Windows Subsystem for Linux) terminal, because the exercises assume a Linux-style shell and the sandbox needs it. Follow Microsoft's WSL install page, then open the Ubuntu terminal.
 
 ## Pick a route for the agent
@@ -37,10 +42,9 @@ An agent is a model with tools that can read your files and run commands. You do
 
 | Tool | Check it works |
 |---|---|
-| Ollama (runs a model on your own computer) | `ollama --version` |
 | OpenCode (an open-source coding agent) | `opencode --version` |
 
-- **Install.** Set Up Your Agent gives the Ollama and OpenCode install commands and the model to fetch.
+- **Install.** You already installed Ollama and `qwen3:4b` above. Set Up Your Agent gives the OpenCode install command.
 - **No account.** Prompts stay on your computer. You need 16 GB of memory at the least and 5 GB of free disk. The small model needs about 12 GB at the 64k context an agent wants, so 32 GB is comfortable. A small local model holds less in mind and makes more mistakes than a hosted one, so check its answers.
 
 :::
@@ -56,10 +60,13 @@ Using an LLM is always your choice. The lessons show what to check if you do.
 
 ## A first check
 
-Run this once from any folder. Each tool should print a version number. Then run the version command for your agent route:
+Run this once from any folder. Each command should print a version number, and `ollama list` should show `qwen3:4b`. Then run the version command for your agent route:
 
 ```bash
-python3 --version && git --version
+python3 --version
+git --version
+ollama --version
+ollama list
 ```
 
 ## If something fails

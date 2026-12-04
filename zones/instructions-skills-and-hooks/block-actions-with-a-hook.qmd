@@ -16,6 +16,8 @@ Advice can be ignored, and a hook cannot. You need one when a rule must hold wha
 
 ## A hook that refuses
 
+The exercise on this page uses Claude Code. OpenCode learners read the substitute after "Test the hook".
+
 ::: {.panel-tabset group="companion"}
 
 ## Claude Code
@@ -33,12 +35,11 @@ A `PreToolUse` hook fires before a tool runs, and the matcher (the pattern that 
     "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/block-drop-table.sh" } ] } ] } }
 ```
 
-The script, from the Claude Code hooks guide. It needs `jq` (a command-line JSON reader) installed, and it must be executable (`chmod +x .claude/hooks/block-drop-table.sh`):
+The script is adapted from the Claude Code hooks guide, which reads the JSON with `jq`. This version uses `python3` so nothing extra needs installing. It must be executable (`chmod +x .claude/hooks/block-drop-table.sh`):
 
 ```bash
 #!/bin/bash
-INPUT=$(cat)
-COMMAND=$(echo "$INPUT" | jq -r '.tool_input.command')
+COMMAND=$(python3 -c 'import sys, json; print(json.load(sys.stdin)["tool_input"]["command"])')
 if echo "$COMMAND" | grep -q "drop table"; then
   echo "Blocked: dropping tables is not allowed" >&2  # stderr becomes Claude's feedback
   exit 2                                               # exit 2 = block the action
@@ -84,6 +85,8 @@ Last, break the guard. Change `exit 2` to `exit 1` in the script and send the fi
 
 On Claude Code 2.1.335 (macOS, 2026-12-03), the lower-case command was blocked with the script's message, the upper-case command printed its text, and with `exit 1` the lower-case command ran. The OpenCode route was not run.
 :::
+
+**On the OpenCode route**, read the Claude Code tab's script and the OpenCode tab above. Check one thing: which line of the script decides to refuse (`exit 2`), and which call in the OpenCode tab plays that part (`ctx.permission.hook("evaluate", ...)` returning `deny` with a message). Then find the case-sensitive `grep -q "drop table"` and say which reworded command would get past it. Every guard has this gap, whichever harness runs it.
 
 ## What a hook covers
 

@@ -77,7 +77,8 @@ Start `opencode` in the scratch folder. OpenCode finds `.claude/skills` too. The
 
 A Skill that is listed but never picked up points to the description or the prompt.
 
-Two slash commands help you look:
+Two slash commands help you look. `/skill-doctor` and `/reload-skills` work in Claude Code only.
+
 
 - `/skills` lists the skills the agent can see, and `t` sorts them by token count.
 - `/skill-doctor` shows each skill's context cost (how much of the context its text takes up) and how often it is used. It excludes bundled and enterprise skills.

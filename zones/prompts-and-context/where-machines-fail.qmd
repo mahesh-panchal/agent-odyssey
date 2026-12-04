@@ -50,7 +50,7 @@ The bioinformatics versions of the same trap:
 
 | You want | Give it to |
 |---|---|
-| Number of sequences in a FASTA | `grep -c '>' file.fa`, or `seqkit stats` |
+| Number of sequences in a FASTA | `grep -c '>' file.fa` |
 | GC content, read length statistics | a script, run by the agent, with the code visible |
 | A p-value or any test statistic | a stats library in a script you can read and re-run |
 | Sum or mean of a column | `awk`, or a script that prints the number |
@@ -113,7 +113,7 @@ Ask yourself: can I check the result cheaply and independently? If yes, ask the 
 
 ## Exercise: repeat a question and push back
 
-You ask one question three times, then push back on a right answer, and write down what the model does. Use a plain chat with a local model, or your agent with the instruction not to run commands. Use mock data only.
+You ask one question three times, then push back on a right answer, and write down what the model does. Use a plain chat with the local model (`ollama run qwen3:4b --hidethinking`, then type each question at the `>>>` prompt), or your agent with the instruction not to run commands. Use mock data only.
 
 1. Find the true answer with a command. The reverse complement of a DNA sequence reads it backwards and swaps A with T and C with G:
 

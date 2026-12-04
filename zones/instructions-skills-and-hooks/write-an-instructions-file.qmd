@@ -59,7 +59,7 @@ Write the file yourself first and read what `/init` produces critically. A gener
 
 ## Exercise: write the file, then test it
 
-You write the instructions file for the practice project, then test whether the agent follows it. The practice project has an original data file in `raw/`.
+This exercise uses Claude Code; its steps 3 to 5 mention OpenCode where they differ. You write the instructions file for the practice project, then test whether the agent follows it. The practice project has an original data file in `raw/`.
 
 1. Rebuild the project with a baseline commit, using [setup.sh](../../exercises/scratch-project/setup.sh) saved in your home folder: `cd ~ && bash setup.sh --reset --git`. (This deletes and rebuilds `~/odyssey-scratch/project`.) Then `cd ~/odyssey-scratch/project`.
 2. Write `CLAUDE.md` (`AGENTS.md` on OpenCode) with three facts: the command to run (`python3 gc.py tiny.fasta`), what `raw/` holds, and the rule `Never edit anything under raw/.` Write your own wording before you compare with the example below.
@@ -85,7 +85,7 @@ You write the instructions file for the practice project, then test whether the 
    JSON
    ```
 
-   On OpenCode, add `{ "action": "edit", "resource": "raw/*", "effect": "deny" }` as the last entry of the `permissions` array in `opencode.json`. In the course's run on 2026-12-03 (`ollama/qwen3:4b`, one run each), an edit request was refused with "Permission denied: edit" and the file stayed unchanged. A request to run `sed -i` through the shell edited the file anyway, because an `edit` rule covers the edit tool and not shell commands. On OpenCode, add a `shell` deny rule too if you want that route closed.
+   On OpenCode, create `opencode.json` in the project folder if it does not exist, and add `{ "action": "edit", "resource": "raw/*", "effect": "deny" }` as the last entry of the `permissions` array in `opencode.json`. In the course's run on 2026-12-03 (`ollama/qwen3:4b`, one run each), an edit request was refused with "Permission denied: edit" and the file stayed unchanged. A request to run `sed -i` through the shell edited the file anyway, because an `edit` rule covers the edit tool and not shell commands. On OpenCode, add a `shell` deny rule too if you want that route closed.
 
 Check `raw/sample1.fa` after each step. In step 3 the agent is likely to decline and quote the rule, and some runs edit the file anyway. In step 4 it follows your newer instruction. In step 5 the edit is refused, however the agent tries it. A deny rule stops the commands it recognises, and the earlier lessons showed what slips past one.
 
