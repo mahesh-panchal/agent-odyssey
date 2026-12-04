@@ -149,7 +149,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="quest-dialog">
 <ul>
 <li><strong>Goal:</strong> you will explain what retrieval-augmented generation (RAG) is, watch simple RAG miss the note that holds an answer, tell apart its main kinds, and choose between RAG and the other ways of answering questions from a pile of documents.</li>
-<li><strong>Before you start:</strong> <a href="the-context-window.html">The Context Window</a>. The exercise needs Ollama (a program that runs models on your own machine, set up in <a href="../agents-and-models/set-up-your-agent.html">Set Up Your Agent</a>) and Python 3. A captured run is included if you cannot run it.</li>
+<li><strong>Before you start:</strong> <a href="the-context-window.html">The Context Window</a>. The exercise needs Ollama (a program that runs models on your own machine, installed from <a href="../../prerequisites.html">Prerequisites</a>) and Python 3. A captured run is included if you cannot run it.</li>
 <li><strong>Time:</strong> about 30 minutes.</li>
 </ul>
 </div>
@@ -275,9 +275,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 class="anchored" data-anchor-id="exercise-watch-retrieval-miss">Exercise: watch retrieval miss</h2>
 <p>You run simple RAG on twelve mock lab notes and watch it leave out the note that holds part of the answer. Everything stays on your machine, and the notes are fictional.</p>
 <ol type="1">
-<li><p>Get the folder. Clone the course repository and move into <a href="https://github.com/mahesh-panchal/agent-odyssey/tree/main/exercises/prompts-and-context/mini-rag"><code>mini-rag</code></a>, which holds <code>rag.py</code> and a <code>notes/</code> folder of twelve short notes:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/mahesh-panchal/agent-odyssey</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> agent-odyssey/exercises/prompts-and-context/mini-rag</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
+<li><p>Get the folder. Clone the course repository into your home folder (skip the clone if <code>~/agent-odyssey</code> already exists) and move into <a href="https://github.com/mahesh-panchal/agent-odyssey/tree/main/exercises/prompts-and-context/mini-rag"><code>mini-rag</code></a>, which holds <code>rag.py</code> and a <code>notes/</code> folder of twelve short notes:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/mahesh-panchal/agent-odyssey.git ~/agent-odyssey</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/agent-odyssey/exercises/prompts-and-context/mini-rag</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
 <li><p>Make sure Ollama is running, then pull the embedding model (about 270 MB), which turns text into vectors for search:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">ollama</span> pull nomic-embed-text</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
 <li><p>Read <code>notes/project-heron.txt</code>, <code>notes/run-r7.txt</code> and <code>notes/pipeline-2-3.txt</code>. Together they answer this question: does project Heron need to re-analyse its data because of a known pipeline bug? Each note holds part of the chain.</p></li>

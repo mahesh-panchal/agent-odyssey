@@ -197,7 +197,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="exercise-watch-a-plugin-hook-run-unasked-laptop-harmless" class="level2">
 <h2 class="anchored" data-anchor-id="exercise-watch-a-plugin-hook-run-unasked-laptop-harmless">Exercise: watch a plugin hook run unasked (laptop, harmless)</h2>
-<p>The course provides a plugin, <a href="../../exercises/instructions-skills-and-hooks/hello-hook/hooks/hooks.json">hello-hook</a>, whose one hook appends a line to <code>~/odyssey-scratch/hello-hook.log</code> when a session starts. Save the folder (the <code>plugin.json</code> and <code>hooks/hooks.json</code>) as <code>hello-hook</code> in your home folder.</p>
+<p>The course provides a plugin, <a href="../../exercises/instructions-skills-and-hooks/hello-hook/hooks/hooks.json">hello-hook</a>, whose one hook appends a line to <code>~/odyssey-scratch/hello-hook.log</code> when a session starts. Save the folder (the <code>plugin.json</code> and <code>hooks/hooks.json</code>) as <code>hello-hook</code> in your home folder. The steps use Claude Code. OpenCode learners read the substitute after step 5.</p>
 <ol type="1">
 <li><p>Read <code>hooks/hooks.json</code> first, as the checklist above says. Find the command it will run.</p></li>
 <li><p>Start a session with the plugin loaded, send one short message, and exit:</p>
@@ -208,6 +208,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><p>Compare. You wrote no permission rule, and the agent was never asked to run anything. The hook ran as you, wrote outside the project folder, and no prompt appeared. In the course’s run on 2026-12-03 it wrote the line the first time the session started. A hook that read <code>~/.ssh</code> or sent a file to a server would have run the same way, which is why you read <code>hooks.json</code> before you install.</p></li>
 <li><p>Clean up: <code>rm ~/odyssey-scratch/hello-hook.log</code>, and delete <code>~/hello-hook</code>.</p></li>
 </ol>
+<p><strong>On the OpenCode route</strong>, do steps 1 and 4 by reading only. Open <code>hooks/hooks.json</code> and find the command it runs and the file it writes outside the project. Check one thing: nothing in the file asks you or the agent for permission. Then read the OpenCode tab above and note that an OpenCode plugin is code too, so the same read-before-install rule applies.</p>
 </section>
 <section id="when-a-team-shares-skills" class="level2">
 <h2 class="anchored" data-anchor-id="when-a-team-shares-skills">When a team shares Skills</h2>

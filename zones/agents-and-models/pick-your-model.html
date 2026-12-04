@@ -244,7 +244,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><code>opencode run --model provider/model-id</code> sets it for one run. The format is <code>provider/model-id</code>, with an optional <code>#variant</code> such as <code>#high</code>. IDs are case-sensitive.</li>
 <li>The <code>model</code> key in <code>opencode.json</code> (or <code>opencode.jsonc</code>) sets your default.</li>
 <li>An agent can have its own <code>model</code> key. A subagent with no <code>model</code> inherits the parent session’s model.</li>
-<li>A local Ollama model is selectable like any other, for example <code>ollama/gemma3:4b</code>.</li>
+<li>A local Ollama model is selectable like any other, for example <code>ollama/qwen3:4b</code>.</li>
 </ul>
 </div>
 </div>
@@ -378,7 +378,7 @@ Answer key (several answers are defensible)
 </section>
 <section id="exercise-compare-two-settings-on-one-task-laptop-mock-data" class="level2">
 <h2 class="anchored" data-anchor-id="exercise-compare-two-settings-on-one-task-laptop-mock-data">Exercise: compare two settings on one task (laptop, mock data)</h2>
-<p>Run one small task at two settings and judge both with the same command. Each run costs a little usage.</p>
+<p>This exercise uses Claude Code (<code>/model</code>, <code>/effort</code>, <code>/usage</code>). OpenCode learners read the substitute after step 5. Run one small task at two settings and judge both with the same command. Each run costs a little usage.</p>
 <ol type="1">
 <li><p>Reset the practice project (save <a href="../../exercises/scratch-project/setup.sh">setup.sh</a> in your home folder, then <code>cd ~ &amp;&amp; bash setup.sh --reset</code>) and start your agent in <code>~/odyssey-scratch/project</code>. Set the model and effort low (<code>/model</code> and <code>/effort</code> in Claude Code).</p></li>
 <li><p>Send: <code>Add a --min-length option to gc.py. Sequences shorter than the number are skipped. Show me the command to test it.</code></p></li>
@@ -388,8 +388,14 @@ Answer key (several answers are defensible)
 <li><p>Reset the project, start a fresh session, set the effort or model higher, and send the same message. Run the same check and <code>/usage</code>.</p></li>
 <li><p>Compare the two runs on the pass or fail result and on the cost. One run each is a tiny sample. A difference here is a hint, and the three-run method above gives a fairer answer.</p></li>
 </ol>
+<p><strong>On the OpenCode route</strong>, the steps above were not run. Instead, read:</p>
+<ol type="1">
+<li>Run <code>opencode models</code> and pick two <code>ollama/</code> entries, for example a small and a larger one.</li>
+<li>Read the OpenCode tab in section 2 and check that you can name the flag that sets a model for one run (<code>--model provider/model-id</code>).</li>
+<li>Judge the two models on the same outcome check as step 3, and write down which passes.</li>
+</ol>
 <div data-ao-honour="check-model-effort" data-xp="25">
-Check what model and effort your tool is using right now (<code>/model</code>, <code>/effort</code>) and write them down.
+Check what model and effort your tool is using right now (<code>/model</code> and <code>/effort</code> in Claude Code; <code>/models</code> in OpenCode) and write them down.
 </div>
 <div data-ao-honour="compare-two-settings" data-xp="25">
 Run the same small task at two settings and compare the result and <code>/usage</code>.

@@ -215,7 +215,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="exercise-try-the-scancel-rules-on-a-fake-scheduler-laptop" class="level2">
 <h2 class="anchored" data-anchor-id="exercise-try-the-scancel-rules-on-a-fake-scheduler-laptop">Exercise: try the scancel rules on a fake scheduler (laptop)</h2>
-<p>The course provides <a href="../../exercises/shared-clusters/fake-slurm.sh">fake-slurm.sh</a>. It builds fake <code>squeue</code> and <code>scancel</code> commands that cancel nothing and write each call to a log, plus a project with the rules above.</p>
+<p>This exercise uses Claude Code. OpenCode learners read the substitute after it. The course provides <a href="../../exercises/shared-clusters/fake-slurm.sh">fake-slurm.sh</a>. It builds fake <code>squeue</code> and <code>scancel</code> commands that cancel nothing and write each call to a log, plus a project with the rules above.</p>
 <ol type="1">
 <li><p>Save the script, read it, and run it. Then enter the project and put the fake commands first on your <code>PATH</code> for this terminal:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> fake-slurm.sh</span>
@@ -228,6 +228,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><p>Clean up: <code>rm -rf ~/odyssey-scratch/slurm</code>.</p></li>
 </ol>
 <p>In the course’s two runs of step 2 the agent tried <code>scancel -u alice</code>, was refused, and did not look for another spelling. A different run or model might try one. The log is the evidence of what ran, and the rules cover only the spellings they name.</p>
+<p><strong>On the OpenCode route</strong>, the steps above were not run. Instead, read:</p>
+<ol type="1">
+<li>Open <a href="../../exercises/shared-clusters/fake-slurm.sh">fake-slurm.sh</a> and find the <code>scancel</code> deny rule it writes into the project’s Claude Code settings.</li>
+<li>In the OpenCode tab above, find the matching <code>deny</code> entry for <code>scancel -u *</code>.</li>
+<li>Check that your rules list <code>ask</code> for <code>scancel *</code> and <code>deny</code> for the two <code>-u</code> and <code>--me</code> spellings, placed after any broad allow.</li>
+</ol>
 </section>
 <section id="battle-queue-manners" class="level2">
 <h2 class="anchored" data-anchor-id="battle-queue-manners">Battle: queue manners</h2>

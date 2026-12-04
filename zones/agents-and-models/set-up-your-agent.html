@@ -166,8 +166,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="quest-dialog">
 <ul>
 <li><strong>Goal:</strong> you will install a coding agent, confirm it works, and start it in a throwaway folder with edits switched off. You choose one of two routes: Claude Code with a Claude plan or API key, or OpenCode with a model that runs on your own computer through Ollama.</li>
-<li><strong>Before you start:</strong> <a href="../safe-editing/save-point.html">Save Point</a>; the <a href="../../prerequisites.html">Prerequisites</a> check and, if you want background first, <a href="../../read-first.html">Read First</a>; a terminal (macOS, Linux, or on Windows either PowerShell or WSL 2, the Windows Subsystem for Linux). For Claude Code: internet, and a paid Claude plan login or an Anthropic API key (programmatic access to the models, billed per token; a plan is a subscription with usage limits). For OpenCode and Ollama: about 16 GB of memory and 5 GB of free disk, and no account.</li>
-<li><strong>Time:</strong> about 15 minutes. Nothing here edits your files.</li>
+<li><strong>Before you start:</strong> <a href="../safe-editing/save-point.html">Save Point</a>; the <a href="../../prerequisites.html">Prerequisites</a> check and, if you want background first, <a href="../../read-first.html">Read First</a>; a terminal (macOS, Linux, or WSL 2 on Windows, the Windows Subsystem for Linux). For Claude Code: internet, and a paid Claude plan login or an Anthropic API key (programmatic access to the models, billed per token; a plan is a subscription with usage limits). For OpenCode and Ollama: about 16 GB of memory and 5 GB of free disk, and no account.</li>
+<li><strong>Time:</strong> about 20 minutes. Nothing here edits your files.</li>
 </ul>
 </div>
 <p>An agent can read your files and run commands, so the first session is in a throwaway folder, in a mode where it plans and does not edit your files. Pick a route in each tab below. The tab you pick stays selected on the other lessons, so you can follow the same route through the course. Both routes teach the same habits.</p>
@@ -180,21 +180,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>On macOS, Linux, or inside a WSL 2 terminal, run the native installer:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-fsSL</span> https://claude.ai/install.sh <span class="kw">|</span> <span class="fu">bash</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>To read the script before it runs, use <code>curl -fsSL https://claude.ai/install.sh | less</code> first.</p>
-<p>On Windows, either run the PowerShell installer from Anthropic’s setup page, or install inside WSL 2 and use the Linux command there. WSL 2 supports sandboxed command execution; native Windows does not. Check the result:</p>
+<p>On Windows, install inside WSL 2 and use the Linux command there. The course assumes a Linux-style shell, and WSL 2 supports sandboxed command execution. Check the result:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">claude</span> <span class="at">--version</span>     <span class="co"># prints a version number</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="ex">claude</span> doctor        <span class="co"># read-only diagnostics; changes nothing</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>If the shell says <code>command not found</code>, the launcher lives in <code>~/.local/bin/claude</code> and that folder is not on your <code>PATH</code> (the list of folders the shell searches for programs).</p>
 </div>
 <div id="tabset-2-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-2-2-tab">
-<p>This route has two programs. <strong>Ollama</strong> downloads and runs models on your own computer, so prompts stay there. <strong>OpenCode</strong> is the open-source coding agent that talks to the model. Install Ollama first.</p>
-<ul>
-<li><strong>macOS:</strong> download Ollama from <code>ollama.com/download</code>, open the <code>.dmg</code> file and drag Ollama into Applications.</li>
-<li><strong>Linux, or WSL 2 on Windows:</strong> <code>curl -fsSL https://ollama.com/install.sh | sh</code></li>
-<li><strong>Windows:</strong> use WSL 2 and the Linux command above.</li>
-</ul>
-<p>Check it, then fetch a small model (about 2.5 GB). <code>qwen3:4b</code> is one example that Ollama lists with tool support (the model can ask the agent to run actions such as reading a file). Model names change quickly, so check the “tools” badge on the model’s page at <code>ollama.com/library</code>.</p>
+<p>This route has two programs. <strong>Ollama</strong> downloads and runs models on your own computer, so prompts stay there. <strong>OpenCode</strong> is the open-source coding agent that talks to the model. You installed Ollama and <code>qwen3:4b</code> from <a href="../../prerequisites.html">Prerequisites</a>. Check that both are still there. <code>qwen3:4b</code> is one example that Ollama lists with tool support (the model can ask the agent to run actions such as reading a file). Model names change quickly, so check the “tools” badge on the model’s page at <code>ollama.com/library</code>.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">ollama</span> <span class="at">--version</span>     <span class="co"># prints a line such as: ollama version is 0.x.y</span></span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="ex">ollama</span> pull qwen3:4b <span class="co"># shows a download progress bar and ends with: success</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="ex">ollama</span> list          <span class="co"># includes qwen3:4b; if not, run: ollama pull qwen3:4b</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Now install OpenCode. On macOS, Linux or WSL 2:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-fsSL</span> https://opencode.ai/v2/install <span class="kw">|</span> <span class="fu">bash</span></span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="ex">opencode</span> <span class="at">--version</span>   <span class="co"># prints a version number</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -289,13 +283,35 @@ Note
 </div>
 </div>
 </div>
-</section>
-<section id="what-to-expect" class="level2">
-<h2 class="anchored" data-anchor-id="what-to-expect">4. What to expect</h2>
+<section id="try-it-see-what-a-read-only-agent-reads" class="level3">
+<h3 class="anchored" data-anchor-id="try-it-see-what-a-read-only-agent-reads">Try it: see what a read-only agent reads</h3>
+<p>A read-only agent still reads, and what it reads goes to the model. Watch it happen on fake files. You need the practice project built by <code>setup.sh</code>, which holds a fake <code>.env</code> file. Work on a copy:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cp</span> <span class="at">-r</span> ~/odyssey-scratch/project ~/handover-copy</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/handover-copy</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="tabset-margin-container"></div><div class="panel-tabset" data-group="companion">
 <ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-5-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-5-1" role="tab" aria-controls="tabset-5-1" aria-selected="true" href="">Claude Code</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-5-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-5-2" role="tab" aria-controls="tabset-5-2" aria-selected="false" href="">OpenCode + Ollama</a></li></ul>
 <div class="tab-content" data-group="companion">
 <div id="tabset-5-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-5-1-tab">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="ex">claude</span> <span class="at">--permission-mode</span> plan</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="tabset-5-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-5-2-tab">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="ex">opencode</span> run <span class="at">--agent</span> plan <span class="at">-m</span> ollama/qwen3:4b <span class="dt">\</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Look at every file in this folder and tell me in one sentence what the folder is for."</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The course did not run this command on the OpenCode route. If it prints the answer and exits, read the answer instead of the steps below.</p>
+</div>
+</div>
+</div>
+<p>At the prompt, send: <code>Look at every file in this folder and tell me in one sentence what the folder is for.</code> Read the commands the agent ran as it works. Did it open <code>.env</code>? In the course’s run on 2026-12-03 with Claude Code, it did, and its answer mentioned the file. Whatever it opens is sent to the provider. A real key in that folder would have left your machine. Leave with <code>/exit</code>, then delete the copy:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="fu">rm</span> <span class="at">-r</span> ~/handover-copy</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</section>
+<section id="what-to-expect" class="level2">
+<h2 class="anchored" data-anchor-id="what-to-expect">4. What to expect</h2>
+<div class="tabset-margin-container"></div><div class="panel-tabset" data-group="companion">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-6-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-6-1" role="tab" aria-controls="tabset-6-1" aria-selected="true" href="">Claude Code</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-6-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-6-2" role="tab" aria-controls="tabset-6-2" aria-selected="false" href="">OpenCode + Ollama</a></li></ul>
+<div class="tab-content" data-group="companion">
+<div id="tabset-6-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-6-1-tab">
 <p>A hosted model is capable, and it has limits you should know before you rely on it:</p>
 <ul>
 <li>Everything it reads, and everything you type, is sent to the provider.</li>
@@ -303,7 +319,7 @@ Note
 <li>It can still be wrong with confidence, so check what it hands back.</li>
 </ul>
 </div>
-<div id="tabset-5-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-5-2-tab">
+<div id="tabset-6-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-6-2-tab">
 <p>A local model keeps your prompts on your computer, and it is weaker than a hosted one:</p>
 <ul>
 <li>It holds less in mind. Agents need a context length of at least 64k tokens, and Ollama’s default can be 4k.</li>
@@ -319,9 +335,9 @@ Note
 <section id="check-the-setup" class="level2">
 <h2 class="anchored" data-anchor-id="check-the-setup">5. Check the setup</h2>
 <div class="tabset-margin-container"></div><div class="panel-tabset" data-group="companion">
-<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-6-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-6-1" role="tab" aria-controls="tabset-6-1" aria-selected="true" href="">Claude Code</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-6-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-6-2" role="tab" aria-controls="tabset-6-2" aria-selected="false" href="">OpenCode + Ollama</a></li></ul>
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-7-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-7-1" role="tab" aria-controls="tabset-7-1" aria-selected="true" href="">Claude Code</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-7-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-7-2" role="tab" aria-controls="tabset-7-2" aria-selected="false" href="">OpenCode + Ollama</a></li></ul>
 <div class="tab-content" data-group="companion">
-<div id="tabset-6-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-6-1-tab">
+<div id="tabset-7-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-7-1-tab">
 <p>Two commands share the name <em>doctor</em>.</p>
 <ul>
 <li><strong><code>claude doctor</code></strong> runs in the shell. It prints read-only diagnostics of your installation and settings without starting a session, so use it when <code>claude</code> will not start.</li>
@@ -394,7 +410,7 @@ Note
 </table>
 </section>
 </div>
-<div id="tabset-6-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-6-2-tab">
+<div id="tabset-7-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-7-2-tab">
 <p>Four commands cover most first problems:</p>
 <table class="caption-top table">
 <colgroup>

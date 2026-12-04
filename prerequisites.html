@@ -174,13 +174,24 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td>the exercises that run a small Python script, such as Ground Truth</td>
 </tr>
 <tr class="odd">
-<td>git</td>
+<td>git 2.23 or later</td>
 <td><code>git --version</code></td>
 <td>the undo and change-history exercises</td>
+</tr>
+<tr class="even">
+<td>Ollama (runs a model on your own computer) with the model <code>qwen3:4b</code></td>
+<td><code>ollama list</code> shows <code>qwen3:4b</code>, and <code>ollama run --help</code> lists <code>--hidethinking</code> (update Ollama if it does not)</td>
+<td>the first quests, Script, Model, or LLM and Know Your Tools, which run a small model on your machine</td>
 </tr>
 </tbody>
 </table>
 <ul>
+<li><strong>Ollama and <code>qwen3:4b</code>.</strong> Prompts stay on your computer, and no account is needed. The model download is about 2.5 GB. Run it with 16 GB of memory at the least.
+<ul>
+<li><strong>macOS:</strong> download Ollama from <code>ollama.com/download</code>, open the <code>.dmg</code> file and drag Ollama into Applications, then open the app once.</li>
+<li><strong>Linux, or WSL 2 on Windows:</strong> <code>curl -fsSL https://ollama.com/install.sh | sh</code></li>
+<li><strong>Then, on every system:</strong> <code>ollama pull qwen3:4b</code> shows a download progress bar and ends with <code>success</code>.</li>
+</ul></li>
 <li><strong>Terminal.</strong> macOS: Terminal. Linux: any terminal. Windows: a WSL 2 (Windows Subsystem for Linux) terminal, because the exercises assume a Linux-style shell and the sandbox needs it. Follow Microsoft’s WSL install page, then open the Ubuntu terminal.</li>
 </ul>
 </section>
@@ -220,17 +231,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </thead>
 <tbody>
 <tr class="odd">
-<td>Ollama (runs a model on your own computer)</td>
-<td><code>ollama --version</code></td>
-</tr>
-<tr class="even">
 <td>OpenCode (an open-source coding agent)</td>
 <td><code>opencode --version</code></td>
 </tr>
 </tbody>
 </table>
 <ul>
-<li><strong>Install.</strong> Set Up Your Agent gives the Ollama and OpenCode install commands and the model to fetch.</li>
+<li><strong>Install.</strong> You already installed Ollama and <code>qwen3:4b</code> above. Set Up Your Agent gives the OpenCode install command.</li>
 <li><strong>No account.</strong> Prompts stay on your computer. You need 16 GB of memory at the least and 5 GB of free disk. The small model needs about 12 GB at the 64k context an agent wants, so 32 GB is comfortable. A small local model holds less in mind and makes more mistakes than a hosted one, so check its answers.</li>
 </ul>
 </div>
@@ -269,8 +276,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="a-first-check" class="level2">
 <h2 class="anchored" data-anchor-id="a-first-check">A first check</h2>
-<p>Run this once from any folder. Each tool should print a version number. Then run the version command for your agent route:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">--version</span> <span class="kw">&amp;&amp;</span> <span class="fu">git</span> <span class="at">--version</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Run this once from any folder. Each command should print a version number, and <code>ollama list</code> should show <code>qwen3:4b</code>. Then run the version command for your agent route:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">--version</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> <span class="at">--version</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">ollama</span> <span class="at">--version</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="ex">ollama</span> list</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="if-something-fails" class="level2">
 <h2 class="anchored" data-anchor-id="if-something-fails">If something fails</h2>

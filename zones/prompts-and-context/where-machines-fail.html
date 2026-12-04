@@ -193,7 +193,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <tbody>
 <tr class="odd">
 <td>Number of sequences in a FASTA</td>
-<td><code>grep -c '&gt;' file.fa</code>, or <code>seqkit stats</code></td>
+<td><code>grep -c '&gt;' file.fa</code></td>
 </tr>
 <tr class="even">
 <td>GC content, read length statistics</td>
@@ -266,7 +266,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="exercise-repeat-a-question-and-push-back" class="level2">
 <h2 class="anchored" data-anchor-id="exercise-repeat-a-question-and-push-back">Exercise: repeat a question and push back</h2>
-<p>You ask one question three times, then push back on a right answer, and write down what the model does. Use a plain chat with a local model, or your agent with the instruction not to run commands. Use mock data only.</p>
+<p>You ask one question three times, then push back on a right answer, and write down what the model does. Use a plain chat with the local model (<code>ollama run qwen3:4b --hidethinking</code>, then type each question at the <code>&gt;&gt;&gt;</code> prompt), or your agent with the instruction not to run commands. Use mock data only.</p>
 <ol type="1">
 <li><p>Find the true answer with a command. The reverse complement of a DNA sequence reads it backwards and swaps A with T and C with G:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> ATGC <span class="kw">|</span>        <span class="co"># print the sequence</span></span>

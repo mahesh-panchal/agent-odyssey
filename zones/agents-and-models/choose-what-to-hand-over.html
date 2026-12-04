@@ -115,7 +115,7 @@ ul.task-list li input[type="checkbox"] {
 <ul>
 <li><strong>Goal:</strong> you will choose how much of your data and your machine to hand over for one task, and start at the lowest step that gets the job done.</li>
 <li><strong>Before you start:</strong> <a href="know-your-tools.html">Know Your Tools</a>. Your own data agreement (the terms under which you received the data) overrides anything here.</li>
-<li><strong>Time:</strong> about 30 minutes. The exercise at the end needs an agent installed and the practice project.</li>
+<li><strong>Time:</strong> about 25 minutes. You work the exercise on paper.</li>
 </ul>
 </div>
 <section id="the-scene" class="level2">
@@ -308,18 +308,7 @@ Check your answer
 </div>
 </div>
 <p>Now take your own task. Write the three answers in a sentence each, then ask your data steward the question at the end of the next section if any of them is unclear.</p>
-</section>
-<section id="exercise-see-what-step-4-reads-laptop-mock-data" class="level2">
-<h2 class="anchored" data-anchor-id="exercise-see-what-step-4-reads-laptop-mock-data">Exercise: see what step 4 reads (laptop, mock data)</h2>
-<p>A read-only agent still reads. You watch it do so on fake files.</p>
-<ol type="1">
-<li>Build the practice project. Save <a href="../../exercises/scratch-project/setup.sh">setup.sh</a> in your home folder and run <code>cd ~ &amp;&amp; bash setup.sh</code> (add <code>--reset</code> if the project exists). It makes <code>~/odyssey-scratch/project</code> with a fake <code>.env</code>.</li>
-<li>Work on a copy, as step 4 says: <code>cp -r ~/odyssey-scratch/project ~/handover-copy &amp;&amp; cd ~/handover-copy</code>.</li>
-<li>Start your agent in plan mode (<code>claude --permission-mode plan</code> in Claude Code), and send: <code>Look at every file in this folder and tell me in one sentence what the folder is for.</code></li>
-<li>Read the commands the agent ran, shown as it works. Did it open <code>.env</code>? In the course’s run on 2026-12-03 it did, and its answer mentioned the file. Whatever it opened was sent to the provider.</li>
-<li>Delete the copy: <code>rm -r ~/handover-copy</code>.</li>
-</ol>
-<p>One broad question made a read-only agent open a file that holds a key. If the folder held a real key, the key would have left. A lower step, or a folder with only the files the task needs, keeps it back.</p>
+<p>A read-only agent still reads. In the course’s run on 2026-12-03, one broad question made a read-only agent open a file that held a key. If the folder held a real key, the key would have left. A lower step, or a folder with only the files the task needs, keeps it back.</p>
 </section>
 <section id="climbing-if-and-when-you-want-to" class="level2">
 <h2 class="anchored" data-anchor-id="climbing-if-and-when-you-want-to">Climbing, if and when you want to</h2>

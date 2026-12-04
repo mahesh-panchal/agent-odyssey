@@ -246,9 +246,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="do-it-install-one-of-each" class="level2">
 <h2 class="anchored" data-anchor-id="do-it-install-one-of-each">Do it: install one of each</h2>
-<p>The course folder holds one working example of each kind. Each is explained in more detail in a later lesson, so here you only install them and read what the agent reports. These steps use Claude Code. Use a throwaway folder.</p>
+<p>The course folder holds one working example of each kind. Each is explained in more detail in a later lesson, so here you only install them and read what the agent reports. These steps use Claude Code. OpenCode learners read the substitute after step 4. Use a throwaway folder.</p>
 <ol type="1">
-<li><p>Get the examples and make a folder to work in:</p>
+<li><p>Get the examples (skip the clone if <code>~/agent-odyssey</code> already exists) and make a folder to work in:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/mahesh-panchal/agent-odyssey.git ~/agent-odyssey</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> ~/odyssey-scratch/guilds</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/odyssey-scratch/guilds</span>
@@ -265,6 +265,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">claude</span> mcp remove demo</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
 </ol>
 <p>You now have one Skill, one server and one hook, each reported by the agent itself. The table above says what each guarantees.</p>
+<p><strong>On the OpenCode route</strong>, read the three examples instead of installing them. With the clone from step 1, open <code>$EX/fasta-tools</code> (the Skill’s <code>SKILL.md</code>), <code>$EX/demo-mcp/server.py</code> and <code>$EX/hello-hook/hooks/hooks.json</code>. Check one thing in each. The Skill file holds a procedure in plain text. The server file defines one tool the agent can call. The hook file names a command the harness runs on an event, with no model involved.</p>
 <p>On 2026-12-03, on Claude Code 2.1.336, <code>claude mcp list</code> showed <code>demo</code> as connected, and the two <code>plugin details</code> reports listed what is described in step 3. One run.</p>
 </section>
 <section id="optional-see-what-your-own-setup-has" class="level2">
