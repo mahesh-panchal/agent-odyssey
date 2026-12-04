@@ -8,7 +8,7 @@ questions:
       - { text: "Whichever was created first, because Claude Code never mixes the two", misconception: "Creation order plays no part. The environment variable takes priority." }
       - { text: "Both, splitting requests between the key and the subscription", misconception: "The docs describe an override, so there is no split. In -p mode the key is always used." }
   - type: choice
-    prompt: "The sandbox is on. Which of these can the agent's shell commands still read by default?"
+    prompt: "In Claude Code, the sandbox is on. Which of these can the agent's shell commands still read by default?"
     explain: "Default sandbox reads cover most of the machine, including ~/.ssh and ~/.aws/credentials, so key files need deny rules."
     options:
       - { text: "Credential files such as ~/.ssh and ~/.aws/credentials", correct: true }

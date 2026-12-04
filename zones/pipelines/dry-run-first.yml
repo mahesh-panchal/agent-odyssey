@@ -33,7 +33,7 @@ questions:
       - { text: "Ask it to run the test suite it wrote and report whether everything passes", misconception: "Tests the agent wrote may only check what it already believes, and its report is still its own claim." }
       - { text: "Look for a test file in the diff and treat it as proof of testing", misconception: "A test file existing does not show it was run, or that it checks anything meaningful." }
   - type: faulty-line
-    prompt: "A Snakemake rule an agent wrote. Which line will cause the quiet failure?"
+    prompt: "A Snakemake rule an agent wrote. Which line will break the rule on another machine?"
     explain: "The input is a hard-coded path to someone's home directory, so the rule fails on any machine without that path."
     lines:
       - { text: 'rule count_gc:', why: "The rule header." }

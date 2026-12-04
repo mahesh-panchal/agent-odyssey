@@ -1,6 +1,6 @@
 questions:
   - type: sort
-    prompt: "Sort each Slurm command into the permission bin a cautious setup would give it."
+    prompt: "Sort each Slurm command into the permission bin for this policy: the agent may read job status, you approve each submission and each single-job cancellation, and cancelling all your jobs is refused."
     explain: "Read-only status commands can be allowed. Commands that spend resources or end jobs ask. Cancelling every one of your jobs is denied. A single ask rule on scancel * is the net for the other bulk selectors."
     bins: ["allow", "ask", "deny"]
     items:
@@ -34,7 +34,7 @@ questions:
       - { text: "Poll squeue every few seconds until the job leaves the queue", misconception: "Tight polling loads the scheduler. Poll about once a minute at most, scoped to the job, or wait in the background." }
       - { text: "Treat it as success, because sbatch exited without an error message", misconception: "The wait never returned, so there is no exit code. Even a returned code is weak proof: confirm State with sacct." }
   - type: faulty-line
-    prompt: "A teaching permission block for a cluster project. Which line breaks the intended split between agent and human?"
+    prompt: "A teaching permission block for a cluster project. The agent may read job status alone, and you approve every submission and cancellation. Which line breaks that split?"
     explain: "Allowing sbatch means the agent can submit jobs without asking you. Submission should be in ask."
     lines:
       - { text: '{', why: "Opens the file." }

@@ -18,7 +18,7 @@ questions:
       - { text: "Anything leaving the machine, because a read-only agent cannot write anything", misconception: "Read-only restricts actions. Reading is the step that sends data." }
       - { text: "Network use, because plan mode blocks calls to outside services", misconception: "Plan mode limits actions such as editing. It has no say over where the content it reads is sent." }
   - type: choice
-    prompt: "You want tests for one function in a private pipeline repository that holds no personal data. What is the lowest step that does the job?"
+    prompt: "You want tests for one function in a private pipeline repository that holds no personal data. What is the lowest step at which the agent writes the tests?"
     explain: "Pasting the one function is a small allowed extract (step 3), and you apply the tests yourself. Giving an agent edit rights is step 5, and uploading the repository sends everything in it."
     options:
       - { text: "Paste the one function and apply the tests yourself", correct: true }

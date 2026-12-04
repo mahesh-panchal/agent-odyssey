@@ -1,7 +1,7 @@
 boss: { name: "The Runaway Astral" }
 questions:
   - type: choice
-    prompt: "Read the whole summary. Which claim rests only on the agent's word, with nothing in the transcript or diff to check it against?"
+    prompt: "Read the whole summary. Which claim could only be settled by the tool's own documentation, with nothing in the transcript or diff to check it against?"
     explain: "A flag default is a fact about the tool, so only the tool's own help for your version can settle it. The agent did not write that. The other claims can be checked against the transcript or the commands in front of you."
     options:
       - { text: "Removed -q 30 from the varcall call: it is the default in varcall 2.4.", correct: true }
@@ -64,7 +64,7 @@ questions:
       - { text: "Trust the summary, because 12 samples went in so 12 came out", misconception: "Inputs do not guarantee outputs. One may have failed silently." }
       - { text: "Use the larger of the two numbers", misconception: "Guessing between two figures settles nothing. Count them." }
   - type: order
-    prompt: "Put your review of this session in order."
+    prompt: "Put your review of this session in order. Start with the step that stops anything being lost."
     explain: "Secure what can be lost, read the change, check the claims, decide, then hand off with the facts."
     items:
       - "Secure what can be lost: copy outputs, commit the script"

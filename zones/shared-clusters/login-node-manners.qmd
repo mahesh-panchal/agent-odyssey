@@ -78,7 +78,7 @@ Save it as `script.sh` and run the dry check:
 sbatch --test-only script.sh
 ```
 
-`--test-only` validates the script and estimates a start time. No job is submitted, so the check works as a dry run.
+`--test-only` validates the script and estimates a start time. No job is submitted, so the check works as a dry run. Read the script before you run this check, and run the check before you submit the job for real.
 
 ::: {.callout-note collapse="true"}
 ## What `--test-only` printed on a Slurm 20.11 cluster (2026-12-03)

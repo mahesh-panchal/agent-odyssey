@@ -1,6 +1,6 @@
 questions:
   - type: order
-    prompt: "Put the first-contact steps in the safest order."
+    prompt: "Put the first-contact steps in the safest order. The installer is run from your home folder."
     explain: "Install, verify, enter a throwaway folder, then start the agent: each step makes the next one safer."
     items:
       - "Run the installer"

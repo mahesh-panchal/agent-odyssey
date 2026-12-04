@@ -20,8 +20,8 @@ questions:
       - { left: "Claude Code, project", right: "CLAUDE.md in the project", misconception: "Claude Code reads CLAUDE.md." }
       - { left: "OpenCode, project", right: "AGENTS.md in the project root", misconception: "OpenCode reads AGENTS.md, falling back to CLAUDE.md." }
       - { left: "Claude Code, only you, uncommitted", right: "CLAUDE.local.md", misconception: "The local variant is for personal, uncommitted notes." }
-      - { left: "Generate a first draft", right: "/init", misconception: "/init drafts the file in both tools." }
-    explain: "Each tool has its own project file, and both can draft one with /init."
+      - { left: "Claude Code, draft a first file from the project", right: "/init", misconception: "/init drafts a first CLAUDE.md in Claude Code." }
+    explain: "Each tool has its own project file, and Claude Code can draft one with /init."
   - type: choice
     prompt: "/init wrote an instructions file for you. What should you do?"
     explain: "A generated file is a draft. It can contain wrong guesses about how your project works."

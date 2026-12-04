@@ -56,7 +56,7 @@ An *agent* is a language model running inside a program that picks and runs tool
 
 :::
 
-*Slop* is low-quality bulk output. A *review budget* means you only produce as much as you can honestly review in a day.
+*Slop* is low-quality bulk output. A *review budget* means you only produce as much as you can honestly review in a day. Wrong output happens even with a well-written prompt, and code that runs without an error can still compute the wrong thing, so each habit above ends in a check.
 
 ### About the work and your data
 

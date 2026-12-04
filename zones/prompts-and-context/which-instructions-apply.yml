@@ -30,7 +30,7 @@ questions:
       - { text: "Fix the failing step in this one pipeline run", bin: "Your message", misconception: "That is a single task, so it belongs to your message." }
       - { text: "A co-author line added to commits", bin: "Harness", misconception: "Attribution lines can arrive as system reminders from the harness." }
   - type: faulty-line
-    prompt: "Statements a teammate wrote in a guide. Which one the docs do not support?"
+    prompt: "A teammate wrote these statements in a guide. Which one is false?"
     explain: "The docs describe the instructions file as context. Calling it a guarantee is the error."
     lines:
       - { text: "The instructions file spends context in every session", why: "It is loaded at the start of every session." }

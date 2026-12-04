@@ -43,7 +43,7 @@ questions:
       - { text: "3. Leave out source links so the pages read smoothly.", faulty: true }
       - { text: "4. On lint, list problems first and wait for my reply before changing anything.", why: "Reviewing the list before edits keeps you in control of what the wiki says." }
   - type: choice
-    prompt: "Your group has 20 pages of fixed protocol text that you will ask about all week, and you want an exact count of samples above a coverage threshold from a table. Which plan fits what this page says?"
+    prompt: "Your group has 20 pages of fixed protocol text (about 10,000 words, which fits your model's context window) that you will ask about all week, and you want an exact count of samples above a coverage threshold from a table. Which plan fits what this page says?"
     explain: "A small, fixed text can go straight into the prompt, and an exact count over a table is a job for a query tool. A wiki earns its keep when material grows over months and answers need several sources joined."
     options:
       - { text: "Paste the protocols in and answer the count with a table query", correct: true }

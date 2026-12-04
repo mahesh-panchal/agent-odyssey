@@ -39,7 +39,7 @@ When an agent writes or edits a pipeline, a rule can look right and wire the wro
 Check in layers, cheapest first:
 
 1. **Read the diff.** Ask for small changes so it stays readable.
-2. **Dry run:** ask the workflow manager what it would run. It shows the plan, meaning which files feed which steps. Nothing runs, so it cannot show that the commands are correct.
+2. **Dry run:** ask the workflow manager what it would run. It shows the plan, meaning which files feed which steps, and Snakemake stops with an error when a step needs an input that nothing produces. Nothing runs, so it cannot show that the commands are correct.
 3. **Stub run** (Nextflow) or a **tiny real input:** run the whole graph in seconds on a few records.
 4. **Compare with ground truth** (an answer you know is right) on that tiny input: compute the expected answer by another route and compare.
 5. Only then real data, through the scheduler if you are on a cluster.

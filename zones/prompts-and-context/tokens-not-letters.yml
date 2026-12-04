@@ -7,7 +7,7 @@ questions:
       - { text: "Individual letters, one at a time, in the order typed", misconception: "The model works on tokens. Letter-by-letter reading is what a script does." }
       - { text: "Whole words, always, with one token for each word", misconception: "Rare words are split into pieces, and punctuation also takes tokens. Tokens and words differ." }
   - type: sort
-    prompt: "Which of these jobs should you hand to a script or tool, and which can the model do by reading?"
+    prompt: "Which of these jobs need every letter exact, so go to a script or tool, and which are language work with no single exact answer, where the model can help?"
     bins: ["Script or tool", "Model by reading"]
     explain: "Exact counting and exact copying need every letter. Summarising or explaining text does not."
     items:

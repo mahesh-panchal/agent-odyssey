@@ -31,7 +31,7 @@ questions:
       - "Read the provider's own pricing and data pages for the model you picked"
       - "Create the key in the console and set it in your shell, not in a project file"
       - "Send one harmless dummy prompt"
-      - "Record limit, card need, training use and date in your table, writing 'not stated' where the page is silent"
+      - "Once the call works, record limit, card need, training use and date in your table, writing 'not stated' where the page is silent"
   - type: faulty-line
     prompt: "A student plans how to use a free hosted model for unpublished sequencing notes. Which line is the risky one?"
     explain: "Unpublished results should not go to a free hosted tier whose terms allow training use or human review. A local model, or an approved service, is the place for them."
