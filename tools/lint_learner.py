@@ -89,6 +89,15 @@ def main():
                     print(f"ERROR {rel}: chained commands with && (one command per line): {line.strip()[:90]}"); errs += 1
                 elif len(line.strip()) > 110:
                     print(f"ERROR {rel}: command line over 110 characters (wrap with a backslash): {line.strip()[:70]}"); errs += 1
+        # Clean-machine rule: a command outside the baseline needs its install in the lesson or in Prerequisites.
+        raw = f.read_text()
+        for n, line in enumerate(raw.splitlines(), 1):
+            m = re.match(r"\s*(?:\$ )?(jq|tree|rg|seqkit|sqlite3|samtools|node|npm|uvx?)\s", line)
+            if m and not re.search(r"install", raw, re.I):
+                print(f"ERROR {rel}:{n}: '{m.group(1)}' is not on a clean machine and the page has no install step"); errs += 1
+        if re.search(r"^\s*(?:\$ )?(?:\S+ \| )?ollama (run|pull|list|ps|serve)\b", raw, re.M) \
+                and f.name != "set-up-your-agent.qmd" and "prerequisites.html" not in raw:
+            print(f"ERROR {rel}: runs ollama but never links Prerequisites, where it is installed"); errs += 1
     print(f"{errs} error(s), {warns} warning(s)")
     return 1 if errs else 0
 
