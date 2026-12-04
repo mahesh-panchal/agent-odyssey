@@ -12,7 +12,7 @@
   function shuffle(a) { return a.map(function (x) { return [Math.random(), x]; }).sort(function (p, q) { return p[0] - q[0]; }).map(function (p) { return p[1]; }); }
 
   /* After a correct answer: say why the other choices are wrong (or why each item sits where it does). */
-  function why(q) {
+  function why(q, open) {
     var rows = [];
     if (q.type === "choice") q.options.forEach(function (o) { if (!o.correct) rows.push(["✖ " + o.text, o.misconception]); });
     else if (q.type === "sort") q.items.forEach(function (it) { rows.push([it.text + "  →  " + it.bin, it.misconception]); });
@@ -21,7 +21,8 @@
     else if (q.type === "order" && q.why) Object.keys(q.why).forEach(function (k) { rows.push([k, q.why[k]]); });
     rows = rows.filter(function (r) { return r[1]; });
     if (!rows.length) return null;
-    var d = h("details", { class: "ao-why", open: "" }, [h("summary", { text: q.type === "choice" ? "Why the other answers are wrong" : "Why each one belongs where it does" })]);
+    var d = h("details", { class: "ao-why" }, [h("summary", { text: "Reasoning" })]);
+    if (open) d.open = true;
     rows.forEach(function (r) { d.appendChild(h("p", {}, [h("strong", { text: r[0] + ": " }), h("span", { text: r[1] })])); });
     return d;
   }
@@ -116,7 +117,7 @@
           var frac = score / qs.length, hit = frac > 1e-9, fresh = !AO.state.passed[id], total = AO.awarded(id), rest = 0;
           if (hit && fresh) { rest = Math.max(0, Math.round(xp * frac) - total); total += rest; }
           el.innerHTML = "";
-          el.appendChild(h("p", { role: "status", text: (hit ? "✔ " : "✖ ") + band(frac) + " " + Math.round(frac * 100) + "% right first time (partial credit counts)." + (hit ? (fresh ? " Quest XP: " + total + "." : " Already cleared, so no new XP.") : "") }));
+          el.appendChild(h("p", { role: "status", text: (hit ? "✔ " : "✖ ") + band(frac) + " " + Math.round(frac * 100) + "% right first time." + (frac < 1 - 1e-9 ? " (Partial credit counts.)" : "") + (hit ? (fresh ? " Quest XP: " + total + "." : " Already cleared, so no new XP.") : "") }));
           portrait(Math.max(0, qs.length - score), frac >= 1 - 1e-9);
           if (hit) AO.pass(id, rest); else { var b = h("button", { text: "Fight again" }); b.onclick = run; el.appendChild(b); }
         }
@@ -130,7 +131,7 @@
           }
           el.appendChild(h("p", { text: "Round " + (i + 1) + " of " + qs.length, class: "ao-round" }));
           el.appendChild(h("p", {}, [h("strong", { text: q.prompt })]));
-          var box = h("div", {}), fb = h("p", { "aria-live": "polite", class: "ao-fb" }), next = h("button", { text: "Next ▶", class: "ao-next-btn" });
+          var box = h("div", {}), fb = h("p", { "aria-live": "polite", class: "ao-fb" }), next = h("button", { text: i + 1 < qs.length ? "Next Question ▶" : "See result ▶", class: "ao-next-btn" });
           next.hidden = true; next.onclick = function () { i++; show(); };
           function syncBoss() {
             var pr = el.querySelector(".ao-boss progress"); if (!pr) return;
@@ -148,7 +149,7 @@
             if (ok) {
               solved = true; fb.className = "ao-fb ok";
               fb.textContent = (tries === 1 ? "✔ Correct." + (gain ? " +" + gain + " XP." : "") : "✔ Correct (not first try).") + (q.explain ? " " + q.explain : "");
-              var w = why(q); if (w) fb.parentNode.insertBefore(w, next); next.hidden = false; next.focus();
+              var w = why(q, tries > 1); if (w) fb.parentNode.insertBefore(w, next); next.hidden = false; next.focus();
             } else {
               fb.className = "ao-fb bad";
               fb.textContent = (tries === 1 && part ? "◐ Partly right: " + Math.round(part * 100) + "% of the parts." + (gain ? " +" + gain + " XP so far." : "") + "\n" : "✖ Not quite.\n") + msg;
