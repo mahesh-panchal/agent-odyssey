@@ -153,6 +153,7 @@
             } else {
               fb.className = "ao-fb bad";
               fb.textContent = (tries === 1 && part ? "◐ Partly right: " + Math.round(part * 100) + "% of the parts." + (gain ? " +" + gain + " XP so far." : "") + "\n" : "✖ Not quite.\n") + msg;
+              next.hidden = false;   // a wrong try never traps the learner: they may try again or move on
             }
           });
           el.appendChild(box); el.appendChild(fb); el.appendChild(next);

@@ -54,10 +54,16 @@ try:
     B.click_text("It stays, because restore only touches"); B.click_text("It is lost, because"); B.click_text("See result")
     res = B.js("document.querySelector('[data-ao-test]').textContent")
     check("a partly right run clears the quest with XP in proportion and says how far the Blight receded", "scratched" in res and "25%" in res and B.js("!!AO.state.passed['safe-editing-save-point']") and B.js("AO.state.xp") == 13, res + " xp=" + str(B.js("AO.state.xp")))
+    # A learner who cannot answer a question can move on: Next Question appears after a wrong try and the score stays at zero.
+    B.js("localStorage.clear()"); B.go(base + "zones/safe-editing/save-point.html")
+    B.js("document.querySelector('[data-ao-test]').scrollIntoView()")
+    check("before any answer Next Question is hidden", B.js("[...document.querySelectorAll('button')].filter(b=>b.textContent.includes('Next')).every(b=>getComputedStyle(b).display==='none')"))
+    B.click_text("git commit -a"); B.click_text("Next")
+    check("Next Question after a wrong try moves on to round 2 without solving round 1", "Round 2 of" in B.js("document.querySelector('[data-ao-test]').textContent") and B.js("AO.state.xp") == 0, B.js("document.querySelector('[data-ao-test]').textContent")[:120])
     wrong = {"Quest": 0}
     B.js("localStorage.clear()"); B.go(base + "zones/safe-editing/save-point.html")
     B.click_text("git commit -a")
-    check("Next is hidden until the question is solved", B.js("[...document.querySelectorAll('button')].filter(b=>b.textContent.includes('Next')).every(b=>getComputedStyle(b).display==='none')"))
+    check("after a wrong try Next Question is shown, so a learner is never stuck on a question", B.js("[...document.querySelectorAll('button')].filter(b=>b.textContent.includes('Next')).some(b=>getComputedStyle(b).display!=='none')"))
     check("wrong answer shows its misconception", "Committing records the broken state" in B.js("document.querySelector('.ao-fb').textContent"))
     B.click_text("git restore --staged --worktree .")
     check("correct answer still explains why the others are wrong", B.js("!!document.querySelector('.ao-why') && document.querySelector('.ao-why').textContent.includes('Committing records the broken state')"))
@@ -69,6 +75,9 @@ try:
     B.click_text("It stays, because restore only touches"); B.click_text("It is lost, because"); B.click_text("See result")
     res = B.js("document.querySelector('[data-ao-test]').textContent")
     check("a run with nothing right first time leaves the Blight unscathed and the quest uncleared", "remains unscathed" in res and "Fight again" in res and not B.js("!!AO.state.passed['safe-editing-save-point']"), res)
+    check("a failed quest never blocks the way on: it says it is not cleared and still offers Next lesson to the next trunk page",
+          B.js("(()=>{const a=document.querySelector('a.ao-start-btn[rel=next]');return !!a && !!document.querySelector('.ao-uncleared') && /zones\\/.+\\.html$/.test(a.getAttribute('href')) && !a.getAttribute('href').endsWith('save-point.html')})()"),
+          B.js("(document.querySelector('a.ao-start-btn')||{}).href"))
     B.click_text("Fight again")
     B.click_text("git restore --staged --worktree .")
     check("a correct first try leaves the Reasoning drop-down closed", B.js("document.querySelector('.ao-why summary').textContent") == "Reasoning" and B.js("document.querySelector('.ao-why').open") is False)
