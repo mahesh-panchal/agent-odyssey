@@ -1,0 +1,43 @@
+# Word lists for tools/lint_ambiguity.py. Edit here, not in the script.
+
+# Acronyms a reader meets in the Before-you-start list or the first lessons. They need no definition on later pages.
+known_acronyms: [XP, OUT, FASTA, FASTQ, GC, HTTP, HTTPS, DOI, US, AI, LLM, LLMs, CLI, API, URL, HTML, CSS, JSON, YAML, CPU, GPU, RAM, SSH, HPC, MCP, RAG, PDF, CSV, TSV, OS, UK, EU, GB, MB, TB, UTC, ID, IDE, FAQ, README, TODO, VS, SLURM, DNA, RNA, GDPR, QC, SQL, TLS, VM, PR, CI, UI, QA, OK, USD, GHz, AGENTS, CLAUDE, MIT, NBIS, UPPMAX, GNU, ASCII, UTF, PATH, HOME, NOT, AND, OR]
+
+# A word with two senses. When one page uses senses from two different lists, the reader may not know which is meant.
+overloaded:
+  session:
+    - "(ssh|login|tmux|terminal|screen) session"
+    - "(agent|coding|claude|opencode|chat|model) session|session (usage|allowance|limit)"
+  model:
+    - "(language|LLM|local|chat|small|large|base|open-weight|Qwen|Claude|Gemma|Llama) model"
+    - "(statistical|mathematical|data|mechanistic|population|structural) model|model organism"
+  agent:
+    - "(coding|AI|LLM|local|cloud) agent|\\bagents? (reads?|runs?|edits?|writes?)"
+    - "(ssh-agent|user agent|software agent|sub-?agent)"
+  context:
+    - "context (window|file|length|limit)|(carry|lose|fill|clear|compact) (the |your )?context"
+    - "(execution|runtime|security|git|shell) context"
+  token:
+    - "\\btokens? (count|limit|budget|usage|cost)|input tokens|output tokens|spend tokens"
+    - "(access|API|auth|personal access|secret) token"
+  prompt:
+    - "(system|user|your) prompt|prompt (text|file)|write a prompt"
+    - "shell prompt|command prompt|\\$ prompt"
+  tool:
+    - "(agent|model|LLM|MCP) tool|tool call|tool use"
+    - "(command-line|bioinformatics|analysis|software) tool"
+
+# Metaphors and shorthand. The first use on a page needs a literal meaning in a parenthesis, a dash clause or a bold definition within 90 characters.
+metaphors:
+  - "dial"
+  - "guardrails?"
+  - "blast radius"
+  - "harness"
+  - "scaffold(ing)?"
+  - "rails"
+  - "leash"
+  - "fence"
+  - "safety net"
+  - "belt and braces"
+  - "black box"
+  - "rabbit hole"

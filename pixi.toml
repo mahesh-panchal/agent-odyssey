@@ -71,3 +71,11 @@ description = "Scaffold a quest: pixi run new-quest <zone> <slug> \"<Title>\""
 [tasks.clean]
 cmd = "python tools/clean_machine.py"
 description = "Docker clean-machine check: every command in the lessons exists on Ubuntu with only python3, git and curl, or is installed earlier (needs Docker running)"
+
+[tasks.ambiguity]
+cmd = "python tools/lint_ambiguity.py"
+description = "Flag wording a beginner could read two ways: dangling pointers, unanchored 'this', overloaded words, metaphors and acronyms with no meaning (--require fails on any)"
+
+[tasks.reviewpack]
+cmd = "python tools/review_pack.py"
+description = "Build blind-review, defend-the-wrong-answers and paraphrase packs for independent ambiguity reviews (blind|compare|defend|paraphrase QUEST)"

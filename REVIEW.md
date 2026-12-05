@@ -26,6 +26,16 @@ Living document. Update the tactics and the changelog whenever the build gains s
 - Every term of art is glossed at first use in the quest, or points to the Know Your Gear glossary
   (`zones/agents-and-models/know-your-tools.qmd`).
 
+## Ambiguity check
+Run in this order. Each step catches wording that a reader could take two ways.
+1. `pixi run ambiguity` flags dangling pointers ("as above"), an unanchored "This means", two senses of one word on a page (lists in `tools/ambiguity.yml`), metaphors with no literal meaning and acronyms with no expansion. A hit means "read once for two meanings". Fix the page or tune `tools/ambiguity.yml`.
+2. `pixi run matchscore --require` scores matching questions for overlapping wording.
+3. `pixi run reviewpack paraphrase QUEST` writes numbered paragraphs. Give `.review/<zone>-<slug>/paraphrase.md` to a fresh agent with no other context. Rewrite any paragraph it paraphrases wrongly, reads two ways or cannot define a word in.
+4. `pixi run reviewpack blind QUEST` writes `blind.md` and a separate `key.json`. Give only `blind.md` to two or more independent reviewers and save each JSON reply. Then `pixi run reviewpack compare .review/<zone>-<slug>/key.json reply1.json reply2.json`. Any question a careful reviewer answers differently from the key is ambiguous or mis-keyed.
+5. `pixi run reviewpack defend QUEST` writes one prompt per wrong option. A wrong option that a reviewer can defend as correct needs rewording.
+
+A reviewer who has seen the draft, the key or the bank does not count.
+
 ## Lore check
 - Every quest ends with a Lore block (2-8 items; format in `CONTRIBUTING.md`).
 - Every link must appear in a `research/*.md` file (`research/lore-extra*.md` hold the expanded or maintainer-supplied ones).

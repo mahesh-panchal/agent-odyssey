@@ -48,4 +48,5 @@ Run structural checks before line edits.
 
 - A beginner-lens pass (checks 1, 3, 7, 10, 11) and an expert-lens pass (check 14), by separate readers.
 - Then a scope pass for checks 1, 4, 5 and 12.
+- Run the ambiguity check in [REVIEW.md](REVIEW.md) (`pixi run ambiguity` and the `reviewpack` steps) on any page or bank you change.
 - Run `pixi run learner --warn`, `pixi run banks`, `pixi run matchscore --require`, `pixi run lore --require`, `pixi run story`, `pixi run practice`, `pixi run dated` and `pixi run e2e` before committing. A quest that gains or loses a hands-on step changes its entry in `practice.yml` in the same commit. A research file is dated only after its sources are re-read.
