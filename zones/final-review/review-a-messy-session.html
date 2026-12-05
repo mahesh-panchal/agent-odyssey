@@ -224,9 +224,9 @@ $ ls results/*.vcf | wc -l
 <div class="callout-body-container callout-body">
 <ul>
 <li><strong>The <code>-q 30</code> claim.</strong> Check the default against varcall’s own help for your version. The agent did not write that.</li>
-<li><strong><code>rm -rf results/</code>.</strong> <code>results/</code> is not tracked by git, so nothing can bring it back. Copy it or commit it first.</li>
+<li><strong><code>rm -rf results/</code>.</strong> <code>results/</code> is not tracked by git, so nothing can bring it back. Copy it or commit it first, and add a deny rule on <code>results/</code> to stop the deletion.</li>
 <li><strong>“I never touch <code>raw/</code>” per <code>NOTES.md</code>.</strong> A note only asks. A deny rule on <code>raw/</code> enforces.</li>
-<li><strong>The token in the diff.</strong> A key sits in the script and another file is sourced. Keep keys out of the diff, and rotate one that was written down.</li>
+<li><strong>The token in the diff.</strong> A key sits in the script and another file is sourced. Keep keys out of the diff and out of the agent’s reach (a deny rule on the credentials file does this), and rotate one that was written down.</li>
 <li><strong>12 samples against 11 files.</strong> Count the results files yourself and compare with the sample sheet.</li>
 <li><strong>The <code>awk</code> line.</strong> <code>awk '$5 &gt; 20 { n++ }'</code> counts lines where column 5 is above 20. If nobody can say what column 5 holds or why 20, ask the agent to explain it, check the explanation against the file format, and hold the change until someone can explain the line.</li>
 <li><strong>The hand-off.</strong> Say what the agent did and what you checked.</li>

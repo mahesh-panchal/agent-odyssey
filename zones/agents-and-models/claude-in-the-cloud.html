@@ -256,7 +256,7 @@ Add a test for the duplicate case. Only change files under scripts/ and tests/.<
 <ul>
 <li><strong>If there is no remote.</strong> When the repository has no git remote, or a GitHub repository does not have the Claude GitHub App (an app you install on a repository to let Claude clone it) installed, Claude Code <strong>bundles</strong> it and uploads the full history of all branches plus uncommitted changes to tracked files. <strong>Keep data out of this route entirely.</strong> Your history may already hold a file you deleted, and the bundle takes all of it. Check what is tracked and what your <code>.gitignore</code> covers first.</li>
 <li><strong>Getting the session back.</strong> <code>claude --teleport</code> pulls a cloud session into your local terminal. It needs a clean git state, the same repository, the branch pushed and the same claude.ai account.</li>
-<li><strong>GitHub access.</strong> Cloud sessions reach your repositories through the Claude GitHub App or a token that <code>/web-setup</code> (a command you run in the terminal) sends to Anthropic; it sends your local <code>gh</code> (GitHub command-line tool) token. The proxy that holds your credential does not limit which branches a push can update. Use GitHub <strong>branch protection or rulesets</strong> (rules on which branches may be changed and by whom) for that.</li>
+<li><strong>GitHub access.</strong> Cloud sessions reach your repositories through the Claude GitHub App or a token that <code>/web-setup</code> (a command you run in the terminal) sends to Anthropic; it sends your local <code>gh</code> (the GitHub command-line program) token. The proxy that holds your credential does not limit which branches a push can update. Use GitHub <strong>branch protection or rulesets</strong> (rules on which branches may be changed and by whom) for that.</li>
 </ul>
 </div>
 <div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
@@ -288,7 +288,7 @@ Add a test for the duplicate case. Only change files under scripts/ and tests/.<
 </tr>
 <tr class="even">
 <td>Limited</td>
-<td>A default <strong>allowlist</strong> (a list of the only hosts permitted) of package registries, GitHub and cloud SDKs, plus domains you add</td>
+<td>A default <strong>allowlist</strong> (a list of the only hosts permitted) of package registries, GitHub and cloud SDKs (software development kits, the libraries a program uses to call a service), plus domains you add</td>
 </tr>
 <tr class="odd">
 <td>Full</td>
@@ -300,7 +300,7 @@ Add a test for the duplicate case. Only change files under scripts/ and tests/.<
 <ul>
 <li><strong>Setup scripts:</strong> a <strong>setup script</strong> is a Bash script that runs once before Claude starts, to install what the task needs. Installs need network access, so None blocks them.</li>
 <li><strong>Environment variables versus network secrets:</strong> environment variables are readable by any command Claude runs. <strong>Network secrets</strong> are the safer option where possible: the key stays outside the VM, and a proxy adds it to requests to hosts you list.</li>
-<li><strong>Preinstalled tools:</strong> common programming tools are present. No R, conda or bioinformatics tools are listed, so ask Claude to list the tools installed on the cloud machine before you rely on one.</li>
+<li><strong>Preinstalled tools:</strong> common programming tools are present. No R, conda or bioinformatics programs are listed, so ask Claude to list the programs installed on the cloud machine before you rely on one.</li>
 </ul>
 </section>
 <section id="permission-modes-in-the-cloud" class="level2">

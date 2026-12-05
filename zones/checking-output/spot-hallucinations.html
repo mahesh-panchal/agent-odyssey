@@ -188,7 +188,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <ol type="1">
 <li><p>Save <a href="../../exercises/checking-output/agent-report.md">agent-report.md</a> in <code>~/odyssey-scratch/project</code>. If the project does not exist, follow step 1 of Tokens, Not Letters.</p></li>
 <li><p>Claim 1 (a count): <code>grep -c "&gt;" tiny.fasta</code> counts the header lines.</p></li>
-<li><p>Claim 2 (a flag): run <code>python3 gc.py tiny.fasta --min-length 5</code>, then open <code>gc.py</code> and read how it takes its input.</p></li>
+<li><p>Claim 2 (a flag): run <code>python3 gc.py tiny.fasta --min-length 11</code>, then open <code>gc.py</code> and read how it takes its input.</p></li>
 <li><p>Claim 3 (a value): run <code>python3 gc.py tiny.fasta</code> and read the <code>seq3</code> line.</p></li>
 <li><p>Claims 4 and 5 (references): a DOI (a permanent identifier for a paper) resolves to a record, or to nothing. Run each, where the <code>-w</code> option prints the HTTP status (a number such as 200 for found and 404 for not found):</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-s</span> <span class="at">-o</span> /dev/null <span class="at">-w</span> <span class="st">"%{http_code}\n"</span> <span class="dt">\</span></span>

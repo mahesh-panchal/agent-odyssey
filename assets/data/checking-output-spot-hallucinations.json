@@ -45,7 +45,7 @@
   {
    "type": "match",
    "prompt": "Match each kind of claim to the check that actually tests it.",
-   "explain": "Each check uses something independent of the agent: your shell, an index, your own data or your own test run.",
+   "explain": "Each check uses something independent of the agent: your shell, an index or your own recomputation.",
    "pairs": [
     {
      "left": "A command-line flag the agent says exists",
@@ -63,9 +63,9 @@
      "misconception": "A computed value is checked by computing it a second, different way."
     },
     {
-     "left": "'All tests pass'",
-     "right": "Run the tests yourself and read the output",
-     "misconception": "A claim about a run is checked by doing the run."
+     "left": "A count of sequences the agent reports",
+     "right": "Count the header lines yourself with grep -c",
+     "misconception": "A reported count is checked by counting."
     }
    ]
   },

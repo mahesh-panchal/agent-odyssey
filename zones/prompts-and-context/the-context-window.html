@@ -132,7 +132,7 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="what-the-model-stores-while-it-writes" class="level2">
 <h2 class="anchored" data-anchor-id="what-the-model-stores-while-it-writes">What the model stores while it writes</h2>
-<p>To write each new token, the model looks back at every earlier token in the window. It keeps numbers computed from those tokens (the <strong>KV cache</strong>, key-value cache) so it does not redo that work at every step. The KV cache sits in the memory of the machine that runs the model and grows with the window. The <strong>prompt cache</strong> is a separate provider feature that makes a repeated start of your prompt cheaper to process. The KV cache belongs to the model, and the prompt cache belongs to the bill.</p>
+<p>To write each new token, the model looks back at every earlier token in the window. It keeps numbers computed from those tokens (the <strong>key-value (KV) cache</strong>) so it does not redo that work at every step. The KV cache sits in the memory of the machine that runs the model and grows with the window. The <strong>prompt cache</strong> is a separate provider feature that makes a repeated start of your prompt cheaper to process. The KV cache belongs to the model, and the prompt cache belongs to the bill.</p>
 </section>
 <section id="bigger-is-not-better" class="level2">
 <h2 class="anchored" data-anchor-id="bigger-is-not-better">Bigger is not better</h2>

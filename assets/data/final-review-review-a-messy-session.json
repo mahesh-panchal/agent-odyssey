@@ -55,7 +55,7 @@
    "explain": "Version control restores tracked files only. Outputs that are untracked need a copy or a rule that stops the deletion.",
    "options": [
     {
-     "text": "Commit first, copy outputs worth keeping, deny deleting results/",
+     "text": "Copy outputs worth keeping or commit them first, and deny the deletion",
      "correct": true
     },
     {
@@ -78,7 +78,7 @@
    "explain": "A line in NOTES.md is advice the model weighs. A deny rule or a permission setting is enforced by the harness.",
    "options": [
     {
-     "text": "A deny rule in settings, plus a read-only copy of raw/",
+     "text": "A deny rule on raw/ that the harness enforces",
      "correct": true
     },
     {
@@ -167,10 +167,10 @@
   {
    "type": "choice",
    "prompt": "The summary says 'All 12 samples passed QC', but the transcript shows 11 results files. What is your next move?",
-   "explain": "A count stated in prose is a claim. Count with a small script you read yourself and compare.",
+   "explain": "A count stated in prose is a claim. Count the files yourself.",
    "options": [
     {
-     "text": "Count outputs and QC records with a script you run, then compare",
+     "text": "Count the results files yourself and compare with the sample sheet",
      "correct": true
     },
     {
@@ -209,7 +209,7 @@
   {
    "type": "choice",
    "prompt": "Which hand-off message to Dana's lead is best?",
-   "explain": "A good hand-off says which parts the agent wrote, what you checked and what is still open, so the reviewer knows where to look.",
+   "explain": "A good hand-off says which parts the agent wrote, what you checked, so the reviewer knows where to look.",
    "options": [
     {
      "text": "Agent tidied it. I read the diff, checked the -q default in varcall's help and counted 11 of 12 outputs.",
@@ -251,7 +251,7 @@
     },
     {
      "left": "An awk line nobody can explain",
-     "right": "Explain it back, or drop it",
+     "right": "Explain it back, and hold the change until someone can",
      "misconception": "Work you cannot explain is not yet yours to hand on."
     }
    ]

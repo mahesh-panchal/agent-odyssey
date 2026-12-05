@@ -33,7 +33,7 @@
    "explain": "Reproducibility needs recorded versions and prompts, fixed validation, and cached results you have checked.",
    "items": [
     {
-     "text": "Record the model name, version and prompt with each output",
+     "text": "Record the model name, prompt version and an input fingerprint with each output",
      "bin": "Helps reproducibility",
      "misconception": "You cannot explain or repeat a result without them."
     },
@@ -60,12 +60,12 @@
    "explain": "A record of model, version, prompt and input is what makes a result explainable later.",
    "options": [
     {
-     "text": "A log of the model, version, prompt and input for that row",
+     "text": "A log of the model name, prompt version and an input fingerprint for that row",
      "correct": true
     },
     {
-     "text": "The pipeline code and its full git history for that period",
-     "misconception": "Code that calls a model does not say which model version or text it received on that run."
+     "text": "The pipeline code as it stands today, with no log from the runs",
+     "misconception": "Today's constants may differ from those used for that row, and nothing records which label was cached when."
     },
     {
      "text": "Re-running the same prompt through the model today and comparing",

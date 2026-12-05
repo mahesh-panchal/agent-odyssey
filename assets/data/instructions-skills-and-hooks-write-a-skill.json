@@ -3,10 +3,10 @@
   {
    "type": "choice",
    "prompt": "What is preloaded from every Skill, before it is used?",
-   "explain": "Only descriptions are preloaded. The body loads when the Skill is used, which keeps context small.",
+   "explain": "Only names and descriptions are preloaded. The body loads when the Skill is used, which keeps context small.",
    "options": [
     {
-     "text": "Only its short description",
+     "text": "Only its name and short description",
      "correct": true
     },
     {

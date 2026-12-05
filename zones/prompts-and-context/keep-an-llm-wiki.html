@@ -193,13 +193,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><p>Read the schema. The folder holds the same file twice, as <code>CLAUDE.md</code> for Claude Code and <code>AGENTS.md</code> for OpenCode:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> AGENTS.md</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>It is six rules: never edit <code>raw/</code>, put pages in <code>wiki/</code>, end every claim with its source file, ingest in a set order, keep both sides when sources disagree, and lint without fixing.</p></li>
-<li><p>Start the agent in the folder.</p>
-<p>::: {.panel-tabset group=“companion”}</p>
-<p>## Claude Code</p>
+<li><p>Start the agent in the folder. With Claude Code:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">claude</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>## OpenCode + Ollama</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">opencode</span> <span class="at">-m</span> ollama/qwen3:4b</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>:::</p></li>
+<p>With OpenCode and Ollama:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">opencode</span> <span class="at">-m</span> ollama/qwen3:4b</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
 <li><p>Ingest the first source. Ask for one file at a time, which a small local model needs:</p>
 <pre class="text"><code>Create wiki/sources/fastmap-readme.md, a summary of raw/fastmap-readme.md, following the rules in AGENTS.md.</code></pre>
 <p>Then ask for the tool page:</p>

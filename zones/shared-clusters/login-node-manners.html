@@ -254,7 +254,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="what-the-agents-sandbox-covers" class="level2">
 <h2 class="anchored" data-anchor-id="what-the-agents-sandbox-covers">What the agent’s sandbox covers</h2>
 <ul>
-<li>A sandbox is a restricted environment that limits what the agent’s commands can touch. Claude Code’s sandbox covers shell commands only. File tools, MCP servers (connections to external tools) and hooks (scripts the harness runs at set points) run outside it.</li>
+<li>A sandbox is a restricted environment that limits what the agent’s commands can touch. Claude Code’s sandbox covers shell commands only. File tools, MCP servers (connections to external tools) and hooks (scripts the harness (the program around the model) runs at set points) run outside it.</li>
 <li>If it cannot start, commands run <strong>without</strong> sandboxing by default. Setting <code>sandbox.failIfUnavailable</code> to <code>true</code> stops that.</li>
 <li>On Linux it needs <code>bubblewrap</code> and <code>socat</code> (two Linux programs it uses to isolate commands). You usually cannot install packages system-wide on a cluster, so ask staff whether they are installed.</li>
 <li>Check that the sandbox is on before you rely on it.</li>

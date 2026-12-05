@@ -229,12 +229,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="one-checkpoint-for-high-stakes-actions" class="level2">
 <h2 class="anchored" data-anchor-id="one-checkpoint-for-high-stakes-actions">One checkpoint for high-stakes actions</h2>
-<p>If an agent can reach something with real-world consequences, such as ordering DNA synthesis or commanding physical equipment, put a screening checkpoint in the path that refuses dual-use requests (requests where the same capability can help or harm). Do not connect an agent to such a capability without one. Test the checkpoint with requests you know it should refuse. A hook is one possible checkpoint for local actions, with the limits listed above.</p>
+<p>If an agent can reach something with real-world consequences, such as ordering DNA synthesis or commanding physical equipment, put a screening checkpoint in the path that refuses dual-use requests (requests where the same capability can help or harm). Do not connect an agent to such a capability without one. Test the checkpoint with requests you know it should refuse. A hook is one possible checkpoint for local actions, with the limits of a hook in the earlier sections of this lesson.</p>
 </section>
 <section id="a-hook-in-a-repository-is-code-you-did-not-write" class="level2">
 <h2 class="anchored" data-anchor-id="a-hook-in-a-repository-is-code-you-did-not-write">A hook in a repository is code you did not write</h2>
 <p>If a repository commits hooks in <code>.claude/settings.json</code>, they are code from its authors, running as you. Interactive Claude Code holds hooks back until you accept the workspace trust dialog.</p>
-<p>In <code>-p</code> and SDK runs (headless: non-interactive, no one to answer a dialog) there is no dialog, and hooks committed in a repository’s <code>.claude/settings.json</code> run in a folder you have never trusted. Read <code>.claude/</code> before running headless in a clone. <code>--bare</code> and <code>disableAllHooks</code> switch hooks off.</p>
+<p>In <code>-p</code> and Agent SDK (software development kit) runs (headless: non-interactive, no one to answer a dialog) there is no dialog, and hooks committed in a repository’s <code>.claude/settings.json</code> run in a folder you have never trusted. Read <code>.claude/</code> before running headless in a clone. <code>--bare</code> and <code>disableAllHooks</code> switch hooks off.</p>
 <div data-ao-honour="gatehouse-hook-in-a-scratch-folder" data-xp="200">
 Edit the script so <code>echo "DROP TABLE users"</code> is blocked too (hint: <code>grep -qi</code>). Then try <code>echo "drop  table users"</code> with two spaces. Write one line on what a string match still misses.
 </div>
