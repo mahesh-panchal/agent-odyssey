@@ -49,6 +49,17 @@ Run `pixi run stale` after any change to a lesson page, a test bank, an exercise
 - Facts a file can prove (a page has a test, an image exists, an exercise file is published) belong in `tools/sitecheck.py`, which needs no browser.
 - `pixi run sitecheck` fails if `tools/e2e.py` clicks text that appears in a real bank.
 
+### Periodic e2e review
+Run it before each release, after any batch of new quests or features, and whenever `pixi run e2e` prints the over-budget warning (the browser run budget is 60 seconds, set in `tools/e2e.py`). Last done 2026-12-05: 103s to 31s.
+1. Time it: `pixi run python tools/e2e.py` prints the browser-run seconds. A run over budget needs cuts, not a bigger budget.
+2. List what loops over quests or pages in the browser. Anything that visits every quest belongs in `tools/sitecheck.py`.
+3. For each check, ask which tool already proves it: `pixi run banks` (bank shape), `sitecheck` (files and pages), `render` (pages build), `matchscore` and the lints. A check another tool covers is deleted.
+4. Look for duplicates: two checks asserting the same behaviour in different states, or a check with no assertion.
+5. Confirm no check depends on lesson text. `sitecheck` enforces it for clicks. Also read for matches on page text in `B.js` expressions.
+6. Check that every new feature since the last review has one e2e check, and no feature has three.
+7. Replace fixed sleeps with `B.go` polling. Keep `time.sleep` only where a key press needs a short delay.
+8. Record the date and the new timing in this section.
+
 ## Lore check
 - Every quest ends with a Lore block (2-8 items; format in `CONTRIBUTING.md`).
 - Every link must appear in a `research/*.md` file (`research/lore-extra*.md` hold the expanded or maintainer-supplied ones).

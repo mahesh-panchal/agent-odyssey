@@ -1,5 +1,5 @@
 """End-to-end checks: plays the real site with real key events. Run: pixi run e2e (renders first)."""
-import json, shutil, sys, tempfile
+import json, shutil, sys, tempfile, time
 from pathlib import Path
 from browser import Browser, serve
 
@@ -12,6 +12,7 @@ fixture.build(site)
 
 srv = serve(site, 8765); B = Browser(); base = "http://127.0.0.1:8765/"
 fails = []
+START = time.time(); BUDGET = 60   # seconds; the periodic review in REVIEW.md acts when a run goes over
 def check(name, cond, extra=""):
     print(("PASS " if cond else "FAIL ") + name + (f"  [{extra}]" if extra and not cond else ""))
     if not cond: fails.append(name)
@@ -238,4 +239,7 @@ try:
 finally:
     B.close(); srv.shutdown(); shutil.rmtree(tmp, ignore_errors=True)
 
-print(f"\n{len(fails)} failure(s)"); sys.exit(1 if fails else 0)
+took = time.time() - START
+print(f"\n{len(fails)} failure(s); {took:.0f}s for the browser run (budget {BUDGET}s)")
+if took > BUDGET: print(f"WARN  e2e is over its {BUDGET}s budget: run the e2e review in REVIEW.md")
+sys.exit(1 if fails else 0)
