@@ -40,7 +40,7 @@ questions:
     explain: "Providers filter some biology and security topics, and the filters can catch legitimate work. Check whether a safeguard blocked or rerouted the request, verify what you got elsewhere, and ask about verified access."
     options:
       - { text: "Check for a block or fallback notice, verify the answer with a database or colleague, and ask the provider about verified access", correct: true }
-      - { text: "Reword the question to hide the topic so the filter misses it", misconception: "Bypassing a provider's guardrails breaks its usage policy, and the answer would still need checking." }
+      - { text: "Reword the question to hide the topic so the filter misses it", misconception: "Bypassing a provider's safeguards breaks its usage policy, and the answer would still need checking." }
       - { text: "Treat the refusal as proof that the question was dangerous", misconception: "Providers say false positives remain, and a block does not mean you misused the tool." }
       - { text: "Use the thin answer as it stands, since a model cannot give a worse answer on purpose", misconception: "A safeguard can send the request to a less capable model, which gives a weaker answer with no error." }
   - type: order
