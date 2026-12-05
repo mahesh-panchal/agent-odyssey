@@ -91,6 +91,11 @@ try:
     B.go(base + "zones/safe-editing/save-point.html"); B.press("m", 1.0)
     check("M key returns to the map from a quest page", B.js("location.pathname").endswith("index.html") or B.js("location.pathname") == "/", B.js("location.pathname"))
     check("Map button is the first HUD item", B.js("document.querySelector('#ao-hud').firstElementChild.textContent.includes('Start Here')"))
+    B.cmd("Emulation.setDeviceMetricsOverride", width=320, height=600, deviceScaleFactor=1, mobile=True); B.go(B.js("location.href")); import time; time.sleep(0.5)
+    HUDW = "(() => { const h=document.getElementById('ao-hud').getBoundingClientRect(); return JSON.stringify({sw:document.documentElement.scrollWidth, iw:innerWidth, over:[...document.querySelectorAll('#ao-hud button, #ao-hud a, #ao-hud span')].filter(e=>{const r=e.getBoundingClientRect(); return r.width>0 && (r.right>h.right+0.5||r.left<h.left-0.5)}).length}) })()"
+    hw = json.loads(B.js(HUDW))
+    check("HUD fits a 320px phone without sideways scroll or overflow", hw["sw"] <= hw["iw"] and hw["over"] == 0, str(hw))
+    B.cmd("Emulation.setDeviceMetricsOverride", width=1280, height=900, deviceScaleFactor=1, mobile=False)
     # --- every quest page in the story data loads a test bank ---
     quests = json.loads(B.js("fetch('/assets/data/world.json').then(r=>r.json()).then(w=>JSON.stringify(Object.values(w.gates).flatMap(g=>g.quests||[])))"))
     for q in quests:
