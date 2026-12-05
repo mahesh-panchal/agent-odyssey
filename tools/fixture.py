@@ -12,6 +12,6 @@ def build(site):
       {"type": "match", "prompt": "Match", "pairs": [{"left": "a", "right": "A", "misconception": "a is A"}, {"left": "b", "right": "B"}]}]}
     (site / "assets/data/fixture.json").write_text(json.dumps(bank))
     footer = (ROOT / "assets/html/footer.html").read_text()
-    (site / "fixture.html").write_text('<!doctype html><link rel="stylesheet" href="assets/css/rpg.css"><body><div data-ao-test="fixture" data-xp="10"></div>' + footer)
+    (site / "fixture.html").write_text('<!doctype html><link rel="stylesheet" href="assets/css/rpg.css"><body><div data-ao-test="fixture" data-xp="100"></div>' + footer)
 
 

@@ -22,7 +22,7 @@ TODO: teach the idea. Use `::: {{.panel-tabset group="companion"}}` for Claude C
 
 ## Battle
 
-<div data-ao-test="{zone}-{slug}" data-xp="60"></div>
+<div data-ao-test="{zone}-{slug}" data-xp="600"></div>
 
 ::: {{.ao-lore}}
 ## Lore

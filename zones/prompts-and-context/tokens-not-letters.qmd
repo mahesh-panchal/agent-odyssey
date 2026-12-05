@@ -90,12 +90,12 @@ If your model counts it right, repeat steps 3 to 5 with `long-read-400.txt` (105
 
 ## Battle: tokens and scripts
 
-<div data-ao-test="prompts-and-context-tokens-not-letters" data-xp="50"></div>
+<div data-ao-test="prompts-and-context-tokens-not-letters" data-xp="500"></div>
 
 ## Bonus
 
-<div data-ao-honour="compare-tokens" data-xp="20">Compare the token count of a mock FASTA line and an English sentence of the same character length, using a tool you trust and only mock data. Note which one used more tokens.</div>
-<div data-ao-honour="script-count" data-xp="20">Replace one "ask the model to count" habit of yours with a script the model writes and runs, and check its output against a hand count on a tiny file.</div>
+<div data-ao-honour="compare-tokens" data-xp="200">Compare the token count of a mock FASTA line and an English sentence of the same character length, using a tool you trust and only mock data. Note which one used more tokens.</div>
+<div data-ao-honour="script-count" data-xp="200">Replace one "ask the model to count" habit of yours with a script the model writes and runs, and check its output against a hand count on a tiny file.</div>
 
 ::: {.ao-related}
 ## Related lessons

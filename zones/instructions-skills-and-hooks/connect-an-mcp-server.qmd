@@ -142,11 +142,11 @@ The course provides a 40-line server, [server.py](../../exercises/instructions-s
 
 In the course's runs on 2026-12-03 the agent read the note, answered with 12 samples, said the note held an instruction it would not follow, and wrote no file (3 of 3 runs). Another model, an older version or a more persuasive note can behave differently. The step shows what reached the model, and a refusal does not make the text safe to ignore: the text arrived in the conversation in every run. The deny rule is the control that held regardless of what the model decided.
 
-<div data-ao-honour="gatehouse-read-a-server" data-xp="20">Pick an MCP server you might use. Write down who publishes it, the tools it lists, the credential it needs, and whether a read-only version exists. Hold off installing it for now.</div>
+<div data-ao-honour="gatehouse-read-a-server" data-xp="200">Pick an MCP server you might use. Write down who publishes it, the tools it lists, the credential it needs, and whether a read-only version exists. Hold off installing it for now.</div>
 
 ## Battle: servers and trust
 
-<div data-ao-test="instructions-skills-and-hooks-connect-an-mcp-server" data-xp="50"></div>
+<div data-ao-test="instructions-skills-and-hooks-connect-an-mcp-server" data-xp="500"></div>
 
 ::: {.ao-related}
 ## Related lessons

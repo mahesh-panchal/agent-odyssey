@@ -186,13 +186,13 @@ Commands: `/new` starts a new session and `/sessions` lists earlier ones. OpenCo
 
 ## Battle: carry the context
 
-<div data-ao-test="prompts-and-context-carry-context-between-sessions" data-xp="50"></div>
+<div data-ao-test="prompts-and-context-carry-context-between-sessions" data-xp="500"></div>
 
 ## Bonus
 
-<div data-ao-honour="write-handoff" data-xp="20">Write a handoff note for a task you are on and give it to a fresh session with the prompt above. Does its restatement match your own?</div>
-<div data-ao-honour="review-draft" data-xp="20">Ask an agent to draft a handoff note, then mark each line in your own words as checked by you, or not checked. Count how many lines it overstated.</div>
-<div data-ao-honour="read-memory" data-xp="20">Open your tool's memory (in Claude Code, <code>/memory</code>) and read what it has recorded about a project. Is every line something you could source?</div>
+<div data-ao-honour="write-handoff" data-xp="200">Write a handoff note for a task you are on and give it to a fresh session with the prompt above. Does its restatement match your own?</div>
+<div data-ao-honour="review-draft" data-xp="200">Ask an agent to draft a handoff note, then mark each line in your own words as checked by you, or not checked. Count how many lines it overstated.</div>
+<div data-ao-honour="read-memory" data-xp="200">Open your tool's memory (in Claude Code, <code>/memory</code>) and read what it has recorded about a project. Is every line something you could source?</div>
 
 ::: {.ao-related}
 ## Related lessons

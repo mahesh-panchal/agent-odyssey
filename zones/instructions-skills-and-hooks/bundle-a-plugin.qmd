@@ -92,11 +92,11 @@ The course provides a plugin, [hello-hook](../../exercises/instructions-skills-a
 - **Check generated copies.** If you generate copies of a `SKILL.md`, run a check in CI (automated checks that run on every change) that fails when a copy differs from its source.
 - **Merge blocking is a repository setting.** Whether a bad change is stopped depends on repository rules and required checks. A review step written in a Skill is advice unless a required check backs it.
 
-<div data-ao-honour="bundle-plugin" data-xp="30">Turn the Skill you wrote into a plugin folder with a `plugin.json`, then run `claude plugin validate` on it and read the output.</div>
+<div data-ao-honour="bundle-plugin" data-xp="300">Turn the Skill you wrote into a plugin folder with a `plugin.json`, then run `claude plugin validate` on it and read the output.</div>
 
 ## Battle: bundle a plugin
 
-<div data-ao-test="instructions-skills-and-hooks-bundle-a-plugin" data-xp="60"></div>
+<div data-ao-test="instructions-skills-and-hooks-bundle-a-plugin" data-xp="600"></div>
 
 ::: {.ao-related}
 ## Related lessons

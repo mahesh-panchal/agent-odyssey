@@ -105,11 +105,11 @@ If a repository commits hooks in `.claude/settings.json`, they are code from its
 
 In `-p` and SDK runs (headless: non-interactive, no one to answer a dialog) there is no dialog, and hooks committed in a repository's `.claude/settings.json` run in a folder you have never trusted. Read `.claude/` before running headless in a clone. `--bare` and `disableAllHooks` switch hooks off.
 
-<div data-ao-honour="gatehouse-hook-in-a-scratch-folder" data-xp="20">Edit the script so `echo "DROP TABLE users"` is blocked too (hint: `grep -qi`). Then try `echo "drop  table users"` with two spaces. Write one line on what a string match still misses.</div>
+<div data-ao-honour="gatehouse-hook-in-a-scratch-folder" data-xp="200">Edit the script so `echo "DROP TABLE users"` is blocked too (hint: `grep -qi`). Then try `echo "drop  table users"` with two spaces. Write one line on what a string match still misses.</div>
 
 ## Battle: hooks that refuse
 
-<div data-ao-test="instructions-skills-and-hooks-block-actions-with-a-hook" data-xp="50"></div>
+<div data-ao-test="instructions-skills-and-hooks-block-actions-with-a-hook" data-xp="500"></div>
 
 ::: {.ao-related}
 ## Related lessons

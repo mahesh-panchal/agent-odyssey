@@ -88,12 +88,12 @@ Then watch history and compaction in a session with a throwaway task:
 
 ## Battle: spend fewer tokens
 
-<div data-ao-test="prompts-and-context-spend-fewer-tokens" data-xp="50"></div>
+<div data-ao-test="prompts-and-context-spend-fewer-tokens" data-xp="500"></div>
 
 ## Bonus
 
-<div data-ao-honour="usage-note" data-xp="20">Run <code>/usage</code> at the end of a working session and write one line: which of long history, large outputs or subagents did the most?</div>
-<div data-ao-honour="trim-one" data-xp="20">Remove one thing from your starting load (a tool server, a long block in the instructions file) and check the new size with <code>/context</code>.</div>
+<div data-ao-honour="usage-note" data-xp="200">Run <code>/usage</code> at the end of a working session and write one line: which of long history, large outputs or subagents did the most?</div>
+<div data-ao-honour="trim-one" data-xp="200">Remove one thing from your starting load (a tool server, a long block in the instructions file) and check the new size with <code>/context</code>.</div>
 
 ::: {.ao-related}
 ## Related lessons

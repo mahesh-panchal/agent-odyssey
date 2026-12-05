@@ -117,12 +117,12 @@ All six runs passed: **WITH** 1.00, **W/OUT** 1.00, **Δ** 0.00. The Skill loade
 - **Check the Skill in each client you use** (the tool that runs the agent, such as Claude Code or OpenCode). Passing in one tool says little about another. After installing, confirm that the client triggers the Skill for the right task, loads its files, uses the tools it needs and returns the evidence you expect.
 - **Instructions guide; tests and people verify.** A line in a Skill saying "check your work" steers the agent. Tests, CI checks (continuous integration: automatic checks that run when code is pushed) and human review verify.
 
-<div data-ao-honour="run-eval" data-xp="30">Run the cheap one-case command above on `exercises/instructions-skills-and-hooks/fasta-tools` with a cost ceiling, and open the `report.html`. Note whether the Skill fired.</div>
-<div data-ao-honour="write-case" data-xp="20">Write an eval case for a Skill of your own: a prompt that leaves it unnamed, and one grader.</div>
+<div data-ao-honour="run-eval" data-xp="300">Run the cheap one-case command above on `exercises/instructions-skills-and-hooks/fasta-tools` with a cost ceiling, and open the `report.html`. Note whether the Skill fired.</div>
+<div data-ao-honour="write-case" data-xp="200">Write an eval case for a Skill of your own: a prompt that leaves it unnamed, and one grader.</div>
 
 ## Battle: test the Skill
 
-<div data-ao-test="instructions-skills-and-hooks-test-the-skill" data-xp="60"></div>
+<div data-ao-test="instructions-skills-and-hooks-test-the-skill" data-xp="600"></div>
 
 ::: {.ao-related}
 ## Related lessons

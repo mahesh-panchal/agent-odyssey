@@ -115,11 +115,11 @@ An agent works on your code and data from the docstrings (the description at the
 - **Renames:** update the docstring when you rename a parameter. An agent that reads an old docstring calls a name that no longer exists.
 - **Stale documentation:** it leads to results that look plausible and are wrong.
 
-<div data-ao-honour="write-charter" data-xp="15">Write a short instructions file (about ten lines) for one of your real projects: how to run its tests, where data lives, and one thing the agent should leave alone.</div>
+<div data-ao-honour="write-charter" data-xp="150">Write a short instructions file (about ten lines) for one of your real projects: how to run its tests, where data lives, and one thing the agent should leave alone.</div>
 
 ## Battle: standing instructions
 
-<div data-ao-test="instructions-skills-and-hooks-write-an-instructions-file" data-xp="60"></div>
+<div data-ao-test="instructions-skills-and-hooks-write-an-instructions-file" data-xp="600"></div>
 
 ::: {.ao-related}
 ## Related lessons

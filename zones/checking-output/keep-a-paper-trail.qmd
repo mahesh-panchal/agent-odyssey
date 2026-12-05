@@ -166,10 +166,10 @@ A handoff note records where the work stands for whoever starts next, including 
 
 ## Battle: the paper trail
 
-<div data-ao-test="checking-output-keep-a-paper-trail" data-xp="50"></div>
+<div data-ao-test="checking-output-keep-a-paper-trail" data-xp="500"></div>
 
-<div data-ao-honour="paper-trail-real-change" data-xp="20">After the next real change an agent makes for you, ask for a changelog and check it against `git diff`. Write down one thing it missed or overstated, or note that it matched.</div>
-<div data-ao-honour="paper-trail-clean-run" data-xp="20">Run your project's README commands in an empty folder, exactly as written. Fix the first step that fails.</div>
+<div data-ao-honour="paper-trail-real-change" data-xp="200">After the next real change an agent makes for you, ask for a changelog and check it against `git diff`. Write down one thing it missed or overstated, or note that it matched.</div>
+<div data-ao-honour="paper-trail-clean-run" data-xp="200">Run your project's README commands in an empty folder, exactly as written. Fix the first step that fails.</div>
 
 ::: {.ao-related}
 ## Related lessons

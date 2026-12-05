@@ -147,13 +147,13 @@ If you have a chat model, drop `--retrieve-only` and read the answers (set `CHAT
 
 ## Battle: choose a method
 
-<div data-ao-test="prompts-and-context-rag-and-its-cousins" data-xp="60"></div>
+<div data-ao-test="prompts-and-context-rag-and-its-cousins" data-xp="600"></div>
 
 ## Bonus
 
-<div data-ao-honour="rag-pick-method" data-xp="20">Think of one question you ask about your own work (a protocol, a sample sheet, a results table). Write one sentence saying which row of the "When RAG is the right tool" table fits it best, and why.</div>
+<div data-ao-honour="rag-pick-method" data-xp="200">Think of one question you ask about your own work (a protocol, a sample sheet, a results table). Write one sentence saying which row of the "When RAG is the right tool" table fits it best, and why.</div>
 
-<div data-ao-honour="rag-count-tokens" data-xp="20">Estimate whether your own collection of notes would fit in a 200,000-token window. A rough rule is that one token is about three quarters of an English word, so 150,000 words is about 200,000 tokens. Ask your agent to count the words (<code>wc -w</code>) if you are unsure.</div>
+<div data-ao-honour="rag-count-tokens" data-xp="200">Estimate whether your own collection of notes would fit in a 200,000-token window. A rough rule is that one token is about three quarters of an English word, so 150,000 words is about 200,000 tokens. Ask your agent to count the words (<code>wc -w</code>) if you are unsure.</div>
 
 ::: {.ao-related}
 ## Related lessons
