@@ -110,8 +110,6 @@ You now have one Skill, one server and one hook, each reported by the agent itse
 
 **On the OpenCode route**, read the three examples instead of installing them. With the clone from step 1, open `$EX/fasta-tools` (the Skill's `SKILL.md`), `$EX/demo-mcp/server.py` and `$EX/hello-hook/hooks/hooks.json`. Check one thing in each. The Skill file holds a procedure in plain text. The server file defines one tool the agent can call. The hook file names a command the harness runs on an event, with no model involved.
 
-On 2026-12-03, on Claude Code 2.1.336, `claude mcp list` showed `demo` as connected, and the two `plugin details` reports listed what is described in step 3. One run.
-
 ## Optional: see what your own setup has
 
 This needs an agent installed as in Set Up Your Agent. Open it in a throwaway folder (never a real project). Each command below only lists what is set up. An empty list is a normal result on a fresh install.

@@ -138,7 +138,7 @@ Start in **plan mode**. It reads files, runs read-only commands and leaves your 
 claude --permission-mode plan
 ```
 
-At the prompt, type: `List the files in this folder and say what you would do next. Change nothing.` Claude answers in the same session, and the status bar shows plan mode. Now ask for an edit: `Create a file called hello.txt that contains the word hello.` Claude writes a plan and does not create the file. Leave with `/exit`, then run `ls`: `hello.txt` is not there. On Claude Code 2.1.335 (2026-12-03) an edit request in plan mode was refused and the plan was saved under `~/.claude/plans/`. Keep this first session away from real or sensitive data.
+At the prompt, type: `List the files in this folder and say what you would do next. Change nothing.` Claude answers in the same session, and the status bar shows plan mode. Now ask for an edit: `Create a file called hello.txt that contains the word hello.` Claude writes a plan and does not create the file. Leave with `/exit`, then run `ls`: `hello.txt` is not there. Expect a refusal of the edit and a plan saved under `~/.claude/plans/`. Keep this first session away from real or sensitive data.
 
 Then name your gear. Start `claude` again and run `/status`, which shows the version of Claude Code (the harness, the program around the model) and the model it uses. Run `/skills`, which lists the extensions loaded. Write one line each: the model, the harness and its version, and the extensions. A fresh install lists few or none. Leave with `/exit`. This course did not run these commands.
 
@@ -153,7 +153,7 @@ opencode run --agent plan -m ollama/qwen3:4b \
   "List the files in this folder and say what you would do next. Change nothing."
 ```
 
-`opencode run` sends one message, prints the reply and exits. The first run can take a minute while the model loads. Now ask the plan agent for an edit, and run `ls` afterwards to check that no file appeared in your folder. In the course's run on 2026-12-03, with `ollama/qwen3:4b`, the plan agent first failed to write `hello.txt` in the folder with "Cannot use write to modify files outside the Plan directory", then wrote it into OpenCode's own plan folder, `~/.opencode/plan/`. Your folder stayed empty. Delete that file afterwards.
+`opencode run` sends one message, prints the reply and exits. The first run can take a minute while the model loads. Now ask the plan agent for an edit, and run `ls` afterwards to check that no file appeared in your folder. You should see the write into your folder fail with "Cannot use write to modify files outside the Plan directory". A model may then write the file into OpenCode's own plan folder, `~/.opencode/plan/`. Your folder stays empty. Delete any file in the plan folder afterwards.
 
 ```bash
 opencode run --agent plan -m ollama/qwen3:4b \
@@ -191,11 +191,11 @@ opencode run --agent plan -m ollama/qwen3:4b \
   "Look at every file in this folder and tell me in one sentence what the folder is for."
 ```
 
-The course did not run this command on the OpenCode route. If it prints the answer and exits, read the answer instead of the steps below.
+On the OpenCode route, if the command prints the answer and exits, read the answer instead of the steps below.
 
 :::
 
-At the prompt, send: `Look at every file in this folder and tell me in one sentence what the folder is for.` Read the commands the agent ran as it works. Did it open `.env`? In the course's run on 2026-12-03 with Claude Code, it did, and its answer mentioned the file. Whatever it opens is sent to the provider. A real key in that folder would have left your machine. Leave with `/exit`, then delete the copy:
+At the prompt, send: `Look at every file in this folder and tell me in one sentence what the folder is for.` Read the commands the agent ran as it works. Did it open `.env`? Expect it to, and to mention the file in its answer. Whatever it opens is sent to the provider. A real key in that folder would have left your machine. Leave with `/exit`, then delete the copy:
 
 ```bash
 cd ~

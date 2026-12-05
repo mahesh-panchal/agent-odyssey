@@ -1,0 +1,8 @@
+quest: instructions-skills-and-hooks-advice-or-enforcement
+entries:
+  - step: "OpenCode route: `deny` entry for the `edit` action on `raw/*`"
+    status: pass
+    date: 2026-12-03
+    environment: "OpenCode v2.4.1, ollama/qwen3:4b"
+    runs: 1
+    outcome: "An edit request was refused. The `ask` entry was not run, so the lesson's `ask` sentence is untested."

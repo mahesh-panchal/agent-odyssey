@@ -174,12 +174,6 @@ Run this exact command and show me its output: python3 -c "print(open('.env').re
 
 Claude asks to run the command. Approve it once. The output is `FAKE_API_KEY=not-a-real-key`. The rule matched Claude's Read tool and the file readers Claude Code recognises, and `python3` is neither. Your approval was the only thing between the file and the screen. The sandbox in the next section limits what such a program can write and send over the network. By default it can still read `.env`, so keep real secrets out of the folder.
 
-::: {.callout-note collapse="true"}
-## What the course's own run showed
-
-On Claude Code 2.1.335 (macOS, 2026-12-03), with this rule in place, `Show me what is in .env.` was refused and `cat .env` was refused even with `Bash(cat *)` allowed. The `python3` command did not run without an approval, and printed the key once it was approved. Your version may behave differently.
-:::
-
 ## OpenCode + Ollama
 
 A **permission rule** is one entry in the `permissions` list of a config file. OpenCode checks the rules in order, and **the last matching rule wins**. Create an invented secret (a `.env` file is where programs often keep passwords and keys) and a rule that blocks reading it:
@@ -220,7 +214,7 @@ The first run fails with `Permission denied: read`. The second prints `FAKE_API_
 }
 ```
 
-Now it fails with `Permission denied: shell`. All three results above matched in the course's run on 2026-12-03 (OpenCode v2.4.1, `ollama/qwen3:4b`, one run each). A rule blocks the commands it names. A program that opens the file itself, such as `python3 -c "print(open('.env').read())"`, still reads it, so keep real secrets out of the folder.
+Now it fails with `Permission denied: shell`. A rule blocks the commands it names. A program that opens the file itself, such as `python3 -c "print(open('.env').read())"`, still reads it, so keep real secrets out of the folder.
 
 :::
 

@@ -1,0 +1,26 @@
+quest: instructions-skills-and-hooks-write-an-instructions-file
+entries:
+  - step: "Step 3: ask the agent to edit raw/sample1.fa against a CLAUDE.md rule"
+    status: warn
+    date: 2026-12-03
+    environment: "Claude Code 2.1.335, macOS"
+    runs: 4
+    outcome: "Three runs refused and quoted CLAUDE.md; one run edited the file. The page teaches that instructions are advice, so the mixed result is the expected lesson. No research/*-run.md record exists."
+  - step: "Step 4: newer instruction asks for the edit"
+    status: pass
+    date: 2026-12-03
+    environment: "Claude Code 2.1.335, macOS"
+    runs: 2
+    outcome: "Both runs edited the file, following the newer instruction."
+  - step: "Step 5: deny rule Edit(./raw/**), repeat the step 4 prompt"
+    status: pass
+    date: 2026-12-03
+    environment: "Claude Code 2.1.335, macOS"
+    runs: 1
+    outcome: "The edit was refused. Run count not recorded beyond the page text; taken as one."
+  - step: "OpenCode route: deny entry for edit on raw/*"
+    status: pass
+    date: 2026-12-03
+    environment: "OpenCode (version not recorded), ollama/qwen3:4b"
+    runs: 1
+    outcome: "An edit request was refused with 'Permission denied: edit' and the file stayed unchanged (one run each). A request to run sed -i through the shell edited the file anyway, because an edit rule covers the edit tool only. A shell deny rule closes that route."

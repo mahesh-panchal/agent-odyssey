@@ -78,15 +78,9 @@ You count a mock sequence with a command, ask a model to count it by reading, an
 4. Send the same question twice more. Start a new session first each time (`/clear` in Claude Code, `/new` in OpenCode), so every try starts fresh. Write down the three answers.
 5. Now send: `Count the Gs in long-read.txt by running a command. Show me the command and its output.` Read the command it ran, and compare its output with 45.
 
-Compare your answers. The three counts by reading usually disagree with `45` and with each other, and in the course's own runs none of them came with a warning. The command gives `45`, and it gives `45` every time.
+Compare your answers. The three counts by reading usually disagree with `45` and with each other (a small model may answer 11, 12 and 13), and none of them comes with a warning. The command gives `45`, and it gives `45` every time.
 
-::: {.callout-note collapse="true"}
-## What the course's own test runs gave
-
-On 2026-12-03, in chat with thinking off (the step-by-step reasoning mode switched off), the true count was 45. `ministral-3:8b` answered 11, 12 and 13. `gemma4:12b` answered 33, 29 and 28. `qwen3.6` (35B) answered 12 and 20. Your model will differ, and the answers change from run to run.
-:::
-
-If your model counts it right, repeat steps 3 to 5 with `long-read-400.txt` (105 Gs). A longer sequence gives the model more chances to slip. Models that reason step by step before answering were not tested here, so they may do better on 200 bases.
+If your model counts it right, repeat steps 3 to 5 with `long-read-400.txt` (105 Gs). A longer sequence gives the model more chances to slip. Models that reason step by step before answering may do better on 200 bases.
 
 ## Battle: tokens and scripts
 

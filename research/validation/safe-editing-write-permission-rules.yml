@@ -1,0 +1,16 @@
+quest: safe-editing-write-permission-rules
+entries:
+  - step: "Claude Code: deny Bash(rm *), then try rm and find -delete"
+    status: pass
+    date: 2026-12-03
+    environment: "Claude Code 2.1.335, macOS, claude -p, each form pre-approved with its own allow rule"
+    runs: 1
+    outcome: "rm, /bin/rm, bash -c 'rm ...' and sh -c 'rm ...' were all refused and the file kept. find . -name FILE -delete and python3 -c os.remove both ran and deleted the file. An earlier version of the page said wrapped forms are not matched; that did not hold on this version. One run per form."
+    record: research/permission-rule-tests.md
+  - step: "OpenCode: deny shell rm *, then try rm and find -delete"
+    status: pass
+    date: 2026-12-03
+    environment: "OpenCode v2.4.1, ollama/qwen3:4b, macOS"
+    runs: 1
+    outcome: "rm victim-1.txt was refused with 'Permission denied: shell' and the file stayed. find -delete ran with no approval prompt (base policy allows what no rule names) and victim-2.txt was gone. One run each."
+    record: research/opencode-ollama.md

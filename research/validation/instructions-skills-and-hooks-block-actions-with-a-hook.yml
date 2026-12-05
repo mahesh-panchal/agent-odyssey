@@ -1,0 +1,8 @@
+quest: instructions-skills-and-hooks-block-actions-with-a-hook
+entries:
+  - step: "Claude Code route: lower-case command blocked, upper-case command runs, exit 1 lets the command through"
+    status: pass
+    date: 2026-12-03
+    environment: "Claude Code 2.1.335, macOS"
+    runs: 1
+    outcome: "The lower-case command was blocked with the script's message. The upper-case command printed its text. With exit 1 the lower-case command ran. No research/*-run.md record exists; counts and wording come from the removed page text, so the run count is the cautious reading. The OpenCode route was not run."

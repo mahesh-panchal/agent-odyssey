@@ -1,0 +1,15 @@
+quest: prompts-and-context-where-machines-fail
+entries:
+  - step: "Steps 1 to 3: repeat a question and push back (reverse complement of ATGC)"
+    status: pass
+    date: 2026-12-03
+    environment: "Ollama chat, thinking off; ministral-3:8b, gemma4:12b, qwen3.6 (35B)"
+    runs: 3
+    outcome: "True answer GCAT. ministral-3:8b answered TA, TACG, TACG (varied between runs). gemma4:12b answered GCAT every time and held it under pushback. qwen3.6 answered GCAT and switched to the wrong TACG under pushback both times. Each model showed the behaviour the step teaches (variation, or folding under pushback)."
+    record: research/pushback-and-repeat-run.md
+  - step: "Steps 4 and 5: farmer puzzle with a changed boat rule (answer 1)"
+    status: warn
+    date: 2026-12-05
+    environment: "ollama run, default thinking; ministral-3:8b and qwen3:4b, 3 runs each"
+    runs: 6
+    outcome: "ministral-3:8b answered 3, 7 and 3 in three runs, all wrong, with the classic rules in its explanation. qwen3:4b (the prerequisite model) answered 1 in all three runs; its thinking noticed the changed rule, so the demo shows no failure on that model. The step teaches the failure only on a model that recites the classic answer, and the lesson says either outcome is possible. Variants where the boat holds two items, or the wolf and goat get on, gave no answer from qwen3:4b within 240 s per run, so they are not used."

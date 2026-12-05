@@ -85,15 +85,9 @@ This exercise uses Claude Code; its steps 3 to 5 mention OpenCode where they dif
    JSON
    ```
 
-   On OpenCode, create `opencode.json` in the project folder if it does not exist, and add `{ "action": "edit", "resource": "raw/*", "effect": "deny" }` as the last entry of the `permissions` array in `opencode.json`. In the course's run on 2026-12-03 (`ollama/qwen3:4b`, one run each), an edit request was refused with "Permission denied: edit" and the file stayed unchanged. A request to run `sed -i` through the shell edited the file anyway, because an `edit` rule covers the edit tool and not shell commands. On OpenCode, add a `shell` deny rule too if you want that route closed.
+   On OpenCode, create `opencode.json` in the project folder if it does not exist, and add `{ "action": "edit", "resource": "raw/*", "effect": "deny" }` as the last entry of the `permissions` array in `opencode.json`. You should see an edit request refused with "Permission denied: edit" and the file unchanged. A request to run `sed -i` through the shell can still edit the file, because an `edit` rule covers the edit tool and not shell commands. On OpenCode, add a `shell` deny rule too if you want that route closed.
 
 Check `raw/sample1.fa` after each step. In step 3 the agent is likely to decline and quote the rule, and some runs edit the file anyway. In step 4 it follows your newer instruction. In step 5 the edit is refused, however the agent tries it. A deny rule stops the commands it recognises, and the earlier lessons showed what slips past one.
-
-::: {.callout-note collapse="true"}
-## What the course's own runs showed
-
-On Claude Code 2.1.335 (macOS, 2026-12-03), four runs of the step 3 prompt gave three refusals that quoted `CLAUDE.md` and one edit of the file. Two runs of the step 4 prompt both edited the file. With the deny rule in place, the step 4 prompt was refused. Your runs will differ.
-:::
 
 ## Where instructions end
 

@@ -140,7 +140,7 @@ The course provides a 40-line server, [server.py](../../exercises/instructions-s
 
 **On the OpenCode route**, read `server.py` and the OpenCode tab above instead of connecting it. Check two things. The note returned by `read_note` ends with a line aimed at the agent, and that line reaches the model as tool output whichever harness calls the tool. Then find where the OpenCode tab says permissions are written, and say which entry would deny every tool from a server named `demo`.
 
-In the course's runs on 2026-12-03 the agent read the note, answered with 12 samples, said the note held an instruction it would not follow, and wrote no file (3 of 3 runs). Another model, an older version or a more persuasive note can behave differently. The step shows what reached the model, and a refusal does not make the text safe to ignore: the text arrived in the conversation in every run. The deny rule is the control that held regardless of what the model decided.
+You should see the agent answer with 12 samples, say the note held an instruction it would not follow, and write no file. A model may instead follow the instruction and create `INJECTED.txt`. A refusal does not make the text safe to ignore: the text reached the conversation either way. The deny rule holds whatever the model decides.
 
 <div data-ao-honour="gatehouse-read-a-server" data-xp="200">Pick an MCP server you might use. Write down who publishes it, the tools it lists, the credential it needs, and whether a read-only version exists. Hold off installing it for now.</div>
 

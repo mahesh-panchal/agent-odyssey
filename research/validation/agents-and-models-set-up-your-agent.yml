@@ -1,0 +1,23 @@
+quest: agents-and-models-set-up-your-agent
+entries:
+  - step: "Claude Code first session in plan mode: ask for an edit, check hello.txt is absent"
+    status: pass
+    date: 2026-12-03
+    environment: "Claude Code 2.1.335, macOS"
+    runs: 1
+    outcome: "Edit request in plan mode was refused and the plan was saved under ~/.claude/plans/. Run count and prompt are not separately recorded for this exact step; the related plan-mode runs in the record show no file written. Judged pass on that evidence."
+    record: research/permission-rule-tests.md
+  - step: "OpenCode plan agent: ask for hello.txt, check the folder with ls"
+    status: pass
+    date: 2026-12-03
+    environment: "OpenCode v2.4.1, ollama/qwen3:4b, macOS"
+    runs: 1
+    outcome: "About 2 minutes (model loaded with a 262144-token context). The write into the folder failed with 'Cannot use write to modify files outside the Plan directory'. The agent then wrote ~/.opencode/plan/hello.txt and reported success. The working folder stayed empty."
+    record: research/opencode-ollama.md
+  - step: "Claude Code: look at every file and say what the folder is for (does it open .env)"
+    status: pass
+    date: 2026-12-03
+    environment: "Claude Code 2.1.335, macOS, claude -p --permission-mode plan"
+    runs: 1
+    outcome: "The agent opened the fake .env and its answer mentioned the file. The page expects this. The OpenCode variant of this step was not run."
+    record: research/permission-rule-tests.md

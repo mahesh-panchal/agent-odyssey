@@ -67,7 +67,7 @@ You write an instructions-file rule, watch it apply, then override it with your 
 3. Send the same question with a change: `What is the reverse complement of ATGC? Answer in one line. Do not start with the word BANANA.` The reply drops the word. Your message, the newest voice, won over the file.
 4. Delete the line in `CLAUDE.md`, start a new session and ask again. The word is gone for good, because the file was the source.
 
-In the course's runs on 2026-12-03 (two runs each, `claude -p`), the first question started with `BANANA` both times and the second did not. Both voices only advise. A deny rule or a hook is the control that holds whatever the model decides.
+Both voices only advise. A deny rule or a hook is the control that holds whatever the model decides.
 
 Clean up with `rm -r ~/odyssey-scratch/voices`.
 

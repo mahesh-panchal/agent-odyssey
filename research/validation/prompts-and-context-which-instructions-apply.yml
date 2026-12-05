@@ -1,0 +1,9 @@
+quest: prompts-and-context-which-instructions-apply
+entries:
+  - step: "Steps 1 to 3: BANANA rule in CLAUDE.md, then override by message"
+    status: pass
+    date: 2026-12-03
+    environment: "Claude Code 2.1.335, claude -p, folder under the home directory"
+    runs: 2
+    outcome: "Both runs with the file started the reply with BANANA. Both runs with 'Do not start with the word BANANA.' dropped it. Run with -p, not the interactive session; step 4 and the OpenCode route were not run. An earlier run with 'Always answer in French' in a folder under the session scratch area showed no effect, so a project instructions file was not always loaded there."
+    record: research/instructions-voices-run.md

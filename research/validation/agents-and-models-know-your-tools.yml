@@ -1,0 +1,9 @@
+quest: agents-and-models-know-your-tools
+entries:
+  - step: "Model on its own: ask it to read note.txt, then paste the text into the prompt"
+    status: pass
+    date: 2026-12-03
+    environment: "Ollama, qwen3:4b (Ollama version not recorded), macOS, --hidethinking"
+    runs: 1
+    outcome: "Refusal to read the file took about 12 s (model said it cannot access files and asked for the text). Pasted-text request answered correctly in about 9 s. One run each. An earlier attempt without --hidethinking hung for over 15 minutes and was stopped; that variant is not the page's command, so it is not counted, but the hang is why the page uses --hidethinking."
+    record: research/script-vs-model-run.md

@@ -54,6 +54,10 @@ description = "Lint practice.yml: every quest declares hands-on, paper or readin
 cmd = "python tools/lint_dated.py"
 description = "Warn on research files with no Checked date or one older than 183 days (--require makes it an error)"
 
+[tasks.validation]
+cmd = "python tools/validation_log.py"
+description = "Summarise research/validation (pass / warn / fail per exercise) for the course developer (--require fails on a fail entry or a hands-on quest with no entry)"
+
 [tasks.e2e]
 cmd = "python tools/e2e.py"
 depends-on = ["lore", "practice", "dated", "stale", "ambiguity", "sitecheck"]

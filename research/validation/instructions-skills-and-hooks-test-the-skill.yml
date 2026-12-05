@@ -1,0 +1,9 @@
+quest: instructions-skills-and-hooks-test-the-skill
+entries:
+  - step: "Exercise: captured report from claude plugin eval, case duplicate-reported"
+    status: warn
+    date: 2026-12-03
+    environment: "Claude Code 2.1.335, claude plugin eval with --scaffold --allow-tools Bash --runs 3"
+    runs: 2
+    outcome: "First attempt: two with-plugin runs scored 1.00, then the account hit its 5-hour limit and four runs were not graded. Full run after the reset: 3 with-plugin and 3 without runs, all 1.00, delta 0.00, Skill fired 3 of 3, total cost $0.69. The model finds the duplicate with grep without the Skill, so the case cannot show the Skill helps. The learner reads the captured report.html and does not run the eval."
+    record: research/skill-eval-run.md

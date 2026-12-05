@@ -1,0 +1,9 @@
+quest: agents-and-models-script-model-or-llm
+entries:
+  - step: "Steps 2 to 5: run the awk script, run the model on the same names, compare"
+    status: pass
+    date: 2026-12-03
+    environment: "Ollama, qwen3:4b (Ollama version not recorded in the run record), macOS"
+    runs: 3
+    outcome: "Model gave identical 13-line output on three runs of the eight known names (12 names and a trailing blank line), about 75 s each. Script gave identical 12-line output on two runs, well under 1 s. With the three extra names (one model run) the script left zebrafish, E. coli K-12 and D. mel unchanged. The model wrote Danio rerio, Escherichia coli (strain K-12 dropped) and Drosophila melanogaster (guessed). Without --hidethinking, ollama run printed 400 to 590 lines of reasoning and terminal escape codes. No temperature option or differing repeat runs were observed."
+    record: research/script-vs-model-run.md

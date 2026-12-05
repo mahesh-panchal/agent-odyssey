@@ -1,0 +1,16 @@
+quest: prompts-and-context-keep-an-llm-wiki
+entries:
+  - step: "Steps 4 and 5: ingest the fastmap README"
+    status: fail
+    date: 2026-12-03
+    environment: "OpenCode v2.4.1, ollama/qwen3:4b (262144 context), non-interactive opencode run"
+    runs: 1
+    outcome: "With 'Ingest raw/fastmap-readme.md following the rules in AGENTS.md' it read the source, listed takeaways and wrote no file (241 s). Asked for one file (wiki/sources/fastmap-readme.md) it wrote it with source names on each claim (283 s). Only one run, so the reworded prompt is not counted as a pass. Asking for wiki/fastmap.md also stopped with 'Would you like me to proceed?' and no file (177 s), which is the schema's wait rule."
+    record: research/llm-wiki-run.md
+  - step: "Steps 6 to 8: ingest the meeting note, check, lint"
+    status: fail
+    date: 2026-12-03
+    environment: "OpenCode v2.4.1, ollama/qwen3:4b (262144 context), non-interactive opencode run"
+    runs: 1
+    outcome: "The meeting-note step (345 s) wrote wiki/sources/lab-benchmark-2026.md and a wiki/fastmap.md holding only the 30 default, with no source link, and 'previously documented as 40 in the README' (the README says 20). The lint step (172 s) reported 'No contradictions, unsourced claims, or orphan pages found'. The schema was not followed and lint missed it, which is what the lesson warns about. Not run: index page, log page, a question put to the wiki, the Claude Code route, the interactive TUI."
+    record: research/llm-wiki-run.md

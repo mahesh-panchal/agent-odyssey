@@ -25,6 +25,7 @@ ERR = [
     (r"supported by|not supported|unsupported by", "'supported by' wording"),
     (r"\(see |\bSee \*|\bsee \*|\bsee the (quest|next|earlier|previous)", "mid-text 'see ...' pointer"),
     (r"research/[\w-]+\.md", "research-note path in lesson text"),
+    (r"[Tt]he course.s (own )?(test )?runs?\b|\b[Ww]hat (a|the) (course.s own )?(test )?runs? (showed|gave|printed)|\bOn 20\d\d-\d\d-\d\d\b|\bIn the course.s runs?\b", "dated run result in lesson text (move it to research/validation)"),
     (r"\bour inference\b|\bthis course's own\b|\blabelled\b", "maintainer note"),
 ]
 WARN = [

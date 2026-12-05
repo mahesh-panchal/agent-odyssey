@@ -80,12 +80,6 @@ It runs and prints `DROP TABLE users`. The script's `grep -q "drop table"` is ca
 
 Last, break the guard. Change `exit 2` to `exit 1` in the script and send the first prompt again. The command runs. Only exit code 2 blocks, so a guard that exits any other way lets the action through. Change it back to `exit 2`.
 
-::: {.callout-note collapse="true"}
-## What the course's own run showed
-
-On Claude Code 2.1.335 (macOS, 2026-12-03), the lower-case command was blocked with the script's message, the upper-case command printed its text, and with `exit 1` the lower-case command ran. The OpenCode route was not run.
-:::
-
 **On the OpenCode route**, read the Claude Code tab's script and the OpenCode tab above. Check one thing: which line of the script decides to refuse (`exit 2`), and which call in the OpenCode tab plays that part (`ctx.permission.hook("evaluate", ...)` returning `deny` with a message). Then find the case-sensitive `grep -q "drop table"` and say which reworded command would get past it. Every guard has this gap, whichever harness runs it.
 
 ## What a hook covers

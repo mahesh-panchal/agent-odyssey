@@ -121,9 +121,7 @@ The job: rewrite a list of species names as full scientific names. You do it wit
 
 6. Write down three jobs from your own work. For each, name the tool that fits (program, trained model or LLM with checking) and the check you would run on its output.
 
-### What a run showed
-
-On 2026-12-03, `qwen3:4b` took about 75 seconds per run, against well under a second for the script. It gave the same answer on three runs of the first eight names, with one extra blank line at the end. For the three extra names it wrote `Danio rerio`, `Escherichia coli` (the strain `K-12` is gone) and `Drosophila melanogaster` (a guess from `D. mel`). The script printed all three unchanged. One run each, so yours may differ. The same answer three times does not make the step deterministic: nothing guarantees the fourth run, so record the model and version.
+You should see the model take far longer than the script, which finishes in well under a second. For the last three names, a model may expand them (`Danio rerio`, `Escherichia coli` with the strain `K-12` gone, `Drosophila melanogaster` guessed from `D. mel`) or leave them as written. The script prints all three unchanged. Two runs of the same model can differ, so record the model and version.
 
 ## Battle: pick the right machine
 

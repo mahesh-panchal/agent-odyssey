@@ -1,0 +1,9 @@
+quest: instructions-skills-and-hooks-bundle-a-plugin
+entries:
+  - step: "Steps 2 and 3: load hello-hook with --plugin-dir and print the log"
+    status: pass
+    date: 2026-12-03
+    environment: "Claude Code 2.1.335, claude -p run from ~/odyssey-scratch"
+    runs: 1
+    outcome: "claude plugin validate passed. The session replied and the log held one line the first time. No permission rule applied and no prompt appeared (-p cannot answer one). The interactive path, including any first-run trust prompt, was not run, so the page's 'no prompt appeared' is untested interactively."
+    record: research/plugin-hook-run.md

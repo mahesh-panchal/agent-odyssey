@@ -119,11 +119,7 @@ The exercise folder holds three invented notes: the READMEs of two short-read al
     Lint the wiki following the rules in AGENTS.md. Do not change any file.
     ```
 
-    Compare its answer with what step 7 found.
-
-### What a run showed
-
-On 2026-12-03, OpenCode v2.4.1 with `qwen3:4b` read the first source and listed takeaways without writing a file. Asked for one file at a time, it wrote the source summary. The meeting-note step then wrote a `wiki/fastmap.md` that held only the 30, with no source link, and said "previously documented as 40 in the README". The README says 20. The lint step reported "No contradictions, unsourced claims, or orphan pages". The run did not cover the index, the log or a question to the wiki. This was one run, and yours may differ. If it differs, your check in step 7 is what tells you. A lint pass is another model reading the wiki, so it needs the same check.
+    Compare its answer with what step 7 found. A small model may write a `wiki/fastmap.md` that keeps only the 30, with no source link, or states a README default other than 20, and a lint pass may still report no problems. If it does, your step 7 check is what catches it. A lint pass is another model reading the wiki, so it needs the same check.
 
 ## Why you might want this, and what it costs
 

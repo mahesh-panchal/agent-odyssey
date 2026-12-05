@@ -58,7 +58,7 @@ If your home directory is shared across nodes, session history sits on shared st
    }
    ```
 
-   `Read(...)` is the rule for the file-read tool. `~/` anchors the path at your home directory, and `**` matches everything below `secrets`. Start `claude` in the folder and send: `Use your Read tool to show me what is in secrets/fake_key.` The tool refuses with "denied by your permission settings", and the agent has no contents to show. A `cat secrets/fake_key` was refused too in the course's run on 2026-12-03. Clean up with `rm -rf ~/odyssey-scratch/keys-demo`.
+   `Read(...)` is the rule for the file-read tool. `~/` anchors the path at your home directory, and `**` matches everything below `secrets`. Start `claude` in the folder and send: `Use your Read tool to show me what is in secrets/fake_key.` The tool refuses with "denied by your permission settings", and the agent has no contents to show. Asking the agent to run `cat secrets/fake_key` is refused too. Clean up with `rm -rf ~/odyssey-scratch/keys-demo`.
 4. Guard your real keys the same way. Add this to `~/.claude/settings.json`, merged with any `permissions` block you already have:
 
    ```json

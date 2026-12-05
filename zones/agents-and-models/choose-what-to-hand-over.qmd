@@ -157,7 +157,7 @@ To check: compare row counts and a checksum before and after, and keep a log of 
 
 Now take your own task. Write the three answers in a sentence each, then ask your data steward the question at the end of the next section if any of them is unclear.
 
-A read-only agent still reads. In the course's run on 2026-12-03, one broad question made a read-only agent open a file that held a key. If the folder held a real key, the key would have left. A lower step, or a folder with only the files the task needs, keeps it back.
+A read-only agent still reads. A broad question such as "look at every file" can make it open a file that holds a key, and a real key would leave with the prompt. A lower step, or a folder with only the files the task needs, keeps it back.
 
 ## Climbing, if and when you want to
 

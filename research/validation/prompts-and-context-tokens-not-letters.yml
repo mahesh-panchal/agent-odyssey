@@ -1,0 +1,9 @@
+quest: prompts-and-context-tokens-not-letters
+entries:
+  - step: "Steps 3 and 4: ask the model to count Gs in long-read.txt"
+    status: pass
+    date: 2026-12-03
+    environment: "Ollama /api/chat on localhost, stream false, think false, temperature 0.7, num_predict 20; macOS"
+    runs: 3
+    outcome: "Every answer was wrong and varied between runs, as the lesson expects. True count 45 (200 bases). ministral-3:8b answered 11, 12, 13. gemma4:12b-mlx answered 33, 29, 28. qwen3.6:35b-mlx (two runs) answered 12 and 20. 400-base file (105 G): ministral-3:8b 13, 56, 31; qwen3.6:35b-mlx 42, 46. Thinking was off; one gemma4:12b-mlx run with thinking on did not finish in 100 s. Not tested: qwen3:4b (the course's local-route model), Claude models, an agent session with the interactive flow, step 5 command by an agent. grep -o G confirms 45 and 105."
+    record: research/model-miscount-run.md

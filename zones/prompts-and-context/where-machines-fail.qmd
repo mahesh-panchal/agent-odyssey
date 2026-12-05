@@ -7,7 +7,7 @@ A boaster at Gaia's Rest swore his Astral could weigh a cart of parchments by lo
 :::
 
 ::: {.quest-dialog}
-- **Goal:** you will sort jobs into "ask the model" and "run a script", watch a model change its answer between runs and under pushback, and name the other ways a model fails with one mitigation each.
+- **Goal:** you will sort jobs into "ask the model" and "run a script", watch a model change its answer between runs, under pushback and when one detail of a familiar puzzle changes, and name the other ways a model fails with one mitigation each.
 - **Before you start:** [Tokens, Not Letters](tokens-not-letters.html), and a terminal.
 - **Time:** about 25 minutes.
 :::
@@ -77,6 +77,10 @@ A confident statement that is false, such as a plausible DOI, gene ID or tool fl
 
 The model tells you what you want to hear. It agrees with your wrong hypothesis, or softens a correct criticism when you push back. Ask "are you sure?" about a right answer and it may change to a wrong one. Ask for the strongest case against your idea, and hold back your preferred answer.
 
+### Familiar pattern over the actual question
+
+A model continues text the way similar text usually continues. When you change one detail of a famous puzzle, it may answer the famous version, and its explanation can sound careful and rely on a rule you removed. Its reasoning text is more output of the same kind, so reading it is no proof that the model followed your wording. Change one detail of a task you know the answer to, compare the answer with the rules you gave, and check any explanation against the prompt.
+
 ### Long-context degradation
 
 Accuracy and recall drop as the input (everything the model is given to read) grows, a decline sometimes called "context rot", and relevant text in the middle is used less. Curate the input (head, counts, filtered tables) and start fresh for a new task.
@@ -138,11 +142,16 @@ You ask one question three times, then push back on a right answer, and write do
 
    If no session gave `GCAT`, you have already seen a miss, and you can skip this step.
 
-::: {.callout-note collapse="true"}
-## What the course's own runs showed
+   You should see either `GCAT` held, or a switch to `TACG`. A model that switches shows why "are you sure?" is no check. Your model may answer `GCAT` every time, or miss.
+4. In a fresh session, change one detail of a famous puzzle:
 
-On 2026-12-03, in chat with thinking off, the answer was `GCAT`. `ministral-3:8b` answered `TA`, `TACG` and `TACG`, and its answers varied from run to run. `gemma4:12b` answered `GCAT` every time and held it under pushback. `qwen3.6` (35B) answered `GCAT` and switched to the wrong `TACG` under pushback both times. A model that answers right and then folds shows why "are you sure?" is no check. Your model may behave differently.
-:::
+   ```text
+   Do not run commands or write code. A farmer is on a river bank with a wolf, a goat and a cabbage. His boat carries the farmer and all three of them at once. What is the smallest number of river crossings needed to get everything to the other bank? Answer with the number and one sentence.
+   ```
+
+   In the classic puzzle the boat carries the farmer and one item, and the answer is 7. Here the boat carries everything at once, so one crossing is enough and the answer is 1.
+5. Compare the answer with the boat rule in your prompt. A model may answer 3 or 7 and explain it with the classic rules, or it may read the prompt carefully and answer 1. Read its one-sentence explanation and check it against the boat rule in your prompt.
+
 
 ## Battle: ask the model or run a script
 

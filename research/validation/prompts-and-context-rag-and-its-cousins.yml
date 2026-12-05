@@ -1,0 +1,16 @@
+quest: prompts-and-context-rag-and-its-cousins
+entries:
+  - step: "Steps 4 and 5: retrieve-only at -k 3 and -k 5"
+    status: pass
+    date: 2026-11-20
+    environment: "macOS, Ollama 0.40.16, nomic-embed-text, mini-rag with twelve mock notes"
+    runs: 1
+    outcome: "-k 3 returned pipeline-2-4 (0.668), pipeline-2-3 (0.653), project-heron (0.644) and missed run-r7. -k 5 added run-r7 (0.549) and run-r8 (0.528). Not repeated."
+    record: research/rag.md
+  - step: "Chat answers at -k 3, -k 5 and --all"
+    status: pass
+    date: 2026-11-20
+    environment: "macOS, Ollama 0.40.16, gemma4:12b-mlx, temperature 0"
+    runs: 1
+    outcome: "-k 3 answered 'The notes do not contain the answer'. -k 5 and --all answered correctly. One question, one model. Not run: qwen3:4b, the course's local-route model."
+    record: research/rag.md

@@ -1,0 +1,9 @@
+quest: instructions-skills-and-hooks-meet-the-guilds
+entries:
+  - step: "Steps 1 to 4: add the demo server, list it, run plugin details on fasta-tools and hello-hook, remove the server"
+    status: pass
+    date: 2026-12-03
+    environment: "Claude Code 2.1.336, macOS"
+    runs: 1
+    outcome: "claude mcp list showed demo connected. plugin details fasta-tools: 1 Skill, 0 hooks, 0 MCP servers, about 58 tokens always on. plugin details hello-hook: 1 hook on SessionStart, no model context cost. claude mcp remove demo cleaned up. Not run: in-session /skills, /mcp and /hooks, and the OpenCode route."
+    record: research/guilds-run.md

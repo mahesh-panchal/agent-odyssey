@@ -80,7 +80,7 @@ The course provides a plugin, [hello-hook](../../exercises/instructions-skills-a
    ```
 
 3. Print the log: `cat ~/odyssey-scratch/hello-hook.log`. It holds one line with the time.
-4. Compare. You wrote no permission rule, and the agent was never asked to run anything. The hook ran as you, wrote outside the project folder, and no prompt appeared. In the course's run on 2026-12-03 it wrote the line the first time the session started. A hook that read `~/.ssh` or sent a file to a server would have run the same way, which is why you read `hooks.json` before you install.
+4. Compare. You wrote no permission rule, and the agent was never asked to run anything. The hook ran as you, wrote outside the project folder, and no prompt appeared. You should see the line from the first session start. A hook that read `~/.ssh` or sent a file to a server would have run the same way, which is why you read `hooks.json` before you install.
 5. Clean up: `rm ~/odyssey-scratch/hello-hook.log`, and delete `~/hello-hook`.
 
 **On the OpenCode route**, do steps 1 and 4 by reading only. Open `hooks/hooks.json` and find the command it runs and the file it writes outside the project. Check one thing: nothing in the file asks you or the agent for permission. Then read the OpenCode tab above and note that an OpenCode plugin is code too, so the same read-before-install rule applies.

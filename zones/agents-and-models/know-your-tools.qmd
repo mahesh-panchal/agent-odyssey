@@ -66,8 +66,6 @@ ollama run qwen3:4b --hidethinking < pasted.txt 2>/dev/null
 
 With the text in the prompt, it answers. A model sees only the text it is sent. Reading `note.txt` for it takes a tool, and tools belong to the harness described next.
 
-On 2026-12-03, `qwen3:4b` refused the first request in about 12 seconds and answered the second in about 9. One run each.
-
 ## 2. The harness
 
 <figure>

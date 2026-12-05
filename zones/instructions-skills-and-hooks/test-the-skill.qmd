@@ -98,7 +98,7 @@ Running an eval is the same trust decision as loading the plugin yourself (`--pl
 
 ## Exercise: read a captured report (no cost)
 
-The course ran the `duplicate-reported` case on 2026-12-03 with `claude plugin eval . --case duplicate-reported --scaffold --allow-tools Bash --runs 3 --no-publish`. It cost $0.69. The case builds a file `isolates.fa` in which the header `iso7` appears twice, asks "Is it OK to align?" without naming the Skill, and has two graders: the reply must name `iso7` as duplicated (a check on the answer), and the Skill must load (a check on the process).
+The captured report comes from the `duplicate-reported` case, run with `claude plugin eval . --case duplicate-reported --scaffold --allow-tools Bash --runs 3 --no-publish`. The case builds a file `isolates.fa` in which the header `iso7` appears twice, asks "Is it OK to align?" without naming the Skill, and has two graders: the reply must name `iso7` as duplicated (a check on the answer), and the Skill must load (a check on the process).
 
 1. Download and open [report.html](../../exercises/instructions-skills-and-hooks/eval-report/report.html) in a browser.
 2. Find the score for **WITH** and **W/OUT**, and the **Δ**.

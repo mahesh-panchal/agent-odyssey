@@ -236,6 +236,18 @@ try:
     check("overview shows one card with a summary for every quest", cards == len(W["graph"]["quests"]) and B.js("[...document.querySelectorAll('ul[data-ao-group] li')].every(l=>l.querySelector('a') && l.querySelector('p').textContent.length>40)"), cards)
     check("overview groups are all filled", B.js("[...document.querySelectorAll('ul[data-ao-group]')].every(u=>u.children.length>0)"))
     check("overview has one labelled figure and a start button", B.js("document.querySelectorAll('figure.ao-fig svg[role=img][aria-labelledby]').length") == 1 and B.js("!!document.querySelector('#ao-start-next a')"))
+    # --- read aloud: speaks the story and the lesson, skips code, tests and Lore (speech is stubbed) ---
+    B.js("localStorage.clear()"); B.go(base + "zones/prompts-and-context/where-machines-fail.html", 1.0)
+    check("read aloud button is on a quest page", B.js("!!document.querySelector('.ao-readbar .ao-read-play')"))
+    B.js("""window.__said = []; const s = window.speechSynthesis;
+      s.speak = u => { window.__said.push(u.text); setTimeout(() => u.onend && u.onend(), 0); }; s.cancel = () => {};
+      document.querySelector('.ao-read-play').click()""")
+    time.sleep(1.5)
+    said = B.js("window.__said.join(' ')") or ""
+    check("read aloud speaks the story and the lesson", "boaster" in said and "Where a model fails" in said, said[:120])
+    check("read aloud skips code, the test, Lore and Related lessons", "grep -o n" not in said and "Lost in the Middle" not in said and "Spot Hallucinations" not in said and "Related lessons" not in said and "Further reading" not in said, said[-200:])
+    check("read aloud offers a voice choice or hides it when the browser has none", B.js("!!document.querySelector('.ao-read-voice')") and B.js("(document.querySelector('.ao-read-voice').options.length > 0) === !document.querySelector('.ao-read-voice').hidden"))
+    check("read aloud ends back at idle", B.js("document.querySelector('.ao-read-play').textContent") == "Narrate this")
 finally:
     B.close(); srv.shutdown(); shutil.rmtree(tmp, ignore_errors=True)
 

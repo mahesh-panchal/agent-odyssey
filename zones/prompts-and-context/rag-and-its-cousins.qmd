@@ -127,7 +127,7 @@ You run simple RAG on twelve mock lab notes and watch it leave out the note that
 5. Ask again with five notes (`-k 5`) and check again.
 
 ::: {.callout-note collapse="true"}
-## What the course's own run printed, if you cannot run it
+## Sample output, if you cannot run it
 
 ```text
 -k 3                           -k 5
@@ -143,7 +143,7 @@ Scores can differ slightly on your machine.
 
 With three notes, `run-r7.txt` does not come back. It is the link between Heron's samples and pipeline 2.3, and it ranked fourth. A model given only those three notes cannot connect them, and the question asks for exactly that connection. Raising *k* to 5 brings the note back along with a distractor.
 
-If you have a chat model, drop `--retrieve-only` and read the answers (set `CHAT_MODEL` to a model from `ollama list` first). Add `--all` to paste every note into the prompt instead, which skips retrieval. The course's run gave "The notes do not contain the answer" at `-k 3`, a correct answer at `-k 5` and a correct answer with `--all`. This is one question, one model and one run, so read it as a demonstration.
+If you have a chat model, drop `--retrieve-only` and read the answers (set `CHAT_MODEL` to a model from `ollama list` first). Add `--all` to paste every note into the prompt instead, which skips retrieval. You should see "The notes do not contain the answer" or a similar refusal at `-k 3`, and a correct answer at `-k 5` and with `--all`. A model may differ.
 
 ## Battle: choose a method
 

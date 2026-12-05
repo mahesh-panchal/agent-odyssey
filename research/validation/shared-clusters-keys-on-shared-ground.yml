@@ -1,0 +1,9 @@
+quest: shared-clusters-keys-on-shared-ground
+entries:
+  - step: "Read deny rule on a fake key"
+    status: pass
+    date: 2026-12-03
+    environment: "Claude Code 2.1.335, claude -p, macOS, folder ~/odyssey-scratch/keys-demo"
+    runs: 2
+    outcome: "Both runs refused the Read with 'denied by your permission settings'. Without the rule the key was printed. 'cat secrets/fake_key' with --allowedTools Bash(cat *) was also refused. A scratch path written with one leading slash did not match, so the page uses the ~/ form."
+    record: research/permission-rule-tests.md
