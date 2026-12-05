@@ -82,11 +82,25 @@
     stop.hidden = s === "idle";
     status.textContent = s === "playing" ? "Reading" : s === "paused" ? "Paused" : "Stopped";
   }
-  /* Queue a few utterances ahead. Starting each one only after the last ends restarts the audio engine, which can click. */
-  var LOOKAHEAD = 3;
+  /* One stream: the macOS speech engine clicks each time an utterance starts. A local voice gets the whole page as one
+     utterance (the highlight follows its word-boundary events); a network voice gets short pieces because
+     it cuts off long text. A few utterances stay queued so the engine keeps running. */
+  var LOOKAHEAD = 2, SEGMENT = Infinity;        // Infinity: the whole page is one utterance, so the OS voice never restarts
+  function dot(t) { return /[.!?:;]$/.test(t) ? t : t + "."; }
   function begin(from, my) {
-    var items = [], next = 0, ahead = 0, done = 0, cur = -1, v = voice();
-    for (var b = from; b < queue.length; b++) chunks(queue[b].text).forEach(function (t) { items.push({ b: b, text: t }); });
+    var v = voice(), local = !v || v.localService !== false, items = [], next = 0, ahead = 0, done = 0, cur = -1;
+    if (local) {
+      var seg = null;
+      for (var b = from; b < queue.length; b++) {
+        var t = dot(queue[b].text);
+        if (!seg || seg.text.length + t.length > SEGMENT) { seg = { text: "", blocks: [] }; items.push(seg); }
+        seg.blocks.push({ b: b, start: seg.text.length }); seg.text += (seg.text ? " " : "") + t;
+        seg.blocks[seg.blocks.length - 1].start = seg.text.length - t.length;
+      }
+    } else {
+      for (var c = from; c < queue.length; c++) chunks(queue[c].text).forEach(function (x) { items.push({ text: x, blocks: [{ b: c, start: 0 }] }); });
+    }
+    function show(b) { if (my === token && b !== cur) { cur = b; pos = b; mark(queue[b].el); } }
     function finished() {
       if (my !== token) return;
       ahead--; done++;
@@ -96,9 +110,12 @@
       while (ahead < LOOKAHEAD && next < items.length) {
         var it = items[next++], u = new SpeechSynthesisUtterance(it.text);
         u.rate = parseFloat(rate.value) || 1; u.lang = (v && v.lang) || "en-GB"; if (v) u.voice = v;
-        u.onstart = (function (b) { return function () {
-          if (my === token && b !== cur) { cur = b; pos = b; mark(queue[b].el); }
-        }; })(it.b);
+        u.onstart = (function (it) { return function () { show(it.blocks[0].b); }; })(it);
+        u.onboundary = (function (it) { return function (e) {
+          var hit = it.blocks[0].b;
+          it.blocks.forEach(function (x) { if (x.start <= e.charIndex) hit = x.b; });
+          show(hit);
+        }; })(it);
         u.onend = finished;
         u.onerror = function (e) { if (e.error !== "interrupted" && e.error !== "canceled") finished(); };
         ahead++; synth.speak(u);
