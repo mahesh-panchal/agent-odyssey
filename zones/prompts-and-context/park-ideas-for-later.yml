@@ -28,7 +28,7 @@ questions:
     bins: ["Costs context in every session", "Read only when you ask"]
     explain: "The instructions file and the start of auto memory load into every session. A file you point to is read only when you ask for it."
     items:
-      - { text: "The full idea list imported into CLAUDE.md", bin: "Costs context in every session", misconception: "The instructions file loads at the start of every session, so everything imported into it loads each time." }
+      - { text: "The full idea list pasted into CLAUDE.md", bin: "Costs context in every session", misconception: "The instructions file loads at the start of every session, so everything pasted into it loads each time." }
       - { text: "A one-line pointer in CLAUDE.md to IDEAS.md", bin: "Costs context in every session", misconception: "The pointer line loads every session, which is why it should stay one line." }
       - { text: "A saved memory entry in the first 200 lines of the memory index", bin: "Costs context in every session", misconception: "Auto memory loads the start of its index at the beginning of each session, so every entry there costs context." }
       - { text: "The contents of IDEAS.md, which the pointer line says to read only when asked", bin: "Read only when you ask", misconception: "A file the instructions only point to enters the context when you ask the session to read it." }
@@ -42,9 +42,9 @@ questions:
       - { text: "Delete IDEAS.md, since the memory entry replaces it", misconception: "The memory entry is a short pointer. The idea list stays in the file." }
   - type: faulty-line
     prompt: "Habits from a team's notes on working with side ideas. Which line is the problem?"
-    explain: "An imported idea list loads at the start of every session, so unrelated work pays for it each time. Keep the list in a file and put only a pointer in the instructions file."
+    explain: "A pasted idea list loads at the start of every session, so unrelated work pays for it each time. Keep the list in a file and put only a pointer in the instructions file."
     lines:
       - { text: "Write one line per parked idea, with a reason, a trigger and a pointer", why: "A sound habit: a later session can act on a note like that." }
-      - { text: "Import IDEAS.md into CLAUDE.md so every session sees the whole list", faulty: true }
+      - { text: "Paste the whole of IDEAS.md into CLAUDE.md so every session sees the list", faulty: true }
       - { text: "Ask for a subagent when you only need the summary of a big search", why: "Subagents return a summary, which keeps your context light." }
       - { text: "Commit your work before starting a different task in a fresh session", why: "It keeps the earlier state recoverable." }

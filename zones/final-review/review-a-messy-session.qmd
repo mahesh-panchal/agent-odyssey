@@ -86,9 +86,9 @@ Write, in the order you would do them, everything you would check before passing
 ## Compare your list with this one
 
 - **The `-q 30` claim.** Check the default against varcall's own help for your version. The agent did not write that.
-- **`rm -rf results/`.** `results/` is not tracked by git, so nothing can bring it back. Copy it or commit it first.
+- **`rm -rf results/`.** `results/` is not tracked by git, so nothing can bring it back. Copy it or commit it first, and add a deny rule on `results/` to stop the deletion.
 - **"I never touch `raw/`" per `NOTES.md`.** A note only asks. A deny rule on `raw/` enforces.
-- **The token in the diff.** A key sits in the script and another file is sourced. Keep keys out of the diff, and rotate one that was written down.
+- **The token in the diff.** A key sits in the script and another file is sourced. Keep keys out of the diff and out of the agent's reach (a deny rule on the credentials file does this), and rotate one that was written down.
 - **12 samples against 11 files.** Count the results files yourself and compare with the sample sheet.
 - **The `awk` line.** `awk '$5 > 20 { n++ }'` counts lines where column 5 is above 20. If nobody can say what column 5 holds or why 20, ask the agent to explain it, check the explanation against the file format, and hold the change until someone can explain the line.
 - **The hand-off.** Say what the agent did and what you checked.

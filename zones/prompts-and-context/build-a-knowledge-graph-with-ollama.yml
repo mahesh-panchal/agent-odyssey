@@ -5,7 +5,7 @@ questions:
     options:
       - { text: "Retrieval left out the run log, so the link never reached the model", correct: true }
       - { text: "The chat model was too small to read twelve short notes at once", misconception: "The same model answered correctly when given k=5 or all the notes, so it could read them. The difference was which notes arrived." }
-      - { text: "Ollama deleted some notes from the index to save memory", misconception: "Nothing is deleted. The index is rebuilt in memory on every run and ranks all twelve notes." }
+      - { text: "Ollama deleted some notes from the index to save memory", misconception: "Nothing is deleted. All twelve notes are embedded and ranked on every run." }
       - { text: "The embedding model cannot handle names such as Heron", misconception: "Embeddings handle names. The right notes simply scored lower than three other notes for this question." }
   - type: sort
     prompt: "Sort each cost or risk by where it shows up in the exercise."

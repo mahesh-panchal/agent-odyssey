@@ -33,7 +33,7 @@ questions:
     options:
       - { text: "It behaved on that case, in isolation", correct: true }
       - { text: "The plugin is safe to share with the whole group", misconception: "Evals measure behaviour on cases. Hooks or scripts could still do harm, so safety needs its own review." }
-      - { text: "The Skill will behave the same in every project you open", misconception: "The run had no personal settings, instructions file or other plugins, so your own setup may differ." }
+      - { text: "The Skill will behave the same in every project you open", misconception: "The run had only this plugin loaded, with none of your own settings or other plugins, so your own setup may differ." }
   - type: choice
     prompt: "An agent finishes a task and writes 'all checks passed'. What is the stronger way to confirm it?"
     explain: "An agent marking its own work is a self-check. A script, a separate verifier or a person gives an independent check of the changed files and cites evidence."

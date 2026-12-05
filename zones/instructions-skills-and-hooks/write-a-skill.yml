@@ -1,9 +1,9 @@
 questions:
   - type: choice
     prompt: "What is preloaded from every Skill, before it is used?"
-    explain: "Only descriptions are preloaded. The body loads when the Skill is used, which keeps context small."
+    explain: "Only names and descriptions are preloaded. The body loads when the Skill is used, which keeps context small."
     options:
-      - { text: "Only its short description", correct: true }
+      - { text: "Only its name and short description", correct: true }
       - { text: "The whole SKILL.md and all bundled files", misconception: "Loading everything would crowd the context, which is why descriptions load first." }
       - { text: "Nothing at all", misconception: "The description must be loaded or the agent could not know when to use it." }
   - type: choice

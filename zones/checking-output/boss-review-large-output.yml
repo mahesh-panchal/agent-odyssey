@@ -10,18 +10,18 @@ questions:
       - { text: "Run the whole test suite and merge the change if everything passes", misconception: "Passing tests on a 40-file change prove little, and the agent may have weakened the tests. You still cannot review the change." }
   - type: order
     prompt: "Put a review-budget routine in order."
-    explain: "Plan small, define success first, run it yourself, then review and keep each piece."
+    explain: "Plan first, split the plan into small pieces, set the check before you see the result, run it yourself, then pass on only what you can explain."
     items:
       - "Ask for a plan before any code"
-      - "Split the work into small reviewable pieces"
-      - "Decide how you will check each piece"
-      - "Run the checks yourself"
-      - "Review the piece, then commit it"
+      - "Split the plan into small reviewable pieces"
+      - "Ground each piece in a check before you see it"
+      - "Read the piece and run its check yourself"
+      - "Pass on only what you have read and can explain"
     why:
-      "Split the work into small reviewable pieces": "You need the plan before you can split it into pieces."
-      "Decide how you will check each piece": "Decide the check before you see the result, so you cannot rationalise afterwards."
-      "Run the checks yourself": "Run the checks after the piece exists."
-      "Review the piece, then commit it": "Commit after review, so each commit is something you vouch for."
+      "Split the plan into small reviewable pieces": "You need the plan before you can split it into pieces."
+      "Ground each piece in a check before you see it": "Decide the check before you see the result, so you cannot rationalise afterwards."
+      "Read the piece and run its check yourself": "Run the checks after the piece exists."
+      "Pass on only what you have read and can explain": "Pass on only work you have read yourself and can explain."
       "Ask for a plan before any code": "A plan first lets you redirect cheaply, before a wall of code exists."
   - type: faulty-line
     prompt: "This is the agent's summary of its change. Which line should make you stop?"

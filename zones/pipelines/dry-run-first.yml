@@ -26,12 +26,12 @@ questions:
       - { text: "A tool flag that silently changes the result", bin: "Cannot catch", misconception: "The command never runs, so its behaviour is untested." }
       - { text: "Filtering that drops half the reads for the wrong reason", bin: "Cannot catch", misconception: "That needs a real run on a tiny input and a check on the result." }
   - type: choice
-    prompt: "An agent says the new pipeline 'was tested'. Which follow-up is the most useful?"
-    explain: "Ask what was run, on what input, and compared with what. Then repeat the cheap parts yourself."
+    prompt: "An agent says the pipeline passed its dry run. Which follow-up checks the commands, not just the plan?"
+    explain: "A dry run lists the jobs and never runs a command. A tiny real input, compared with an answer you worked out another way, checks the commands."
     options:
-      - { text: "Ask what was run, on which input, and what the output was compared with", correct: true }
-      - { text: "Ask it to run the test suite it wrote and report whether everything passes", misconception: "Tests the agent wrote may only check what it already believes, and its report is still its own claim." }
-      - { text: "Look for a test file in the diff and treat it as proof of testing", misconception: "A test file existing does not show it was run, or that it checks anything meaningful." }
+      - { text: "Run it on a tiny input and compare the output with an answer you computed another way", correct: true }
+      - { text: "Accept it, since the dry run lists every job", misconception: "The list shows the graph. The commands never ran, so their behaviour is untested." }
+      - { text: "Ask the agent to run the dry run again", misconception: "A second dry run reports the same plan and still runs no command." }
   - type: faulty-line
     prompt: "A Snakemake rule an agent wrote. Which line will break the rule on another machine?"
     explain: "The input is a hard-coded path to someone's home directory, so the rule fails on any machine without that path."

@@ -16,12 +16,12 @@ questions:
       - { text: "Check that the journal name exists and treat the citation as real", misconception: "A real journal does not mean the paper exists in it. Look up the specific paper." }
   - type: match
     prompt: "Match each kind of claim to the check that actually tests it."
-    explain: "Each check uses something independent of the agent: your shell, an index, your own data or your own test run."
+    explain: "Each check uses something independent of the agent: your shell, an index or your own recomputation."
     pairs:
       - { left: "A command-line flag the agent says exists", right: "Run the command and read what it says", misconception: "The fastest test of a flag is to run it and read the error." }
       - { left: "A paper the agent says supports a claim", right: "Find the paper yourself and read the relevant part", misconception: "A citation is checked by reading the source, not by re-asking." }
       - { left: "A number the agent says it computed", right: "Recompute it with an independent method", misconception: "A computed value is checked by computing it a second, different way." }
-      - { left: "'All tests pass'", right: "Run the tests yourself and read the output", misconception: "A claim about a run is checked by doing the run." }
+      - { left: "A count of sequences the agent reports", right: "Count the header lines yourself with grep -c", misconception: "A reported count is checked by counting." }
   - type: choice
     prompt: "The agent's answer is long, detailed and confident. What does that tell you about whether it is correct?"
     explain: "Fluency and correctness are separate properties of the output."

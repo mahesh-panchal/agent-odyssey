@@ -51,7 +51,7 @@ You get a report with five claims about the practice project. Some are invented.
 
 1. Save [agent-report.md](../../exercises/checking-output/agent-report.md) in `~/odyssey-scratch/project`. If the project does not exist, follow step 1 of Tokens, Not Letters.
 2. Claim 1 (a count): `grep -c ">" tiny.fasta` counts the header lines.
-3. Claim 2 (a flag): run `python3 gc.py tiny.fasta --min-length 5`, then open `gc.py` and read how it takes its input.
+3. Claim 2 (a flag): run `python3 gc.py tiny.fasta --min-length 11`, then open `gc.py` and read how it takes its input.
 4. Claim 3 (a value): run `python3 gc.py tiny.fasta` and read the `seq3` line.
 5. Claims 4 and 5 (references): a DOI (a permanent identifier for a paper) resolves to a record, or to nothing. Run each, where the `-w` option prints the HTTP status (a number such as 200 for found and 404 for not found):
 
