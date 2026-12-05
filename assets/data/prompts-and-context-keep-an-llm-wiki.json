@@ -106,7 +106,7 @@
    "lines": [
     {
      "text": "1. Never edit or delete anything in raw/.",
-     "why": "Immutable sources let you check any claim against the original."
+     "why": "Sources that never change let you check any claim against the original."
     },
     {
      "text": "2. Write one summary page per source and one page per tool or dataset.",
@@ -179,11 +179,11 @@
     },
     {
      "text": "Ask the agent to lint the wiki and trust a clean report",
-     "misconception": "A lint pass is another model reading the pages, and in the run it reported no problems on a page with an invented claim."
+     "misconception": "A lint pass is another model reading the pages, so it can report no problems on a page with an invented claim."
     },
     {
      "text": "Trust it, because the schema requires a source on every claim",
-     "misconception": "The schema is advice. The page in the run had no source link and a wrong number."
+     "misconception": "The schema is advice. An agent can write a page with no source link and a wrong number."
     }
    ]
   }

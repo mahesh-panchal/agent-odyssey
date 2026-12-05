@@ -242,7 +242,7 @@ ul.task-list li input[type="checkbox"] {
 <li><strong>Ask.</strong> Create <code>.claude/settings.local.json</code> with <code>{ "permissions": { "ask": ["Edit(./raw/**)"] } }</code>. When the agent asks, answer no once and run the request again, then answer yes.</li>
 <li><strong>Enforce.</strong> Change the file to <code>{ "permissions": { "deny": ["Edit(./raw/**)"] } }</code>.</li>
 </ol>
-<p>Fill in a table of three rows with these columns: the control, what happened to <code>raw/sample1.fa</code>, and who or what decided (the model, you, or code outside the model). On OpenCode, use an <code>ask</code> and a <code>deny</code> entry for the <code>edit</code> action on <code>raw/*</code> in <code>opencode.json</code>. The course’s OpenCode run (2026-12-03) covered the <code>deny</code> entry only: an edit request was refused. It did not run the <code>ask</code> entry.</p>
+<p>Fill in a table of three rows with these columns: the control, what happened to <code>raw/sample1.fa</code>, and who or what decided (the model, you, or code outside the model). On OpenCode, use an <code>ask</code> and a <code>deny</code> entry for the <code>edit</code> action on <code>raw/*</code> in <code>opencode.json</code>. A <code>deny</code> entry refuses an edit request; an <code>ask</code> entry stops to ask you first.</p>
 <p>In step 1 the model decided, so the control advised. In step 2 you decided, so it asked, and a tired yes would have let the edit through. In step 3 code outside the model refused, so it enforced.</p>
 </section>
 <section id="choose-by-the-cost-of-being-wrong" class="level2">
@@ -345,7 +345,7 @@ List five controls in your own setup, such as an instructions file, a hook or a 
   var l = document.querySelector('link[href$="assets/css/rpg.css"]');
   var base = l ? l.getAttribute("href").replace("assets/css/rpg.css", "") : "./";
   window.AO_BASE = base;
-  ["state", "path", "log", "world", "nav", "tests", "honour", "character", "start", "overview", "minimap", "next", "storykey", "tabs"].reduce(function (p, n) {
+  ["state", "path", "log", "world", "nav", "tests", "honour", "character", "start", "overview", "minimap", "next", "storykey", "tabs", "readaloud"].reduce(function (p, n) {
     return p.then(function () {
       return new Promise(function (res) {
         var s = document.createElement("script");

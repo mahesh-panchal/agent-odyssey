@@ -207,24 +207,8 @@ and tell me how many times the letter G appears. Reply with only the number.</co
 <li><p>Send the same question twice more. Start a new session first each time (<code>/clear</code> in Claude Code, <code>/new</code> in OpenCode), so every try starts fresh. Write down the three answers.</p></li>
 <li><p>Now send: <code>Count the Gs in long-read.txt by running a command. Show me the command and its output.</code> Read the command it ran, and compare its output with 45.</p></li>
 </ol>
-<p>Compare your answers. The three counts by reading usually disagree with <code>45</code> and with each other, and in the course’s own runs none of them came with a warning. The command gives <code>45</code>, and it gives <code>45</code> every time.</p>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>What the course’s own test runs gave
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-1" class="callout-1-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p>On 2026-12-03, in chat with thinking off (the step-by-step reasoning mode switched off), the true count was 45. <code>ministral-3:8b</code> answered 11, 12 and 13. <code>gemma4:12b</code> answered 33, 29 and 28. <code>qwen3.6</code> (35B) answered 12 and 20. Your model will differ, and the answers change from run to run.</p>
-</div>
-</div>
-</div>
-<p>If your model counts it right, repeat steps 3 to 5 with <code>long-read-400.txt</code> (105 Gs). A longer sequence gives the model more chances to slip. Models that reason step by step before answering were not tested here, so they may do better on 200 bases.</p>
+<p>Compare your answers. The three counts by reading usually disagree with <code>45</code> and with each other (a small model may answer 11, 12 and 13), and none of them comes with a warning. The command gives <code>45</code>, and it gives <code>45</code> every time.</p>
+<p>If your model counts it right, repeat steps 3 to 5 with <code>long-read-400.txt</code> (105 Gs). A longer sequence gives the model more chances to slip. Models that reason step by step before answering may do better on 200 bases.</p>
 </section>
 <section id="battle-tokens-and-scripts" class="level2">
 <h2 class="anchored" data-anchor-id="battle-tokens-and-scripts">Battle: tokens and scripts</h2>
@@ -269,7 +253,7 @@ Replace one “ask the model to count” habit of yours with a script the model 
   var l = document.querySelector('link[href$="assets/css/rpg.css"]');
   var base = l ? l.getAttribute("href").replace("assets/css/rpg.css", "") : "./";
   window.AO_BASE = base;
-  ["state", "path", "log", "world", "nav", "tests", "honour", "character", "start", "overview", "minimap", "next", "storykey", "tabs"].reduce(function (p, n) {
+  ["state", "path", "log", "world", "nav", "tests", "honour", "character", "start", "overview", "minimap", "next", "storykey", "tabs", "readaloud"].reduce(function (p, n) {
     return p.then(function () {
       return new Promise(function (res) {
         var s = document.createElement("script");

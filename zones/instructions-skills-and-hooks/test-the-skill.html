@@ -217,7 +217,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="exercise-read-a-captured-report-no-cost" class="level2">
 <h2 class="anchored" data-anchor-id="exercise-read-a-captured-report-no-cost">Exercise: read a captured report (no cost)</h2>
-<p>The course ran the <code>duplicate-reported</code> case on 2026-12-03 with <code>claude plugin eval . --case duplicate-reported --scaffold --allow-tools Bash --runs 3 --no-publish</code>. It cost $0.69. The case builds a file <code>isolates.fa</code> in which the header <code>iso7</code> appears twice, asks “Is it OK to align?” without naming the Skill, and has two graders: the reply must name <code>iso7</code> as duplicated (a check on the answer), and the Skill must load (a check on the process).</p>
+<p>The captured report comes from the <code>duplicate-reported</code> case, run with <code>claude plugin eval . --case duplicate-reported --scaffold --allow-tools Bash --runs 3 --no-publish</code>. The case builds a file <code>isolates.fa</code> in which the header <code>iso7</code> appears twice, asks “Is it OK to align?” without naming the Skill, and has two graders: the reply must name <code>iso7</code> as duplicated (a check on the answer), and the Skill must load (a check on the process).</p>
 <ol type="1">
 <li>Download and open <a href="../../exercises/instructions-skills-and-hooks/eval-report/report.html">report.html</a> in a browser.</li>
 <li>Find the score for <strong>WITH</strong> and <strong>W/OUT</strong>, and the <strong>Δ</strong>.</li>
@@ -288,7 +288,7 @@ Write an eval case for a Skill of your own: a prompt that leaves it unnamed, and
   var l = document.querySelector('link[href$="assets/css/rpg.css"]');
   var base = l ? l.getAttribute("href").replace("assets/css/rpg.css", "") : "./";
   window.AO_BASE = base;
-  ["state", "path", "log", "world", "nav", "tests", "honour", "character", "start", "overview", "minimap", "next", "storykey", "tabs"].reduce(function (p, n) {
+  ["state", "path", "log", "world", "nav", "tests", "honour", "character", "start", "overview", "minimap", "next", "storykey", "tabs", "readaloud"].reduce(function (p, n) {
     return p.then(function () {
       return new Promise(function (res) {
         var s = document.createElement("script");

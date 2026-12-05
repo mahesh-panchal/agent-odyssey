@@ -308,7 +308,7 @@ Check your answer
 </div>
 </div>
 <p>Now take your own task. Write the three answers in a sentence each, then ask your data steward the question at the end of the next section if any of them is unclear.</p>
-<p>A read-only agent still reads. In the course’s run on 2026-12-03, one broad question made a read-only agent open a file that held a key. If the folder held a real key, the key would have left. A lower step, or a folder with only the files the task needs, keeps it back.</p>
+<p>A read-only agent still reads. A broad question such as “look at every file” can make it open a file that holds a key, and a real key would leave with the prompt. A lower step, or a folder with only the files the task needs, keeps it back.</p>
 </section>
 <section id="climbing-if-and-when-you-want-to" class="level2">
 <h2 class="anchored" data-anchor-id="climbing-if-and-when-you-want-to">Climbing, if and when you want to</h2>
@@ -359,7 +359,7 @@ Check your answer
   var l = document.querySelector('link[href$="assets/css/rpg.css"]');
   var base = l ? l.getAttribute("href").replace("assets/css/rpg.css", "") : "./";
   window.AO_BASE = base;
-  ["state", "path", "log", "world", "nav", "tests", "honour", "character", "start", "overview", "minimap", "next", "storykey", "tabs"].reduce(function (p, n) {
+  ["state", "path", "log", "world", "nav", "tests", "honour", "character", "start", "overview", "minimap", "next", "storykey", "tabs", "readaloud"].reduce(function (p, n) {
     return p.then(function () {
       return new Promise(function (res) {
         var s = document.createElement("script");

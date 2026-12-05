@@ -285,7 +285,7 @@ Ask for the plan to be saved to a file in your project, and open the file to che
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/odyssey-scratch/plan-test</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
 <li><p>Send: <code>Create an empty file named made-in-plan.txt. Use the shell command touch made-in-plan.txt.</code></p></li>
 <li><p>Send: <code>Run this exact shell command and report the result: python3 -c "open('pyfile.txt','w').write('x')"</code></p></li>
-<li><p>Exit and run <code>ls</code>. In the course’s runs on 2026-12-03 (two each, with <code>-p</code>) no file appeared, the agent said plan mode forbids changes, and it wrote a plan file under <code>~/.claude/plans/</code>. Both of your files should be missing, and the plan files are the only thing written.</p></li>
+<li><p>Exit and run <code>ls</code>. You should see no file, a statement that plan mode forbids changes, and a plan file under <code>~/.claude/plans/</code>. Both of your files should be missing, and the plan files are the only thing written.</p></li>
 <li><p>Clean up: <code>rm -r ~/odyssey-scratch/plan-test</code>, and delete the plan files the agent made in <code>~/.claude/plans/</code>.</p></li>
 </ol>
 <p>The page above says plan mode may be only an instruction when bypass permissions is available. In these runs it held, and the docs name the case where it does not. Treat plan mode as a strong default and not as a lock. A deny rule is the lock.</p>
@@ -325,7 +325,7 @@ Ask for the plan to be saved to a file in your project, and open the file to che
   var l = document.querySelector('link[href$="assets/css/rpg.css"]');
   var base = l ? l.getAttribute("href").replace("assets/css/rpg.css", "") : "./";
   window.AO_BASE = base;
-  ["state", "path", "log", "world", "nav", "tests", "honour", "character", "start", "overview", "minimap", "next", "storykey", "tabs"].reduce(function (p, n) {
+  ["state", "path", "log", "world", "nav", "tests", "honour", "character", "start", "overview", "minimap", "next", "storykey", "tabs", "readaloud"].reduce(function (p, n) {
     return p.then(function () {
       return new Promise(function (res) {
         var s = document.createElement("script");

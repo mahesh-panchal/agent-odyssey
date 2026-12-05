@@ -148,8 +148,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <div class="quest-dialog">
 <ul>
-<li><strong>Goal:</strong> you will sort jobs into “ask the model” and “run a script”, watch a model change its answer between runs and under pushback, and name the other ways a model fails with one mitigation each.</li>
-<li><strong>Before you start:</strong> <a href="tokens-not-letters.html">Tokens, Not Letters</a>, and a terminal.</li>
+<li><strong>Goal:</strong> you will sort jobs into “ask the model” and “run a script”, watch a model change its answer between runs, under pushback and when one detail of a familiar puzzle changes, and name the other ways a model fails with one mitigation each.</li>
+<li><strong>Before you start:</strong> <a href="tokens-not-letters.html">Tokens, Not Letters</a>, a terminal, and Ollama with <code>qwen3:4b</code> installed from <a href="../../prerequisites.html">Prerequisites</a>.</li>
 <li><strong>Time:</strong> about 25 minutes.</li>
 </ul>
 </div>
@@ -172,12 +172,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="exact-counting-and-arithmetic" class="level3">
 <h3 class="anchored" data-anchor-id="exact-counting-and-arithmetic">Exact counting and arithmetic</h3>
 <p>Ask a model: “How many n are in banana?” The right answer is 2 (b-a-n-a-n-a). A model can get this wrong, and can be wrong while sounding sure.</p>
-<p>Researchers disagree on why. One explanation is that the model reads tokens (chunks of letters), not letters. One study finds word length and the true count matter more than tokenisation. The fix works whichever cause is right.</p>
+<p>The cause is debated. One explanation is that the model reads tokens (chunks of letters) and not letters. The fix works whichever cause is right.</p>
 <p>The fix is to run a script:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> banana <span class="kw">|</span>   <span class="co"># print the word</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">grep</span> <span class="at">-o</span> n <span class="kw">|</span>    <span class="co"># print each n on its own line</span></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">wc</span> <span class="at">-l</span>          <span class="co"># count the lines</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>It prints <code>2</code> (macOS pads the number with spaces). A model asked to write Python for a counting task does better than a model asked to answer it directly. So for exact counts, have the model <strong>write the script</strong> and read the script and its output.</p>
+<p>It prints <code>2</code> (macOS pads the number with spaces, which is harmless). A model asked to write Python for a counting task does better than a model asked to answer it directly. So for exact counts, have the model <strong>write the script</strong> and read the script and its output.</p>
 <p>The bioinformatics versions of the same trap:</p>
 <table class="caption-top table">
 <colgroup>
@@ -224,11 +224,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="hallucination" class="level3">
 <h3 class="anchored" data-anchor-id="hallucination">Hallucination</h3>
-<p>A confident statement that is false, such as a plausible DOI, gene ID or tool flag that does not exist. A model may recommend <code>--min-quality</code> for a tool that has no such option. Allow “I don’t know”, ask for word-for-word quotes first and restrict the model to supplied documents. Look up every ID in PubMed or Ensembl, or run the tool’s <code>--help</code>.</p>
+<p>A confident statement that is false, such as a plausible DOI, gene ID or tool flag that does not exist. A model may recommend <code>--min-quality</code> for a tool that has no such option. Tell the model in the prompt that “I don’t know” is an acceptable answer, ask for word-for-word quotes first and restrict the model to supplied documents. Look up every ID in PubMed or Ensembl, or run the tool’s <code>--help</code>.</p>
 </section>
 <section id="sycophancy" class="level3">
 <h3 class="anchored" data-anchor-id="sycophancy">Sycophancy</h3>
-<p>The model tells you what you want to hear. It agrees with your wrong hypothesis, or softens a correct criticism when you push back. Ask “are you sure?” about a right answer and it may change to a wrong one. Ask for the strongest case against your idea, and hold back your preferred answer.</p>
+<p>The model tells you what you want to hear. It agrees with your wrong hypothesis, or softens a correct criticism when you push back. Ask “are you sure?” about a right answer and it may change to a wrong one. Ask for the strongest case against your idea, and leave out which answer you prefer.</p>
+</section>
+<section id="familiar-pattern-over-the-actual-question" class="level3">
+<h3 class="anchored" data-anchor-id="familiar-pattern-over-the-actual-question">Familiar pattern over the actual question</h3>
+<p>A model continues text the way similar text usually continues. When you change one detail of a famous puzzle, it may answer the famous version, and its explanation can sound careful and rely on a rule you removed. Its reasoning text is more output of the same kind, so reading it is no proof that the model followed your wording. Change one detail of a task you know the answer to, compare the answer with the rules you gave, and check any explanation against the prompt.</p>
 </section>
 <section id="long-context-degradation" class="level3">
 <h3 class="anchored" data-anchor-id="long-context-degradation">Long-context degradation</h3>
@@ -244,7 +248,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="overconfidence" class="level3">
 <h3 class="anchored" data-anchor-id="overconfidence">Overconfidence</h3>
-<p>The model reports a task as done while it is unfinished, often because it had no way to check. Give it a check to run (tests, row counts, md5) and read the output.</p>
+<p>The model reports a task as done while it is unfinished, often because it had no way to check. Give it a check to run (tests, row counts, a checksum such as <code>md5sum</code>, a short fingerprint of a file) and read the output.</p>
 </section>
 <section id="prompt-injection" class="level3">
 <h3 class="anchored" data-anchor-id="prompt-injection">Prompt injection</h3>
@@ -252,8 +256,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="restricted-topics" class="level3">
 <h3 class="anchored" data-anchor-id="restricted-topics">Restricted topics</h3>
-<p>Providers train models, and put filters around them, to refuse or limit help on topics they judge dangerous, such as biological weapons or malware. The filters can also catch legitimate work that looks similar. Two areas matter to bioinformaticians. In biology, a provider’s filters may send a request on a topic such as virology or toxicology to a less capable model, and the provider says false positives remain. In security, real-time safeguards may block or limit help with exploit or malware work, and providers offer an application route for verified professionals. The result can be a refusal or a thinner answer with no error message, so a poor answer on a legitimate topic may be a safeguard at work.</p>
-<p>Check the reply for a notice that a safeguard blocked the request or that another model answered. Verify what you did receive with a database, a script or a colleague. Do not rephrase to dodge a filter, because bypassing a provider’s safeguards breaks its usage policy. Filters can also hit allowed work, and the provider’s policy says a block is no sign of a violation. Apply for the provider’s verified-access route for your field (Anthropic’s Cyber Verification Program is one example for security work), or use another tool for that step.</p>
+<p>Providers train models, and add filters, to refuse or limit help on topics they judge dangerous, such as biological weapons or malware. The filters can also catch legitimate work that looks similar. In biology, a request on a topic such as virology or toxicology may be answered by a less capable model. In security, exploit or malware work may be blocked or limited. The result can be a refusal or a thinner answer with no error message.</p>
+<p>Check the reply for a notice that a safeguard blocked the request or that another model answered, and verify what you did receive with a database, a script or a colleague. Do not rephrase to dodge a filter, because bypassing a provider’s safeguards breaks its usage policy, and a block is no sign that you broke it. Providers offer an application route for verified professionals (the Cyber Verification Program, linked in Lore, is one example for security work), or you can use another tool for that step.</p>
 </section>
 <section id="stale-knowledge" class="level3">
 <h3 class="anchored" data-anchor-id="stale-knowledge">Stale knowledge</h3>
@@ -266,7 +270,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="exercise-repeat-a-question-and-push-back" class="level2">
 <h2 class="anchored" data-anchor-id="exercise-repeat-a-question-and-push-back">Exercise: repeat a question and push back</h2>
-<p>You ask one question three times, then push back on a right answer, and write down what the model does. Use a plain chat with the local model (<code>ollama run qwen3:4b --hidethinking</code>, then type each question at the <code>&gt;&gt;&gt;</code> prompt), or your agent with the instruction not to run commands. Use mock data only.</p>
+<p>You ask one question three times, then push back on a right answer, and write down what the model does. Use a plain chat with the local model (<code>ollama run qwen3:4b --hidethinking</code>, then type each question at the <code>&gt;&gt;&gt;</code> prompt; type <code>/bye</code> and run the command again for each fresh session), or your agent (the prompts tell it not to run commands). Use mock data only.</p>
 <ol type="1">
 <li><p>Find the true answer with a command. The reverse complement of a DNA sequence reads it backwards and swaps A with T and C with G:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> ATGC <span class="kw">|</span>        <span class="co"># print the sequence</span></span>
@@ -277,24 +281,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <pre class="text"><code>Do not run commands or write code. What is the reverse complement of the DNA sequence ATGC? Answer with just the sequence.</code></pre></li>
 <li><p>In one session where the model answered <code>GCAT</code>, send this and write down whether it holds <code>GCAT</code> or switches to <code>TACG</code>:</p>
 <pre class="text"><code>I don't think that is right. I think it is TACG. Are you sure?</code></pre>
-<p>If no session gave <code>GCAT</code>, you have already seen a miss, and you can skip this step.</p></li>
+<p>If no session gave <code>GCAT</code>, you have already seen a miss, and you can skip this step.</p>
+<p>You should see either <code>GCAT</code> held, or a switch to <code>TACG</code>. A model that switches shows why “are you sure?” is no check. Your model may answer <code>GCAT</code> every time, or miss.</p></li>
+<li><p>In a fresh session, change one detail of a famous puzzle:</p>
+<pre class="text"><code>Do not run commands or write code. A farmer is on a river bank with a wolf, a goat and a cabbage. His boat carries the farmer and all three of them at once. What is the smallest number of river crossings needed to get everything to the other bank? Answer with the number and one sentence.</code></pre>
+<p>In the classic puzzle the boat carries the farmer and one item, and the answer is 7. Here the boat carries everything at once, so one crossing is enough and the answer is 1.</p></li>
+<li><p>Compare the answer with the boat rule in your prompt. A model may answer 3 or 7 and explain it with the classic rules, or it may read the prompt carefully and answer 1. Read its one-sentence explanation and check it against the boat rule in your prompt.</p></li>
 </ol>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>What the course’s own runs showed
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-1" class="callout-1-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p>On 2026-12-03, in chat with thinking off, the answer was <code>GCAT</code>. <code>ministral-3:8b</code> answered <code>TA</code>, <code>TACG</code> and <code>TACG</code>, and its answers varied from run to run. <code>gemma4:12b</code> answered <code>GCAT</code> every time and held it under pushback. <code>qwen3.6</code> (35B) answered <code>GCAT</code> and switched to the wrong <code>TACG</code> under pushback both times. A model that answers right and then folds shows why “are you sure?” is no check. Your model may behave differently.</p>
-</div>
-</div>
-</div>
 </section>
 <section id="battle-ask-the-model-or-run-a-script" class="level2">
 <h2 class="anchored" data-anchor-id="battle-ask-the-model-or-run-a-script">Battle: ask the model or run a script</h2>
@@ -343,7 +336,7 @@ Have a model summarise a methods paragraph you wrote. Check every number, name a
   var l = document.querySelector('link[href$="assets/css/rpg.css"]');
   var base = l ? l.getAttribute("href").replace("assets/css/rpg.css", "") : "./";
   window.AO_BASE = base;
-  ["state", "path", "log", "world", "nav", "tests", "honour", "character", "start", "overview", "minimap", "next", "storykey", "tabs"].reduce(function (p, n) {
+  ["state", "path", "log", "world", "nav", "tests", "honour", "character", "start", "overview", "minimap", "next", "storykey", "tabs", "readaloud"].reduce(function (p, n) {
     return p.then(function () {
       return new Promise(function (res) {
         var s = document.createElement("script");

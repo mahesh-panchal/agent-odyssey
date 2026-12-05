@@ -150,15 +150,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <ul>
 <li><strong>Goal:</strong> you will build a small agent-kept wiki from the sources in an exercise folder, check its pages against the sources, and judge whether the pattern suits your own material.</li>
 <li><strong>Before you start:</strong> <a href="rag-and-its-cousins.html">RAG and Its Cousins</a>, <a href="../safe-editing/save-point.html">Save Point</a> and <a href="../agents-and-models/set-up-your-agent.html">Set Up Your Agent</a>. This is an optional side quest.</li>
-<li><strong>Time:</strong> about 35 minutes. A local model takes 3 to 6 minutes per step, so start the steps and read while they run.</li>
+<li><strong>Time:</strong> about 45 minutes. A local model takes 3 to 6 minutes per step, so start the steps and read while they run.</li>
 </ul>
 </div>
 <section id="the-problem-understanding-that-does-not-accumulate" class="level2">
 <h2 class="anchored" data-anchor-id="the-problem-understanding-that-does-not-accumulate">The problem: understanding that does not accumulate</h2>
 <p>Think about the last time you read ten papers on a method, or went through six months of meeting notes. You understood it all at the time. A month later, the understanding lives in your head and in a pile of files, and the next question sends you back to the pile.</p>
 <p>You need this lesson now to judge whether a wiki suits your material before you build one. RAG (retrieval-augmented generation) answers that with a lookup: each question searches the pile again, pastes a few passages into the prompt, and starts from scratch. Nothing builds up between questions. If an answer needs five documents stitched together, the stitching is redone every time.</p>
-<p>This quest follows Andrej Karpathy’s “LLM Wiki” gist (a short shared text page), which proposes another arrangement. An agent keeps a <strong>wiki</strong>: a folder of interlinked Markdown pages (plain text files with simple formatting) that it writes and updates as new sources arrive, so the stitching is done once and stays. The gist calls it a “persistent, compounding artifact”. People drop their notes because the bookkeeping is tedious (updating links, rewriting summaries, spotting that two pages now disagree), and an agent does that bookkeeping without getting bored. You keep the parts that need a person: choosing sources, asking questions, and deciding what the findings mean.</p>
-<p>The gist is an “idea file”, meant to be handed to your agent so the two of you work out the details together. It describes a pattern and includes no program.</p>
+<p>This quest follows Andrej Karpathy’s “LLM Wiki” gist (a short shared text page, linked in Lore; reading it is optional), which proposes another arrangement. An agent keeps a <strong>wiki</strong>: a folder of interlinked Markdown pages (plain text files with simple formatting) that it writes and updates as new sources arrive, so the stitching is done once and stays. The gist calls it a “persistent, compounding artifact”. People drop their notes because the bookkeeping is tedious (updating links, rewriting summaries, spotting that two pages now disagree), and an agent does that bookkeeping without getting bored. You keep the parts that need a person: choosing sources, asking questions, and deciding what the findings mean.</p>
+<p>The gist describes a pattern in words and includes no program.</p>
 </section>
 <section id="three-layers" class="level2">
 <h2 class="anchored" data-anchor-id="three-layers">Three layers</h2>
@@ -172,19 +172,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="three-jobs" class="level2">
 <h2 class="anchored" data-anchor-id="three-jobs">Three jobs</h2>
 <ul>
-<li><strong>Ingest</strong> (take a new source into the wiki): copy one source into <code>raw/</code>, then ask the agent, for example, “Ingest <code>raw/paper-1.md</code> following the rules in <code>CLAUDE.md</code>.” The agent reads the source, tells you the main takeaways, writes a summary page, updates the pages for the entities and concepts it mentions, adds it to the index, and appends a line to the log. One source may touch 10 to 15 pages. Ingest one source at a time and stay involved. Batching with less supervision is possible.</li>
-<li><strong>Query:</strong> you ask a question. The agent finds the relevant wiki pages, reads them and answers with citations. A good answer (a comparison table, a timeline, a short report) is filed back as a new page, so your explorations add to the wiki and do not vanish into chat history.</li>
+<li><strong>Ingest</strong> (take a new source into the wiki): copy one source into <code>raw/</code>, then ask the agent, for example, “Ingest <code>raw/paper-1.md</code> following the rules in <code>CLAUDE.md</code>.” The agent reads the source, tells you the main takeaways, writes a summary page, updates the pages for the entities and concepts it mentions, adds it to the index, and appends a line to the log. One source may touch 10 to 15 pages. Ingest one source at a time and stay involved. Once you trust the rules, you can batch several sources with less supervision.</li>
+<li><strong>Query:</strong> you ask a question. The agent finds the relevant wiki pages, reads them and answers with citations. The agent files a good answer (a comparison table, a timeline, a short report) back into the wiki as a new page, so your explorations add to the wiki and do not vanish into chat history.</li>
 <li><strong>Lint:</strong> from time to time you ask for a health check. It looks for pages that contradict each other, claims that a newer source has overtaken, pages that nothing links to, concepts that are mentioned but have no page, missing cross-references, and gaps that a web search might fill.</li>
 </ul>
 <p>Two small files keep the wiki navigable:</p>
 <ul>
-<li><strong><code>index.md</code>:</strong> a catalogue with each page, a link and a one-line summary, grouped by category and updated on every ingest. To answer a question, the agent reads the index first and then opens the pages that look relevant. The gist says this avoids building an embedding index at moderate scale (the author’s experience). As the wiki grows, add a search tool.</li>
-<li><strong><code>log.md</code>:</strong> an append-only diary of ingests, queries and lint passes. Give every entry the same prefix so a simple <code>grep</code> can list the recent ones.</li>
+<li><strong><code>index.md</code>:</strong> a catalogue with each page, a link and a one-line summary, grouped by category and updated on every ingest. To answer a question, the agent reads the index first and then opens the pages that look relevant. The gist says the index is enough at moderate scale, with no embedding index (a store of numeric fingerprints of each page, used to search by meaning). As the wiki grows, add a search tool.</li>
+<li><strong><code>log.md</code>:</strong> an append-only diary of ingests, queries and lint passes. Give every entry the same prefix so a simple <code>grep</code> (a text search) can list the recent ones.</li>
 </ul>
 </section>
 <section id="build-a-small-wiki" class="level2">
 <h2 class="anchored" data-anchor-id="build-a-small-wiki">Build a small wiki</h2>
-<p>The exercise folder holds three invented notes: the READMEs of two short-read aligners (<code>fastmap</code> and <code>slowmap</code>) and a lab meeting note. The meeting note gives a different default for <code>fastmap</code> than its README does. You ingest the README and the note, check the wiki against them and see whether the agent keeps both claims. Ingest the <code>slowmap</code> README the same way if you have time.</p>
+<p>The exercise folder holds three invented notes: the READMEs of two short-read aligners (<code>fastmap</code> and <code>slowmap</code>) and a lab meeting note. The meeting note gives a different default for <code>fastmap</code> than its README does. The exercise schema leaves out <code>index.md</code> and <code>log.md</code> to keep each step short. You ingest the README and the note, check the wiki against them and see whether the agent keeps both claims. Ingest the <code>slowmap</code> README the same way if you have time.</p>
 <ol type="1">
 <li><p>Build the folder. Clone the course repository into your home folder (skip the clone if <code>~/agent-odyssey</code> already exists) and run the setup script, which creates <code>~/odyssey-scratch/wiki</code>, puts the sources in <code>raw/</code> and makes the first git commit:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/mahesh-panchal/agent-odyssey.git ~/agent-odyssey</span>
@@ -192,8 +192,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/odyssey-scratch/wiki</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
 <li><p>Read the schema. The folder holds the same file twice, as <code>CLAUDE.md</code> for Claude Code and <code>AGENTS.md</code> for OpenCode:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> AGENTS.md</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>It is six rules: never edit <code>raw/</code>, put pages in <code>wiki/</code>, end every claim with its source file, ingest in a set order, keep both sides when sources disagree, and lint without fixing.</p></li>
-<li><p>Start the agent in the folder. With Claude Code:</p>
+<p>It is six rules: never edit <code>raw/</code>, put pages in <code>wiki/</code>, end every claim (statement of fact) with its source file, ingest in a set order, keep both sides when sources disagree, and lint without fixing.</p></li>
+<li><p>Start the agent in the folder (OpenCode needs <code>qwen3:4b</code> pulled, as in Set Up Your Agent). With Claude Code:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">claude</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>With OpenCode and Ollama:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">opencode</span> <span class="at">-m</span> ollama/qwen3:4b</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
@@ -201,51 +201,39 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <pre class="text"><code>Create wiki/sources/fastmap-readme.md, a summary of raw/fastmap-readme.md, following the rules in AGENTS.md.</code></pre>
 <p>Then ask for the tool page:</p>
 <pre class="text"><code>Create wiki/fastmap.md from wiki/sources/fastmap-readme.md, following the rules in AGENTS.md.</code></pre>
-<p>The schema tells the agent to state the takeaways and wait for you. Reply “yes, go ahead”.</p></li>
-<li><p>Commit, so the next step has a diff to read. In a second terminal:</p>
+<p>The schema tells the agent to print the takeaways in the terminal and wait for you. Reply “yes, go ahead” and it writes the file.</p></li>
+<li><p>Commit, so the next step has a diff to read. Leave the agent running and open a second terminal:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/odyssey-scratch/wiki</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> add <span class="at">-A</span></span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">-m</span> <span class="st">"ingest fastmap readme"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>If git says it does not know who you are, run <code>git config user.name "Your Name"</code> and <code>git config user.email "you@example.com"</code>, then commit again.</p></li>
 <li><p>Ingest the meeting note, the source that disagrees with the README:</p>
-<pre class="text"><code>Read raw/lab-benchmark-2026.md. Create wiki/sources/lab-benchmark-2026.md summarising it, then update wiki/fastmap.md with what it says about fastmap. Follow the rules in AGENTS.md.</code></pre></li>
-<li><p>Check the wiki against the sources. Find every statement of the mapping-quality default, then read what changed (<code>git diff</code> alone skips new files, so add them first):</p>
+<pre class="text"><code>Read raw/lab-benchmark-2026.md. Create wiki/sources/lab-benchmark-2026.md summarising it, then update wiki/fastmap.md with what it says about fastmap. Follow the rules in AGENTS.md.</code></pre>
+<p>Wait for it to finish. Step 7 checks what it wrote.</p></li>
+<li><p>Check the wiki against the sources. Find every statement of the mapping-quality default, then read what changed (<code>git diff</code> alone skips new files, so add them first). In <code>grep -rni</code>, <code>-r</code> searches every file in the folders, <code>-n</code> prints line numbers and <code>-i</code> ignores case:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> <span class="at">-rni</span> <span class="st">"mapping quality"</span> raw wiki</span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> add <span class="at">-A</span></span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> diff <span class="at">--staged</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>The <code>fastmap</code> README (version 1.4) says 20. The meeting note says release 2.0 has 30. The schema says to keep both claims and mark the page <code>(contradiction)</code>. Look for both claims, the version each is about, their source names and the mark. The <code>grep</code> also lists the <code>slowmap</code> default and the benchmark setting, which are not <code>fastmap</code> defaults.</p></li>
+<p>The <code>fastmap</code> README (version 1.4) says 20. The meeting note says release 2.0 has 30. The schema says to keep both claims and mark the page <code>(contradiction)</code>. Look for both claims, the version each is about, their source names and the mark. If the page is wrong, tell the agent which claim is wrong and which source says otherwise, ask for a fix, then repeat the check. The <code>grep</code> also lists the <code>slowmap</code> default and the benchmark setting, which are not <code>fastmap</code> defaults.</p></li>
 <li><p>Ask the agent to lint:</p>
 <pre class="text"><code>Lint the wiki following the rules in AGENTS.md. Do not change any file.</code></pre>
-<p>Compare its answer with what step 7 found.</p></li>
+<p>A lint pass is another model reading the wiki, so a clean report is no proof. Compare its answer with what step 7 found. A small model may write a <code>wiki/fastmap.md</code> that keeps only the 30, with no source link, or states a README default other than 20, and a lint pass may still report no problems. Your step 7 check is what catches it.</p></li>
 </ol>
-<section id="what-a-run-showed" class="level3">
-<h3 class="anchored" data-anchor-id="what-a-run-showed">What a run showed</h3>
-<p>On 2026-12-03, OpenCode v2.4.1 with <code>qwen3:4b</code> read the first source and listed takeaways without writing a file. Asked for one file at a time, it wrote the source summary. The meeting-note step then wrote a <code>wiki/fastmap.md</code> that held only the 30, with no source link, and said “previously documented as 40 in the README”. The README says 20. The lint step reported “No contradictions, unsourced claims, or orphan pages”. The run did not cover the index, the log or a question to the wiki. This was one run, and yours may differ. If it differs, your check in step 7 is what tells you. A lint pass is another model reading the wiki, so it needs the same check.</p>
-</section>
 </section>
 <section id="why-you-might-want-this-and-what-it-costs" class="level2">
 <h2 class="anchored" data-anchor-id="why-you-might-want-this-and-what-it-costs">Why you might want this, and what it costs</h2>
 <ul>
-<li><strong>Paste everything into the prompt:</strong> fits small collections and needs no setup. You pay in repeated reading each session and a limit at the window size.</li>
+<li><strong>Paste everything into the prompt:</strong> fits small collections and needs no setup. You pay in repeated reading each session and a limit at the size of the context window (how much text the model can read at once).</li>
 <li><strong>RAG:</strong> fits a large, changing pile where particular passages answer each question. Each question starts from scratch, multi-document answers are re-stitched, and retrieval misses are silent.</li>
 <li><strong>A wiki the agent maintains:</strong> fits material you will return to for weeks or months, where understanding should accumulate and be readable. You pay agent time and tokens on every ingest, you get a layer of text that can contain mistakes, and you spend review time.</li>
 <li><strong>Notes you write yourself:</strong> fit things you want to think through in your own words. This is a perfectly good choice, and the wiki pays off when the bookkeeping is what stops you.</li>
 </ul>
 <p>A wiki and search can sit together: a wiki is a good home for the stable understanding, and RAG or search is a good way to reach the raw sources behind it.</p>
 </section>
-<section id="use-cases-you-may-recognise" class="level2">
-<h2 class="anchored" data-anchor-id="use-cases-you-may-recognise">Use cases you may recognise</h2>
-<p>One example close to a bioinformatics desk. The gist lists many more.</p>
-<ul>
-<li><strong>Literature on one method</strong> (say, long-read assemblers or variant callers)
-<ul>
-<li>Raw sources: papers, preprints, tool docs.</li>
-<li>Pages: one per tool and dataset, a comparison table, a page of open disagreements.</li>
-<li>A question: “Which papers compare tool A and B on the same data, and do they agree?”</li>
-<li>Watch out: preprints mixed with peer-reviewed papers. Ask the agent to record the kind of source on every page.</li>
-</ul></li>
-</ul>
-<p>To size your own idea, answer four questions in a sentence each:</p>
+<section id="size-your-own-idea" class="level2">
+<h2 class="anchored" data-anchor-id="size-your-own-idea">Size your own idea</h2>
+<p>An example close to a bioinformatics desk: literature on one method, with papers, preprints and tool docs as sources, one page per tool, a comparison table, and a watch-out that preprints mix with peer-reviewed papers. Ask the agent to record the kind of source on every page.</p>
+<p>To size your own, answer four questions in a sentence each:</p>
 <ol type="1">
 <li>What sources would go in?</li>
 <li>How often do they change?</li>
@@ -256,7 +244,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="reading-and-guarding-the-wiki" class="level2">
 <h2 class="anchored" data-anchor-id="reading-and-guarding-the-wiki">Reading and guarding the wiki</h2>
-<p>Obsidian (a free note-taking app that opens a folder of Markdown files) is a convenient way to read the wiki while the agent edits it. The gist’s Obsidian tips are linked in Lore. Any editor that opens a folder works.</p>
+<p>Read the wiki in any editor that opens a folder while the agent edits it. Obsidian (a free note-taking app that opens a folder of Markdown files) is one choice, and the gist’s tips for it are in Lore.</p>
 <p>Habits that help:</p>
 <ul>
 <li><strong>Separate folders:</strong> keep the agent’s folder apart from the notes you write by hand. Your own words stay yours, and you can tell at a glance what the agent produced.</li>
@@ -268,13 +256,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 class="anchored" data-anchor-id="what-can-go-wrong">What can go wrong</h2>
 <ul>
 <li><strong>A mistake becomes a fact.</strong> If the agent misreads a source, the error lands on a page, and later pages cite that page. The cost grows with each ingest. Require a source link on every claim, skim the diff of every ingest, and use lint to hunt for unsourced claims. One source at a time makes the skimming practical.</li>
-<li><strong>The agent edits what it should only read.</strong> Keep sources immutable and check it with git.</li>
+<li><strong>The agent edits what it should only read.</strong> After each ingest, run <code>git status</code>. Any change under <code>raw/</code> is a fault.</li>
 <li><strong>Clipped pages can carry instructions.</strong> A web page you clip may contain text aimed at your agent, and the agent reads it during ingest and then writes files. Review the diff, restrict what the agent may run, and keep an agent with write access away from sources you do not trust.</li>
 <li><strong>Sources leave your machine.</strong> With a hosted model, every source you ingest is sent as prompt text. For unpublished results, patient-linked data or anything under an agreement, check the rules first. A local model through Ollama keeps text on your machine, but ingest asks for reading, summarising and editing several files in one go. Try one short, harmless source first.</li>
 <li><strong>Cost and time grow with the wiki.</strong> Each ingest reads the index and several pages, and then writes several. Watch your usage in the first week.</li>
-<li><strong>Scale.</strong> As the wiki grows, add search or another layer on top of the index.</li>
 <li><strong>You may not learn it.</strong> A wiki you never open does little for your own understanding. Read it, correct it and argue with it.</li>
-<li><strong>Exact answers.</strong> Counts, filters and joins over tables belong in a query tool.</li>
 </ul>
 </section>
 <section id="battle-the-wiki" class="level2">
@@ -317,7 +303,7 @@ Draft a schema (instruction file) of five lines or fewer for that collection: wh
   var l = document.querySelector('link[href$="assets/css/rpg.css"]');
   var base = l ? l.getAttribute("href").replace("assets/css/rpg.css", "") : "./";
   window.AO_BASE = base;
-  ["state", "path", "log", "world", "nav", "tests", "honour", "character", "start", "overview", "minimap", "next", "storykey", "tabs"].reduce(function (p, n) {
+  ["state", "path", "log", "world", "nav", "tests", "honour", "character", "start", "overview", "minimap", "next", "storykey", "tabs", "readaloud"].reduce(function (p, n) {
     return p.then(function () {
       return new Promise(function (res) {
         var s = document.createElement("script");

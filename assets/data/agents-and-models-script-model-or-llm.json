@@ -119,7 +119,7 @@
   },
   {
    "type": "choice",
-   "prompt": "In the exercise, the model turns `E. coli K-12` into `Escherichia coli`. What is the lesson?",
+   "prompt": "In the exercise, a model may turn `E. coli K-12` into `Escherichia coli`. What is the lesson?",
    "explain": "The output looks right and has lost the strain. Compare the output with the input, as `paste` does.",
    "options": [
     {
@@ -132,7 +132,7 @@
     },
     {
      "text": "A second run of the model will catch the lost strain",
-     "misconception": "The model gave the same answer on repeat runs, so a rerun shows nothing new."
+     "misconception": "A rerun can repeat the same output. Only a comparison with the input shows what was lost."
     }
    ]
   }

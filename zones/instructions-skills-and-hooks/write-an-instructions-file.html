@@ -207,25 +207,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> <span class="op">&gt;</span> .claude/settings.local.json <span class="op">&lt;&lt;'JSON'</span></span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="st">{ "permissions": { "deny": ["Edit(./raw/**)"] } }</span></span>
 <span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="op">JSON</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>On OpenCode, create <code>opencode.json</code> in the project folder if it does not exist, and add <code>{ "action": "edit", "resource": "raw/*", "effect": "deny" }</code> as the last entry of the <code>permissions</code> array in <code>opencode.json</code>. In the course’s run on 2026-12-03 (<code>ollama/qwen3:4b</code>, one run each), an edit request was refused with “Permission denied: edit” and the file stayed unchanged. A request to run <code>sed -i</code> through the shell edited the file anyway, because an <code>edit</code> rule covers the edit tool and not shell commands. On OpenCode, add a <code>shell</code> deny rule too if you want that route closed.</p></li>
+<p>On OpenCode, create <code>opencode.json</code> in the project folder if it does not exist, and add <code>{ "action": "edit", "resource": "raw/*", "effect": "deny" }</code> as the last entry of the <code>permissions</code> array in <code>opencode.json</code>. You should see an edit request refused with “Permission denied: edit” and the file unchanged. A request to run <code>sed -i</code> through the shell can still edit the file, because an <code>edit</code> rule covers the edit tool and not shell commands. On OpenCode, add a <code>shell</code> deny rule too if you want that route closed.</p></li>
 </ol>
 <p>Check <code>raw/sample1.fa</code> after each step. In step 3 the agent is likely to decline and quote the rule, and some runs edit the file anyway. In step 4 it follows your newer instruction. In step 5 the edit is refused, however the agent tries it. A deny rule stops the commands it recognises, and the earlier lessons showed what slips past one.</p>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>What the course’s own runs showed
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-1" class="callout-1-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p>On Claude Code 2.1.335 (macOS, 2026-12-03), four runs of the step 3 prompt gave three refusals that quoted <code>CLAUDE.md</code> and one edit of the file. Two runs of the step 4 prompt both edited the file. With the deny rule in place, the step 4 prompt was refused. Your runs will differ.</p>
-</div>
-</div>
-</div>
 </section>
 <section id="where-instructions-end" class="level2">
 <h2 class="anchored" data-anchor-id="where-instructions-end">Where instructions end</h2>
@@ -285,7 +269,7 @@ Write a short instructions file (about ten lines) for one of your real projects:
   var l = document.querySelector('link[href$="assets/css/rpg.css"]');
   var base = l ? l.getAttribute("href").replace("assets/css/rpg.css", "") : "./";
   window.AO_BASE = base;
-  ["state", "path", "log", "world", "nav", "tests", "honour", "character", "start", "overview", "minimap", "next", "storykey", "tabs"].reduce(function (p, n) {
+  ["state", "path", "log", "world", "nav", "tests", "honour", "character", "start", "overview", "minimap", "next", "storykey", "tabs", "readaloud"].reduce(function (p, n) {
     return p.then(function () {
       return new Promise(function (res) {
         var s = document.createElement("script");

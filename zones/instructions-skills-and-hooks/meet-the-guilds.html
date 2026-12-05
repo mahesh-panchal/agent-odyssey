@@ -266,7 +266,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </ol>
 <p>You now have one Skill, one server and one hook, each reported by the agent itself. The table above says what each guarantees.</p>
 <p><strong>On the OpenCode route</strong>, read the three examples instead of installing them. With the clone from step 1, open <code>$EX/fasta-tools</code> (the Skill’s <code>SKILL.md</code>), <code>$EX/demo-mcp/server.py</code> and <code>$EX/hello-hook/hooks/hooks.json</code>. Check one thing in each. The Skill file holds a procedure in plain text. The server file defines one tool the agent can call. The hook file names a command the harness runs on an event, with no model involved.</p>
-<p>On 2026-12-03, on Claude Code 2.1.336, <code>claude mcp list</code> showed <code>demo</code> as connected, and the two <code>plugin details</code> reports listed what is described in step 3. One run.</p>
 </section>
 <section id="optional-see-what-your-own-setup-has" class="level2">
 <h2 class="anchored" data-anchor-id="optional-see-what-your-own-setup-has">Optional: see what your own setup has</h2>
@@ -330,7 +329,7 @@ Write one line for each of the three kinds: how many you found, and what each on
   var l = document.querySelector('link[href$="assets/css/rpg.css"]');
   var base = l ? l.getAttribute("href").replace("assets/css/rpg.css", "") : "./";
   window.AO_BASE = base;
-  ["state", "path", "log", "world", "nav", "tests", "honour", "character", "start", "overview", "minimap", "next", "storykey", "tabs"].reduce(function (p, n) {
+  ["state", "path", "log", "world", "nav", "tests", "honour", "character", "start", "overview", "minimap", "next", "storykey", "tabs", "readaloud"].reduce(function (p, n) {
     return p.then(function () {
       return new Promise(function (res) {
         var s = document.createElement("script");

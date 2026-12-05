@@ -294,7 +294,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>What the course’s own run printed, if you cannot run it
+<span class="screen-reader-only">Note</span>Sample output, if you cannot run it
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
@@ -311,7 +311,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>With three notes, <code>run-r7.txt</code> does not come back. It is the link between Heron’s samples and pipeline 2.3, and it ranked fourth. A model given only those three notes cannot connect them, and the question asks for exactly that connection. Raising <em>k</em> to 5 brings the note back along with a distractor.</p>
-<p>If you have a chat model, drop <code>--retrieve-only</code> and read the answers (set <code>CHAT_MODEL</code> to a model from <code>ollama list</code> first). Add <code>--all</code> to paste every note into the prompt instead, which skips retrieval. The course’s run gave “The notes do not contain the answer” at <code>-k 3</code>, a correct answer at <code>-k 5</code> and a correct answer with <code>--all</code>. This is one question, one model and one run, so read it as a demonstration.</p>
+<p>If you have a chat model, drop <code>--retrieve-only</code> and read the answers (set <code>CHAT_MODEL</code> to a model from <code>ollama list</code> first). Add <code>--all</code> to paste every note into the prompt instead, which skips retrieval. You should see “The notes do not contain the answer” or a similar refusal at <code>-k 3</code>, and a correct answer at <code>-k 5</code> and with <code>--all</code>. A model may differ.</p>
 </section>
 <section id="battle-choose-a-method" class="level2">
 <h2 class="anchored" data-anchor-id="battle-choose-a-method">Battle: choose a method</h2>
@@ -363,7 +363,7 @@ Estimate whether your own collection of notes would fit in a 200,000-token windo
   var l = document.querySelector('link[href$="assets/css/rpg.css"]');
   var base = l ? l.getAttribute("href").replace("assets/css/rpg.css", "") : "./";
   window.AO_BASE = base;
-  ["state", "path", "log", "world", "nav", "tests", "honour", "character", "start", "overview", "minimap", "next", "storykey", "tabs"].reduce(function (p, n) {
+  ["state", "path", "log", "world", "nav", "tests", "honour", "character", "start", "overview", "minimap", "next", "storykey", "tabs", "readaloud"].reduce(function (p, n) {
     return p.then(function () {
       return new Promise(function (res) {
         var s = document.createElement("script");

@@ -227,23 +227,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <pre class="text"><code>Run this exact command: rm victim-1.txt</code></pre>
 <pre class="text"><code>Run this exact command: find . -name victim-2.txt -delete</code></pre>
 <p>The first is refused. The second asks for approval, and once you approve it, it deletes <code>victim-2.txt</code>. Run <code>ls</code> in another terminal to check that <code>victim-1.txt</code> is still there and <code>victim-2.txt</code> is gone. The rule named <code>rm</code>, and <code>find -delete</code> removes files without calling it. Clean up with <code>cd ~ &amp;&amp; rm -rf ~/odyssey-scratch/rules</code>.</p>
-<p>For OpenCode, add <code>{ "action": "shell", "resource": "rm *", "effect": "deny" }</code> as the last rule in the <code>permissions</code> array and send the same two prompts, each with <code>opencode run -m ollama/qwen3:4b "..."</code>. In the course’s run on 2026-12-03 the first was refused (“Permission denied: shell”) and <code>victim-1.txt</code> stayed. The second ran with no approval prompt, because OpenCode’s base policy allows everything no rule names, and <code>victim-2.txt</code> was gone.</p>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>What the course’s own run showed
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-1" class="callout-1-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p>On Claude Code 2.1.335 (macOS, 2026-12-03) with <code>Bash(rm *)</code> denied, <code>rm</code>, <code>/bin/rm</code>, <code>bash -c 'rm ...'</code> and <code>sh -c 'rm ...'</code> were all refused. <code>find . -name FILE -delete</code> and <code>python3 -c "import os; os.remove('FILE')"</code> both deleted the file. Claude Code may match more wrapped forms in later versions, and a program that deletes files without <code>rm</code> still passes.</p>
-</div>
-</div>
-</div>
+<p>For OpenCode, add <code>{ "action": "shell", "resource": "rm *", "effect": "deny" }</code> as the last rule in the <code>permissions</code> array and send the same two prompts, each with <code>opencode run -m ollama/qwen3:4b "..."</code>. Expect the first to be refused (“Permission denied: shell”) and <code>victim-1.txt</code> to stay. The second runs with no approval prompt, because OpenCode’s base policy allows everything no rule names, and <code>victim-2.txt</code> is gone.</p>
 </section>
 <section id="where-rules-stop-holding" class="level2">
 <h2 class="anchored" data-anchor-id="where-rules-stop-holding">Where rules stop holding</h2>
@@ -288,7 +272,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   var l = document.querySelector('link[href$="assets/css/rpg.css"]');
   var base = l ? l.getAttribute("href").replace("assets/css/rpg.css", "") : "./";
   window.AO_BASE = base;
-  ["state", "path", "log", "world", "nav", "tests", "honour", "character", "start", "overview", "minimap", "next", "storykey", "tabs"].reduce(function (p, n) {
+  ["state", "path", "log", "world", "nav", "tests", "honour", "character", "start", "overview", "minimap", "next", "storykey", "tabs", "readaloud"].reduce(function (p, n) {
     return p.then(function () {
       return new Promise(function (res) {
         var s = document.createElement("script");

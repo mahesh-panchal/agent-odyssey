@@ -205,7 +205,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/odyssey-scratch/project</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="ex">claude</span> <span class="at">--plugin-dir</span> ~/hello-hook</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
 <li><p>Print the log: <code>cat ~/odyssey-scratch/hello-hook.log</code>. It holds one line with the time.</p></li>
-<li><p>Compare. You wrote no permission rule, and the agent was never asked to run anything. The hook ran as you, wrote outside the project folder, and no prompt appeared. In the course’s run on 2026-12-03 it wrote the line the first time the session started. A hook that read <code>~/.ssh</code> or sent a file to a server would have run the same way, which is why you read <code>hooks.json</code> before you install.</p></li>
+<li><p>Compare. You wrote no permission rule, and the agent was never asked to run anything. The hook ran as you, wrote outside the project folder, and no prompt appeared. You should see the line from the first session start. A hook that read <code>~/.ssh</code> or sent a file to a server would have run the same way, which is why you read <code>hooks.json</code> before you install.</p></li>
 <li><p>Clean up: <code>rm ~/odyssey-scratch/hello-hook.log</code>, and delete <code>~/hello-hook</code>.</p></li>
 </ol>
 <p><strong>On the OpenCode route</strong>, do steps 1 and 4 by reading only. Open <code>hooks/hooks.json</code> and find the command it runs and the file it writes outside the project. Check one thing: nothing in the file asks you or the agent for permission. Then read the OpenCode tab above and note that an OpenCode plugin is code too, so the same read-before-install rule applies.</p>
@@ -257,7 +257,7 @@ Turn the Skill you wrote into a plugin folder with a <code>plugin.json</code>, t
   var l = document.querySelector('link[href$="assets/css/rpg.css"]');
   var base = l ? l.getAttribute("href").replace("assets/css/rpg.css", "") : "./";
   window.AO_BASE = base;
-  ["state", "path", "log", "world", "nav", "tests", "honour", "character", "start", "overview", "minimap", "next", "storykey", "tabs"].reduce(function (p, n) {
+  ["state", "path", "log", "world", "nav", "tests", "honour", "character", "start", "overview", "minimap", "next", "storykey", "tabs", "readaloud"].reduce(function (p, n) {
     return p.then(function () {
       return new Promise(function (res) {
         var s = document.createElement("script");

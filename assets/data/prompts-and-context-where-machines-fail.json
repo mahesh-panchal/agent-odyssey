@@ -114,8 +114,8 @@
      "faulty": true
     },
     {
-     "text": "Cross-check with seqkit stats on the same file",
-     "why": "An independent second tool is a cheap check."
+     "text": "Count the header lines a second way, with awk, on the same file",
+     "why": "An independent second method is a cheap check."
     }
    ]
   },
@@ -170,6 +170,29 @@
     {
      "text": "Ask a third time and take the majority answer",
      "misconception": "Repeated asking measures how the model behaves. A command or a source measures the answer."
+    }
+   ]
+  },
+  {
+   "type": "choice",
+   "prompt": "You change one rule in a famous puzzle. The model answers the famous version and explains it fluently. What is the best next step?",
+   "explain": "A model continues familiar patterns, and its explanation is more output of the same kind. Compare the answer with the rules you gave, and check the explanation against your prompt.",
+   "options": [
+    {
+     "text": "Compare the answer and its explanation with the rules in your prompt",
+     "correct": true
+    },
+    {
+     "text": "Trust it, since a step-by-step explanation shows it followed your wording",
+     "misconception": "The explanation is generated text. It can rely on a rule you removed."
+    },
+    {
+     "text": "Ask 'are you sure?' and accept a repeated answer",
+     "misconception": "A model can hold or drop an answer under pushback, so the question is no check."
+    },
+    {
+     "text": "Make the puzzle longer so the model has more to read",
+     "misconception": "More text does not make the model follow the changed rule, and the answer still needs checking."
     }
    ]
   }

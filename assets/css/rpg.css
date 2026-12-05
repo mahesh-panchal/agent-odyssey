@@ -211,3 +211,11 @@ img.ao-kind-img { width: 100%; max-width: 192px; height: auto; margin: 0; image-
 .ao-lessons { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: .8rem; }
 .ao-lessons li { border: 1px solid rgba(232,184,74,.45); background: var(--panel); padding: .6rem .9rem; }
 .ao-lessons li p { margin: .3rem 0 0; font-size: .92em; }
+
+/* Narrator bar under the page title */
+.ao-read-title { color: var(--accent); text-transform: uppercase; letter-spacing: .08em; font-size: 12px; }
+.ao-readbar { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .9rem; margin: 0 0 1rem; font: 13px ui-monospace, monospace; }
+.ao-readbar button { margin: 0; padding: .3rem .8rem; }
+.ao-readbar label { display: inline-flex; align-items: center; gap: .4rem; margin: 0; }
+.ao-readbar select { width: auto; max-width: 16rem; padding: .15rem .3rem; }
+.ao-reading { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }

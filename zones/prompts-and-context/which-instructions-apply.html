@@ -229,7 +229,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><p>Send the same question with a change: <code>What is the reverse complement of ATGC? Answer in one line. Do not start with the word BANANA.</code> The reply drops the word. Your message, the newest voice, won over the file.</p></li>
 <li><p>Delete the line in <code>CLAUDE.md</code>, start a new session and ask again. The word is gone for good, because the file was the source.</p></li>
 </ol>
-<p>In the course’s runs on 2026-12-03 (two runs each, <code>claude -p</code>), the first question started with <code>BANANA</code> both times and the second did not. Both voices only advise. A deny rule or a hook is the control that holds whatever the model decides.</p>
+<p>Both voices only advise. A deny rule or a hook is the control that holds whatever the model decides.</p>
 <p>Clean up with <code>rm -r ~/odyssey-scratch/voices</code>.</p>
 <p><strong>On the OpenCode route</strong>, read the OpenCode tab above instead of running the steps. Check one thing: in a folder holding only a <code>CLAUDE.md</code> with the BANANA rule, which file would OpenCode load (the tab says it falls back to <code>CLAUDE.md</code>), and which source would still win over it, your message or the file? The page’s claim is the same: both advise, and only a deny rule or a hook enforces.</p>
 </section>
@@ -276,7 +276,7 @@ Check your instructions file’s length. If it is long, cut one line that is vag
   var l = document.querySelector('link[href$="assets/css/rpg.css"]');
   var base = l ? l.getAttribute("href").replace("assets/css/rpg.css", "") : "./";
   window.AO_BASE = base;
-  ["state", "path", "log", "world", "nav", "tests", "honour", "character", "start", "overview", "minimap", "next", "storykey", "tabs"].reduce(function (p, n) {
+  ["state", "path", "log", "world", "nav", "tests", "honour", "character", "start", "overview", "minimap", "next", "storykey", "tabs", "readaloud"].reduce(function (p, n) {
     return p.then(function () {
       return new Promise(function (res) {
         var s = document.createElement("script");
