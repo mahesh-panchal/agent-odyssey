@@ -17,11 +17,12 @@
     "<button type='button' class='ao-read-stop' hidden>Stop</button>" +
     "<label>Voice <select class='ao-read-voice'></select></label>" +
     "<label><input type='checkbox' class='ao-read-follow' checked> Follow along</label>" +
+    "<label title='Reads sentence ends as short pauses; avoids a click some macOS voices make at a full stop'><input type='checkbox' class='ao-read-smooth' checked> Smooth pauses</label>" +
     "<label>Speed <select class='ao-read-rate'><option value='0.8'>0.8x</option><option value='1'>1x</option><option value='1.25'>1.25x</option><option value='1.5'>1.5x</option></select></label>" +
     "<span class='ao-read-status visually-hidden' aria-live='polite'></span>";
   head.insertAdjacentElement("afterend", bar);
   var play = bar.querySelector(".ao-read-play"), stop = bar.querySelector(".ao-read-stop"),
-      rate = bar.querySelector(".ao-read-rate"), follow = bar.querySelector(".ao-read-follow"), vsel = bar.querySelector(".ao-read-voice"), status = bar.querySelector(".ao-read-status");
+      rate = bar.querySelector(".ao-read-rate"), follow = bar.querySelector(".ao-read-follow"), smooth = bar.querySelector(".ao-read-smooth"), vsel = bar.querySelector(".ao-read-voice"), status = bar.querySelector(".ao-read-status");
   try { rate.value = localStorage.getItem(RATE_KEY) || "1"; } catch (e) {}
   if (!rate.value) rate.value = "1";
 
@@ -72,6 +73,12 @@
     try { localStorage.setItem(VOICE_KEY, vsel.value); } catch (e) {}
     if (state !== "idle") start(pos);             // a new voice applies from the current block
   });
+  var SMOOTH_KEY = "ao-read-smooth";
+  try { smooth.checked = localStorage.getItem(SMOOTH_KEY) !== "0"; } catch (e) {}
+  smooth.addEventListener("change", function () {
+    try { localStorage.setItem(SMOOTH_KEY, smooth.checked ? "1" : "0"); } catch (e) {}
+    if (state !== "idle") start(pos);             // applies from the current block
+  });
   var FOLLOW_KEY = "ao-read-follow";
   try { follow.checked = localStorage.getItem(FOLLOW_KEY) !== "0"; } catch (e) {}
   follow.addEventListener("change", function () {
@@ -99,16 +106,19 @@
      it cuts off long text. A few utterances stay queued so the engine keeps running. */
   var LOOKAHEAD = 2, SEGMENT = Infinity;        // Infinity: the whole page is one utterance, so the OS voice never restarts
   function dot(t) { return /[.!?:;]$/.test(t) ? t : t + "."; }
+  /* Some macOS voices click at a full stop (seen with Firefox and the Daniel voice). A semicolon gives a similar pause. */
+  function pace(t) { return smooth.checked ? t.replace(/\.(?=\s|$)/g, ";") : t; }
   function begin(from, my) {
     var v = voice(), local = !v || v.localService !== false, items = [], next = 0, ahead = 0, done = 0, cur = -1;
     if (local) {
       var seg = null;
       for (var b = from; b < queue.length; b++) {
-        var t = dot(queue[b].text);
+        var t = pace(dot(queue[b].text));
         if (!seg || seg.text.length + t.length > SEGMENT) { seg = { text: "", blocks: [] }; items.push(seg); }
         seg.blocks.push({ b: b, start: seg.text.length }); seg.text += (seg.text ? " " : "") + t;
         seg.blocks[seg.blocks.length - 1].start = seg.text.length - t.length;
       }
+      if (seg && smooth.checked) seg.text = seg.text.replace(/[;.]+$/, "");   // no final stop: the stream ends without one
     } else {
       for (var c = from; c < queue.length; c++) chunks(queue[c].text).forEach(function (x) { items.push({ text: x, blocks: [{ b: c, start: 0 }] }); });
     }
@@ -154,5 +164,7 @@
     if (state !== "idle") start(pos);             // a new speed applies from the current block
   });
   window.addEventListener("pagehide", function () { synth.cancel(); });
+  window.AO = window.AO || {};
+  window.AO.narratorText = function () { return collect().map(function (b) { return dot(b.text); }).join(" "); };   // the text one utterance carries, for testing a voice
   ui("idle");
 })();
