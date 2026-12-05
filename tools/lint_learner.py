@@ -98,6 +98,13 @@ def main():
         if re.search(r"^\s*(?:\$ )?(?:\S+ \| )?ollama (run|pull|list|ps|serve)\b", raw, re.M) \
                 and f.name != "set-up-your-agent.qmd" and "prerequisites.html" not in raw:
             print(f"ERROR {rel}: runs ollama but never links Prerequisites, where it is installed"); errs += 1
+    # Overview summaries are lesson text too.
+    for g in yaml.safe_load((ROOT / "overview.yml").read_text())["groups"]:
+        for e in g["quests"]:
+            for pat, why in ERR + (WARN if strict else []):
+                if why != "bold run-in paragraph (consider a list)" and re.search(pat, e["summary"]):
+                    kind = "ERROR" if (pat, why) in ERR else "warn "
+                    print(f"{kind} overview.yml {e['id']}: {why}: {e['summary'][:100]}"); errs += kind == "ERROR"; warns += kind != "ERROR"
     print(f"{errs} error(s), {warns} warning(s)")
     return 1 if errs else 0
 

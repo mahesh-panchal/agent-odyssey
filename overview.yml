@@ -1,0 +1,61 @@
+# Overview page: each quest sits in one group with a 2-3 sentence summary of what the lesson does.
+# build_banks.py checks that every quest appears once and puts each group in story order (trunk order, then the other quests in map order).
+# The headings and one-line intros of the groups live in overview.qmd.
+groups:
+  - id: understand
+    quests:
+      - { id: worries-name-the-fears, summary: "List what worries you about LLM agents and pair each worry with a habit that answers it. You then agree with colleagues where your group will and will not use an agent." }
+      - { id: agents-and-models-script-model-or-llm, summary: "Tell apart a script (a program that does the same thing every time), a trained model and an LLM. You give the same small job to a script and to a model and compare the results. You leave able to pick the right tool for a job, which is sometimes a plain script." }
+      - { id: agents-and-models-know-your-tools, summary: "Learn the words the rest of the course relies on: model, harness (the program wrapped around a model), skill, MCP server, hook, plugin, effort and eval. Pictures show how the parts fit together, so you can read an agent's documentation without getting lost." }
+      - { id: prompts-and-context-tokens-not-letters, summary: "A model reads text as tokens, which are chunks of a few letters, so it cannot reliably count letters. You ask a model to count bases in a sequence and compare its answers with a one-line command. You learn which sequence jobs belong in a script." }
+      - { id: prompts-and-context-where-machines-fail, summary: "Sort jobs into \"ask the model\" and \"run a script\". You watch a model change its answer between runs and give way when you push back. You also learn other ways a model fails, with one mitigation for each." }
+      - { id: prompts-and-context-the-context-window, summary: "The context window is everything the model can see at once. You learn what fills it, what happens when it is full, and three habits that keep it useful." }
+      - { id: prompts-and-context-rag-and-its-cousins, summary: "Retrieval-augmented generation (RAG) looks up documents and gives the best matches to the model. You watch simple RAG miss the note that holds an answer, then learn its main kinds. You can then choose between RAG and the other ways to answer questions from a pile of documents." }
+      - { id: prompts-and-context-build-a-knowledge-graph-with-ollama, summary: "Build a small knowledge graph (facts stored as links between things) from twelve mock lab notes, using a model that runs on your own computer. You query it and compare it with simple RAG. You also read what heavier tools such as LightRAG and Microsoft GraphRAG ask of a local setup." }
+      - { id: prompts-and-context-keep-an-llm-wiki, summary: "Have an agent keep a small wiki (a set of linked notes) from the sources in an exercise folder. You check each page against its source and judge whether the pattern suits your own material." }
+      - { id: instructions-skills-and-hooks-meet-the-guilds, summary: "A skill, an MCP server and a hook each extend an agent in a different way. You say what each is, give one example and tell which job it does. You can then tell which kind of extension a problem needs." }
+      - { id: instructions-skills-and-hooks-too-many-tools-too-many-agents, summary: "A large toolset fills the context and makes an agent less accurate. You see why, then choose between a single call, a fixed workflow, an agent and a plain script for a job." }
+  - id: use
+    quests:
+      - { id: agents-and-models-set-up-your-agent, summary: "Install a coding agent, check that it works, and start it in a throwaway folder with edits switched off. You pick one of two routes: Claude Code with a Claude plan or API key, or OpenCode with a model that runs on your own computer through Ollama." }
+      - { id: agents-and-models-pick-your-model, summary: "Set the model and its effort (how much it thinks per step) on purpose, including for a subagent (a helper agent started for one task). You compare two settings on your own task by result and cost." }
+      - { id: prompts-and-context-write-the-brief, summary: "A brief is the instruction you give before a change. You write one that makes the output checkable, and compare the plan it produces with the plan from a vague prompt. A vague prompt gets a confident guess." }
+      - { id: prompts-and-context-spend-fewer-tokens, summary: "Usage climbs through a session because the conversation grows. You apply habits that keep usage down and read your own usage to check that they worked." }
+      - { id: prompts-and-context-carry-context-between-sessions, summary: "Decide when to start a fresh session. You write a short handoff note and a memory entry that a fresh session can act on, and keep what you checked apart from what you did not." }
+      - { id: prompts-and-context-park-ideas-for-later, summary: "New ideas appear mid-task and pull a session off course. You sort each one into act now or park, and park it in a file or memory entry that a later session can pick up." }
+      - { id: instructions-skills-and-hooks-write-an-instructions-file, summary: "An instructions file gives an agent standing instructions for a project. You write one, test whether the agent follows it, and learn where instructions end and enforcement begins." }
+      - { id: instructions-skills-and-hooks-write-a-skill, summary: "A skill packages a repeatable procedure for an agent. You write one, install it and confirm that it loads." }
+      - { id: instructions-skills-and-hooks-bundle-a-plugin, summary: "A plugin packages skills, and their evals, for others to install. You build and validate one, and see why installing a plugin is a trust decision." }
+      - { id: instructions-skills-and-hooks-connect-an-mcp-server, summary: "An MCP server gives an agent new tools, and it is software you install. You scope it, limit what it can do and read what it sends back, including text that tries to give the agent orders." }
+  - id: control
+    quests:
+      - { id: agents-and-models-choose-what-to-hand-over, summary: "Choose how much of your data and your machine to hand over for one task. You work through a ladder of steps and start at the lowest step that gets the job done." }
+      - { id: agents-and-models-free-is-not-free, summary: "A free model offer has a cost. You name it, sort offers into four kinds and decide which data may go to which." }
+      - { id: agents-and-models-claude-in-the-cloud, summary: "A cloud session runs the agent on someone else's machine. You learn what leaves your machine when you start one, which jobs suit it and how to review what comes back." }
+      - { id: safe-editing-save-point, summary: "Make any change reversible before an agent touches it, using git (version control). You restore a file and see what the restore brings back and what it leaves." }
+      - { id: safe-editing-test-permissions-and-the-sandbox, summary: "Watch an agent ask before it acts and switch it between modes. You block one file with a rule, then see a sandbox, a boundary enforced by the operating system, refuse a command." }
+      - { id: safe-editing-write-permission-rules, summary: "Write permission rules (allow, ask and deny entries) that hold. You test them and learn where they stop holding." }
+      - { id: safe-editing-keep-secrets-out-of-reach, summary: "Keep keys, settings and sensitive data out of an agent's reach. You find a key in a session transcript and learn what changes on a shared cluster." }
+      - { id: safe-editing-plan-before-you-edit, summary: "Ask an agent for a plan before it edits anything, and review the plan as you would review a colleague's. You learn what a plan can and cannot guarantee." }
+      - { id: prompts-and-context-which-instructions-apply, summary: "A model receives three voices: the system prompt, the instructions file and your own message. You tell them apart and learn which you control and which only advise." }
+      - { id: instructions-skills-and-hooks-block-actions-with-a-hook, summary: "A hook is a script that runs before an action and can stop it. You write one that refuses a command, get a reworded command past it, and learn where a hook's coverage ends." }
+      - { id: instructions-skills-and-hooks-advice-or-enforcement, summary: "Sort every control in your setup by whether it advises, asks or enforces. You then choose the right one for each risk." }
+  - id: check
+    quests:
+      - { id: checking-output-spot-hallucinations, summary: "A hallucination is output that sounds right and is false. You learn to recognise it, and check the claims in a report against something the model did not write." }
+      - { id: checking-output-ground-truth, summary: "An agent says its script is tested. You check whether it is right with a check the agent did not write, and find the bug that its own test missed." }
+      - { id: checking-output-keep-a-paper-trail, summary: "Let an agent draft the documentation of its work, then check each draft against ground truth (a check the agent did not write) and supply the reasons yourself." }
+      - { id: checking-output-boss-review-large-output, summary: "Review a large agent change on a reading budget. You find what its summary got wrong and decide whether to approve it." }
+      - { id: instructions-skills-and-hooks-turn-mistakes-into-tests, summary: "Turn \"it did the wrong thing\" into a measured fix. You learn how to tell when the fix has stopped working." }
+      - { id: instructions-skills-and-hooks-test-the-skill, summary: "Read and write a small eval (a repeatable test of agent behaviour) that checks a skill is triggered. You also learn what running it costs." }
+      - { id: final-review-review-a-messy-session, summary: "Read one messy agent session from start to end and catch every habit it breaks. It draws on the whole course." }
+  - id: share
+    quests:
+      - { id: collaboration-send-small-changes, summary: "Hand work to collaborators, whether or not they use LLMs, without passing them your review burden. You send small changes and say what you checked." }
+      - { id: collaboration-review-agent-written-work, summary: "Review a small change that involved an LLM and find what its message leaves out. You write comments that ask for evidence." }
+      - { id: collaboration-teach-and-share-the-load, summary: "Teach a colleague one check by letting them predict the result first. You also learn to keep your own skills and workload healthy." }
+      - { id: pipelines-dry-run-first, summary: "Check pipeline code an agent wrote cheaply, before it touches real data or the scheduler (the program on a shared cluster that decides when each job runs)." }
+      - { id: pipelines-same-every-time, summary: "Decide whether an LLM belongs inside a pipeline, and keep the pipeline reproducible if it does." }
+      - { id: shared-clusters-login-node-manners, summary: "Keep heavy work and sprawling searches off a cluster's shared login node and shared storage. You hand heavy work to the scheduler." }
+      - { id: shared-clusters-jobs-not-jam, summary: "Let an agent draft job scripts while you keep submitting and cancelling under your own approval. You learn what polling costs and size resource requests against a partition's limits (a partition is a group of cluster nodes)." }
+      - { id: shared-clusters-keys-on-shared-ground, summary: "Keep keys and agent settings private on shared storage and keep data within its agreement. You learn what to ask your cluster staff." }

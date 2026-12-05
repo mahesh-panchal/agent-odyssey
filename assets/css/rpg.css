@@ -204,3 +204,6 @@ img.ao-kind-img { width: 100%; max-width: 192px; height: auto; margin: 0; image-
 /* Overview figures: inline SVG that holds a readable width and scrolls sideways on a narrow screen. */
 .ao-fig { overflow-x: auto; margin: 1.2rem 0; }
 .ao-fig svg { display: block; width: 100%; min-width: 520px; max-width: 720px; height: auto; font-family: inherit; }
+.ao-lessons { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: .8rem; }
+.ao-lessons li { border: 1px solid rgba(232,184,74,.45); background: var(--panel); padding: .6rem .9rem; }
+.ao-lessons li p { margin: .3rem 0 0; font-size: .92em; }

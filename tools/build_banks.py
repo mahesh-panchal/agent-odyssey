@@ -1,5 +1,5 @@
 """Convert zones/**/*.yml test banks to assets/data/<zone>-<slug>.json, validating them."""
-import json, sys
+import json, re, sys
 from pathlib import Path
 import yaml
 
@@ -148,6 +148,37 @@ def build_graph(world):
     return {"quests": out, "branches": branches, "trunk_order": trunk_order, "finale": finale}
 
 world["graph"] = build_graph(world)
+
+def build_overview(graph):
+    """overview.yml -> world['overview']: every quest once, in groups, in story order."""
+    ov = yaml.safe_load((ROOT / "overview.yml").read_text())["groups"]
+    qs, trunk = graph["quests"], graph["trunk_order"]
+    # Story order: the trunk in trunk order, then the other quests in map order, with the finale last.
+    file_order = {q: n for n, q in enumerate(qs)}
+    def rank(qid):
+        if qid in trunk: return trunk.index(qid)
+        return len(trunk) + (1000 if qs[qid]["branch"] == "finale" else file_order[qid])
+    seen, groups = {}, []
+    for g in ov:
+        items = []
+        for pos, e in enumerate(g["quests"]):
+            qid = e["id"]
+            if qid not in qs:
+                errors.append(f"overview.yml: unknown quest {qid!r}"); continue
+            if qid in seen:
+                errors.append(f"overview.yml: {qid} is in both {seen[qid]} and {g['id']}")
+            seen[qid] = g["id"]
+            n = len(re.findall(r"[.!?](?:\s|$)", e["summary"]))
+            if not 1 <= n <= 3:
+                errors.append(f"overview.yml: {qid} summary has {n} sentences (want 1 to 3)")
+            items.append((rank(qid), pos, {"id": qid, "title": qs[qid]["title"], "page": qs[qid]["page"], "optional": qs[qid]["optional"], "summary": e["summary"]}))
+        groups.append({"id": g["id"], "quests": [i[2] for i in sorted(items, key=lambda i: i[:2])]})
+    for qid in qs:
+        if qid not in seen:
+            errors.append(f"overview.yml: quest {qid} is in no group")
+    return groups
+
+world["overview"] = build_overview(world["graph"])
 put(OUT / "world.json", json.dumps(world))
 print("ok world")
 
