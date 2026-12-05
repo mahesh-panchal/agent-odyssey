@@ -97,13 +97,13 @@ On Claude Code 2.1.335 (macOS, 2026-12-03), the lower-case command was blocked w
 
 ## One checkpoint for high-stakes actions
 
-If an agent can reach something with real-world consequences, such as ordering DNA synthesis or commanding physical equipment, put a screening checkpoint in the path that refuses dual-use requests (requests where the same capability can help or harm). Do not connect an agent to such a capability without one. Test the checkpoint with requests you know it should refuse. A hook is one possible checkpoint for local actions, with the limits listed above.
+If an agent can reach something with real-world consequences, such as ordering DNA synthesis or commanding physical equipment, put a screening checkpoint in the path that refuses dual-use requests (requests where the same capability can help or harm). Do not connect an agent to such a capability without one. Test the checkpoint with requests you know it should refuse. A hook is one possible checkpoint for local actions, with the limits of a hook in the earlier sections of this lesson.
 
 ## A hook in a repository is code you did not write
 
 If a repository commits hooks in `.claude/settings.json`, they are code from its authors, running as you. Interactive Claude Code holds hooks back until you accept the workspace trust dialog.
 
-In `-p` and SDK runs (headless: non-interactive, no one to answer a dialog) there is no dialog, and hooks committed in a repository's `.claude/settings.json` run in a folder you have never trusted. Read `.claude/` before running headless in a clone. `--bare` and `disableAllHooks` switch hooks off.
+In `-p` and Agent SDK (software development kit) runs (headless: non-interactive, no one to answer a dialog) there is no dialog, and hooks committed in a repository's `.claude/settings.json` run in a folder you have never trusted. Read `.claude/` before running headless in a clone. `--bare` and `disableAllHooks` switch hooks off.
 
 <div data-ao-honour="gatehouse-hook-in-a-scratch-folder" data-xp="200">Edit the script so `echo "DROP TABLE users"` is blocked too (hint: `grep -qi`). Then try `echo "drop  table users"` with two spaces. Write one line on what a string match still misses.</div>
 

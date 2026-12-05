@@ -34,7 +34,7 @@ The line between the last two is not clean. An LLM can be asked to classify, and
 
 Two common mistakes: using an LLM for something a one-line script does exactly (slow, costly, and sometimes wrong), and trusting a model outside the task it was validated for.
 
-An LLM can also be called **inside a script** (for example to tidy free-text labels). That makes your pipeline non-deterministic (the same input may give different output), so the result needs its own checks and the exact model and version recorded.
+An LLM can also be called **inside a script** (for example to tidy free-text labels). A model call in a script makes your pipeline non-deterministic (the same input may give different output), so the result needs its own checks and the exact model and version recorded.
 
 Before you reach for an agent or a large model, ask whether a script, a fixed workflow or a smaller specialised model does the job. A method that fits the task is often cheaper to run and easier to reproduce. A hosted model (one that runs on a provider's servers) can change when the provider updates it. Keep the large model for the open-ended steps. Fine-tuning (further training a model on your own examples) suits only some tasks.
 

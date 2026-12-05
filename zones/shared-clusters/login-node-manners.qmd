@@ -110,7 +110,7 @@ Before the agent runs a copy or a delete, have it run the same `rsync --dry-run 
 
 ## What the agent's sandbox covers
 
-- A sandbox is a restricted environment that limits what the agent's commands can touch. Claude Code's sandbox covers shell commands only. File tools, MCP servers (connections to external tools) and hooks (scripts the harness runs at set points) run outside it.
+- A sandbox is a restricted environment that limits what the agent's commands can touch. Claude Code's sandbox covers shell commands only. File tools, MCP servers (connections to external tools) and hooks (scripts the harness (the program around the model) runs at set points) run outside it.
 - If it cannot start, commands run **without** sandboxing by default. Setting `sandbox.failIfUnavailable` to `true` stops that.
 - On Linux it needs `bubblewrap` and `socat` (two Linux programs it uses to isolate commands). You usually cannot install packages system-wide on a cluster, so ask staff whether they are installed.
 - Check that the sandbox is on before you rely on it.

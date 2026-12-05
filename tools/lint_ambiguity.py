@@ -18,7 +18,7 @@ from pathlib import Path
 import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from lint_learner import body_of  # noqa: E402
+from lint_learner import body_of, strip_blocks  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 CFG = yaml.safe_load((ROOT / "tools" / "ambiguity.yml").read_text())
@@ -26,7 +26,7 @@ KNOWN = set(CFG["known_acronyms"])
 
 DANGLING = re.compile(r"(?<!such )\b(as|see|shown|described|mentioned|listed|explained) (above|below|before|earlier)\b|\bthe (above|below) (command|code|figure|table|output|example|diagram|list|step|file)s?\b", re.I)
 PRONOUN = re.compile(r"(?:^|[.!?:] +|\n)(?:(?:This|That) (?:means?|can|could|will|would|does|do|has|have|lets?|makes?|helps?|gives?|keeps?|shows?|explains?)|(?:This|That|These|Those) (?:is|are|was|were) (?:not|also|why|because|true|false|likely|safe|fine|enough|too|how|often|usually|still|only))\b")
-ACRONYM = re.compile(r"\b[A-Z][A-Z0-9]{1,4}s?\b")
+ACRONYM = re.compile(r"(?<![-\w])[A-Z][A-Z0-9]{1,4}s?(?![-\w])")
 
 
 def prose(text):
@@ -42,8 +42,9 @@ def prose(text):
 
 def defined_acronyms(raw):
     """Acronyms the page expands: 'RAG (retrieval...)' or 'retrieval-augmented generation (RAG)'."""
-    out = set(re.findall(r"\b([A-Z][A-Z0-9]{1,5})s? \(", raw))
+    out = set(re.findall(r"\b([A-Z][A-Z0-9]{1,5})s?(?: \d)? \(", raw))
     out |= set(re.findall(r"\(([A-Z][A-Z0-9]{1,5})s?\)", raw))
+    out |= set(re.findall(r"\(([A-Z][A-Z0-9]{1,5}), (?:short for|or|also)\b", raw))
     return out
 
 
@@ -59,14 +60,16 @@ def check(f):
         found = [i for i, s in enumerate(senses) if re.search(s, text, re.I)]
         if len(found) > 1:
             hits.append(("overloaded word", f"'{word}' has {len(found)} senses on this page; say which each time or use two words"))
+    full = prose(strip_blocks(re.sub(r"\A---.*?---\n", "", re.split(r"\n::: ?\{\.ao-lore\}", raw)[0], flags=re.S), ("ao-story", "ao-key")))  # the Before-you-start line may define a word
     for term in CFG["metaphors"]:
-        m = re.search(r"\b" + term + r"\b", text, re.I)
+        m = re.search(r"\b" + term + r"\b", full, re.I)
+        text_ = full
         if m:
-            near = text[m.end():m.end() + 90]
-            close = text[max(0, m.start() - 12):m.start()]
-            before = text[max(0, m.start() - 30):m.start()]
-            if not (re.search(r"[(—–]", close) or re.search(r"[(—–]|\bis (a|an|the)\b|\bmeans\b|\bi\.e\.", near) or re.search(r"\*\*$", before) or "**" in text[m.start() - 2:m.end() + 2]):
-                hits.append(("metaphor without a literal meaning", f"'{m.group(0)}': {text[max(0, m.start() - 30):m.end() + 40]!r}".replace("\n", " ")))
+            near = text_[m.end():m.end() + 90]
+            close = text_[max(0, m.start() - 12):m.start()]
+            before = text_[max(0, m.start() - 30):m.start()]
+            if not (re.search(r"[(—–]", close) or re.search(r"[(—–]|\bis (a|an|the)\b|\bmeans\b|\bi\.e\.", near) or re.search(r"\*\*$", before) or "**" in text_[m.start() - 2:m.end() + 2]):
+                hits.append(("metaphor without a literal meaning", f"'{m.group(0)}': {text_[max(0, m.start() - 30):m.end() + 40]!r}".replace("\n", " ")))
     have = defined_acronyms(raw) | KNOWN
     seen = set()
     for m in ACRONYM.finditer(text):

@@ -13,7 +13,7 @@ overloaded:
     - "(statistical|mathematical|data|mechanistic|population|structural) model|model organism"
   agent:
     - "(coding|AI|LLM|local|cloud) agent|\\bagents? (reads?|runs?|edits?|writes?)"
-    - "(ssh-agent|user agent|software agent|sub-?agent)"
+    - "(ssh-agent|user agent|software agent)"
   context:
     - "context (window|file|length|limit)|(carry|lose|fill|clear|compact) (the |your )?context"
     - "(execution|runtime|security|git|shell) context"

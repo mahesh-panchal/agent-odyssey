@@ -36,6 +36,14 @@ Run in this order. Each step catches wording that a reader could take two ways.
 
 A reviewer who has seen the draft, the key or the bank does not count.
 
+## Stale-test check
+Run `pixi run stale` after any change to a lesson page, a test bank, an exercise or a research file.
+1. It lists each quest whose page changed after its test bank, and each quest whose named exercise files changed after the page. Git dates both.
+2. For each quest listed, re-read every question against the new page text and re-run the exercise. Check that the answer key, the output shown and the commands still match. Update whichever is out of date in the same commit.
+3. Record the re-check with `pixi run stale --ack zone/slug`. The warning stays cleared until that page changes again. Never run `--ack-all` unless every quest was re-checked.
+4. `pixi run dated` covers vendor facts that age with time. A bank question or hands-on step that quotes a version, limit, price or default is stale when its research file is older than the limit, so re-check it when `dated` warns.
+5. `pixi run stale --require` fails on any quest left unchecked. Use it before a release.
+
 ## Lore check
 - Every quest ends with a Lore block (2-8 items; format in `CONTRIBUTING.md`).
 - Every link must appear in a `research/*.md` file (`research/lore-extra*.md` hold the expanded or maintainer-supplied ones).

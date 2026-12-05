@@ -15,8 +15,8 @@ A wall of signs hangs by the Row's gate, and Watchman Corin walks you along it. 
 A common mistake is to use advice where a lock was needed. Every control does one of three things.
 
 - **Advises:** it puts words in front of the model: an instructions file, Skill text, a line in your prompt. The model reads it and weighs it against everything else in its context. Nothing stops a tool call.
-- **Asks:** the harness pauses and puts the decision to you: a permission prompt, or an `ask` rule. It is only as good as your attention at the tenth prompt of the hour.
-- **Enforces:** code outside the model refuses the action whatever the model wants: a `deny` rule, a hook that exits 2 (exit code 2 is how a hook says block), a sandbox where one is on. Enforcement has edges too, listed below.
+- **Asks:** the harness (the program around the model) pauses and puts the decision to you: a permission prompt, or an `ask` rule. It is only as good as your attention at the tenth prompt of the hour.
+- **Enforces:** code outside the model refuses the action whatever the model wants: a `deny` rule, a hook that exits 2 (exit code 2 is how a hook says block), a sandbox where one is on. Enforcement has edges too, and the exercise below finds them.
 
 The rule of thumb: advice for preferences, a prompt for decisions you want to make each time, enforcement for things that must never happen.
 

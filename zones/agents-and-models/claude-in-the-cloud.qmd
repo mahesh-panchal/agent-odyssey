@@ -84,7 +84,7 @@ A repository with no real data anywhere in it is the safe one. Removing the `dat
 
 - **If there is no remote.** When the repository has no git remote, or a GitHub repository does not have the Claude GitHub App (an app you install on a repository to let Claude clone it) installed, Claude Code **bundles** it and uploads the full history of all branches plus uncommitted changes to tracked files. **Keep data out of this route entirely.** Your history may already hold a file you deleted, and the bundle takes all of it. Check what is tracked and what your `.gitignore` covers first.
 - **Getting the session back.** `claude --teleport` pulls a cloud session into your local terminal. It needs a clean git state, the same repository, the branch pushed and the same claude.ai account.
-- **GitHub access.** Cloud sessions reach your repositories through the Claude GitHub App or a token that `/web-setup` (a command you run in the terminal) sends to Anthropic; it sends your local `gh` (GitHub command-line tool) token. The proxy that holds your credential does not limit which branches a push can update. Use GitHub **branch protection or rulesets** (rules on which branches may be changed and by whom) for that.
+- **GitHub access.** Cloud sessions reach your repositories through the Claude GitHub App or a token that `/web-setup` (a command you run in the terminal) sends to Anthropic; it sends your local `gh` (the GitHub command-line program) token. The proxy that holds your credential does not limit which branches a push can update. Use GitHub **branch protection or rulesets** (rules on which branches may be changed and by whom) for that.
 
 ## OpenCode + Ollama
 
@@ -103,14 +103,14 @@ An **environment** is a saved configuration for cloud sessions: network access, 
 | Level | What the VM can reach |
 |---|---|
 | None | No internet (the Anthropic API, the GitHub proxy and enabled connectors still work) |
-| Limited | A default **allowlist** (a list of the only hosts permitted) of package registries, GitHub and cloud SDKs, plus domains you add |
+| Limited | A default **allowlist** (a list of the only hosts permitted) of package registries, GitHub and cloud SDKs (software development kits, the libraries a program uses to call a service), plus domains you add |
 | Full | Any host |
 
 Pick the narrowest level that lets the task finish.
 
 - **Setup scripts:** a **setup script** is a Bash script that runs once before Claude starts, to install what the task needs. Installs need network access, so None blocks them.
 - **Environment variables versus network secrets:** environment variables are readable by any command Claude runs. **Network secrets** are the safer option where possible: the key stays outside the VM, and a proxy adds it to requests to hosts you list.
-- **Preinstalled tools:** common programming tools are present. No R, conda or bioinformatics tools are listed, so ask Claude to list the tools installed on the cloud machine before you rely on one.
+- **Preinstalled tools:** common programming tools are present. No R, conda or bioinformatics programs are listed, so ask Claude to list the programs installed on the cloud machine before you rely on one.
 
 ## 6. Permission modes in the cloud
 

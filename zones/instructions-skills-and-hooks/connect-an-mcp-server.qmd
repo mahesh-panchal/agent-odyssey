@@ -32,7 +32,7 @@ Archivist Elowen asks which records could pass through that door.
 - **Time:** about 25 minutes.
 :::
 
-The Model Context Protocol (**MCP**) is an open-source standard for connecting AI applications to external systems. A **server** is the piece on the other side: it offers the harness tools or data, such as an issue tracker, a database or a monitoring system. MCP is optional. You need this lesson before you connect your first one: each server you connect widens what the agent can reach, so you decide at each connection what it may do and what it may see.
+The Model Context Protocol (**MCP**) is an open-source standard for connecting AI applications to external systems. A **server** is the piece on the other side: it offers the harness (the program around the model, here Claude Code) tools or data, such as an issue tracker, a database or a monitoring system. MCP is optional. You need this lesson before you connect your first one: each server you connect widens what the agent can reach, so you decide at each connection what it may do and what it may see.
 
 ## A server is software you installed
 
@@ -69,7 +69,7 @@ A project-scoped server is a file in the repository:
 
 In interactive sessions, Claude Code asks for approval before using project-scoped servers from `.mcp.json`. `claude mcp reset-project-choices` resets your answers. Read that file as you would read a script from a stranger's repository, because it asks to start something on your machine.
 
-In `claude -p` (a non-interactive run with one prompt) and Agent SDK runs (scripts that drive Claude Code from code), no one can answer a prompt, so project-scoped servers load without asking. `--strict-mcp-config` skips servers from `.mcp.json` and other config and loads only those you pass with `--mcp-config`. In `-p` runs, add `--strict-mcp-config` in any repository you have not read.
+In `claude -p` (a non-interactive run with one prompt) and Agent SDK (software development kit) runs (scripts that drive Claude Code from code), no one can answer a prompt, so project-scoped servers load without asking. `--strict-mcp-config` skips servers from `.mcp.json` and other config and loads only those you pass with `--mcp-config`. In `-p` runs, add `--strict-mcp-config` in any repository you have not read.
 
 Each server's tools appear in permission rules as `mcp__<server>__<tool>`, and `mcp__<server>__*` (a matcher, a pattern that selects names) matches every tool of one server. Tool definitions are deferred (loaded only when needed) by default, so only tool names and server instructions take up context until a tool is used.
 
