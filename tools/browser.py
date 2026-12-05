@@ -39,8 +39,21 @@ class Browser:
         while True:
             m = json.loads(self.ws.recv())
             if m.get("id") == self.n: return m.get("result", {})
-    def go(self, url, wait=1.2):
-        self.cmd("Page.navigate", url=url); time.sleep(wait)
+    def go(self, url, wait=None, timeout=5.0):
+        """Navigate, then poll until the new document is loaded and its page is quiet (the scripts that build the HUD, tests and
+        Continue block have finished). `wait` is kept for old callers and ignored. Falls back after `timeout` seconds."""
+        try: self.js("window.__ao_old = true")
+        except Exception: pass
+        self.cmd("Page.navigate", url=url)
+        end, last, same = time.time() + timeout, None, 0
+        while time.time() < end:
+            time.sleep(0.1)
+            try: state = self.js("window.__ao_old ? null : (document.readyState === 'complete' ? document.documentElement.outerHTML.length : -1)")
+            except Exception: state = None
+            if state is None or state < 0: last, same = None, 0; continue
+            same = same + 1 if state == last else 0
+            last = state
+            if same >= 2: return
     def js(self, expr):
         r = self.cmd("Runtime.evaluate", expression=expr, returnByValue=True, awaitPromise=True)
         if "exceptionDetails" in r: raise RuntimeError(r["exceptionDetails"].get("exception", {}).get("description", "js error"))
