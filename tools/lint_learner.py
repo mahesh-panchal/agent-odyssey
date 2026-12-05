@@ -66,6 +66,8 @@ def main():
         rel = str(f.relative_to(ROOT))
         text = body_of(f.read_text())
         for n, line in enumerate(text.splitlines(), 1):
+            if re.match(r"[ \t]+:::+ *\{[^}]*panel-tabset", line):
+                print(f"ERROR {rel}: tabset nested in a list (renders as raw markup): {line.strip()[:80]}"); errs += 1
             if re.match(r"\s*(```|    )", line): continue
             for pat, why in ERR:
                 if re.search(pat, line):

@@ -61,23 +61,17 @@ The exercise folder holds three invented notes: the READMEs of two short-read al
 
     It is six rules: never edit `raw/`, put pages in `wiki/`, end every claim with its source file, ingest in a set order, keep both sides when sources disagree, and lint without fixing.
 
-3. Start the agent in the folder.
-
-    ::: {.panel-tabset group="companion"}
-
-    ## Claude Code
+3. Start the agent in the folder. With Claude Code:
 
     ```bash
     claude
     ```
 
-    ## OpenCode + Ollama
+    With OpenCode and Ollama:
 
     ```bash
     opencode -m ollama/qwen3:4b
     ```
-
-    :::
 
 4. Ingest the first source. Ask for one file at a time, which a small local model needs:
 
