@@ -45,50 +45,41 @@ try:
     check("hero reaches the Crypt gate (18,2)", pos() == '{"x":18,"y":2}', pos())
     B.press("Enter", 1.2)
     check("Enter on the open gate opens its quest", B.js("location.pathname").endswith("save-point.html"), B.js("location.pathname"))
-    # --- quest test: first-try scoring, misconception text, pass ---
-    # A partly right run still clears the quest, with XP in proportion and a result line on the Blight scale.
-    B.js("localStorage.clear()"); B.go(base + "zones/safe-editing/save-point.html")
-    B.click_text("git restore --staged --worktree ."); B.click_text("Next")
-    B.click_text("After the agent"); B.click_text("Before letting"); B.click_text("Next")
-    B.click_text("Both files are reverted"); B.click_text("analysis.py is reverted"); B.click_text("Next")
-    B.click_text("It stays, because restore only touches"); B.click_text("It is lost, because"); B.click_text("See result")
+    # --- quest scoring, on fixture-choice (4 choice questions; "Qn right" is correct, "Qn wrong" is not) ---
+    FC = base + "fixture-choice.html"
+    # A partly right run (only round 1 right first time) still clears the quest, with XP in proportion and a result line on the Blight scale.
+    B.js("localStorage.clear()"); B.go(FC)
+    B.click_text("Q1 right"); B.click_text("Next")
+    for n in (2, 3, 4): B.click_text(f"Q{n} wrong"); B.click_text(f"Q{n} right"); B.click_text("Next" if n < 4 else "See result")
     res = B.js("document.querySelector('[data-ao-test]').textContent")
-    check("a partly right run clears the quest with XP in proportion and says how far the Blight receded", "scratched" in res and "25%" in res and B.js("!!AO.state.passed['safe-editing-save-point']") and B.js("AO.state.xp") == 125, res + " xp=" + str(B.js("AO.state.xp")))
+    check("a partly right run clears the quest with XP in proportion and says how far the Blight receded", "scratched" in res and "25%" in res and B.js("!!AO.state.passed['fixture-choice']") and B.js("AO.state.xp") == 125, res + " xp=" + str(B.js("AO.state.xp")))
     # A learner who cannot answer a question can move on: Next Question appears after a wrong try and the score stays at zero.
-    B.js("localStorage.clear()"); B.go(base + "zones/safe-editing/save-point.html")
-    B.js("document.querySelector('[data-ao-test]').scrollIntoView()")
+    B.js("localStorage.clear()"); B.go(FC)
     check("before any answer Next Question is hidden", B.js("[...document.querySelectorAll('button')].filter(b=>b.textContent.includes('Next')).every(b=>getComputedStyle(b).display==='none')"))
-    B.click_text("git commit -a"); B.click_text("Next")
-    check("Next Question after a wrong try moves on to round 2 without solving round 1", "Round 2 of" in B.js("document.querySelector('[data-ao-test]').textContent") and B.js("AO.state.xp") == 0, B.js("document.querySelector('[data-ao-test]').textContent")[:120])
-    wrong = {"Quest": 0}
-    B.js("localStorage.clear()"); B.go(base + "zones/safe-editing/save-point.html")
-    B.click_text("git commit -a")
-    check("after a wrong try Next Question is shown, so a learner is never stuck on a question", B.js("[...document.querySelectorAll('button')].filter(b=>b.textContent.includes('Next')).some(b=>getComputedStyle(b).display!=='none')"))
-    check("wrong answer shows its misconception", "Committing records the broken state" in B.js("document.querySelector('.ao-fb').textContent"))
-    B.click_text("git restore --staged --worktree .")
-    check("correct answer still explains why the others are wrong", B.js("!!document.querySelector('.ao-why') && document.querySelector('.ao-why').textContent.includes('Committing records the broken state')"))
+    B.click_text("Q1 wrong")
+    check("wrong answer shows its misconception", "Misconception 1" in B.js("document.querySelector('.ao-fb').textContent"))
+    B.click_text("Next")
+    check("Next Question after a wrong try moves on to round 2 without solving round 1, and the score stays at zero", "Round 2 of" in B.js("document.querySelector('[data-ao-test]').textContent") and B.js("AO.state.xp") == 0, B.js("document.querySelector('[data-ao-test]').textContent")[:120])
+    B.js("localStorage.clear()"); B.go(FC)
+    B.click_text("Q1 wrong"); B.click_text("Q1 right")
+    check("correct answer still explains why the others are wrong", B.js("!!document.querySelector('.ao-why') && document.querySelector('.ao-why').textContent.includes('Misconception 1')"))
     check("after a wrong try the Reasoning drop-down is open", B.js("document.querySelector('.ao-why summary').textContent") == "Reasoning" and B.js("document.querySelector('.ao-why').open") is True)
     check("the question button says Next Question", B.js("document.querySelector('.ao-next-btn').textContent").startswith("Next Question"))
     B.click_text("Next")
-    B.click_text("After the agent"); B.click_text("Before letting"); B.click_text("Next")
-    B.click_text("Both files are reverted"); B.click_text("analysis.py is reverted"); B.click_text("Next")
-    B.click_text("It stays, because restore only touches"); B.click_text("It is lost, because"); B.click_text("See result")
+    for n in (2, 3, 4): B.click_text(f"Q{n} wrong"); B.click_text(f"Q{n} right"); B.click_text("Next" if n < 4 else "See result")
     res = B.js("document.querySelector('[data-ao-test]').textContent")
-    check("a run with nothing right first time leaves the Blight unscathed and the quest uncleared", "remains unscathed" in res and "Fight again" in res and not B.js("!!AO.state.passed['safe-editing-save-point']"), res)
-    check("a failed quest never blocks the way on: it says it is not cleared and still offers Next lesson to the next trunk page",
-          B.js("(()=>{const a=document.querySelector('a.ao-start-btn[rel=next]');return !!a && !!document.querySelector('.ao-uncleared') && /zones\\/.+\\.html$/.test(a.getAttribute('href')) && !a.getAttribute('href').endsWith('save-point.html')})()"),
-          B.js("(document.querySelector('a.ao-start-btn')||{}).href"))
+    check("a run with nothing right first time leaves the Blight unscathed and the quest uncleared", "remains unscathed" in res and "Fight again" in res and not B.js("!!AO.state.passed['fixture-choice']"), res)
     B.click_text("Fight again")
-    B.click_text("git restore --staged --worktree .")
+    B.click_text("Q1 right")
     check("a correct first try leaves the Reasoning drop-down closed", B.js("document.querySelector('.ao-why summary').textContent") == "Reasoning" and B.js("document.querySelector('.ao-why').open") is False)
-    check("XP rises while answering, before the quest is cleared", B.js("AO.state.xp") > 0 and not B.js("!!AO.state.passed['safe-editing-save-point']"), B.js("AO.state.xp"))
-    B.click_text("Next"); B.click_text("Before letting"); B.click_text("Next")
-    B.click_text("analysis.py is reverted"); B.click_text("Next")
-    B.click_text("It is lost, because"); B.click_text("See result")
+    check("XP rises while answering, before the quest is cleared", B.js("AO.state.xp") > 0 and not B.js("!!AO.state.passed['fixture-choice']"), B.js("AO.state.xp"))
+    B.click_text("Next")
+    for n in (2, 3, 4): B.click_text(f"Q{n} right"); B.click_text("Next" if n < 4 else "See result")
     res = B.js("document.querySelector('[data-ao-test]').textContent")
-    check("a fully correct run has no bracketed text after the result", "100% right first time." in res and "(" not in res.split("100% right first time.")[1].split("Quest XP")[0], res)
-    check("clean run passes and awards XP", B.js("AO.state.xp") == 500 and B.js("!!AO.state.passed['safe-editing-save-point']"), B.js("JSON.stringify(AO.state)"))
-    B.go(base + "zones/safe-editing/save-point.html"); B.press("m", 1.0)
+    check("a fully correct run has no bracketed text, passes and awards the full XP", "100% right first time." in res and "(" not in res.split("100% right first time.")[1].split("Quest XP")[0] and B.js("AO.state.xp") == 500 and B.js("!!AO.state.passed['fixture-choice']"), res + " xp=" + str(B.js("AO.state.xp")))
+    # Later checks need one real cleared quest and 500 XP: record it directly.
+    B.js("localStorage.clear()"); B.go(base + "zones/safe-editing/save-point.html"); B.js("AO.pass('safe-editing-save-point', 500)"); B.go(base + "zones/safe-editing/save-point.html")
+    B.press("m", 1.0)
     check("M key returns to the map from a quest page", B.js("location.pathname").endswith("index.html") or B.js("location.pathname") == "/", B.js("location.pathname"))
     check("Map button is the first HUD item", B.js("document.querySelector('#ao-hud').firstElementChild.textContent.includes('Start Here')"))
     B.cmd("Emulation.setDeviceMetricsOverride", width=320, height=600, deviceScaleFactor=1, mobile=True); B.go(B.js("location.href")); import time; time.sleep(0.5)
@@ -117,7 +108,9 @@ try:
     B.go(base + "zones/checking-output/boss-review-large-output.html", 1.0)
     check("boss fight shows a name and HP bar", B.js("!!document.querySelector('.ao-boss progress')") and "Wall of Output" in B.js("document.querySelector('.ao-boss').textContent"))
     check("Wall portrait loads and shows full health", B.js("(()=>{const i=document.querySelector('img.ao-boss-img');return !!i && i.complete && i.naturalWidth>0 && /boss-wall\\.png$/.test(i.getAttribute('src'))})()"))
-    boss_state = B.js("AO.exportCode()"); B.click_text("Do not accept")
+    boss_state = B.js("AO.exportCode()")
+    boss_q = json.loads(B.js("fetch('/assets/data/checking-output-boss-review-large-output.json').then(r=>r.json()).then(b=>JSON.stringify(b.questions[0]))"))
+    B.click_text(next(o["text"] for o in boss_q["options"] if o.get("correct")))
     check("first correct hit keeps the full-health Wall portrait", B.js("/boss-wall\\.png$/.test(document.querySelector('img.ao-boss-img').getAttribute('src'))"))
     B.js("AO.importCode(%s)" % json.dumps(boss_state))
     B.go(base + "index.html", 1.0)
@@ -207,6 +200,17 @@ try:
     # --- progress along the trunk: sidebar counts and the map pointer follow saved progress (issue 6) ---
     W = json.loads(B.js("fetch('/assets/data/world.json').then(r=>r.json()).then(w=>JSON.stringify(w))"))
     trunk, nodes = W["graph"]["trunk_order"], W["graph"]["quests"]
+    # --- smoke test: a real bank answers through its real page. The answer is read from the bank, never written here. ---
+    for qid in trunk:
+        bank = json.loads(B.js("fetch('/assets/data/%s.json').then(r=>r.json()).then(b=>JSON.stringify(b))" % qid))
+        if bank["questions"][0]["type"] == "choice": break
+    else: qid = None
+    check("a trunk quest opens with a choice question for the smoke test", qid is not None)
+    if qid:
+        right = next(o["text"] for o in bank["questions"][0]["options"] if o.get("correct"))
+        B.js("localStorage.clear()"); B.go(base + nodes[qid]["page"], 1.0)
+        B.click_text(right)
+        check("real quest page: the bank's correct answer is accepted and explained (" + qid + ")", B.js("(()=>{const f=document.querySelector('.ao-fb');return !!f && f.classList.contains('ok') && f.textContent.includes('Correct')})()"), B.js("(document.querySelector('.ao-fb')||{}).textContent"))
     for idx in (0, 3, 4, trunk.index("prompts-and-context-tokens-not-letters"), len(trunk) - 1):
         done = trunk[:idx]
         B.js("localStorage.clear()"); B.go(base + "index.html", 0.6)

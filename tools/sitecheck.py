@@ -51,7 +51,7 @@ def main():
         if not png_ok(SITE / "assets/img" / f"{b}.png"): fail(f"boss portrait {b}.png missing or not a PNG")
     for e in EXERCISES:
         if not (SITE / "exercises" / e).is_file(): fail(f"exercise file {e} not published")
-    # guard() is enabled once the e2e scoring tests stop clicking lesson text
+    guard()
     print(f"\n{len(bad)} failure(s)"); sys.exit(1 if bad else 0)
 
 

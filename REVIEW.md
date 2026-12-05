@@ -44,6 +44,11 @@ Run `pixi run stale` after any change to a lesson page, a test bank, an exercise
 4. `pixi run dated` covers vendor facts that age with time. A bank question or hands-on step that quotes a version, limit, price or default is stale when its research file is older than the limit, so re-check it when `dated` warns.
 5. `pixi run stale --require` fails on any quest left unchecked. Use it before a release.
 
+## E2E rules
+- e2e tests never click or match lesson text. Scoring, XP and result-line checks use `fixture.html` and `fixture-choice.html` (`tools/fixture.py`). The one real-content check reads its answer from the bank.
+- Facts a file can prove (a page has a test, an image exists, an exercise file is published) belong in `tools/sitecheck.py`, which needs no browser.
+- `pixi run sitecheck` fails if `tools/e2e.py` clicks text that appears in a real bank.
+
 ## Lore check
 - Every quest ends with a Lore block (2-8 items; format in `CONTRIBUTING.md`).
 - Every link must appear in a `research/*.md` file (`research/lore-extra*.md` hold the expanded or maintainer-supplied ones).
