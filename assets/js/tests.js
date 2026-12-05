@@ -97,7 +97,7 @@
   };
 
   document.querySelectorAll("[data-ao-test]").forEach(function (el) {
-    var id = el.getAttribute("data-ao-test"), xp = +el.getAttribute("data-xp") || 50;
+    var id = el.getAttribute("data-ao-test"), xp = +el.getAttribute("data-xp") || 500;
     el.setAttribute("data-game-widget", "");
     fetch(window.AO_BASE + "assets/data/" + id + ".json").then(function (r) { return r.json(); }).then(function (bank) {
       var qs = bank.questions;

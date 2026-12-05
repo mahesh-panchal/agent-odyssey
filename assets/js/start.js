@@ -2,7 +2,7 @@
    Everything is built from the path graph in world.json, so it works without any picture. */
 (function () {
   var host = document.getElementById("ao-start-path");
-  if (!host) return;
+  if (!host && !document.getElementById("ao-start-next")) return;   // Background has the path; Overview has only the start button
   var base = window.AO_BASE || "./";
   var AHEAD = 3;   // steps shown after the current one
   function esc(t) { var d = document.createElement("div"); d.textContent = t == null ? "" : t; return d.innerHTML; }

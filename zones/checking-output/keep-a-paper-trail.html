@@ -331,13 +331,13 @@ Consequences: simple to read and run. Resume and containers do not
 </section>
 <section id="battle-the-paper-trail" class="level2">
 <h2 class="anchored" data-anchor-id="battle-the-paper-trail">Battle: the paper trail</h2>
-<div data-ao-test="checking-output-keep-a-paper-trail" data-xp="50">
+<div data-ao-test="checking-output-keep-a-paper-trail" data-xp="500">
 
 </div>
-<div data-ao-honour="paper-trail-real-change" data-xp="20">
+<div data-ao-honour="paper-trail-real-change" data-xp="200">
 After the next real change an agent makes for you, ask for a changelog and check it against <code>git diff</code>. Write down one thing it missed or overstated, or note that it matched.
 </div>
-<div data-ao-honour="paper-trail-clean-run" data-xp="20">
+<div data-ao-honour="paper-trail-clean-run" data-xp="200">
 Run your project’s README commands in an empty folder, exactly as written. Fix the first step that fails.
 </div>
 </section>
@@ -372,7 +372,7 @@ Run your project’s README commands in an empty folder, exactly as written. Fix
   var l = document.querySelector('link[href$="assets/css/rpg.css"]');
   var base = l ? l.getAttribute("href").replace("assets/css/rpg.css", "") : "./";
   window.AO_BASE = base;
-  ["state", "path", "log", "world", "nav", "tests", "honour", "character", "start", "minimap", "next", "storykey", "tabs"].reduce(function (p, n) {
+  ["state", "path", "log", "world", "nav", "tests", "honour", "character", "start", "overview", "minimap", "next", "storykey", "tabs"].reduce(function (p, n) {
     return p.then(function () {
       return new Promise(function (res) {
         var s = document.createElement("script");

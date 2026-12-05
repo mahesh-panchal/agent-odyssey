@@ -202,13 +202,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="battle-choose-the-smallest-option" class="level2">
 <h2 class="anchored" data-anchor-id="battle-choose-the-smallest-option">Battle: choose the smallest option</h2>
-<div data-ao-test="instructions-skills-and-hooks-too-many-tools-too-many-agents" data-xp="50">
+<div data-ao-test="instructions-skills-and-hooks-too-many-tools-too-many-agents" data-xp="500">
 
 </div>
-<div data-ao-honour="tool-audit" data-xp="20">
+<div data-ao-honour="tool-audit" data-xp="200">
 List the MCP servers and tools in your setup. For each, say when you last used it. Remove or disable one you do not need.
 </div>
-<div data-ao-honour="script-first" data-xp="20">
+<div data-ao-honour="script-first" data-xp="200">
 Take one task you gave an agent that had a known rule. Write down the script that would do it without a model.
 </div>
 </section>
@@ -242,7 +242,7 @@ Take one task you gave an agent that had a known rule. Write down the script tha
   var l = document.querySelector('link[href$="assets/css/rpg.css"]');
   var base = l ? l.getAttribute("href").replace("assets/css/rpg.css", "") : "./";
   window.AO_BASE = base;
-  ["state", "path", "log", "world", "nav", "tests", "honour", "character", "start", "minimap", "next", "storykey", "tabs"].reduce(function (p, n) {
+  ["state", "path", "log", "world", "nav", "tests", "honour", "character", "start", "overview", "minimap", "next", "storykey", "tabs"].reduce(function (p, n) {
     return p.then(function () {
       return new Promise(function (res) {
         var s = document.createElement("script");

@@ -298,16 +298,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="battle-ask-the-model-or-run-a-script" class="level2">
 <h2 class="anchored" data-anchor-id="battle-ask-the-model-or-run-a-script">Battle: ask the model or run a script</h2>
-<div data-ao-test="prompts-and-context-where-machines-fail" data-xp="50">
+<div data-ao-test="prompts-and-context-where-machines-fail" data-xp="500">
 
 </div>
 </section>
 <section id="bonus" class="level2">
 <h2 class="anchored" data-anchor-id="bonus">Bonus</h2>
-<div data-ao-honour="count-letter" data-xp="20">
+<div data-ao-honour="count-letter" data-xp="200">
 Ask a model to count one letter in a long word (or a mock 40-letter DNA string), then check it with <code>grep -o</code> and <code>wc -l</code>. Note whether it was right, and how sure it sounded. One try is a demonstration and falls short of proof.
 </div>
-<div data-ao-honour="spot-check-summary" data-xp="20">
+<div data-ao-honour="spot-check-summary" data-xp="200">
 Have a model summarise a methods paragraph you wrote. Check every number, name and negation against your original, and note anything omitted.
 </div>
 </section>
@@ -343,7 +343,7 @@ Have a model summarise a methods paragraph you wrote. Check every number, name a
   var l = document.querySelector('link[href$="assets/css/rpg.css"]');
   var base = l ? l.getAttribute("href").replace("assets/css/rpg.css", "") : "./";
   window.AO_BASE = base;
-  ["state", "path", "log", "world", "nav", "tests", "honour", "character", "start", "minimap", "next", "storykey", "tabs"].reduce(function (p, n) {
+  ["state", "path", "log", "world", "nav", "tests", "honour", "character", "start", "overview", "minimap", "next", "storykey", "tabs"].reduce(function (p, n) {
     return p.then(function () {
       return new Promise(function (res) {
         var s = document.createElement("script");

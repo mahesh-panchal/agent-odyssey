@@ -245,13 +245,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><strong>Renames:</strong> update the docstring when you rename a parameter. An agent that reads an old docstring calls a name that no longer exists.</li>
 <li><strong>Stale documentation:</strong> it leads to results that look plausible and are wrong.</li>
 </ul>
-<div data-ao-honour="write-charter" data-xp="15">
+<div data-ao-honour="write-charter" data-xp="150">
 Write a short instructions file (about ten lines) for one of your real projects: how to run its tests, where data lives, and one thing the agent should leave alone.
 </div>
 </section>
 <section id="battle-standing-instructions" class="level2">
 <h2 class="anchored" data-anchor-id="battle-standing-instructions">Battle: standing instructions</h2>
-<div data-ao-test="instructions-skills-and-hooks-write-an-instructions-file" data-xp="60">
+<div data-ao-test="instructions-skills-and-hooks-write-an-instructions-file" data-xp="600">
 
 </div>
 </section>
@@ -285,7 +285,7 @@ Write a short instructions file (about ten lines) for one of your real projects:
   var l = document.querySelector('link[href$="assets/css/rpg.css"]');
   var base = l ? l.getAttribute("href").replace("assets/css/rpg.css", "") : "./";
   window.AO_BASE = base;
-  ["state", "path", "log", "world", "nav", "tests", "honour", "character", "start", "minimap", "next", "storykey", "tabs"].reduce(function (p, n) {
+  ["state", "path", "log", "world", "nav", "tests", "honour", "character", "start", "overview", "minimap", "next", "storykey", "tabs"].reduce(function (p, n) {
     return p.then(function () {
       return new Promise(function (res) {
         var s = document.createElement("script");

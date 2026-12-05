@@ -228,16 +228,16 @@ and tell me how many times the letter G appears. Reply with only the number.</co
 </section>
 <section id="battle-tokens-and-scripts" class="level2">
 <h2 class="anchored" data-anchor-id="battle-tokens-and-scripts">Battle: tokens and scripts</h2>
-<div data-ao-test="prompts-and-context-tokens-not-letters" data-xp="50">
+<div data-ao-test="prompts-and-context-tokens-not-letters" data-xp="500">
 
 </div>
 </section>
 <section id="bonus" class="level2">
 <h2 class="anchored" data-anchor-id="bonus">Bonus</h2>
-<div data-ao-honour="compare-tokens" data-xp="20">
+<div data-ao-honour="compare-tokens" data-xp="200">
 Compare the token count of a mock FASTA line and an English sentence of the same character length, using a tool you trust and only mock data. Note which one used more tokens.
 </div>
-<div data-ao-honour="script-count" data-xp="20">
+<div data-ao-honour="script-count" data-xp="200">
 Replace one “ask the model to count” habit of yours with a script the model writes and runs, and check its output against a hand count on a tiny file.
 </div>
 </section>
@@ -269,7 +269,7 @@ Replace one “ask the model to count” habit of yours with a script the model 
   var l = document.querySelector('link[href$="assets/css/rpg.css"]');
   var base = l ? l.getAttribute("href").replace("assets/css/rpg.css", "") : "./";
   window.AO_BASE = base;
-  ["state", "path", "log", "world", "nav", "tests", "honour", "character", "start", "minimap", "next", "storykey", "tabs"].reduce(function (p, n) {
+  ["state", "path", "log", "world", "nav", "tests", "honour", "character", "start", "overview", "minimap", "next", "storykey", "tabs"].reduce(function (p, n) {
     return p.then(function () {
       return new Promise(function (res) {
         var s = document.createElement("script");

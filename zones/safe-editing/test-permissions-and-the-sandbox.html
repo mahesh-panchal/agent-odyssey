@@ -498,7 +498,7 @@ Permissions decide whether the command starts. The sandbox limits what it can to
 </section>
 <section id="battle" class="level2">
 <h2 class="anchored" data-anchor-id="battle">Battle</h2>
-<div data-ao-test="safe-editing-test-permissions-and-the-sandbox" data-xp="60">
+<div data-ao-test="safe-editing-test-permissions-and-the-sandbox" data-xp="600">
 
 </div>
 </section>
@@ -534,7 +534,7 @@ Permissions decide whether the command starts. The sandbox limits what it can to
   var l = document.querySelector('link[href$="assets/css/rpg.css"]');
   var base = l ? l.getAttribute("href").replace("assets/css/rpg.css", "") : "./";
   window.AO_BASE = base;
-  ["state", "path", "log", "world", "nav", "tests", "honour", "character", "start", "minimap", "next", "storykey", "tabs"].reduce(function (p, n) {
+  ["state", "path", "log", "world", "nav", "tests", "honour", "character", "start", "overview", "minimap", "next", "storykey", "tabs"].reduce(function (p, n) {
     return p.then(function () {
       return new Promise(function (res) {
         var s = document.createElement("script");

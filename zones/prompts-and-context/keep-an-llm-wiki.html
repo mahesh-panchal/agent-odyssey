@@ -282,13 +282,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="battle-the-wiki" class="level2">
 <h2 class="anchored" data-anchor-id="battle-the-wiki">Battle: the wiki</h2>
-<div data-ao-test="prompts-and-context-keep-an-llm-wiki" data-xp="60">
+<div data-ao-test="prompts-and-context-keep-an-llm-wiki" data-xp="600">
 
 </div>
-<div data-ao-honour="wiki-size-it" data-xp="20">
+<div data-ao-honour="wiki-size-it" data-xp="200">
 Answer the four sizing questions for one real collection of yours (sources, how often they change, the question you will ask in a month, who may read them and where they may be sent). Write one sentence saying whether a wiki, RAG, a single prompt or a query tool fits best.
 </div>
-<div data-ao-honour="wiki-write-schema" data-xp="20">
+<div data-ao-honour="wiki-write-schema" data-xp="200">
 Draft a schema (instruction file) of five lines or fewer for that collection: what the agent must never edit, what every claim must carry, and what it must ask you before writing. Read it aloud to a colleague and see what they would add.
 </div>
 </section>
@@ -320,7 +320,7 @@ Draft a schema (instruction file) of five lines or fewer for that collection: wh
   var l = document.querySelector('link[href$="assets/css/rpg.css"]');
   var base = l ? l.getAttribute("href").replace("assets/css/rpg.css", "") : "./";
   window.AO_BASE = base;
-  ["state", "path", "log", "world", "nav", "tests", "honour", "character", "start", "minimap", "next", "storykey", "tabs"].reduce(function (p, n) {
+  ["state", "path", "log", "world", "nav", "tests", "honour", "character", "start", "overview", "minimap", "next", "storykey", "tabs"].reduce(function (p, n) {
     return p.then(function () {
       return new Promise(function (res) {
         var s = document.createElement("script");

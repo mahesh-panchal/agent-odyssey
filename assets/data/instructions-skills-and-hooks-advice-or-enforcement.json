@@ -122,12 +122,12 @@
      "misconception": "A deny rule would stop pushes you do want, and advice would not stop any."
     },
     {
-     "left": "Reading secrets files, never",
+     "left": "Reading secrets, never",
      "right": "A deny rule",
      "misconception": "Never means enforced by the harness, and a request to the model is advice."
     },
     {
-     "left": "A slip after the agent edits many files",
+     "left": "A slip once the agent has already edited a lot",
      "right": "A git commit made beforehand",
      "misconception": "Prevention failed by assumption here, so a restore point is what helps."
     }

@@ -416,19 +416,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="battle-carry-the-context" class="level2">
 <h2 class="anchored" data-anchor-id="battle-carry-the-context">Battle: carry the context</h2>
-<div data-ao-test="prompts-and-context-carry-context-between-sessions" data-xp="50">
+<div data-ao-test="prompts-and-context-carry-context-between-sessions" data-xp="500">
 
 </div>
 </section>
 <section id="bonus" class="level2">
 <h2 class="anchored" data-anchor-id="bonus">Bonus</h2>
-<div data-ao-honour="write-handoff" data-xp="20">
+<div data-ao-honour="write-handoff" data-xp="200">
 Write a handoff note for a task you are on and give it to a fresh session with the prompt above. Does its restatement match your own?
 </div>
-<div data-ao-honour="review-draft" data-xp="20">
+<div data-ao-honour="review-draft" data-xp="200">
 Ask an agent to draft a handoff note, then mark each line in your own words as checked by you, or not checked. Count how many lines it overstated.
 </div>
-<div data-ao-honour="read-memory" data-xp="20">
+<div data-ao-honour="read-memory" data-xp="200">
 Open your tool’s memory (in Claude Code, <code>/memory</code>) and read what it has recorded about a project. Is every line something you could source?
 </div>
 </section>
@@ -462,7 +462,7 @@ Open your tool’s memory (in Claude Code, <code>/memory</code>) and read what i
   var l = document.querySelector('link[href$="assets/css/rpg.css"]');
   var base = l ? l.getAttribute("href").replace("assets/css/rpg.css", "") : "./";
   window.AO_BASE = base;
-  ["state", "path", "log", "world", "nav", "tests", "honour", "character", "start", "minimap", "next", "storykey", "tabs"].reduce(function (p, n) {
+  ["state", "path", "log", "world", "nav", "tests", "honour", "character", "start", "overview", "minimap", "next", "storykey", "tabs"].reduce(function (p, n) {
     return p.then(function () {
       return new Promise(function (res) {
         var s = document.createElement("script");

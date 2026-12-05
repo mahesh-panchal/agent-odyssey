@@ -272,7 +272,7 @@ total              3</code></pre>
 </section>
 <section id="battle-layers-of-checking" class="level2">
 <h2 class="anchored" data-anchor-id="battle-layers-of-checking">Battle: layers of checking</h2>
-<div data-ao-test="pipelines-dry-run-first" data-xp="60">
+<div data-ao-test="pipelines-dry-run-first" data-xp="600">
 
 </div>
 </section>
@@ -303,7 +303,7 @@ total              3</code></pre>
   var l = document.querySelector('link[href$="assets/css/rpg.css"]');
   var base = l ? l.getAttribute("href").replace("assets/css/rpg.css", "") : "./";
   window.AO_BASE = base;
-  ["state", "path", "log", "world", "nav", "tests", "honour", "character", "start", "minimap", "next", "storykey", "tabs"].reduce(function (p, n) {
+  ["state", "path", "log", "world", "nav", "tests", "honour", "character", "start", "overview", "minimap", "next", "storykey", "tabs"].reduce(function (p, n) {
     return p.then(function () {
       return new Promise(function (res) {
         var s = document.createElement("script");

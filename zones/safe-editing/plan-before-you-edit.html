@@ -269,10 +269,10 @@ Answer key
 <li>Also worth noting: <code>S04</code> has an empty <code>fastq_2</code>, and the plan leaves that open (what is not in the plan). Step 2’s default of <code>unstranded</code> may quietly hide a missing column in a real run.</li>
 </ul>
 </details>
-<div data-ao-honour="review-real-plan" data-xp="25">
+<div data-ao-honour="review-real-plan" data-xp="250">
 Review the plan the agent proposes for your next real task with the checklist before approving. Write down one thing you changed or rejected.
 </div>
-<div data-ao-honour="save-plan" data-xp="25">
+<div data-ao-honour="save-plan" data-xp="250">
 Ask for the plan to be saved to a file in your project, and open the file to check it matches what you approved.
 </div>
 </section>
@@ -292,7 +292,7 @@ Ask for the plan to be saved to a file in your project, and open the file to che
 </section>
 <section id="battle-plan-before-you-edit" class="level2">
 <h2 class="anchored" data-anchor-id="battle-plan-before-you-edit">Battle: plan before you edit</h2>
-<div data-ao-test="safe-editing-plan-before-you-edit" data-xp="50">
+<div data-ao-test="safe-editing-plan-before-you-edit" data-xp="500">
 
 </div>
 </section>
@@ -325,7 +325,7 @@ Ask for the plan to be saved to a file in your project, and open the file to che
   var l = document.querySelector('link[href$="assets/css/rpg.css"]');
   var base = l ? l.getAttribute("href").replace("assets/css/rpg.css", "") : "./";
   window.AO_BASE = base;
-  ["state", "path", "log", "world", "nav", "tests", "honour", "character", "start", "minimap", "next", "storykey", "tabs"].reduce(function (p, n) {
+  ["state", "path", "log", "world", "nav", "tests", "honour", "character", "start", "overview", "minimap", "next", "storykey", "tabs"].reduce(function (p, n) {
     return p.then(function () {
       return new Promise(function (res) {
         var s = document.createElement("script");

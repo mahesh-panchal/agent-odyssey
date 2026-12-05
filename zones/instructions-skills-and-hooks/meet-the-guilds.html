@@ -289,13 +289,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
-<div data-ao-honour="extension-inventory" data-xp="20">
+<div data-ao-honour="extension-inventory" data-xp="200">
 Write one line for each of the three kinds: how many you found, and what each one does. If a list is empty, write 0 and one job you would give that kind. For one item, or your imagined one, say whether it advises, adds capability or enforces.
 </div>
 </section>
 <section id="battle-three-extensions" class="level2">
 <h2 class="anchored" data-anchor-id="battle-three-extensions">Battle: three extensions</h2>
-<div data-ao-test="instructions-skills-and-hooks-meet-the-guilds" data-xp="50">
+<div data-ao-test="instructions-skills-and-hooks-meet-the-guilds" data-xp="500">
 
 </div>
 </section>
@@ -330,7 +330,7 @@ Write one line for each of the three kinds: how many you found, and what each on
   var l = document.querySelector('link[href$="assets/css/rpg.css"]');
   var base = l ? l.getAttribute("href").replace("assets/css/rpg.css", "") : "./";
   window.AO_BASE = base;
-  ["state", "path", "log", "world", "nav", "tests", "honour", "character", "start", "minimap", "next", "storykey", "tabs"].reduce(function (p, n) {
+  ["state", "path", "log", "world", "nav", "tests", "honour", "character", "start", "overview", "minimap", "next", "storykey", "tabs"].reduce(function (p, n) {
     return p.then(function () {
       return new Promise(function (res) {
         var s = document.createElement("script");

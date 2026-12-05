@@ -250,7 +250,7 @@ stay the same. Plan first and make no edits. Then show the command and its outpu
 </section>
 <section id="battle-write-the-brief" class="level2">
 <h2 class="anchored" data-anchor-id="battle-write-the-brief">Battle: write the brief</h2>
-<div data-ao-test="prompts-and-context-write-the-brief" data-xp="60">
+<div data-ao-test="prompts-and-context-write-the-brief" data-xp="600">
 
 </div>
 </section>
@@ -279,7 +279,7 @@ stay the same. Plan first and make no edits. Then show the command and its outpu
   var l = document.querySelector('link[href$="assets/css/rpg.css"]');
   var base = l ? l.getAttribute("href").replace("assets/css/rpg.css", "") : "./";
   window.AO_BASE = base;
-  ["state", "path", "log", "world", "nav", "tests", "honour", "character", "start", "minimap", "next", "storykey", "tabs"].reduce(function (p, n) {
+  ["state", "path", "log", "world", "nav", "tests", "honour", "character", "start", "overview", "minimap", "next", "storykey", "tabs"].reduce(function (p, n) {
     return p.then(function () {
       return new Promise(function (res) {
         var s = document.createElement("script");

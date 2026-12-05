@@ -218,13 +218,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><strong>Check generated copies.</strong> If you generate copies of a <code>SKILL.md</code>, run a check in CI (automated checks that run on every change) that fails when a copy differs from its source.</li>
 <li><strong>Merge blocking is a repository setting.</strong> Whether a bad change is stopped depends on repository rules and required checks. A review step written in a Skill is advice unless a required check backs it.</li>
 </ul>
-<div data-ao-honour="bundle-plugin" data-xp="30">
+<div data-ao-honour="bundle-plugin" data-xp="300">
 Turn the Skill you wrote into a plugin folder with a <code>plugin.json</code>, then run <code>claude plugin validate</code> on it and read the output.
 </div>
 </section>
 <section id="battle-bundle-a-plugin" class="level2">
 <h2 class="anchored" data-anchor-id="battle-bundle-a-plugin">Battle: bundle a plugin</h2>
-<div data-ao-test="instructions-skills-and-hooks-bundle-a-plugin" data-xp="60">
+<div data-ao-test="instructions-skills-and-hooks-bundle-a-plugin" data-xp="600">
 
 </div>
 </section>
@@ -257,7 +257,7 @@ Turn the Skill you wrote into a plugin folder with a <code>plugin.json</code>, t
   var l = document.querySelector('link[href$="assets/css/rpg.css"]');
   var base = l ? l.getAttribute("href").replace("assets/css/rpg.css", "") : "./";
   window.AO_BASE = base;
-  ["state", "path", "log", "world", "nav", "tests", "honour", "character", "start", "minimap", "next", "storykey", "tabs"].reduce(function (p, n) {
+  ["state", "path", "log", "world", "nav", "tests", "honour", "character", "start", "overview", "minimap", "next", "storykey", "tabs"].reduce(function (p, n) {
     return p.then(function () {
       return new Promise(function (res) {
         var s = document.createElement("script");

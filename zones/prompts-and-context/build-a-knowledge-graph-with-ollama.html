@@ -268,13 +268,13 @@ Notes used:
 </section>
 <section id="battle-the-graph" class="level2">
 <h2 class="anchored" data-anchor-id="battle-the-graph">Battle: the graph</h2>
-<div data-ao-test="prompts-and-context-build-a-knowledge-graph-with-ollama" data-xp="60">
+<div data-ao-test="prompts-and-context-build-a-knowledge-graph-with-ollama" data-xp="600">
 
 </div>
-<div data-ao-honour="graph-read-triples" data-xp="20">
+<div data-ao-honour="graph-read-triples" data-xp="200">
 Run <code>python3 graph.py show</code> and write down one fact that is wrong or odd, and the note it came from.
 </div>
-<div data-ao-honour="graph-hops" data-xp="20">
+<div data-ao-honour="graph-hops" data-xp="200">
 Change <code>hops=2</code> to <code>hops=1</code> in <code>graph.py</code>, predict what happens to the Heron answer, then run it and compare.
 </div>
 </section>
@@ -311,7 +311,7 @@ Change <code>hops=2</code> to <code>hops=1</code> in <code>graph.py</code>, pred
   var l = document.querySelector('link[href$="assets/css/rpg.css"]');
   var base = l ? l.getAttribute("href").replace("assets/css/rpg.css", "") : "./";
   window.AO_BASE = base;
-  ["state", "path", "log", "world", "nav", "tests", "honour", "character", "start", "minimap", "next", "storykey", "tabs"].reduce(function (p, n) {
+  ["state", "path", "log", "world", "nav", "tests", "honour", "character", "start", "overview", "minimap", "next", "storykey", "tabs"].reduce(function (p, n) {
     return p.then(function () {
       return new Promise(function (res) {
         var s = document.createElement("script");

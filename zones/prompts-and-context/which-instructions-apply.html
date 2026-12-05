@@ -235,16 +235,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="battle-the-three-voices" class="level2">
 <h2 class="anchored" data-anchor-id="battle-the-three-voices">Battle: the three voices</h2>
-<div data-ao-test="prompts-and-context-which-instructions-apply" data-xp="50">
+<div data-ao-test="prompts-and-context-which-instructions-apply" data-xp="500">
 
 </div>
 </section>
 <section id="bonus" class="level2">
 <h2 class="anchored" data-anchor-id="bonus">Bonus</h2>
-<div data-ao-honour="trace-rule" data-xp="20">
+<div data-ao-honour="trace-rule" data-xp="200">
 Pick one behaviour of your agent that you did not expect. Decide whether it came from the harness, your instructions file, or your message. Say how you could tell.
 </div>
-<div data-ao-honour="trim-file" data-xp="20">
+<div data-ao-honour="trim-file" data-xp="200">
 Check your instructions file’s length. If it is long, cut one line that is vague or duplicated.
 </div>
 </section>
@@ -276,7 +276,7 @@ Check your instructions file’s length. If it is long, cut one line that is vag
   var l = document.querySelector('link[href$="assets/css/rpg.css"]');
   var base = l ? l.getAttribute("href").replace("assets/css/rpg.css", "") : "./";
   window.AO_BASE = base;
-  ["state", "path", "log", "world", "nav", "tests", "honour", "character", "start", "minimap", "next", "storykey", "tabs"].reduce(function (p, n) {
+  ["state", "path", "log", "world", "nav", "tests", "honour", "character", "start", "overview", "minimap", "next", "storykey", "tabs"].reduce(function (p, n) {
     return p.then(function () {
       return new Promise(function (res) {
         var s = document.createElement("script");

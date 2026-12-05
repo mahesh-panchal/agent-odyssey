@@ -286,14 +286,14 @@ Claude Code and OpenCode are two harnesses.
 <li><strong>Session usage.</strong> How much of your allowance or bill a session spends. It climbs with the size of the context, because the whole conversation is sent again with each request.</li>
 <li><strong>Context poisoning.</strong> A community term: a wrong statement gets into the context, and later answers build on it. Start a fresh session and keep unverified claims out of memory files.</li>
 </ul>
-<div data-ao-honour="gear-map" data-xp="20">
+<div data-ao-honour="gear-map" data-xp="200">
 Redraw the picture from memory for the tool you actually use: which model, which harness, which extensions are loaded right now?
 </div>
 </section>
 </section>
 <section id="battle-the-gear" class="level2">
 <h2 class="anchored" data-anchor-id="battle-the-gear">Battle: the gear</h2>
-<div data-ao-test="agents-and-models-know-your-tools" data-xp="50">
+<div data-ao-test="agents-and-models-know-your-tools" data-xp="500">
 
 </div>
 </section>
@@ -329,7 +329,7 @@ Redraw the picture from memory for the tool you actually use: which model, which
   var l = document.querySelector('link[href$="assets/css/rpg.css"]');
   var base = l ? l.getAttribute("href").replace("assets/css/rpg.css", "") : "./";
   window.AO_BASE = base;
-  ["state", "path", "log", "world", "nav", "tests", "honour", "character", "start", "minimap", "next", "storykey", "tabs"].reduce(function (p, n) {
+  ["state", "path", "log", "world", "nav", "tests", "honour", "character", "start", "overview", "minimap", "next", "storykey", "tabs"].reduce(function (p, n) {
     return p.then(function () {
       return new Promise(function (res) {
         var s = document.createElement("script");

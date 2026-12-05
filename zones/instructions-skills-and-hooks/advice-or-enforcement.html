@@ -305,13 +305,13 @@ ul.task-list li input[type="checkbox"] {
 <li><strong>Keep a list of the agents in use,</strong> including personal ones connected to mail or files. Institutions can keep one, and a group can keep its own.</li>
 <li><strong>Use a scoped account, take a backup before granting write or delete access, and name an owner for the machine.</strong> An over-privileged agent with shell access can wipe data on a shared lab server.</li>
 </ul>
-<div data-ao-honour="gatehouse-sort-your-controls" data-xp="20">
+<div data-ao-honour="gatehouse-sort-your-controls" data-xp="200">
 List five controls in your own setup, such as an instructions file, a hook or a deny rule. Label each advises, asks or enforces, and write the way it could fail.
 </div>
 </section>
 <section id="battle-advise-ask-or-enforce" class="level2">
 <h2 class="anchored" data-anchor-id="battle-advise-ask-or-enforce">Battle: advise, ask or enforce</h2>
-<div data-ao-test="instructions-skills-and-hooks-advice-or-enforcement" data-xp="50">
+<div data-ao-test="instructions-skills-and-hooks-advice-or-enforcement" data-xp="500">
 
 </div>
 </section>
@@ -345,7 +345,7 @@ List five controls in your own setup, such as an instructions file, a hook or a 
   var l = document.querySelector('link[href$="assets/css/rpg.css"]');
   var base = l ? l.getAttribute("href").replace("assets/css/rpg.css", "") : "./";
   window.AO_BASE = base;
-  ["state", "path", "log", "world", "nav", "tests", "honour", "character", "start", "minimap", "next", "storykey", "tabs"].reduce(function (p, n) {
+  ["state", "path", "log", "world", "nav", "tests", "honour", "character", "start", "overview", "minimap", "next", "storykey", "tabs"].reduce(function (p, n) {
     return p.then(function () {
       return new Promise(function (res) {
         var s = document.createElement("script");

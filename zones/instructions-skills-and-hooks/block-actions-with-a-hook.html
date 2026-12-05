@@ -235,13 +235,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 class="anchored" data-anchor-id="a-hook-in-a-repository-is-code-you-did-not-write">A hook in a repository is code you did not write</h2>
 <p>If a repository commits hooks in <code>.claude/settings.json</code>, they are code from its authors, running as you. Interactive Claude Code holds hooks back until you accept the workspace trust dialog.</p>
 <p>In <code>-p</code> and SDK runs (headless: non-interactive, no one to answer a dialog) there is no dialog, and hooks committed in a repository’s <code>.claude/settings.json</code> run in a folder you have never trusted. Read <code>.claude/</code> before running headless in a clone. <code>--bare</code> and <code>disableAllHooks</code> switch hooks off.</p>
-<div data-ao-honour="gatehouse-hook-in-a-scratch-folder" data-xp="20">
+<div data-ao-honour="gatehouse-hook-in-a-scratch-folder" data-xp="200">
 Edit the script so <code>echo "DROP TABLE users"</code> is blocked too (hint: <code>grep -qi</code>). Then try <code>echo "drop  table users"</code> with two spaces. Write one line on what a string match still misses.
 </div>
 </section>
 <section id="battle-hooks-that-refuse" class="level2">
 <h2 class="anchored" data-anchor-id="battle-hooks-that-refuse">Battle: hooks that refuse</h2>
-<div data-ao-test="instructions-skills-and-hooks-block-actions-with-a-hook" data-xp="50">
+<div data-ao-test="instructions-skills-and-hooks-block-actions-with-a-hook" data-xp="500">
 
 </div>
 </section>
@@ -274,7 +274,7 @@ Edit the script so <code>echo "DROP TABLE users"</code> is blocked too (hint: <c
   var l = document.querySelector('link[href$="assets/css/rpg.css"]');
   var base = l ? l.getAttribute("href").replace("assets/css/rpg.css", "") : "./";
   window.AO_BASE = base;
-  ["state", "path", "log", "world", "nav", "tests", "honour", "character", "start", "minimap", "next", "storykey", "tabs"].reduce(function (p, n) {
+  ["state", "path", "log", "world", "nav", "tests", "honour", "character", "start", "overview", "minimap", "next", "storykey", "tabs"].reduce(function (p, n) {
     return p.then(function () {
       return new Promise(function (res) {
         var s = document.createElement("script");

@@ -237,13 +237,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="battle-queue-manners" class="level2">
 <h2 class="anchored" data-anchor-id="battle-queue-manners">Battle: queue manners</h2>
-<div data-ao-test="shared-clusters-jobs-not-jam" data-xp="50">
+<div data-ao-test="shared-clusters-jobs-not-jam" data-xp="500">
 
 </div>
 </section>
 <section id="bonus" class="level2">
 <h2 class="anchored" data-anchor-id="bonus">Bonus</h2>
-<div data-ao-honour="read-scheduler-rules" data-xp="20">
+<div data-ao-honour="read-scheduler-rules" data-xp="200">
 Find your cluster’s page on job limits (maximum jobs, array sizes, time limits) and note what would happen if a script submitted a thousand jobs by mistake.
 </div>
 </section>
@@ -275,7 +275,7 @@ Find your cluster’s page on job limits (maximum jobs, array sizes, time limits
   var l = document.querySelector('link[href$="assets/css/rpg.css"]');
   var base = l ? l.getAttribute("href").replace("assets/css/rpg.css", "") : "./";
   window.AO_BASE = base;
-  ["state", "path", "log", "world", "nav", "tests", "honour", "character", "start", "minimap", "next", "storykey", "tabs"].reduce(function (p, n) {
+  ["state", "path", "log", "world", "nav", "tests", "honour", "character", "start", "overview", "minimap", "next", "storykey", "tabs"].reduce(function (p, n) {
     return p.then(function () {
       return new Promise(function (res) {
         var s = document.createElement("script");

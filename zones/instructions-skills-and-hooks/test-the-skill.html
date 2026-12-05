@@ -248,16 +248,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><strong>Check the Skill in each client you use</strong> (the tool that runs the agent, such as Claude Code or OpenCode). Passing in one tool says little about another. After installing, confirm that the client triggers the Skill for the right task, loads its files, uses the tools it needs and returns the evidence you expect.</li>
 <li><strong>Instructions guide; tests and people verify.</strong> A line in a Skill saying “check your work” steers the agent. Tests, CI checks (continuous integration: automatic checks that run when code is pushed) and human review verify.</li>
 </ul>
-<div data-ao-honour="run-eval" data-xp="30">
+<div data-ao-honour="run-eval" data-xp="300">
 Run the cheap one-case command above on <code>exercises/instructions-skills-and-hooks/fasta-tools</code> with a cost ceiling, and open the <code>report.html</code>. Note whether the Skill fired.
 </div>
-<div data-ao-honour="write-case" data-xp="20">
+<div data-ao-honour="write-case" data-xp="200">
 Write an eval case for a Skill of your own: a prompt that leaves it unnamed, and one grader.
 </div>
 </section>
 <section id="battle-test-the-skill" class="level2">
 <h2 class="anchored" data-anchor-id="battle-test-the-skill">Battle: test the Skill</h2>
-<div data-ao-test="instructions-skills-and-hooks-test-the-skill" data-xp="60">
+<div data-ao-test="instructions-skills-and-hooks-test-the-skill" data-xp="600">
 
 </div>
 </section>
@@ -288,7 +288,7 @@ Write an eval case for a Skill of your own: a prompt that leaves it unnamed, and
   var l = document.querySelector('link[href$="assets/css/rpg.css"]');
   var base = l ? l.getAttribute("href").replace("assets/css/rpg.css", "") : "./";
   window.AO_BASE = base;
-  ["state", "path", "log", "world", "nav", "tests", "honour", "character", "start", "minimap", "next", "storykey", "tabs"].reduce(function (p, n) {
+  ["state", "path", "log", "world", "nav", "tests", "honour", "character", "start", "overview", "minimap", "next", "storykey", "tabs"].reduce(function (p, n) {
     return p.then(function () {
       return new Promise(function (res) {
         var s = document.createElement("script");

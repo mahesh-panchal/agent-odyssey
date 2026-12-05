@@ -318,16 +318,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="battle-park-an-idea" class="level2">
 <h2 class="anchored" data-anchor-id="battle-park-an-idea">Battle: park an idea</h2>
-<div data-ao-test="prompts-and-context-park-ideas-for-later" data-xp="50">
+<div data-ao-test="prompts-and-context-park-ideas-for-later" data-xp="500">
 
 </div>
 </section>
 <section id="bonus" class="level2">
 <h2 class="anchored" data-anchor-id="bonus">Bonus</h2>
-<div data-ao-honour="parking-lot" data-xp="20">
+<div data-ao-honour="parking-lot" data-xp="200">
 Start a parking-lot file (or open an issue list) for your current project and add the three ideas on your mind, one line each with a reason, a trigger and a pointer.
 </div>
-<div data-ao-honour="triage-last" data-xp="20">
+<div data-ao-honour="triage-last" data-xp="200">
 Look back at your last long session. Pick one side thought you followed and say where the triage would have sent it.
 </div>
 </section>
@@ -360,7 +360,7 @@ Look back at your last long session. Pick one side thought you followed and say 
   var l = document.querySelector('link[href$="assets/css/rpg.css"]');
   var base = l ? l.getAttribute("href").replace("assets/css/rpg.css", "") : "./";
   window.AO_BASE = base;
-  ["state", "path", "log", "world", "nav", "tests", "honour", "character", "start", "minimap", "next", "storykey", "tabs"].reduce(function (p, n) {
+  ["state", "path", "log", "world", "nav", "tests", "honour", "character", "start", "overview", "minimap", "next", "storykey", "tabs"].reduce(function (p, n) {
     return p.then(function () {
       return new Promise(function (res) {
         var s = document.createElement("script");

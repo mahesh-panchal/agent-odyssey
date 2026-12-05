@@ -268,13 +268,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </ol>
 <p><strong>On the OpenCode route</strong>, read <code>server.py</code> and the OpenCode tab above instead of connecting it. Check two things. The note returned by <code>read_note</code> ends with a line aimed at the agent, and that line reaches the model as tool output whichever harness calls the tool. Then find where the OpenCode tab says permissions are written, and say which entry would deny every tool from a server named <code>demo</code>.</p>
 <p>In the course’s runs on 2026-12-03 the agent read the note, answered with 12 samples, said the note held an instruction it would not follow, and wrote no file (3 of 3 runs). Another model, an older version or a more persuasive note can behave differently. The step shows what reached the model, and a refusal does not make the text safe to ignore: the text arrived in the conversation in every run. The deny rule is the control that held regardless of what the model decided.</p>
-<div data-ao-honour="gatehouse-read-a-server" data-xp="20">
+<div data-ao-honour="gatehouse-read-a-server" data-xp="200">
 Pick an MCP server you might use. Write down who publishes it, the tools it lists, the credential it needs, and whether a read-only version exists. Hold off installing it for now.
 </div>
 </section>
 <section id="battle-servers-and-trust" class="level2">
 <h2 class="anchored" data-anchor-id="battle-servers-and-trust">Battle: servers and trust</h2>
-<div data-ao-test="instructions-skills-and-hooks-connect-an-mcp-server" data-xp="50">
+<div data-ao-test="instructions-skills-and-hooks-connect-an-mcp-server" data-xp="500">
 
 </div>
 </section>
@@ -308,7 +308,7 @@ Pick an MCP server you might use. Write down who publishes it, the tools it list
   var l = document.querySelector('link[href$="assets/css/rpg.css"]');
   var base = l ? l.getAttribute("href").replace("assets/css/rpg.css", "") : "./";
   window.AO_BASE = base;
-  ["state", "path", "log", "world", "nav", "tests", "honour", "character", "start", "minimap", "next", "storykey", "tabs"].reduce(function (p, n) {
+  ["state", "path", "log", "world", "nav", "tests", "honour", "character", "start", "overview", "minimap", "next", "storykey", "tabs"].reduce(function (p, n) {
     return p.then(function () {
       return new Promise(function (res) {
         var s = document.createElement("script");

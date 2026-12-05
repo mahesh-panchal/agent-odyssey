@@ -195,7 +195,7 @@ seq3    2 GC of 8 total</code></pre>
 </section>
 <section id="battle-ground-truth" class="level2">
 <h2 class="anchored" data-anchor-id="battle-ground-truth">Battle: ground truth</h2>
-<div data-ao-test="checking-output-ground-truth" data-xp="80">
+<div data-ao-test="checking-output-ground-truth" data-xp="800">
 
 </div>
 </section>
@@ -228,7 +228,7 @@ seq3    2 GC of 8 total</code></pre>
   var l = document.querySelector('link[href$="assets/css/rpg.css"]');
   var base = l ? l.getAttribute("href").replace("assets/css/rpg.css", "") : "./";
   window.AO_BASE = base;
-  ["state", "path", "log", "world", "nav", "tests", "honour", "character", "start", "minimap", "next", "storykey", "tabs"].reduce(function (p, n) {
+  ["state", "path", "log", "world", "nav", "tests", "honour", "character", "start", "overview", "minimap", "next", "storykey", "tabs"].reduce(function (p, n) {
     return p.then(function () {
       return new Promise(function (res) {
         var s = document.createElement("script");

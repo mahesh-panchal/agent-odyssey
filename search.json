@@ -1435,83 +1435,6 @@
     "text": "If something fails\n\ncommand not found: the program is not installed, or its folder is not on your PATH (the list of folders the shell searches for programs).\nIf the shell cannot find claude, add its folder to PATH: export PATH=\"$HOME/.local/bin:$PATH\" in ~/.bashrc or ~/.zshrc, then open a new terminal. If it cannot find opencode or ollama, open a new terminal and try again.\nOn a managed laptop, ask your administrator before installing.\nDo not run the exercises on a cluster login node (the shared machine you log in to first)."
   },
   {
-    "objectID": "index.html",
-    "href": "index.html",
-    "title": "Agent Odyssey",
-    "section": "",
-    "text": "This is the start. Meet the party, then walk the map. Background explains the story names, what each area covers and how the course is laid out."
-  },
-  {
-    "objectID": "index.html#meet-the-party",
-    "href": "index.html#meet-the-party",
-    "title": "Agent Odyssey",
-    "section": "Meet the party",
-    "text": "Meet the party\nFour travellers share the long table. Choose the one closest to your own work: the choice is remembered, and it adds a little extra to some of the stories. The lessons are the same for everyone.\n\nQuartermaster ArisDiviner IlsaArtificer BobArchivist Elowen\n\n\n\nResearch or project manager. Quartermaster Aris keeps the ledgers, lights the milestone beacons and rations the budget, and keeps watch over the roster so that no one is overloaded or leaned on too hard. Their stores run on deadlines, and a pact promises roadmaps and status reports without waiting on anyone. They have seen tasks in a report claimed as done when no one had checked them, so they know the difference between “it ran” and “it is done”.\nWhere your discipline matters most: Artisans’ Row and Haven Quay.\n\n\n\nBioinformatics analyst. Diviner Ilsa reads the signal in noisy data with trained hounds and a lens for ground truth: reference databases and controls. A pact offers literature summaries and analysis scripts in minutes. Diviner Ilsa knows how a fluent, flattering explanation can lead a tired mind to a conclusion that the primary sources never supported.\nWhere your discipline matters most: the Adventurers’ Training Grounds, the Swamp of Illusions and Artisans’ Row.\n\n\n\nBioinformatics engineer. Artificer Bob builds with Automata: scripts, pipelines and containers that do exactly what they were built to do. A pact could draft a workflow and its tests before the kettle boils. Artificer Bob has inherited a pile of code that nobody could explain, and will not add to it.\nWhere your discipline matters most: the Rail Library, the Swamp of Illusions and the Automata Factory.\n\n\n\nData steward. Archivist Elowen guards the vaults: raw data, checksums, ontologies and the metadata that makes a dataset findable. A pact can tidy a messy sample sheet in a moment. Archivist Elowen knows the danger of a tidy table whose missing values were quietly invented, and keeps a ledger of every change.\nWhere your discipline matters most: Artisans’ Row and Tidewrack.\n\n\n\nRead Background for how the course is laid out and what each area covers. There is nothing to install yet: each lesson says when it needs a tool. Walk the map with the arrow keys (or WASD) and press Enter on a gate. On a touchscreen, tap a spot on the map to walk there, tap your hero again to enter a gate, or use the buttons under the map. The gold ▶ NEXT marker is the suggested next stop. The map shows only the places on your path. More appear as you clear quests, or choose “Show the whole map” to see everything.\n\n\n\n\n\n\n\n\n▲\n\n\n◀\n\n\nEnter\n\n\n▶\n\n\n▼\n\n\n\n\nShow the whole map\n\n\n\n\nText-only list of zones\n\n\nBackground (the story names, the areas and your path)\nGaia’s Rest: the tavern at the foot of the great tree where you start: fears, and the tales of people the Blight caught\nThe Collegium: understanding the creatures and the pact: the three kinds, the parts of a pact and what to hand over\nAdventurers’ Training Grounds: undo, permissions, the sandbox, secrets and plans\nThe Collegium (continued): installing your agent and choosing models\nAdventurers’ Training Grounds (continued): testing permissions and the sandbox, rules and secrets\nThe Rail Library: how an Astral reads: tokens, failures, the context window, briefs and sessions\nArtisans’ Row: the Guild Hall: what the Skills, MCP and hooks guilds do\nThe Swamp of Illusions: trust: spotting false output, checking it and keeping a record\nArtisans’ Row: the apprenticeship (continued): instruction files, Skills, evals and hooks\nTidewrack: people: the Blight festers here, and you help clean it up by handing over and reviewing\nThe Automata Factory (side quests): agents on pipelines, and reproducibility\nHaven Quay (side quests): shared clusters, keys and other people’s queues\nThe Cave Beneath the Reef (finale): review one messy session\nCharacter sheet\nLore library\nClaude Code docs overview (external: explore more than this course covers)"
-  },
-  {
-    "objectID": "background.html",
-    "href": "background.html",
-    "title": "Background",
-    "section": "",
-    "text": "This page explains how Agent Odyssey is laid out. Agent Odyssey is a short role-playing course on using coding agents (LLM tools that read and run code for you) safely in bioinformatics work. You need no LLM experience, and nothing here asks you to use these tools. It shows how to use them with care if you choose to."
-  },
-  {
-    "objectID": "background.html#before-you-begin",
-    "href": "background.html#before-you-begin",
-    "title": "Background",
-    "section": "Before you begin",
-    "text": "Before you begin\nThere is nothing to do yet. The exercises use a terminal, Python 3 and git, and each lesson says when it first needs one. You install an agent in Set Up Your Agent, a few lessons in, and the Prerequisites page lists every tool and how to check it."
-  },
-  {
-    "objectID": "background.html#your-path",
-    "href": "background.html#your-path",
-    "title": "Background",
-    "section": "Your path",
-    "text": "Your path\n\n\nOpen the map and begin with Name the Fears.\n\n\n\n\nThe path needs JavaScript. Use the zone list."
-  },
-  {
-    "objectID": "background.html#who-is-who",
-    "href": "background.html#who-is-who",
-    "title": "Background",
-    "section": "Who is who",
-    "text": "Who is who\n\nThe story uses a few names. The lessons themselves use plain technical words.\n\nAutomata: clockwork creatures. Scripts and pipelines: obedient, the same every time, and brittle when the road changes.\nFamiliars: creatures trained for one task. Classical machine-learning models.\nAstrals: spirits that speak every tongue. Language models and the coding agents built on them. Generous, fast and unbound from physical reality, so they invent when unchecked.\nThe pact: summoning an Astral, which is installing and starting a coding agent. The harness is the set of tools it acts through, the gates are permission rules, the sandpit is the sandbox, and the house rules are the instructions file.\nThe Blight: plausible but false output that spreads when nobody checks it."
-  },
-  {
-    "objectID": "background.html#what-each-area-covers",
-    "href": "background.html#what-each-area-covers",
-    "title": "Background",
-    "section": "What each area covers",
-    "text": "What each area covers\n\nEach area of the map has one theme and one or more guides who teach it.\n\n\n\n\n\n\n\n\nArea\nTheme\nGuide\n\n\n\n\nGaia’s Rest\nThe tavern at the foot of a great tree where you start: fears, and the tales of people the Blight caught\nWanderer Quill\n\n\nThe Collegium\nUnderstanding the creatures and the pact: the three kinds, the parts of a pact, what to hand over, installing your agent, choosing models\nSage Maelis; Tinker Pell; Beastmaster Wyn\n\n\nAdventurers’ Training Grounds\nUndo, permissions, the sandbox, secrets and plans\nWarden Hesper\n\n\nThe Rail Library\nHow an Astral reads: tokens, failures, the context window, briefs and sessions\nLibrarian Garrick; Scribe Linnea\n\n\nArtisans’ Row\nThe guilds: instruction files, Skills, MCP servers, hooks and evals\nHallmaster Cass; Surveyor Rowan; Smith Dunmore; Watchman Corin\n\n\nThe Swamp of Illusions\nTrust: spotting false output, checking it and keeping a record\nCartographer Vesna\n\n\nTidewrack\nPeople: the Blight festers here, and you help clean it up by handing over and reviewing\nTidewarden Nerys; Diver Kai; Net-mender Joss\n\n\nThe Automata Factory\nAgents on pipelines, and reproducibility\nTinker Pell\n\n\nHaven Quay\nClusters, keys and other people’s queues\nGatekeeper Brisa; Queue Master Fenn\n\n\nThe Cave Beneath the Reef\nThe finale: review one messy session\nSage Maelis"
-  },
-  {
-    "objectID": "background.html#how-it-works",
-    "href": "background.html#how-it-works",
-    "title": "Background",
-    "section": "How it works",
-    "text": "How it works\n\nWalk the trunk. It is 16 quests in order, from fears and kinds of machine to your first agent and trust in output. The boss, Review Large Output, ends it.\nPick branches. Each branch is a topic you can take when it matches your work. Quests marked side quest are optional.\nReview a Messy Session. The final boss opens after the whole trunk and any 3 of the 8 branches.\nSave your progress. It lives in this browser. Save code in the top bar copies a code, and Load code restores it elsewhere.\n\nThe trunk takes about three hours and each branch one to two more. The order is advice, and every quest stays open."
-  },
-  {
-    "objectID": "background.html#the-branches",
-    "href": "background.html#the-branches",
-    "title": "Background",
-    "section": "The branches",
-    "text": "The branches\n\n\n\n\nThe whole course, in order\n\n\n\nThe list needs JavaScript. Use the zone list."
-  },
-  {
-    "objectID": "background.html#keep-exploring",
-    "href": "background.html#keep-exploring",
-    "title": "Background",
-    "section": "Keep exploring",
-    "text": "Keep exploring\nThis course covers a small part of what these tools can do. The Claude Code docs are the best place to learn more, and each quest’s Lore section links the pages that matter for it. Browse the overview whenever you are curious.\nFor research-specific guidance, AI for Science collects draft best practices for agentic AI in science from European task forces and institutions, and has a one-page short version. The practices are drafts with no endorsements yet, and several are written for institutions and funders. Nine quests draw on one practice each: Script, Model, or LLM, Advice or Enforcement, Keep Secrets Out of Reach, Turn Mistakes into Tests, Ground Truth, Connect an MCP Server, Block Actions with a Hook, Boss: Review Large Output and Write an Instructions File.\nBack to Start Here, the map."
-  },
-  {
-    "objectID": "character.html",
-    "href": "character.html",
-    "title": "Character",
-    "section": "",
-    "text": "Your skill tree grows as you clear quests, your rules are written in the Training Grounds, and your rank rises with progress. Everything here is stored only in this browser. Use Save code in the top bar to move it elsewhere."
-  },
-  {
     "objectID": "lore.html",
     "href": "lore.html",
     "title": "Lore library",
@@ -1587,6 +1510,146 @@
     "title": "Lore library",
     "section": "Haven Quay",
     "text": "Haven Quay\n\nQuick Start User Guide: SchedMD (Slurm), docs. Why read: it explains sbatch, srun, squeue and scancel; it leaves login-node rules to your site, so read your own site’s guide too. Cited in: Login Node Manners.\nsbatch: SchedMD (Slurm), docs. Why read: it is the manual for submitting jobs, including –test-only to validate a request without submitting. Cited in: Login Node Manners, Jobs, Not Jam.\nscancel: SchedMD (Slurm), docs. Why read: it lists the user, state and name filters and says combined filters must all match, so a broad filter cancels every job it matches, including jobs that are not the agent’s. Cited in: Jobs, Not Jam.\nHigh Throughput Computing Administration Guide: SchedMD (Slurm), docs. Why read: it is an administrator guide that mentions per-user rate limits on scheduler requests; read it for why floods of commands matter; it is written for administrators. Cited in: Jobs, Not Jam."
+  },
+  {
+    "objectID": "character.html",
+    "href": "character.html",
+    "title": "Character",
+    "section": "",
+    "text": "Your skill tree grows as you clear quests, your rules are written in the Training Grounds, and your rank rises with progress. Everything here is stored only in this browser. Use Save code in the top bar to move it elsewhere."
+  },
+  {
+    "objectID": "background.html",
+    "href": "background.html",
+    "title": "Background",
+    "section": "",
+    "text": "This page explains how Agent Odyssey is laid out. Agent Odyssey is a short role-playing course on using coding agents (LLM tools that read and run code for you) safely in bioinformatics work. You need no LLM experience, and nothing here asks you to use these tools. It shows how to use them with care if you choose to."
+  },
+  {
+    "objectID": "background.html#before-you-begin",
+    "href": "background.html#before-you-begin",
+    "title": "Background",
+    "section": "Before you begin",
+    "text": "Before you begin\nThere is nothing to do yet. The exercises use a terminal, Python 3 and git, and each lesson says when it first needs one. You install an agent in Set Up Your Agent, a few lessons in, and the Prerequisites page lists every tool and how to check it."
+  },
+  {
+    "objectID": "background.html#your-path",
+    "href": "background.html#your-path",
+    "title": "Background",
+    "section": "Your path",
+    "text": "Your path\n\n\nOpen the map and begin with Name the Fears.\n\n\n\n\nThe path needs JavaScript. Use the zone list."
+  },
+  {
+    "objectID": "background.html#who-is-who",
+    "href": "background.html#who-is-who",
+    "title": "Background",
+    "section": "Who is who",
+    "text": "Who is who\n\nThe story uses a few names. The lessons themselves use plain technical words.\n\nAutomata: clockwork creatures. Scripts and pipelines: obedient, the same every time, and brittle when the road changes.\nFamiliars: creatures trained for one task. Classical machine-learning models.\nAstrals: spirits that speak every tongue. Language models and the coding agents built on them. Generous, fast and unbound from physical reality, so they invent when unchecked.\nThe pact: summoning an Astral, which is installing and starting a coding agent. The harness is the set of tools it acts through, the gates are permission rules, the sandpit is the sandbox, and the house rules are the instructions file.\nThe Blight: plausible but false output that spreads when nobody checks it."
+  },
+  {
+    "objectID": "background.html#what-each-area-covers",
+    "href": "background.html#what-each-area-covers",
+    "title": "Background",
+    "section": "What each area covers",
+    "text": "What each area covers\n\nEach area of the map has one theme and one or more guides who teach it.\n\n\n\n\n\n\n\n\nArea\nTheme\nGuide\n\n\n\n\nGaia’s Rest\nThe tavern at the foot of a great tree where you start: fears, and the tales of people the Blight caught\nWanderer Quill\n\n\nThe Collegium\nUnderstanding the creatures and the pact: the three kinds, the parts of a pact, what to hand over, installing your agent, choosing models\nSage Maelis; Tinker Pell; Beastmaster Wyn\n\n\nAdventurers’ Training Grounds\nUndo, permissions, the sandbox, secrets and plans\nWarden Hesper\n\n\nThe Rail Library\nHow an Astral reads: tokens, failures, the context window, briefs and sessions\nLibrarian Garrick; Scribe Linnea\n\n\nArtisans’ Row\nThe guilds: instruction files, Skills, MCP servers, hooks and evals\nHallmaster Cass; Surveyor Rowan; Smith Dunmore; Watchman Corin\n\n\nThe Swamp of Illusions\nTrust: spotting false output, checking it and keeping a record\nCartographer Vesna\n\n\nTidewrack\nPeople: the Blight festers here, and you help clean it up by handing over and reviewing\nTidewarden Nerys; Diver Kai; Net-mender Joss\n\n\nThe Automata Factory\nAgents on pipelines, and reproducibility\nTinker Pell\n\n\nHaven Quay\nClusters, keys and other people’s queues\nGatekeeper Brisa; Queue Master Fenn\n\n\nThe Cave Beneath the Reef\nThe finale: review one messy session\nSage Maelis"
+  },
+  {
+    "objectID": "background.html#how-it-works",
+    "href": "background.html#how-it-works",
+    "title": "Background",
+    "section": "How it works",
+    "text": "How it works\n\nWalk the trunk. It is 16 quests in order, from fears and kinds of machine to your first agent and trust in output. The boss, Review Large Output, ends it.\nPick branches. Each branch is a topic you can take when it matches your work. Quests marked side quest are optional.\nReview a Messy Session. The final boss opens after the whole trunk and any 3 of the 8 branches.\nSave your progress. It lives in this browser. Save code in the top bar copies a code, and Load code restores it elsewhere.\n\nEach quest takes 15 to 30 minutes. The order is advice, and every quest stays open."
+  },
+  {
+    "objectID": "background.html#the-branches",
+    "href": "background.html#the-branches",
+    "title": "Background",
+    "section": "The branches",
+    "text": "The branches\n\n\n\n\nThe whole course, in order\n\n\n\nThe list needs JavaScript. Use the zone list."
+  },
+  {
+    "objectID": "background.html#keep-exploring",
+    "href": "background.html#keep-exploring",
+    "title": "Background",
+    "section": "Keep exploring",
+    "text": "Keep exploring\nThis course covers a small part of what these tools can do. The Claude Code docs are the best place to learn more, and each quest’s Lore section links the pages that matter for it. Browse the overview whenever you are curious.\nFor research-specific guidance, AI for Science collects draft best practices for agentic AI in science from European task forces and institutions, and has a one-page short version. The practices are drafts with no endorsements yet, and several are written for institutions and funders. Nine quests draw on one practice each: Script, Model, or LLM, Advice or Enforcement, Keep Secrets Out of Reach, Turn Mistakes into Tests, Ground Truth, Connect an MCP Server, Block Actions with a Hook, Boss: Review Large Output and Write an Instructions File.\nBack to Start Here, the map."
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Agent Odyssey",
+    "section": "",
+    "text": "This is the start. Meet the party, then walk the map. The Overview shows what the course teaches and whether it suits you. Background explains the story names, what each area covers and how the course is laid out."
+  },
+  {
+    "objectID": "index.html#meet-the-party",
+    "href": "index.html#meet-the-party",
+    "title": "Agent Odyssey",
+    "section": "Meet the party",
+    "text": "Meet the party\nFour travellers share the long table. Choose the one closest to your own work: the choice is remembered, and it adds a little extra to some of the stories. The lessons are the same for everyone.\n\nQuartermaster ArisDiviner IlsaArtificer BobArchivist Elowen\n\n\n\nResearch or project manager. Quartermaster Aris keeps the ledgers, lights the milestone beacons and rations the budget, and keeps watch over the roster so that no one is overloaded or leaned on too hard. Their stores run on deadlines, and a pact promises roadmaps and status reports without waiting on anyone. They have seen tasks in a report claimed as done when no one had checked them, so they know the difference between “it ran” and “it is done”.\nWhere your discipline matters most: Artisans’ Row and Haven Quay.\n\n\n\nBioinformatics analyst. Diviner Ilsa reads the signal in noisy data with trained hounds and a lens for ground truth: reference databases and controls. A pact offers literature summaries and analysis scripts in minutes. Diviner Ilsa knows how a fluent, flattering explanation can lead a tired mind to a conclusion that the primary sources never supported.\nWhere your discipline matters most: the Adventurers’ Training Grounds, the Swamp of Illusions and Artisans’ Row.\n\n\n\nBioinformatics engineer. Artificer Bob builds with Automata: scripts, pipelines and containers that do exactly what they were built to do. A pact could draft a workflow and its tests before the kettle boils. Artificer Bob has inherited a pile of code that nobody could explain, and will not add to it.\nWhere your discipline matters most: the Rail Library, the Swamp of Illusions and the Automata Factory.\n\n\n\nData steward. Archivist Elowen guards the vaults: raw data, checksums, ontologies and the metadata that makes a dataset findable. A pact can tidy a messy sample sheet in a moment. Archivist Elowen knows the danger of a tidy table whose missing values were quietly invented, and keeps a ledger of every change.\nWhere your discipline matters most: Artisans’ Row and Tidewrack.\n\n\n\nRead Background for how the course is laid out and what each area covers. There is nothing to install yet: each lesson says when it needs a tool. Walk the map with the arrow keys (or WASD) and press Enter on a gate. On a touchscreen, tap a spot on the map to walk there, tap your hero again to enter a gate, or use the buttons under the map. The gold ▶ NEXT marker is the suggested next stop. The map shows only the places on your path. More appear as you clear quests, or choose “Show the whole map” to see everything.\n\n\n\n\n\n\n\n\n▲\n\n\n◀\n\n\nEnter\n\n\n▶\n\n\n▼\n\n\n\n\nShow the whole map\n\n\n\n\nText-only list of zones\n\n\nOverview (what the course teaches and whether it suits you)\nBackground (the story names, the areas and your path)\nGaia’s Rest: the tavern at the foot of the great tree where you start: fears, and the tales of people the Blight caught\nThe Collegium: understanding the creatures and the pact: the three kinds, the parts of a pact and what to hand over\nAdventurers’ Training Grounds: undo, permissions, the sandbox, secrets and plans\nThe Collegium (continued): installing your agent and choosing models\nAdventurers’ Training Grounds (continued): testing permissions and the sandbox, rules and secrets\nThe Rail Library: how an Astral reads: tokens, failures, the context window, briefs and sessions\nArtisans’ Row: the Guild Hall: what the Skills, MCP and hooks guilds do\nThe Swamp of Illusions: trust: spotting false output, checking it and keeping a record\nArtisans’ Row: the apprenticeship (continued): instruction files, Skills, evals and hooks\nTidewrack: people: the Blight festers here, and you help clean it up by handing over and reviewing\nThe Automata Factory (side quests): agents on pipelines, and reproducibility\nHaven Quay (side quests): shared clusters, keys and other people’s queues\nThe Cave Beneath the Reef (finale): review one messy session\nCharacter sheet\nLore library\nClaude Code docs overview (external: explore more than this course covers)"
+  },
+  {
+    "objectID": "overview.html",
+    "href": "overview.html",
+    "title": "Overview",
+    "section": "",
+    "text": "Agent Odyssey is a course for anyone who works with research data or code and will use, or oversee, AI assistants: researchers, analysts, engineers and project managers. It teaches how to use LLMs (large language models, the AI behind chat assistants) and coding agents (LLM tools that read your files and run commands) with care. You learn to decide what to hand over, to limit what an agent can do, and to check what it gives back, because an agent writes a fluent, confident answer whether or not it is right, and a wrong answer that nobody checks ends up in your results.\nThe examples come from bioinformatics, and you need no experience with LLMs. Each lesson is a short story, plain teaching, hands-on steps on invented files, and a test. A lesson takes 15 to 30 minutes, and Prerequisites lists the tools you will need."
+  },
+  {
+    "objectID": "overview.html#the-course-in-five-parts",
+    "href": "overview.html#the-course-in-five-parts",
+    "title": "Overview",
+    "section": "The course in five parts",
+    "text": "The course in five parts\n\n\n\nThe five parts of the course\n\nFive boxes in a row: understand the tools, use an agent, control what it can reach and do, check what it hands back, and share the work with colleagues, pipelines and clusters.   Understand what the tools are and where they fail  Use an agent set one up, brief it, keep its context  Control what it can reach and do  Check test what it hands back  Share colleagues, pipelines, clusters \n\n\nEach part below lists its lessons in the order you meet them. Lessons marked optional are extras."
+  },
+  {
+    "objectID": "overview.html#understand",
+    "href": "overview.html#understand",
+    "title": "Overview",
+    "section": "Understand",
+    "text": "Understand\nKnow what these tools are and where they fail.\n\n\n\nThe lesson list needs JavaScript. Use the zone list."
+  },
+  {
+    "objectID": "overview.html#use-an-agent",
+    "href": "overview.html#use-an-agent",
+    "title": "Overview",
+    "section": "Use an agent",
+    "text": "Use an agent\nSet one up and get useful work out of it."
+  },
+  {
+    "objectID": "overview.html#control",
+    "href": "overview.html#control",
+    "title": "Overview",
+    "section": "Control",
+    "text": "Control\nDecide what an agent can reach and what it may do."
+  },
+  {
+    "objectID": "overview.html#check",
+    "href": "overview.html#check",
+    "title": "Overview",
+    "section": "Check",
+    "text": "Check\nTest what an agent hands back before you rely on it."
+  },
+  {
+    "objectID": "overview.html#share",
+    "href": "overview.html#share",
+    "title": "Overview",
+    "section": "Share",
+    "text": "Share\nHand work to colleagues, pipelines and shared clusters without passing on the risk."
+  },
+  {
+    "objectID": "overview.html#is-this-for-you",
+    "href": "overview.html#is-this-for-you",
+    "title": "Overview",
+    "section": "Is this for you?",
+    "text": "Is this for you?\nIt suits you if you:\n\nuse an LLM or agent for analysis scripts, pipelines, reading or writing, or plan to.\nwant a way to check agent output before you rely on it.\nshare data, a cluster or a code base with other people.\n\nIt does not teach bioinformatics methods, programming or how to train a model."
+  },
+  {
+    "objectID": "overview.html#begin",
+    "href": "overview.html#begin",
+    "title": "Overview",
+    "section": "Begin",
+    "text": "Begin\n\n\nOpen the map and begin with Name the Fears.\n\n\nBackground explains the story names and how the map is laid out.\nBack to Start Here, the map."
   },
   {
     "objectID": "read-first.html",

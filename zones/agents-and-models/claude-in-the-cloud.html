@@ -407,13 +407,13 @@ Check: the example command in the new section runs on data/mock/counts_mock.tsv.
 </section>
 <section id="battle" class="level2">
 <h2 class="anchored" data-anchor-id="battle">Battle</h2>
-<div data-ao-test="agents-and-models-claude-in-the-cloud" data-xp="50">
+<div data-ao-test="agents-and-models-claude-in-the-cloud" data-xp="500">
 
 </div>
-<div data-ao-honour="check-data-agreement" data-xp="25">
+<div data-ao-honour="check-data-agreement" data-xp="250">
 Look up your data agreement and check whether it allows any third-party processing before you ever push to a cloud-connected remote.
 </div>
-<div data-ao-honour="check-plan-cloud" data-xp="25">
+<div data-ao-honour="check-plan-cloud" data-xp="250">
 Check whether your organisation’s plan allows cloud sessions at all.
 </div>
 </section>
@@ -449,7 +449,7 @@ Check whether your organisation’s plan allows cloud sessions at all.
   var l = document.querySelector('link[href$="assets/css/rpg.css"]');
   var base = l ? l.getAttribute("href").replace("assets/css/rpg.css", "") : "./";
   window.AO_BASE = base;
-  ["state", "path", "log", "world", "nav", "tests", "honour", "character", "start", "minimap", "next", "storykey", "tabs"].reduce(function (p, n) {
+  ["state", "path", "log", "world", "nav", "tests", "honour", "character", "start", "overview", "minimap", "next", "storykey", "tabs"].reduce(function (p, n) {
     return p.then(function () {
       return new Promise(function (res) {
         var s = document.createElement("script");

@@ -38,7 +38,7 @@
    "pairs": [
     {
      "left": "The output looks plausible but you cannot tell if it is right",
-     "right": "Add a way to verify it, such as a test or a count",
+     "right": "Add a way to verify it, such as a count or a comparison with known values",
      "misconception": "Raising effort or the tier cannot tell you whether the answer is right; without a check you cannot see any change."
     },
     {
@@ -47,12 +47,12 @@
      "misconception": "Re-running everything at higher effort pays again for the work that already passed."
     },
     {
-     "left": "The agent stops early and skips checks, with a test in place",
+     "left": "The agent stops early and skips steps, although a check is in place",
      "right": "Raise effort one level",
      "misconception": "Switching model is the later rung; stopping early is a thoroughness symptom that effort addresses first."
     },
     {
-     "left": "At high effort and a good check, it still lacks the domain knowledge",
+     "left": "Even at the top setting and with a good check, it lacks the domain knowledge",
      "right": "Try the next model tier up",
      "misconception": "Effort is the cheaper lever, but this run already used high effort with a good check, so the next rung is a stronger model."
     }

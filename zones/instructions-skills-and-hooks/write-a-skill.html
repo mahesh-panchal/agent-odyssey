@@ -238,13 +238,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li>Does it return the evidence you asked for?</li>
 </ul>
 <p>Clients differ in models, tools and permissions, so a Skill that works in one can fail in another.</p>
-<div data-ao-honour="write-skill" data-xp="20">
+<div data-ao-honour="write-skill" data-xp="200">
 Write a <code>SKILL.md</code> for one chore you repeat (checking an input, summarising a log). Make the description say when to use it.
 </div>
 </section>
 <section id="battle-write-a-skill" class="level2">
 <h2 class="anchored" data-anchor-id="battle-write-a-skill">Battle: write a Skill</h2>
-<div data-ao-test="instructions-skills-and-hooks-write-a-skill" data-xp="60">
+<div data-ao-test="instructions-skills-and-hooks-write-a-skill" data-xp="600">
 
 </div>
 </section>
@@ -279,7 +279,7 @@ Write a <code>SKILL.md</code> for one chore you repeat (checking an input, summa
   var l = document.querySelector('link[href$="assets/css/rpg.css"]');
   var base = l ? l.getAttribute("href").replace("assets/css/rpg.css", "") : "./";
   window.AO_BASE = base;
-  ["state", "path", "log", "world", "nav", "tests", "honour", "character", "start", "minimap", "next", "storykey", "tabs"].reduce(function (p, n) {
+  ["state", "path", "log", "world", "nav", "tests", "honour", "character", "start", "overview", "minimap", "next", "storykey", "tabs"].reduce(function (p, n) {
     return p.then(function () {
       return new Promise(function (res) {
         var s = document.createElement("script");

@@ -394,16 +394,16 @@ Answer key (several answers are defensible)
 <li>Read the OpenCode tab in section 2 and check that you can name the flag that sets a model for one run (<code>--model provider/model-id</code>).</li>
 <li>Judge the two models on the same outcome check as step 3, and write down which passes.</li>
 </ol>
-<div data-ao-honour="check-model-effort" data-xp="25">
+<div data-ao-honour="check-model-effort" data-xp="250">
 Check what model and effort your tool is using right now (<code>/model</code> and <code>/effort</code> in Claude Code; <code>/models</code> in OpenCode) and write them down.
 </div>
-<div data-ao-honour="compare-two-settings" data-xp="25">
+<div data-ao-honour="compare-two-settings" data-xp="250">
 Run the same small task at two settings and compare the result and <code>/usage</code>.
 </div>
 </section>
 <section id="battle" class="level2">
 <h2 class="anchored" data-anchor-id="battle">Battle</h2>
-<div data-ao-test="agents-and-models-pick-your-model" data-xp="50">
+<div data-ao-test="agents-and-models-pick-your-model" data-xp="500">
 
 </div>
 </section>
@@ -441,7 +441,7 @@ Run the same small task at two settings and compare the result and <code>/usage<
   var l = document.querySelector('link[href$="assets/css/rpg.css"]');
   var base = l ? l.getAttribute("href").replace("assets/css/rpg.css", "") : "./";
   window.AO_BASE = base;
-  ["state", "path", "log", "world", "nav", "tests", "honour", "character", "start", "minimap", "next", "storykey", "tabs"].reduce(function (p, n) {
+  ["state", "path", "log", "world", "nav", "tests", "honour", "character", "start", "overview", "minimap", "next", "storykey", "tabs"].reduce(function (p, n) {
     return p.then(function () {
       return new Promise(function (res) {
         var s = document.createElement("script");
