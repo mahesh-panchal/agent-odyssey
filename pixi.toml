@@ -56,7 +56,7 @@ description = "Warn on research files with no Checked date or one older than 183
 
 [tasks.e2e]
 cmd = "python tools/e2e.py"
-depends-on = ["lore", "practice", "dated", "stale", "ambiguity", "render"]
+depends-on = ["lore", "practice", "dated", "stale", "ambiguity", "sitecheck"]
 description = "Drive the built site with real key presses (needs: quarto install chrome-headless-shell)"
 
 [tasks.shots]
@@ -83,3 +83,8 @@ description = "Build blind-review, defend-the-wrong-answers and paraphrase packs
 [tasks.stale]
 cmd = "python tools/lint_stale.py"
 description = "Find banks and exercises that may be stale after a page change (--ack QUEST records a re-check, --require fails on any)"
+
+[tasks.sitecheck]
+cmd = "python tools/sitecheck.py"
+depends-on = ["render"]
+description = "Static checks on the built site: every quest has a test and bank, images and exercise files exist, and e2e never clicks lesson text (no browser needed)"
