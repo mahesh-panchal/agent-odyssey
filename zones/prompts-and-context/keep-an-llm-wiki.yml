@@ -33,7 +33,7 @@ questions:
       - { left: "Ingest", right: "Reads a new source and updates the pages it affects", misconception: "Ingest changes the wiki after a new source arrives. Checking for contradictions across the whole wiki is lint." }
       - { left: "Query", right: "Answers a question from the pages and may save the answer as a new page", misconception: "A query reads the wiki and answers. Filing a good answer back as a page is what lets explorations build up." }
       - { left: "Lint", right: "Looks for contradictions, stale claims and orphan pages", misconception: "Lint inspects the wiki that already exists. Adding material from a new source is ingest." }
-      - { left: "log.md", right: "An append-only record of ingests, queries and lint passes", misconception: "The page catalogue with one-line summaries is index.md. The log is the dated history of what was done." }
+      - { left: "log.md", right: "A dated, append-only history of what was done to the wiki", misconception: "The page catalogue with one-line summaries is index.md. The log is the dated history of what was done." }
   - type: faulty-line
     prompt: "A student drafts rules for the instruction file of a literature wiki. Which line will cause the most trouble?"
     explain: "A wiki that never says where a claim came from cannot be checked, and mistakes then spread to pages that cite pages. Every claim should link to a source file."

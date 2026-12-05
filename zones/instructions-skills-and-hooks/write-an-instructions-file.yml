@@ -17,10 +17,10 @@ questions:
   - type: match
     prompt: "Match each tool or scope to its instructions file."
     pairs:
-      - { left: "Claude Code, project", right: "CLAUDE.md in the project", misconception: "Claude Code reads CLAUDE.md." }
-      - { left: "OpenCode, project", right: "AGENTS.md in the project root", misconception: "OpenCode reads AGENTS.md, falling back to CLAUDE.md." }
+      - { left: "Claude Code, the file your whole team shares", right: "CLAUDE.md in the project", misconception: "Claude Code reads CLAUDE.md." }
+      - { left: "OpenCode, the file it reads at the repository root", right: "AGENTS.md in the project root", misconception: "OpenCode reads AGENTS.md, falling back to CLAUDE.md." }
       - { left: "Claude Code, only you, uncommitted", right: "CLAUDE.local.md", misconception: "The local variant is for personal, uncommitted notes." }
-      - { left: "Claude Code, draft a first file from the project", right: "/init", misconception: "/init drafts a first CLAUDE.md in Claude Code." }
+      - { left: "Claude Code, a command that drafts the first file", right: "/init", misconception: "/init drafts a first CLAUDE.md in Claude Code." }
     explain: "Each tool has its own project file, and Claude Code can draft one with /init."
   - type: choice
     prompt: "/init wrote an instructions file for you. What should you do?"

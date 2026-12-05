@@ -34,6 +34,10 @@ description = "Publish to GitHub Pages (needs a git remote)"
 cmd = "python tools/lint_lore.py --require"
 description = "Lint the Lore blocks: every quest needs 2-8 sourced items"
 
+[tasks.matchscore]
+cmd = "python tools/score_matches.py"
+description = "Score matching questions for ambiguous overlap (0-100 per question; --all lists every one, --require fails under --min)"
+
 [tasks.learner]
 cmd = "python tools/lint_learner.py"
 description = "Lint lesson prose: no maintainer labels, caveat boxes or mid-text quest references"

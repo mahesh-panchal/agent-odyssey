@@ -30,9 +30,9 @@ questions:
     prompt: "Match each settings file to who it affects."
     explain: "Scope decides who is affected: you everywhere, the project, or only you locally."
     pairs:
-      - { left: "~/.claude/settings.json", right: "All your projects", misconception: "The home-folder file is your personal default everywhere." }
+      - { left: "~/.claude/settings.json", right: "Every project you open", misconception: "The home-folder file is your personal default everywhere." }
       - { left: ".claude/settings.json", right: "Everyone on the project, if committed", misconception: "The shared project file travels with the repository." }
-      - { left: ".claude/settings.local.json", right: "Only you, in this project", misconception: "The .local file is personal and is not meant to be committed." }
+      - { left: ".claude/settings.local.json", right: "You alone, in this one folder", misconception: "The .local file is personal and is not meant to be committed." }
   - type: choice
     prompt: "Your instructions file says 'never run rm'. Is that enforced?"
     explain: "Enforcement lives in the tool's rules; text the model reads is guidance."

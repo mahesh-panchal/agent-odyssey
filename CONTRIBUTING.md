@@ -26,7 +26,7 @@ presses (needs `quarto install chrome-headless-shell` once). `pixi run shots` wr
 - **Sceptic-friendly:** never imply LLM use is mandatory. Mitigations over cheerleading.
 - **Exercises** run on a laptop with tiny mock data. No real or sensitive data, ever.
 - **Tests:** discriminating, one defensible right answer, every wrong answer carries a `misconception`, every question has
-  `explain`. Do not make the correct option the longest or the only hedged one. Types: choice, order, sort, faulty-line, match.
+  `explain`. Do not make the correct option the longest or the only hedged one. Types: choice, order, sort, faulty-line, match. `pixi run matchscore` scores each matching question for overlap (a statement whose wording points at a wrong answer, near-duplicate answers, a catch-all answer); keep every question at 75 or more.
 - **Bonus items** (`data-ao-honour`, shown to the learner as "Bonus question" with its XP) give bonus XP only and never gate progress. A test pays XP per question answered right first time and the rest when the quest is cleared, once. Order, sort and match questions pay in proportion to the parts right at the first check. There is no pass mark: a quest is cleared by any score above zero, quest XP is the quest's XP times the score, and the result line runs from "The Blight recedes greatly" (100%) to "The Blight remains unscathed" (0%).
 - **Accessibility:** all text is real HTML; colour is never the only signal; everything works with the keyboard.
 

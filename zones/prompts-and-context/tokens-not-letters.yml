@@ -43,5 +43,5 @@ questions:
     explain: "Tokens are the unit for limits and cost. Models can miscount letters, so run a script when the answer must be exact."
     pairs:
       - { left: "Context window and cost are measured in", right: "Tokens", misconception: "Both are measured in tokens." }
-      - { left: "Token counting endpoint result is", right: "An estimate that may differ slightly", misconception: "Docs call it an estimate, so treat it as approximate." }
+      - { left: "A count of your input, made before you send it, is", right: "An estimate that may differ slightly", misconception: "Docs call it an estimate, so treat it as approximate." }
       - { left: "Letter counting by reading is unreliable because", right: "The model sees chunks, not letters", misconception: "The weakness comes from how text is cut up." }

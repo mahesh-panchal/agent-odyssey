@@ -39,8 +39,8 @@ questions:
     pairs:
       - { left: "A preference about comment style", right: "Advice in the instructions file", misconception: "Anything stronger costs more effort than a style miss is worth." }
       - { left: "A push you want to approve each time", right: "An ask rule or permission prompt", misconception: "A deny rule would stop pushes you do want, and advice would not stop any." }
-      - { left: "Reading secrets files, never", right: "A deny rule", misconception: "Never means enforced by the harness, and a request to the model is advice." }
-      - { left: "A slip after the agent edits many files", right: "A git commit made beforehand", misconception: "Prevention failed by assumption here, so a restore point is what helps." }
+      - { left: "Reading secrets, never", right: "A deny rule", misconception: "Never means enforced by the harness, and a request to the model is advice." }
+      - { left: "A slip once the agent has already edited a lot", right: "A git commit made beforehand", misconception: "Prevention failed by assumption here, so a restore point is what helps." }
   - type: choice
     prompt: "A group wants an agent to stay under a monthly spend. Where should the cap live?"
     explain: "A budget the agent can exceed is not a limit. A cap in the system that meters the spend stops the action, while a line of instructions only asks."
