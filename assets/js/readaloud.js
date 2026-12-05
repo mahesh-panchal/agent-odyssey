@@ -1,14 +1,14 @@
 /* Narrator: a "Narrate this" button under the page title that speaks the story and the lesson with the browser's own
    speech voices (Web Speech API; nothing leaves the machine). It skips code blocks, tests, bonus tasks,
-   Lore, Related lessons and anything not showing (closed boxes, the other persona tabs). Not on the map. */
+   Lore, Related lessons and anything not showing (closed boxes, the other persona tabs). On the landing page it reads the welcome, the story and the party, and skips the map and its controls. */
 (function () {
-  if (document.getElementById("ao-world") || !("speechSynthesis" in window)) return;
+  if (!("speechSynthesis" in window)) return;
   var main = document.getElementById("quarto-document-content"), head = document.getElementById("title-block-header");
   if (!main || !head) return;
   var synth = window.speechSynthesis;
   var BLOCK = "h1,h2,h3,h4,p,li,blockquote,figcaption,dt,dd,td,th,summary";
   var NESTED = BLOCK + ",ul,ol,table,pre,div,details";
-  var SKIP = "pre,.sourceCode,[data-ao-test],[data-ao-honour],.ao-lore,.ao-related,.ao-nextsteps,.ao-pager,.ao-readbar,.ao-footer,nav,script,style,svg,img,button,input,select,textarea,[hidden],[aria-hidden=true]";
+  var SKIP = "pre,.sourceCode,[data-ao-test],[data-ao-honour],.ao-lore,.ao-related,.ao-nextsteps,.ao-pager,.ao-readbar,.ao-footer,#ao-hud,#ao-log,#ao-next,#ao-caption,#ao-world,.ao-dpad,.ao-textlist,nav,script,style,svg,img,button,input,select,textarea,[hidden],[aria-hidden=true]";
   var RATE_KEY = "ao-read-rate";
   var queue = [], pos = 0, state = "idle", token = 0;
 
@@ -82,25 +82,35 @@
     stop.hidden = s === "idle";
     status.textContent = s === "playing" ? "Reading" : s === "paused" ? "Paused" : "Stopped";
   }
-  function speak(i, my) {
-    if (my !== token) return;
-    if (i >= queue.length) { mark(null); ui("idle"); return; }
-    pos = i; mark(queue[i].el);
-    var pieces = chunks(queue[i].text), n = 0, v = voice();
-    (function next() {
+  /* Queue a few utterances ahead. Starting each one only after the last ends restarts the audio engine, which can click. */
+  var LOOKAHEAD = 3;
+  function begin(from, my) {
+    var items = [], next = 0, ahead = 0, done = 0, cur = -1, v = voice();
+    for (var b = from; b < queue.length; b++) chunks(queue[b].text).forEach(function (t) { items.push({ b: b, text: t }); });
+    function finished() {
       if (my !== token) return;
-      if (n >= pieces.length) { speak(i + 1, my); return; }
-      var u = new SpeechSynthesisUtterance(pieces[n++]);
-      u.rate = parseFloat(rate.value) || 1; u.lang = (v && v.lang) || "en-GB"; if (v) u.voice = v;
-      u.onend = next;
-      u.onerror = function (e) { if (e.error !== "interrupted" && e.error !== "canceled") next(); };
-      synth.speak(u);
-    })();
+      ahead--; done++;
+      if (done >= items.length) { mark(null); ui("idle"); } else fill();
+    }
+    function fill() {
+      while (ahead < LOOKAHEAD && next < items.length) {
+        var it = items[next++], u = new SpeechSynthesisUtterance(it.text);
+        u.rate = parseFloat(rate.value) || 1; u.lang = (v && v.lang) || "en-GB"; if (v) u.voice = v;
+        u.onstart = (function (b) { return function () {
+          if (my === token && b !== cur) { cur = b; pos = b; mark(queue[b].el); }
+        }; })(it.b);
+        u.onend = finished;
+        u.onerror = function (e) { if (e.error !== "interrupted" && e.error !== "canceled") finished(); };
+        ahead++; synth.speak(u);
+      }
+    }
+    if (!items.length) { ui("idle"); return; }
+    pos = from; mark(queue[from].el); fill();
   }
   function start(from) {
     token++; synth.cancel();
     queue = collect(); if (!queue.length) { ui("idle"); return; }
-    ui("playing"); speak(from || 0, token);
+    ui("playing"); begin(Math.min(from || 0, queue.length - 1), token);
   }
   function halt() { token++; synth.cancel(); mark(null); ui("idle"); }
 

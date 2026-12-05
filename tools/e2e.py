@@ -247,6 +247,13 @@ try:
     check("read aloud speaks the story and the lesson", "boaster" in said and "Where a model fails" in said, said[:120])
     check("read aloud skips code, the test, Lore and Related lessons", "grep -o n" not in said and "Lost in the Middle" not in said and "Spot Hallucinations" not in said and "Related lessons" not in said and "Further reading" not in said, said[-200:])
     check("read aloud offers a voice choice or hides it when the browser has none", B.js("!!document.querySelector('.ao-read-voice')") and B.js("(document.querySelector('.ao-read-voice').options.length > 0) === !document.querySelector('.ao-read-voice').hidden"))
+    B.js("localStorage.clear()"); B.go(base + "index.html", 1.0)
+    B.js("""window.__said = []; const s = window.speechSynthesis;
+      s.speak = u => { window.__said.push(u.text); setTimeout(() => u.onend && u.onend(), 0); }; s.cancel = () => {};
+      document.querySelector('.ao-read-play').click()""")
+    time.sleep(1.5)
+    said = B.js("window.__said.join(' ')") or ""
+    check("landing page narrates the welcome and the story, and skips the map controls", "This is the start" in said and "Gaia" in said and "Text-only list" not in said and "Overview (what the course teaches" not in said and "Walk up" not in said, said[-250:])
     check("read aloud ends back at idle", B.js("document.querySelector('.ao-read-play').textContent") == "Narrate this")
 finally:
     B.close(); srv.shutdown(); shutil.rmtree(tmp, ignore_errors=True)
