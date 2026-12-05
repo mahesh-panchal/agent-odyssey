@@ -16,11 +16,12 @@
   bar.innerHTML = "<span class='ao-read-title'>Narrator</span><button type='button' class='ao-read-play' aria-pressed='false'>Narrate this</button>" +
     "<button type='button' class='ao-read-stop' hidden>Stop</button>" +
     "<label>Voice <select class='ao-read-voice'></select></label>" +
+    "<label><input type='checkbox' class='ao-read-follow' checked> Follow along</label>" +
     "<label>Speed <select class='ao-read-rate'><option value='0.8'>0.8x</option><option value='1'>1x</option><option value='1.25'>1.25x</option><option value='1.5'>1.5x</option></select></label>" +
     "<span class='ao-read-status visually-hidden' aria-live='polite'></span>";
   head.insertAdjacentElement("afterend", bar);
   var play = bar.querySelector(".ao-read-play"), stop = bar.querySelector(".ao-read-stop"),
-      rate = bar.querySelector(".ao-read-rate"), vsel = bar.querySelector(".ao-read-voice"), status = bar.querySelector(".ao-read-status");
+      rate = bar.querySelector(".ao-read-rate"), follow = bar.querySelector(".ao-read-follow"), vsel = bar.querySelector(".ao-read-voice"), status = bar.querySelector(".ao-read-status");
   try { rate.value = localStorage.getItem(RATE_KEY) || "1"; } catch (e) {}
   if (!rate.value) rate.value = "1";
 
@@ -71,9 +72,20 @@
     try { localStorage.setItem(VOICE_KEY, vsel.value); } catch (e) {}
     if (state !== "idle") start(pos);             // a new voice applies from the current block
   });
+  var FOLLOW_KEY = "ao-read-follow";
+  try { follow.checked = localStorage.getItem(FOLLOW_KEY) !== "0"; } catch (e) {}
+  follow.addEventListener("change", function () {
+    try { localStorage.setItem(FOLLOW_KEY, follow.checked ? "1" : "0"); } catch (e) {}
+    if (!follow.checked) { var o = main.querySelector(".ao-reading"); if (o) o.classList.remove("ao-reading"); }
+  });
+  /* Highlight the block being read. Scroll only when it is near the edge, and instantly: a smooth scroll on every
+     block keeps the page busy while the OS voice is speaking, and "Follow along" off removes all of this work. */
   function mark(el) {
     var old = main.querySelector(".ao-reading"); if (old) old.classList.remove("ao-reading");
-    if (el) { el.classList.add("ao-reading"); el.scrollIntoView({ block: "center", behavior: "smooth" }); }
+    if (!el || !follow.checked) return;
+    el.classList.add("ao-reading");
+    var r = el.getBoundingClientRect(), h = window.innerHeight || document.documentElement.clientHeight;
+    if (r.top < 60 || r.bottom > h - 60) window.scrollTo({ top: window.scrollY + r.top - h / 3, behavior: "auto" });
   }
   function ui(s) {
     state = s;
