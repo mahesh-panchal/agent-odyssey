@@ -1,0 +1,129 @@
+---
+title: "Overview"
+---
+
+Agent Odyssey teaches bioinformaticians to use LLMs (large language models, the AI behind chat assistants) and coding agents (LLM tools that read your files and run commands) with care. You learn to decide what to hand over, to limit what an agent can do, and to check what it gives back. You need this because an agent writes a fluent, confident answer whether or not it is right, and a wrong answer that nobody checks ends up in your results.
+
+## At a glance
+
+- **Who it suits:** researchers, analysts, engineers and managers in bioinformatics. You need no experience with LLMs.
+- **Time:** 15 to 30 minutes a quest. Plan on several sessions for the trunk, then a few quests for each branch you add.
+- **What you need:** a terminal, Python 3 and git. Each lesson says when it first needs a tool, and [Prerequisites](prerequisites.html) lists them all.
+- **What a lesson is:** a short story, plain teaching, hands-on steps on invented files, and a test.
+
+## The shape of the course
+
+<figure class="ao-fig">
+<svg viewBox="0 0 640 168" role="img" aria-labelledby="ov1-t ov1-d">
+<title id="ov1-t">The course route</title>
+<desc id="ov1-d">Three boxes in a row joined by arrows: the trunk, which everyone takes in order; branches, which you pick to match your work; and a final review that opens after the trunk and some branches.</desc>
+<defs><marker id="ov1-ar" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="currentColor"/></marker></defs>
+<g fill="none" stroke="currentColor" stroke-width="1.5" stroke-opacity="0.7">
+  <line x1="192" y1="80" x2="232" y2="80" marker-end="url(#ov1-ar)"/>
+  <line x1="408" y1="80" x2="448" y2="80" marker-end="url(#ov1-ar)"/>
+</g>
+<g fill="currentColor">
+  <rect x="16" y="32" width="176" height="96" rx="6" fill="var(--panel)" stroke="var(--accent)" stroke-width="2.5"/>
+  <text x="32" y="64" font-size="18" font-weight="bold">Trunk</text>
+  <text x="32" y="90" font-size="14">Everyone takes it,</text>
+  <text x="32" y="110" font-size="14">in order</text>
+  <rect x="232" y="32" width="176" height="96" rx="6" fill="var(--panel)" stroke="currentColor" stroke-width="1.5" stroke-opacity="0.7"/>
+  <text x="248" y="64" font-size="18" font-weight="bold">Branches</text>
+  <text x="248" y="90" font-size="14">Topics you pick to</text>
+  <text x="248" y="110" font-size="14">match your work</text>
+  <rect x="448" y="32" width="176" height="96" rx="6" fill="var(--panel)" stroke="currentColor" stroke-width="1.5" stroke-opacity="0.7"/>
+  <text x="464" y="64" font-size="18" font-weight="bold">Final review</text>
+  <text x="464" y="90" font-size="14">Opens after the trunk</text>
+  <text x="464" y="110" font-size="14">and some branches</text>
+</g>
+</svg>
+</figure>
+
+- **Trunk.** <span data-ao-n="trunk">16</span> quests that everyone takes in order. A quest is one lesson.
+- **Branches.** Topics you take when they match your work. Quests marked side quest are optional.
+- **Final review.** One last session in which you review a messy agent session. It opens after the trunk and any <span data-ao-n="any">3</span> of the <span data-ao-n="branches">6</span> branches.
+
+## What the trunk teaches
+
+The trunk has four parts. Each one ends with something you can do.
+
+<figure class="ao-fig">
+<svg viewBox="0 0 640 348" role="img" aria-labelledby="ov2-t ov2-d">
+<title id="ov2-t">The trunk in four parts</title>
+<desc id="ov2-d">The trunk opens into four boxes in order: understand, control, check and share, with check highlighted. An arrow from the trunk leads down to branches, which lead to the final review.</desc>
+<defs><marker id="ov2-ar" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="currentColor"/></marker></defs>
+<g fill="none" stroke="currentColor" stroke-width="1.5" stroke-opacity="0.7">
+  <line x1="152" y1="136" x2="180" y2="136" marker-end="url(#ov2-ar)"/>
+  <line x1="304" y1="136" x2="332" y2="136" marker-end="url(#ov2-ar)"/>
+  <line x1="456" y1="136" x2="484" y2="136" marker-end="url(#ov2-ar)"/>
+  <line x1="160" y1="228" x2="160" y2="276" marker-end="url(#ov2-ar)"/>
+  <line x1="304" y1="304" x2="336" y2="304" marker-end="url(#ov2-ar)"/>
+</g>
+<rect x="16" y="16" width="608" height="212" rx="8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-opacity="0.7"/>
+<g fill="currentColor">
+  <text x="32" y="42" font-size="13" font-family="ui-monospace, monospace" letter-spacing="1.5">TRUNK, IN ORDER</text>
+  <rect x="28" y="60" width="124" height="152" rx="6" fill="var(--panel)" stroke="currentColor" stroke-width="1.5" stroke-opacity="0.7"/>
+  <text x="40" y="88" font-size="16" font-weight="bold">Understand</text>
+  <text x="40" y="116" font-size="13">kinds of tool</text>
+  <text x="40" y="136" font-size="13">tokens, context</text>
+  <text x="40" y="156" font-size="13">where it fails</text>
+  <rect x="180" y="60" width="124" height="152" rx="6" fill="var(--panel)" stroke="currentColor" stroke-width="1.5" stroke-opacity="0.7"/>
+  <text x="192" y="88" font-size="16" font-weight="bold">Control</text>
+  <text x="192" y="116" font-size="13">undo and plans</text>
+  <text x="192" y="136" font-size="13">permissions</text>
+  <text x="192" y="156" font-size="13">sandbox, secrets</text>
+  <text x="192" y="176" font-size="13">files and hooks</text>
+  <rect x="332" y="60" width="124" height="152" rx="6" fill="var(--panel)" stroke="var(--accent)" stroke-width="2.5"/>
+  <text x="344" y="88" font-size="16" font-weight="bold">Check</text>
+  <text x="344" y="116" font-size="13">false output</text>
+  <text x="344" y="136" font-size="13">ground truth</text>
+  <text x="344" y="156" font-size="13">paper trail</text>
+  <text x="344" y="176" font-size="13">tests and evals</text>
+  <rect x="484" y="60" width="124" height="152" rx="6" fill="var(--panel)" stroke="currentColor" stroke-width="1.5" stroke-opacity="0.7"/>
+  <text x="496" y="88" font-size="16" font-weight="bold">Share</text>
+  <text x="496" y="116" font-size="13">small changes</text>
+  <text x="496" y="136" font-size="13">checks stated</text>
+  <text x="496" y="156" font-size="13">review of</text>
+  <text x="496" y="176" font-size="13">agent work</text>
+  <rect x="16" y="276" width="288" height="56" rx="6" fill="var(--panel)" stroke="currentColor" stroke-width="1.5" stroke-opacity="0.45"/>
+  <text x="32" y="302" font-size="16" font-weight="bold" fill-opacity="0.8">Branches</text>
+  <text x="32" y="322" font-size="13" fill-opacity="0.8">topics you pick</text>
+  <rect x="336" y="276" width="288" height="56" rx="6" fill="var(--panel)" stroke="currentColor" stroke-width="1.5" stroke-opacity="0.45"/>
+  <text x="352" y="302" font-size="16" font-weight="bold" fill-opacity="0.8">Final review</text>
+  <text x="352" y="322" font-size="13" fill-opacity="0.8">one messy session</text>
+</g>
+</svg>
+</figure>
+
+- **Understand.** Tell a script, a model and an agent apart, and know where each fails. You meet tokens (the chunks of text a model reads), the context window (everything the model can see at once) and answers it makes up.
+- **Control.** Undo an agent's mistakes with git, write permission rules, run it in a sandbox (a space it cannot leave), and keep secrets out of its reach. You also write instruction files and hooks (scripts that block an action before it runs).
+- **Check.** Spot false output, test it against a check the agent did not write, keep a record of what the agent did, and turn each mistake into a test.
+- **Share.** Send small changes, say what you checked, and review work that an agent wrote.
+
+## The branches
+
+Take the topics that match your work. Each line names who it is for.
+
+<ul id="ao-start-branches" class="ao-start-branches"><noscript><li>The branch list needs JavaScript. Use <a href="index.html">the zone list</a>.</li></noscript></ul>
+
+## Is this for you?
+
+It suits you if you:
+
+- use an LLM or agent for analysis scripts, pipelines, reading or writing, or plan to.
+- want a way to check agent output before you rely on it.
+- share data, a cluster or a code base with other people.
+
+It does not teach bioinformatics methods, programming or how to train a model.
+
+## Begin
+
+<p id="ao-start-next" class="ao-next" aria-live="polite"><noscript>Open <a href="index.html">the map</a> and begin with Name the Fears.</noscript></p>
+
+[Background](background.html) explains the story names and how each area of the map fits in.
+
+<details class="ao-textlist"><summary>The whole course, in order</summary>
+<div id="ao-start-list" class="ao-start-list"><noscript>The list needs JavaScript. Use <a href="index.html">the zone list</a>.</noscript></div>
+</details>
+
+Back to [Start Here, the map](index.qmd).

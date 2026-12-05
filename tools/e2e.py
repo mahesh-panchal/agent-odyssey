@@ -230,6 +230,10 @@ try:
             suffix = " ✔" if req and all(q in done for q in req) else (" (%d/%d cleared)" % (n, len(qs)) if n else "")
             if g["name"] + suffix not in summaries: wrong.append((g["name"], suffix.strip(), [t for t in summaries if t.startswith(g["name"])]))
         check("trunk step %d: every sidebar location count matches saved progress" % idx, not wrong, wrong)
+    # --- overview page: counts filled from the path graph, branch list and figures present ---
+    B.js("localStorage.clear()"); B.go(base + "overview.html", 1.5)
+    check("overview fills its counts and lists every branch", B.js("[...document.querySelectorAll('[data-ao-n]')].every(e=>/^\\d+$/.test(e.textContent))") and B.js("document.querySelectorAll('#ao-start-branches li').length") == B.js("AO.path.branches().length") > 0, B.js("document.body.innerText.slice(0,200)"))
+    check("overview offers the first step and two labelled figures", B.js("!!document.querySelector('#ao-start-next a')") and B.js("document.querySelectorAll('figure.ao-fig svg[role=img][aria-labelledby]').length") == 2)
 finally:
     B.close(); srv.shutdown(); shutil.rmtree(tmp, ignore_errors=True)
 

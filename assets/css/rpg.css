@@ -201,3 +201,6 @@ img.ao-kind-img { width: 100%; max-width: 192px; height: auto; margin: 0; image-
 #ao-log { max-width: 85vw; }
 #ao-log-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,.55); z-index: 19; }
 @media (min-width: 1180px) { .ao-log-close { display: none; } }
+/* Overview figures: inline SVG that holds a readable width and scrolls sideways on a narrow screen. */
+.ao-fig { overflow-x: auto; margin: 1.2rem 0; }
+.ao-fig svg { display: block; width: 100%; min-width: 520px; max-width: 720px; height: auto; font-family: inherit; }

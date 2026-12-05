@@ -72,6 +72,8 @@ def with_state(B, url, ids):
     B.go(base + "index.html"); B.js("localStorage.setItem('agent-odyssey:v1:state', %s)" % json.dumps(json.dumps(st))); B.go(base + url)
 _B3 = [b["id"] for b in _G["branches"]][:3]
 SHOTS += [
+    page("overview-wide", "overview.html", 1400, 3000),
+    page("overview-narrow", "overview.html", 500, 4200),
     page("path-start-here-wide", "background.html", 1400, 1800),
     page("path-start-here-narrow", "background.html", 600, 2400),
     ("path-start-here-midgame-wide", (1400, 1800), lambda B: with_state(B, "background.html", _ids(True, _B3[:1]))),
