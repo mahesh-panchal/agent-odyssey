@@ -34,7 +34,7 @@ questions:
       - { text: "Have the agent run grep -c '>' on the file", why: "Each record has one header line, so the count is exact." }
       - { text: "Show me the command and its printed output", why: "You can read both and check them." }
       - { text: "Accept the number the model reads off the file if it sounds sure", faulty: true }
-      - { text: "Cross-check with seqkit stats on the same file", why: "An independent second tool is a cheap check." }
+      - { text: "Count the header lines a second way, with awk, on the same file", why: "An independent second method is a cheap check." }
   - type: choice
     prompt: "An agent gives a vague answer to a legitimate pathogen-genomics question and refuses part of the request. What is the best next step?"
     explain: "Providers filter some biology and security topics, and the filters can catch legitimate work. Check whether a safeguard blocked or rerouted the request, verify what you got elsewhere, and ask about verified access."

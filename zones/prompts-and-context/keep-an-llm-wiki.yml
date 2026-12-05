@@ -38,7 +38,7 @@ questions:
     prompt: "A student drafts rules for the instruction file of a literature wiki. Which line will cause the most trouble?"
     explain: "A wiki that never says where a claim came from cannot be checked, and mistakes then spread to pages that cite pages. Every claim should link to a source file."
     lines:
-      - { text: "1. Never edit or delete anything in raw/.", why: "Immutable sources let you check any claim against the original." }
+      - { text: "1. Never edit or delete anything in raw/.", why: "Sources that never change let you check any claim against the original." }
       - { text: "2. Write one summary page per source and one page per tool or dataset.", why: "A page per entity gives the agent a place to merge what several sources say." }
       - { text: "3. Leave out source links so the pages read smoothly.", faulty: true }
       - { text: "4. On lint, list problems first and wait for my reply before changing anything.", why: "Reviewing the list before edits keeps you in control of what the wiki says." }

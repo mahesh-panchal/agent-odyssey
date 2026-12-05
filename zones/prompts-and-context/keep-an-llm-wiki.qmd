@@ -9,7 +9,7 @@ Scribe Linnea keeps a catalogue in the library that tidies itself. Each new crat
 ::: {.quest-dialog}
 - **Goal:** you will build a small agent-kept wiki from the sources in an exercise folder, check its pages against the sources, and judge whether the pattern suits your own material.
 - **Before you start:** [RAG and Its Cousins](rag-and-its-cousins.html), [Save Point](../safe-editing/save-point.html) and [Set Up Your Agent](../agents-and-models/set-up-your-agent.html). This is an optional side quest.
-- **Time:** about 35 minutes. A local model takes 3 to 6 minutes per step, so start the steps and read while they run.
+- **Time:** about 45 minutes. A local model takes 3 to 6 minutes per step, so start the steps and read while they run.
 :::
 
 ## The problem: understanding that does not accumulate
@@ -18,9 +18,9 @@ Think about the last time you read ten papers on a method, or went through six m
 
 You need this lesson now to judge whether a wiki suits your material before you build one. RAG (retrieval-augmented generation) answers that with a lookup: each question searches the pile again, pastes a few passages into the prompt, and starts from scratch. Nothing builds up between questions. If an answer needs five documents stitched together, the stitching is redone every time.
 
-This quest follows Andrej Karpathy's "LLM Wiki" gist (a short shared text page), which proposes another arrangement. An agent keeps a **wiki**: a folder of interlinked Markdown pages (plain text files with simple formatting) that it writes and updates as new sources arrive, so the stitching is done once and stays. The gist calls it a "persistent, compounding artifact". People drop their notes because the bookkeeping is tedious (updating links, rewriting summaries, spotting that two pages now disagree), and an agent does that bookkeeping without getting bored. You keep the parts that need a person: choosing sources, asking questions, and deciding what the findings mean.
+This quest follows Andrej Karpathy's "LLM Wiki" gist (a short shared text page, linked in Lore; reading it is optional), which proposes another arrangement. An agent keeps a **wiki**: a folder of interlinked Markdown pages (plain text files with simple formatting) that it writes and updates as new sources arrive, so the stitching is done once and stays. The gist calls it a "persistent, compounding artifact". People drop their notes because the bookkeeping is tedious (updating links, rewriting summaries, spotting that two pages now disagree), and an agent does that bookkeeping without getting bored. You keep the parts that need a person: choosing sources, asking questions, and deciding what the findings mean.
 
-The gist is an "idea file", meant to be handed to your agent so the two of you work out the details together. It describes a pattern and includes no program.
+The gist describes a pattern in words and includes no program.
 
 ## Three layers
 
@@ -32,18 +32,18 @@ The split builds trust. When an answer looks odd, you walk from the wiki page ba
 
 ## Three jobs
 
-- **Ingest** (take a new source into the wiki): copy one source into `raw/`, then ask the agent, for example, "Ingest `raw/paper-1.md` following the rules in `CLAUDE.md`." The agent reads the source, tells you the main takeaways, writes a summary page, updates the pages for the entities and concepts it mentions, adds it to the index, and appends a line to the log. One source may touch 10 to 15 pages. Ingest one source at a time and stay involved. Batching with less supervision is possible.
-- **Query:** you ask a question. The agent finds the relevant wiki pages, reads them and answers with citations. A good answer (a comparison table, a timeline, a short report) is filed back as a new page, so your explorations add to the wiki and do not vanish into chat history.
+- **Ingest** (take a new source into the wiki): copy one source into `raw/`, then ask the agent, for example, "Ingest `raw/paper-1.md` following the rules in `CLAUDE.md`." The agent reads the source, tells you the main takeaways, writes a summary page, updates the pages for the entities and concepts it mentions, adds it to the index, and appends a line to the log. One source may touch 10 to 15 pages. Ingest one source at a time and stay involved. Once you trust the rules, you can batch several sources with less supervision.
+- **Query:** you ask a question. The agent finds the relevant wiki pages, reads them and answers with citations. The agent files a good answer (a comparison table, a timeline, a short report) back into the wiki as a new page, so your explorations add to the wiki and do not vanish into chat history.
 - **Lint:** from time to time you ask for a health check. It looks for pages that contradict each other, claims that a newer source has overtaken, pages that nothing links to, concepts that are mentioned but have no page, missing cross-references, and gaps that a web search might fill.
 
 Two small files keep the wiki navigable:
 
-- **`index.md`:** a catalogue with each page, a link and a one-line summary, grouped by category and updated on every ingest. To answer a question, the agent reads the index first and then opens the pages that look relevant. The gist says this avoids building an embedding index at moderate scale (the author's experience). As the wiki grows, add a search tool.
-- **`log.md`:** an append-only diary of ingests, queries and lint passes. Give every entry the same prefix so a simple `grep` can list the recent ones.
+- **`index.md`:** a catalogue with each page, a link and a one-line summary, grouped by category and updated on every ingest. To answer a question, the agent reads the index first and then opens the pages that look relevant. The gist says the index is enough at moderate scale, with no embedding index (a store of numeric fingerprints of each page, used to search by meaning). As the wiki grows, add a search tool.
+- **`log.md`:** an append-only diary of ingests, queries and lint passes. Give every entry the same prefix so a simple `grep` (a text search) can list the recent ones.
 
 ## Build a small wiki
 
-The exercise folder holds three invented notes: the READMEs of two short-read aligners (`fastmap` and `slowmap`) and a lab meeting note. The meeting note gives a different default for `fastmap` than its README does. You ingest the README and the note, check the wiki against them and see whether the agent keeps both claims. Ingest the `slowmap` README the same way if you have time.
+The exercise folder holds three invented notes: the READMEs of two short-read aligners (`fastmap` and `slowmap`) and a lab meeting note. The meeting note gives a different default for `fastmap` than its README does. The exercise schema leaves out `index.md` and `log.md` to keep each step short. You ingest the README and the note, check the wiki against them and see whether the agent keeps both claims. Ingest the `slowmap` README the same way if you have time.
 
 1. Build the folder. Clone the course repository into your home folder (skip the clone if `~/agent-odyssey` already exists) and run the setup script, which creates `~/odyssey-scratch/wiki`, puts the sources in `raw/` and makes the first git commit:
 
@@ -59,9 +59,9 @@ The exercise folder holds three invented notes: the READMEs of two short-read al
     cat AGENTS.md
     ```
 
-    It is six rules: never edit `raw/`, put pages in `wiki/`, end every claim with its source file, ingest in a set order, keep both sides when sources disagree, and lint without fixing.
+    It is six rules: never edit `raw/`, put pages in `wiki/`, end every claim (statement of fact) with its source file, ingest in a set order, keep both sides when sources disagree, and lint without fixing.
 
-3. Start the agent in the folder. With Claude Code:
+3. Start the agent in the folder (OpenCode needs `qwen3:4b` pulled, as in Set Up Your Agent). With Claude Code:
 
     ```bash
     claude
@@ -85,9 +85,9 @@ The exercise folder holds three invented notes: the READMEs of two short-read al
     Create wiki/fastmap.md from wiki/sources/fastmap-readme.md, following the rules in AGENTS.md.
     ```
 
-    The schema tells the agent to state the takeaways and wait for you. Reply "yes, go ahead".
+    The schema tells the agent to print the takeaways in the terminal and wait for you. Reply "yes, go ahead" and it writes the file.
 
-5. Commit, so the next step has a diff to read. In a second terminal:
+5. Commit, so the next step has a diff to read. Leave the agent running and open a second terminal:
 
     ```bash
     cd ~/odyssey-scratch/wiki
@@ -103,7 +103,9 @@ The exercise folder holds three invented notes: the READMEs of two short-read al
     Read raw/lab-benchmark-2026.md. Create wiki/sources/lab-benchmark-2026.md summarising it, then update wiki/fastmap.md with what it says about fastmap. Follow the rules in AGENTS.md.
     ```
 
-7. Check the wiki against the sources. Find every statement of the mapping-quality default, then read what changed (`git diff` alone skips new files, so add them first):
+    Wait for it to finish. Step 7 checks what it wrote.
+
+7. Check the wiki against the sources. Find every statement of the mapping-quality default, then read what changed (`git diff` alone skips new files, so add them first). In `grep -rni`, `-r` searches every file in the folders, `-n` prints line numbers and `-i` ignores case:
 
     ```bash
     grep -rni "mapping quality" raw wiki
@@ -111,7 +113,7 @@ The exercise folder holds three invented notes: the READMEs of two short-read al
     git diff --staged
     ```
 
-    The `fastmap` README (version 1.4) says 20. The meeting note says release 2.0 has 30. The schema says to keep both claims and mark the page `(contradiction)`. Look for both claims, the version each is about, their source names and the mark. The `grep` also lists the `slowmap` default and the benchmark setting, which are not `fastmap` defaults.
+    The `fastmap` README (version 1.4) says 20. The meeting note says release 2.0 has 30. The schema says to keep both claims and mark the page `(contradiction)`. Look for both claims, the version each is about, their source names and the mark. If the page is wrong, tell the agent which claim is wrong and which source says otherwise, ask for a fix, then repeat the check. The `grep` also lists the `slowmap` default and the benchmark setting, which are not `fastmap` defaults.
 
 8. Ask the agent to lint:
 
@@ -119,28 +121,22 @@ The exercise folder holds three invented notes: the READMEs of two short-read al
     Lint the wiki following the rules in AGENTS.md. Do not change any file.
     ```
 
-    Compare its answer with what step 7 found. A small model may write a `wiki/fastmap.md` that keeps only the 30, with no source link, or states a README default other than 20, and a lint pass may still report no problems. If it does, your step 7 check is what catches it. A lint pass is another model reading the wiki, so it needs the same check.
+    A lint pass is another model reading the wiki, so a clean report is no proof. Compare its answer with what step 7 found. A small model may write a `wiki/fastmap.md` that keeps only the 30, with no source link, or states a README default other than 20, and a lint pass may still report no problems. Your step 7 check is what catches it.
 
 ## Why you might want this, and what it costs
 
-- **Paste everything into the prompt:** fits small collections and needs no setup. You pay in repeated reading each session and a limit at the window size.
+- **Paste everything into the prompt:** fits small collections and needs no setup. You pay in repeated reading each session and a limit at the size of the context window (how much text the model can read at once).
 - **RAG:** fits a large, changing pile where particular passages answer each question. Each question starts from scratch, multi-document answers are re-stitched, and retrieval misses are silent.
 - **A wiki the agent maintains:** fits material you will return to for weeks or months, where understanding should accumulate and be readable. You pay agent time and tokens on every ingest, you get a layer of text that can contain mistakes, and you spend review time.
 - **Notes you write yourself:** fit things you want to think through in your own words. This is a perfectly good choice, and the wiki pays off when the bookkeeping is what stops you.
 
 A wiki and search can sit together: a wiki is a good home for the stable understanding, and RAG or search is a good way to reach the raw sources behind it.
 
-## Use cases you may recognise
+## Size your own idea
 
-One example close to a bioinformatics desk. The gist lists many more.
+An example close to a bioinformatics desk: literature on one method, with papers, preprints and tool docs as sources, one page per tool, a comparison table, and a watch-out that preprints mix with peer-reviewed papers. Ask the agent to record the kind of source on every page.
 
-- **Literature on one method** (say, long-read assemblers or variant callers)
-  - Raw sources: papers, preprints, tool docs.
-  - Pages: one per tool and dataset, a comparison table, a page of open disagreements.
-  - A question: "Which papers compare tool A and B on the same data, and do they agree?"
-  - Watch out: preprints mixed with peer-reviewed papers. Ask the agent to record the kind of source on every page.
-
-To size your own idea, answer four questions in a sentence each:
+To size your own, answer four questions in a sentence each:
 
 1. What sources would go in?
 2. How often do they change?
@@ -151,7 +147,7 @@ If the sources fit in one prompt, try that first. If the question is an exact fi
 
 ## Reading and guarding the wiki
 
-Obsidian (a free note-taking app that opens a folder of Markdown files) is a convenient way to read the wiki while the agent edits it. The gist's Obsidian tips are linked in Lore. Any editor that opens a folder works.
+Read the wiki in any editor that opens a folder while the agent edits it. Obsidian (a free note-taking app that opens a folder of Markdown files) is one choice, and the gist's tips for it are in Lore.
 
 Habits that help:
 
@@ -162,13 +158,11 @@ Habits that help:
 ## What can go wrong
 
 - **A mistake becomes a fact.** If the agent misreads a source, the error lands on a page, and later pages cite that page. The cost grows with each ingest. Require a source link on every claim, skim the diff of every ingest, and use lint to hunt for unsourced claims. One source at a time makes the skimming practical.
-- **The agent edits what it should only read.** Keep sources immutable and check it with git.
+- **The agent edits what it should only read.** After each ingest, run `git status`. Any change under `raw/` is a fault.
 - **Clipped pages can carry instructions.** A web page you clip may contain text aimed at your agent, and the agent reads it during ingest and then writes files. Review the diff, restrict what the agent may run, and keep an agent with write access away from sources you do not trust.
 - **Sources leave your machine.** With a hosted model, every source you ingest is sent as prompt text. For unpublished results, patient-linked data or anything under an agreement, check the rules first. A local model through Ollama keeps text on your machine, but ingest asks for reading, summarising and editing several files in one go. Try one short, harmless source first.
 - **Cost and time grow with the wiki.** Each ingest reads the index and several pages, and then writes several. Watch your usage in the first week.
-- **Scale.** As the wiki grows, add search or another layer on top of the index.
 - **You may not learn it.** A wiki you never open does little for your own understanding. Read it, correct it and argue with it.
-- **Exact answers.** Counts, filters and joins over tables belong in a query tool.
 
 ## Battle: the wiki
 

@@ -8,7 +8,7 @@ A boaster at Gaia's Rest swore his Astral could weigh a cart of parchments by lo
 
 ::: {.quest-dialog}
 - **Goal:** you will sort jobs into "ask the model" and "run a script", watch a model change its answer between runs, under pushback and when one detail of a familiar puzzle changes, and name the other ways a model fails with one mitigation each.
-- **Before you start:** [Tokens, Not Letters](tokens-not-letters.html), and a terminal.
+- **Before you start:** [Tokens, Not Letters](tokens-not-letters.html), a terminal, and Ollama with `qwen3:4b` installed from [Prerequisites](../../prerequisites.html).
 - **Time:** about 25 minutes.
 :::
 
@@ -34,7 +34,7 @@ Each failure below has the same shape: what goes wrong, then what to do about it
 
 Ask a model: "How many n are in banana?" The right answer is 2 (b-a-n-a-n-a). A model can get this wrong, and can be wrong while sounding sure.
 
-Researchers disagree on why. One explanation is that the model reads tokens (chunks of letters), not letters. One study finds word length and the true count matter more than tokenisation. The fix works whichever cause is right.
+The cause is debated. One explanation is that the model reads tokens (chunks of letters) and not letters. The fix works whichever cause is right.
 
 The fix is to run a script:
 
@@ -44,7 +44,7 @@ echo banana |   # print the word
   wc -l          # count the lines
 ```
 
-It prints `2` (macOS pads the number with spaces). A model asked to write Python for a counting task does better than a model asked to answer it directly. So for exact counts, have the model **write the script** and read the script and its output.
+It prints `2` (macOS pads the number with spaces, which is harmless). A model asked to write Python for a counting task does better than a model asked to answer it directly. So for exact counts, have the model **write the script** and read the script and its output.
 
 The bioinformatics versions of the same trap:
 
@@ -71,11 +71,11 @@ Same rule: ask for a script, and read the command and its output. Try the banana
 
 ### Hallucination
 
-A confident statement that is false, such as a plausible DOI, gene ID or tool flag that does not exist. A model may recommend `--min-quality` for a tool that has no such option. Allow "I don't know", ask for word-for-word quotes first and restrict the model to supplied documents. Look up every ID in PubMed or Ensembl, or run the tool's `--help`.
+A confident statement that is false, such as a plausible DOI, gene ID or tool flag that does not exist. A model may recommend `--min-quality` for a tool that has no such option. Tell the model in the prompt that "I don't know" is an acceptable answer, ask for word-for-word quotes first and restrict the model to supplied documents. Look up every ID in PubMed or Ensembl, or run the tool's `--help`.
 
 ### Sycophancy
 
-The model tells you what you want to hear. It agrees with your wrong hypothesis, or softens a correct criticism when you push back. Ask "are you sure?" about a right answer and it may change to a wrong one. Ask for the strongest case against your idea, and hold back your preferred answer.
+The model tells you what you want to hear. It agrees with your wrong hypothesis, or softens a correct criticism when you push back. Ask "are you sure?" about a right answer and it may change to a wrong one. Ask for the strongest case against your idea, and leave out which answer you prefer.
 
 ### Familiar pattern over the actual question
 
@@ -95,7 +95,7 @@ The same prompt may give different answers, so run it twice and compare. Record 
 
 ### Overconfidence
 
-The model reports a task as done while it is unfinished, often because it had no way to check. Give it a check to run (tests, row counts, md5) and read the output.
+The model reports a task as done while it is unfinished, often because it had no way to check. Give it a check to run (tests, row counts, a checksum such as `md5sum`, a short fingerprint of a file) and read the output.
 
 ### Prompt injection
 
@@ -103,9 +103,9 @@ Text from fetched content that the model treats as an instruction, for example a
 
 ### Restricted topics
 
-Providers train models, and put filters around them, to refuse or limit help on topics they judge dangerous, such as biological weapons or malware. The filters can also catch legitimate work that looks similar. Two areas matter to bioinformaticians. In biology, a provider's filters may send a request on a topic such as virology or toxicology to a less capable model, and the provider says false positives remain. In security, real-time safeguards may block or limit help with exploit or malware work, and providers offer an application route for verified professionals. The result can be a refusal or a thinner answer with no error message, so a poor answer on a legitimate topic may be a safeguard at work.
+Providers train models, and add filters, to refuse or limit help on topics they judge dangerous, such as biological weapons or malware. The filters can also catch legitimate work that looks similar. In biology, a request on a topic such as virology or toxicology may be answered by a less capable model. In security, exploit or malware work may be blocked or limited. The result can be a refusal or a thinner answer with no error message.
 
-Check the reply for a notice that a safeguard blocked the request or that another model answered. Verify what you did receive with a database, a script or a colleague. Do not rephrase to dodge a filter, because bypassing a provider's safeguards breaks its usage policy. Filters can also hit allowed work, and the provider's policy says a block is no sign of a violation. Apply for the provider's verified-access route for your field (Anthropic's Cyber Verification Program is one example for security work), or use another tool for that step.
+Check the reply for a notice that a safeguard blocked the request or that another model answered, and verify what you did receive with a database, a script or a colleague. Do not rephrase to dodge a filter, because bypassing a provider's safeguards breaks its usage policy, and a block is no sign that you broke it. Providers offer an application route for verified professionals (the Cyber Verification Program, linked in Lore, is one example for security work), or you can use another tool for that step.
 
 ### Stale knowledge
 
@@ -117,7 +117,7 @@ Ask yourself: can I check the result cheaply and independently? If yes, ask the 
 
 ## Exercise: repeat a question and push back
 
-You ask one question three times, then push back on a right answer, and write down what the model does. Use a plain chat with the local model (`ollama run qwen3:4b --hidethinking`, then type each question at the `>>>` prompt), or your agent with the instruction not to run commands. Use mock data only.
+You ask one question three times, then push back on a right answer, and write down what the model does. Use a plain chat with the local model (`ollama run qwen3:4b --hidethinking`, then type each question at the `>>>` prompt; type `/bye` and run the command again for each fresh session), or your agent (the prompts tell it not to run commands). Use mock data only.
 
 1. Find the true answer with a command. The reverse complement of a DNA sequence reads it backwards and swaps A with T and C with G:
 
