@@ -87,6 +87,8 @@ try:
     HUDW = "(() => { const h=document.getElementById('ao-hud').getBoundingClientRect(); return JSON.stringify({sw:document.documentElement.scrollWidth, iw:innerWidth, over:[...document.querySelectorAll('#ao-hud button, #ao-hud a, #ao-hud span')].filter(e=>{const r=e.getBoundingClientRect(); return r.width>0 && (r.right>h.right+0.5||r.left<h.left-0.5)}).length}) })()"
     hw = json.loads(B.js(HUDW))
     check("HUD fits a 320px phone without sideways scroll or overflow", hw["sw"] <= hw["iw"] and hw["over"] == 0, str(hw))
+    rep = json.loads(B.js("(() => { const a=document.getElementById('ao-report'); if(!a) return '{}'; const r=a.getBoundingClientRect(); return JSON.stringify({href:a.href, right:r.right, iw:innerWidth, w:r.width}) })()"))
+    check("Report an issue link prefills the page URL and fits a 320px phone", "issues/new" in rep.get("href", "") and "body=Page%3A%20http" in rep.get("href", "") and rep.get("w", 0) > 0 and rep.get("right", 999) <= rep.get("iw", 0) + 0.5, str(rep))
     B.cmd("Emulation.setDeviceMetricsOverride", width=1280, height=900, deviceScaleFactor=1, mobile=False)
     # --- path graph: shared helper loads, finale starts locked, next quest follows the trunk ---
     B.go(base + "index.html", 1.0)
