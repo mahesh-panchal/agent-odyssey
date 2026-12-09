@@ -97,16 +97,20 @@
    "explain": "Mistakes are the reason for checking habits. Choosing not to use a tool is also a legitimate decision.",
    "options": [
     {
-     "text": "Mistakes are real; the habits limit the cost, and using it at all is your call",
+     "text": "Current models make fewer errors, and a review of the first few drafts catches what remains",
+     "misconception": "Models improve, but wrong output has not gone away, so checks are still needed on later output too."
+    },
+    {
+     "text": "Adoption is widening across labs, so a clear use policy with review is the safer position for your career",
+     "misconception": "Social pressure is not an argument, and it makes sceptics less likely to engage."
+    },
+    {
+     "text": "Mistakes are real, so checking habits limit their cost, and choosing not to use the tool is a legitimate decision",
      "correct": true
     },
     {
-     "text": "Newer models are much better now, so that worry is mostly outdated",
-     "misconception": "Models improve, but wrong output has not gone away, so checks are still needed."
-    },
-    {
-     "text": "Everyone is adopting them, so you will eventually have to use them too",
-     "misconception": "Social pressure is not an argument, and it makes sceptics less likely to engage."
+     "text": "Mistakes are manageable if you ask the agent to double-check its own answers before you read them",
+     "misconception": "An agent checking itself is not independent. The habit is to check against something the agent did not write."
     }
    ]
   },
@@ -152,16 +156,20 @@
    "explain": "The discussion asks for the group's own line, and no use at all is one possible line. Write it down with the date you will review it.",
    "options": [
     {
-     "text": "Their position, written as the group's line, with a review date",
-     "correct": true
+     "text": "A pilot on one low-risk task, such as a README, adopted as the group's line in place of the colleague's position",
+     "misconception": "The most doubtful person fills in the second blank, and not at all is a valid answer. A compromise written for them does not record their line."
     },
     {
-     "text": "A habit from the tables that answers their worry, so they agree to use agents",
+     "text": "The group's line settled by a vote, with the colleague's objection recorded in the notes",
+     "misconception": "The agreement is the group's line, and the most doubtful person edits it last. An objection in the notes leaves their line out."
+    },
+    {
+     "text": "A habit from the tables that answers their worry about mistakes, adopted so the group can start together",
      "misconception": "The habits make the risks smaller. They do not settle whether to use an agent at all."
     },
     {
-     "text": "Nothing, because the agreement covers only the people who want to use agents",
-     "misconception": "The agreement is the group's line, and the most doubtful person edits it last."
+     "text": "Their position, written as the group's line, with a date to review it",
+     "correct": true
     }
    ]
   }

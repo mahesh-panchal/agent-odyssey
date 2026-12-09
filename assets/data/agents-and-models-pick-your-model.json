@@ -64,20 +64,20 @@
    "explain": "Without a way to verify, you cannot tell whether a stronger model or higher effort improved anything. Build the check first, then climb.",
    "options": [
     {
-     "text": "Write a check, such as a row-count comparison",
-     "correct": true
-    },
-    {
-     "text": "Switch to the strongest model, then ask the same question again",
+     "text": "Move the task to the next model tier up and send the same prompt again",
      "misconception": "Without a check you cannot see whether the new answer is better, so the extra cost buys nothing you can verify."
     },
     {
-     "text": "Set effort to the maximum level, then ask the same question again",
-     "misconception": "Higher effort adds thoroughness and cost, and gives you no way to judge the result."
+     "text": "Raise effort to `high` in a fresh session and compare the two parsers by reading both",
+     "misconception": "Higher effort adds thoroughness and cost, and reading two outputs by eye gives you no way to judge which is right."
     },
     {
-     "text": "Ask the same agent to read its own code and confirm it",
+     "text": "Ask the same agent to re-read its parser and list any defects it finds",
      "misconception": "A re-read by the same model can share the original mistake, so it is not an independent check."
+    },
+    {
+     "text": "Count the rows and compare the sample IDs in the parser's output with the input samplesheet, using a short script",
+     "correct": true
     }
    ]
   },

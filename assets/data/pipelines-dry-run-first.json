@@ -20,20 +20,20 @@
    "explain": "A dry run shows the plan. It does not run the commands.",
    "options": [
     {
-     "text": "The workflow manager could build a plan of which steps would run",
-     "correct": true
-    },
-    {
-     "text": "Every tool command in the pipeline runs with valid flags and arguments",
+     "text": "Each command in the plan runs with valid flags and arguments",
      "misconception": "No command was executed, so a wrong flag still passes a dry run."
     },
     {
-     "text": "The outputs will be correct once you run it on the real data",
+     "text": "The outputs will match the ground truth once real data goes through",
      "misconception": "Nothing was computed, so nothing about the results has been tested."
     },
     {
-     "text": "The pipeline will finish within the cluster time you plan to request",
-     "misconception": "A plan lists jobs but says nothing about how long they take."
+     "text": "The workflow manager could build a plan of the jobs that would run",
+     "correct": true
+    },
+    {
+     "text": "The jobs fit inside the memory and time you plan to request on the cluster",
+     "misconception": "A plan lists jobs and says nothing about how much memory or time they take."
     }
    ]
   },
@@ -69,16 +69,20 @@
    "explain": "A dry run lists the jobs and never runs a command. A tiny real input, compared with an answer you worked out another way, checks the commands.",
    "options": [
     {
+     "text": "Run the stub run and confirm that every declared output file appears",
+     "misconception": "A stub run exercises the graph with placeholder steps. The real commands never run."
+    },
+    {
+     "text": "Run it on the real data through the scheduler and check that the output files look sensible",
+     "misconception": "That spends cluster time first, and without an expected answer a plausible wrong result passes."
+    },
+    {
+     "text": "Run the dry run again on the full sample sheet and compare the job count with the number of samples",
+     "misconception": "A dry run on more samples reports a longer plan and still runs no command."
+    },
+    {
      "text": "Run it on a tiny input and compare the output with an answer you computed another way",
      "correct": true
-    },
-    {
-     "text": "Accept it, since the dry run lists every job",
-     "misconception": "The list shows the graph. The commands never ran, so their behaviour is untested."
-    },
-    {
-     "text": "Ask the agent to run the dry run again",
-     "misconception": "A second dry run reports the same plan and still runs no command."
     }
    ]
   },

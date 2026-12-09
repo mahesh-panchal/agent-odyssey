@@ -23,19 +23,19 @@
    "explain": "The shell searches only the folders on its PATH, and an open terminal may predate the install. Add the folder to PATH or open a new terminal.",
    "options": [
     {
-     "text": "The shell cannot see the folder that holds the program, so it is not on PATH yet or the terminal is older than the install",
-     "correct": true
-    },
-    {
-     "text": "Your login or API key has expired, so the shell blocks the program",
+     "text": "The ANTHROPIC_API_KEY in your environment is invalid, so the shell refuses to launch the program until you replace it",
      "misconception": "Login happens after the program starts. A 'command not found' means the shell cannot find the program at all."
     },
     {
-     "text": "The agent needs a model pulled or a plan chosen before the command exists",
+     "text": "The program is installed, but the folder that holds it is missing from PATH, or the terminal was opened before the install",
+     "correct": true
+    },
+    {
+     "text": "The agent registers its command only after a first model is pulled or a plan is chosen, so the shell cannot see it yet",
      "misconception": "The model or plan is needed after the program starts, not for the shell to find it."
     },
     {
-     "text": "The scratch folder is missing, so the command cannot be found",
+     "text": "The current folder is not a git repository, so the agent's launcher stays disabled there",
      "misconception": "The program lives where the installer put it. The current folder does not decide whether the shell finds it."
     }
    ]
@@ -46,20 +46,20 @@
    "explain": "An agent can read your files and run commands. A scratch folder and a mode that plans without editing keep the first session harmless while you learn what it does.",
    "options": [
     {
-     "text": "The agent can read files and run commands, so the first session should be unable to change anything that matters",
-     "correct": true
+     "text": "Plan mode keeps everything the agent reads on your machine, so the first session sends nothing to the provider",
+     "misconception": "A hosted model still receives what it reads. Plan mode limits edits and does not change where prompts go."
     },
     {
-     "text": "Edit mode does not work until you have run a first session",
-     "misconception": "Edits are available at once. You switch them off on purpose."
-    },
-    {
-     "text": "A throwaway folder makes the model more accurate",
+     "text": "An empty folder gives the model a clean context, which makes its first answers more accurate",
      "misconception": "The folder changes what the agent can touch and has no effect on accuracy."
     },
     {
-     "text": "Plan mode stops the agent from sending anything to the provider",
-     "misconception": "A hosted model still receives what it reads. Plan mode limits edits and does not change where prompts go."
+     "text": "Edit mode stays locked until a first session has built a trust profile for the folder",
+     "misconception": "Edits are available at once. You switch them off on purpose."
+    },
+    {
+     "text": "The agent can read files and run commands, so the first session should be unable to change anything that matters",
+     "correct": true
     }
    ]
   },
@@ -69,20 +69,20 @@
    "explain": "A hosted model and a small local model can both be wrong with confidence. Check what an agent hands back, and test a local model on questions whose answers you know.",
    "options": [
     {
-     "text": "Check it against the files, because either kind of model can be wrong",
-     "correct": true
-    },
-    {
-     "text": "Trust it, because the agent read the files itself",
+     "text": "Accept it once the transcript shows the agent opened the files it describes, since a visible read grounds the answer",
      "misconception": "Reading files does not make a summary of them correct."
     },
     {
-     "text": "Trust it if the model runs locally, because local models do not make mistakes",
+     "text": "Accept it when it comes from a local model, since the files stay on your machine and the model sees them whole",
      "misconception": "A local model usually makes more mistakes than a hosted one."
     },
     {
-     "text": "Trust it if it sounds confident",
+     "text": "Accept it when it names specific files and states its answer without qualification",
      "misconception": "Confidence is the problem. A wrong answer sounds as sure as a right one."
+    },
+    {
+     "text": "Compare it with the files yourself, because a hosted model and a local model can both be wrong",
+     "correct": true
     }
    ]
   },
@@ -106,6 +106,44 @@
     {
      "text": "4. Ask it to list the files and say what it would do next, changing nothing.",
      "why": "A read-only request is the right first test."
+    }
+   ]
+  },
+  {
+   "type": "choice",
+   "prompt": "In plan mode, the agent opens a file named `.env` in the folder while it works. What follows?",
+   "explain": "A read-only agent still reads, and what it reads goes to the model. With a hosted model, that means the provider receives it. A real key in that folder would have left your machine.",
+   "options": [
+    {
+     "text": "Nothing leaves your machine, because plan mode runs only read-only commands",
+     "misconception": "Plan mode limits edits. Reading still happens, and the text still goes to the model."
+    },
+    {
+     "text": "Plan mode flags the file as modified and asks you to approve before it reads further",
+     "misconception": "Reading does not change a file. The risk is where the contents go."
+    },
+    {
+     "text": "The contents of the file are sent to the model, and with a hosted model to the provider",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "type": "choice",
+   "prompt": "You run OpenCode with a local model, and the agent loses track of the task almost at once. Ollama is on its default context length of 4k. What do you change?",
+   "explain": "Agents need a context length of at least 64k tokens. Ollama's default can be as low as 4k, so set the context length higher, and check memory use with `ollama ps`.",
+   "options": [
+    {
+     "text": "Pull a 24B model and read the SIZE column of `ollama ps` to confirm it fits in memory",
+     "misconception": "A bigger model does not change the 4k context length that Ollama applies. The limit is how much text the model can see at once."
+    },
+    {
+     "text": "Start a fresh OpenCode session with the build agent, then read `ollama ps` to confirm the model reloaded",
+     "misconception": "The agent preset does not change the model's context length."
+    },
+    {
+     "text": "Set OLLAMA_CONTEXT_LENGTH=64000 for the server and read the SIZE column of `ollama ps`",
+     "correct": true
     }
    ]
   }

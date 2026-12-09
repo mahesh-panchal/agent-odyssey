@@ -6,19 +6,19 @@
    "explain": "The script counts only uppercase G and C, so the soft-masked lowercase bases are ignored. Soft-masked sequence is common in genome assemblies.",
    "options": [
     {
-     "text": "It counts only uppercase G and C, so lowercase (soft-masked) bases are ignored",
-     "correct": true
-    },
-    {
-     "text": "It divides by the wrong total length, so the percentage comes out too low",
+     "text": "It includes the `>seq2` header line in the total length, which lowers the percentage",
      "misconception": "Look at seq2: the length (10) is right. The numerator is what is too small."
     },
     {
-     "text": "Nothing is wrong: lowercase bases are low quality, so 20.0 is the right GC",
+     "text": "It counts only uppercase G and C, so the soft-masked lowercase bases drop out of the count",
+     "correct": true
+    },
+    {
+     "text": "Nothing is wrong: lowercase bases mark low-quality sequence, and a careful GC calculation excludes them, so 20.0 is the right GC",
      "misconception": "Lowercase here marks masked repeats, not bad bases. They are still bases, and they still count towards GC content."
     },
     {
-     "text": "It counts lowercase a and t as if they were G or C, which inflates the result",
+     "text": "It matches lowercase a and t as well as G and C, which inflates the count",
      "misconception": "That would push the number up, but 20.0 is below the true 60%. The script is ignoring lowercase G and C, not over-counting."
     }
    ]
@@ -26,19 +26,19 @@
   {
    "type": "choice",
    "prompt": "For seq3 (`GCNNNNAT`, where N marks an unknown base) the script prints 25.0, i.e. 2 GC out of all 8 positions, N included. Is this a bug?",
-   "explain": "Whether to count N in the denominator is a decision. Make it deliberately, state it, and test it, so the agent never decides it silently.",
+   "explain": "Whether to count N in the denominator is a decision. Make it deliberately, record it, and test it, so the agent never decides it silently.",
    "options": [
     {
-     "text": "A policy choice: decide if N counts in the length, then document and test it",
+     "text": "A policy choice: decide whether N counts towards the length, then record the decision in the docs and in a test with an N in it",
      "correct": true
     },
     {
-     "text": "Definitely a bug: 50% is the only right answer, so fix the script to exclude N",
+     "text": "A bug: N is not a base, so the length should exclude it, giving 2 of 4 and 50.0",
      "misconception": "Both 2/8 and 2/4 are defensible. The point is that the choice is made on purpose and written down."
     },
     {
-     "text": "Definitely correct: the agent chose the standard definition, so leave it as is",
-     "misconception": "There is no single standard. The agent made the choice silently, and that is exactly what you want to decide yourself."
+     "text": "Correct as it stands: the script and the independent `awk` count both give 2 of 8, so the agreement confirms the definition",
+     "misconception": "Both methods share the same unexamined choice, so their agreement settles nothing. There is no single standard, and you decide it yourself."
     }
    ]
   },
@@ -48,20 +48,16 @@
    "explain": "seq1 is the happy path. The bug lives in cases the test data did not include: lowercase and N.",
    "options": [
     {
-     "text": "seq1 had no lowercase and no N, so the failing cases were never exercised",
-     "correct": true
-    },
-    {
-     "text": "One sequence is never a valid test; the agent needed at least a hundred",
-     "misconception": "One sequence can be a valid test of what it contains, and there is no magic count. Its weakness is what it leaves out."
-    },
-    {
-     "text": "The agent should have written the script in a faster language than Python",
-     "misconception": "The language is not the issue. The test data did not cover the cases that fail."
-    },
-    {
-     "text": "The test passed only because seq1 was short; longer sequences always fail",
+     "text": "The test used one short sequence of 12 bases, and GC content only becomes reliable on sequences of 1,000 bases or more",
      "misconception": "Length is not the trigger. Lowercase bases and N are, and they can appear in short sequences too."
+    },
+    {
+     "text": "The agent should have profiled the script on a large genome assembly, where the fault would have shown up as a slowdown",
+     "misconception": "Speed is not the issue. The test data did not cover the cases that fail."
+    },
+    {
+     "text": "seq1 is all uppercase with no N, so the cases where the script fails were never run",
+     "correct": true
     }
    ]
   },
@@ -121,20 +117,20 @@
    "explain": "Confirm that each DOI points to the paper the reference claims, then build the reference from it with a deterministic tool, so a model does not write the reference text and a machine can check it. Disclose the agent's role where results are published.",
    "options": [
     {
-     "text": "Confirm each DOI, build the reference with a tool, and note the agent's role",
-     "correct": true
-    },
-    {
-     "text": "Let the model format every reference from memory and skim the list",
-     "misconception": "Models can produce plausible references that do not exist. Skimming rarely catches them."
-    },
-    {
-     "text": "Ask the model whether its references are real and keep the confirmed ones",
-     "misconception": "The model's own confirmation is not an independent check."
-    },
-    {
-     "text": "Leave the agent out of the methods, since the references are checked",
+     "text": "Check each reference against the journal's style guide, and leave agent use out of the methods since you reviewed every entry",
      "misconception": "Agent use is disclosed where results are published, even when you checked the output."
+    },
+    {
+     "text": "Confirm each DOI, then have the agent write out the formatted references and proofread them for typos",
+     "misconception": "The tool must generate the reference text. A model can write a plausible reference that does not exist, and proofreading rarely catches it."
+    },
+    {
+     "text": "Ask a second model to check that each reference exists, and keep the ones both models report",
+     "misconception": "Models can agree on references that do not exist. Neither is an independent check."
+    },
+    {
+     "text": "Confirm each DOI resolves to the cited paper, generate the references with a reference tool, and state the agent's role in the methods",
+     "correct": true
     }
    ]
   }

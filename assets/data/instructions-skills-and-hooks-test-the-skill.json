@@ -3,19 +3,23 @@
   {
    "type": "choice",
    "prompt": "Why does the eval prompt say 'check this FASTA file' and not 'use the check-fasta skill'?",
-   "explain": "Real users rarely name the Skill. A test that names it cannot show whether the description triggers it.",
+   "explain": "Real users rarely name the Skill. A test that names it cannot show whether the description makes it load.",
    "options": [
     {
-     "text": "It checks the description fires on a natural request",
+     "text": "It keeps the grader from matching the Skill's name inside the prompt text itself",
+     "misconception": "The `tool_used` grader reads the transcript's tool calls. The prompt text does not affect it."
+    },
+    {
+     "text": "It lowers the cost of each run, because a shorter prompt uses fewer tokens",
+     "misconception": "Cost comes from the number of runs and judge calls, so prompt length matters little."
+    },
+    {
+     "text": "It tests whether the description makes the Skill load on a request that does not name it",
      "correct": true
     },
     {
-     "text": "Naming a Skill in a prompt is not allowed by the tool at all",
-     "misconception": "You can name a Skill. The point is that users usually will not."
-    },
-    {
-     "text": "It makes the run cheaper by shortening the prompt text",
-     "misconception": "Cost comes from the number of runs and judge calls, so prompt length matters little."
+     "text": "It stops other plugins' Skills from loading during the run",
+     "misconception": "Each run happens in a child session with only the plugin loaded, so the prompt wording plays no part."
     }
    ]
   },
@@ -25,16 +29,20 @@
    "explain": "regex, tool_used, tool_order and file_exists are computed from the transcript or files. llm and baseline use a judge model.",
    "options": [
     {
-     "text": "regex, tool_used, tool_order, file_exists",
+     "text": "regex, tool_used and llm",
+     "misconception": "llm asks a judge model, which is a paid call."
+    },
+    {
+     "text": "tool_used, tool_order, file_exists and baseline",
+     "misconception": "baseline compares against a without-plugin run with a judge model, which is a paid call."
+    },
+    {
+     "text": "regex, tool_used, tool_order and file_exists",
      "correct": true
     },
     {
-     "text": "llm and baseline",
-     "misconception": "These two ask a judge model, which is a paid call."
-    },
-    {
-     "text": "All of them, since the agent is already running",
-     "misconception": "Judge-model graders add extra paid calls on top of the run."
+     "text": "regex and file_exists only, since the others read the transcript",
+     "misconception": "tool_used and tool_order read the transcript for free. Only llm and baseline call a judge model."
     }
    ]
   },
@@ -44,16 +52,20 @@
    "explain": "A Skill that never fires cannot change anything. The description probably does not match how the request was phrased.",
    "options": [
     {
-     "text": "The description does not trigger on that phrasing",
+     "text": "The case needs `--runs 10` before the difference separates from noise",
+     "misconception": "A Skill that never loads gives the same result in every run, so more runs show the same zero."
+    },
+    {
+     "text": "The Skill needs `--allow-tools Bash` so that it can run its commands",
+     "misconception": "That flag lets a loaded Skill run `grep`. This Skill never loaded."
+    },
+    {
+     "text": "The Skill's body text is too long, so the model skips it",
+     "misconception": "The body loads only after the Skill triggers. A Skill that never fires points at the description."
+    },
+    {
+     "text": "The description does not trigger on how the request was phrased",
      "correct": true
-    },
-    {
-     "text": "The grader is too strict and needs loosening",
-     "misconception": "A strict grader would lower both arms. A zero difference with no firing points at the trigger."
-    },
-    {
-     "text": "Evals cannot measure Skills",
-     "misconception": "They can, and this pattern is one of the things they are good at showing."
     }
    ]
   },
@@ -79,38 +91,46 @@
   {
    "type": "choice",
    "prompt": "Your eval case passes. What have you learned?",
-   "explain": "The case passed in an isolated session with only this plugin. It says little about your own setup, and safety needs a review of its own.",
+   "explain": "The case passed in an isolated session with only this plugin loaded. It says little about your own setup, and safety needs a review of its own.",
    "options": [
     {
-     "text": "It behaved on that case, in isolation",
+     "text": "The Skill behaved as graded on that case, in a session with only this plugin loaded",
      "correct": true
     },
     {
-     "text": "The plugin is safe to share with the whole group",
-     "misconception": "Evals measure behaviour on cases. Hooks or scripts could still do harm, so safety needs its own review."
+     "text": "The Skill fires on any phrasing of the request, since the prompt left it unnamed",
+     "misconception": "One passing prompt shows one phrasing. Other phrasings need their own cases."
     },
     {
-     "text": "The Skill will behave the same in every project you open",
-     "misconception": "The run had only this plugin loaded, with none of your own settings or other plugins, so your own setup may differ."
+     "text": "The plugin's hooks and scripts are safe to run, since the eval ran them in a child session",
+     "misconception": "Evals measure behaviour on cases. A hook you did not write still runs code, so safety needs its own review."
+    },
+    {
+     "text": "The Skill behaves the same in your own projects, since the child session used your settings",
+     "misconception": "The child session loads only the plugin, with none of your settings or other plugins."
     }
    ]
   },
   {
    "type": "choice",
    "prompt": "An agent finishes a task and writes 'all checks passed'. What is the stronger way to confirm it?",
-   "explain": "An agent marking its own work is a self-check. A script, a separate verifier or a person gives an independent check of the changed files and cites evidence.",
+   "explain": "An agent marking its own work is a self-check. A script, a separate verifier or a person checks the changed files and cites evidence.",
    "options": [
+    {
+     "text": "Ask the agent to rerun its checks in a new session and report the result",
+     "misconception": "The same agent marks its own work again, so this is another self-check."
+    },
+    {
+     "text": "Add a line to the Skill telling the agent to cite the lines it relied on",
+     "misconception": "Instructions guide the agent. Tests and review do the verifying."
+    },
+    {
+     "text": "Check that the agent's summary names each check it ran",
+     "misconception": "A summary is the agent's own statement. It can list checks that never ran."
+    },
     {
      "text": "A separate verifier or script checks the files and cites evidence",
      "correct": true
-    },
-    {
-     "text": "Ask the same agent to read its answer again and confirm it",
-     "misconception": "The same agent can repeat its own mistake, so this is a self-check and falls short of an independent one."
-    },
-    {
-     "text": "Trust the claim, because the Skill told the agent to verify its work",
-     "misconception": "Instructions guide the agent. Tests and review do the verifying."
     }
    ]
   },
@@ -120,16 +140,43 @@
    "explain": "The model passed without the Skill, so this case cannot show that the Skill helps. Find a task where the baseline fails.",
    "options": [
     {
+     "text": "The Skill is effective, because it loaded in every with-plugin run and every run passed",
+     "misconception": "Loading shows the trigger works. A score gain over the baseline shows the Skill helps, and there is none."
+    },
+    {
      "text": "The Skill adds nothing on this task, so write a harder case",
      "correct": true
     },
     {
-     "text": "The Skill works, because it loaded every time",
-     "misconception": "Loading shows the trigger works. A score gain over the baseline shows the Skill helps."
+     "text": "The Skill is harmful, so remove it from the plugin",
+     "misconception": "A \u0394 of 0.00 means no difference. It shows no harm."
     },
     {
-     "text": "The graders are broken",
-     "misconception": "Equal scores can be right when the model already succeeds without the Skill."
+     "text": "The description needs rewriting, since a \u0394 of 0.00 means the trigger failed",
+     "misconception": "The Skill loaded in every with-plugin run, so the trigger works."
+    }
+   ]
+  },
+  {
+   "type": "choice",
+   "prompt": "You run an eval on prompts and outputs that include unpublished sample data. Which flag keeps the report local?",
+   "explain": "A claude.ai subscription session uploads the report as a private artifact. The report holds your prompts and outputs, so add --no-publish for data that must stay local.",
+   "options": [
+    {
+     "text": "`--ablation none`, which skips the run without the plugin so less is uploaded",
+     "misconception": "That flag skips the without-plugin run. The report is still uploaded."
+    },
+    {
+     "text": "`--scaffold`, which builds the case's files in an empty local workspace",
+     "misconception": "That flag sets up the workspace. It has no effect on where the report goes."
+    },
+    {
+     "text": "`--no-publish`, which skips the private upload of the report",
+     "correct": true
+    },
+    {
+     "text": "`--max-cost-usd`, which stops the run once the ceiling is reached",
+     "misconception": "That sets a spending ceiling. The report is still uploaded."
     }
    ]
   }

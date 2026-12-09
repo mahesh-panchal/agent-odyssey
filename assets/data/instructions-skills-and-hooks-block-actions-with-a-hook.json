@@ -6,20 +6,20 @@
    "explain": "Exit code 2 blocks the tool call, and the stderr text is what Claude sees as the reason. Exit 0 means no decision and exit 1 is a non-blocking error.",
    "options": [
     {
-     "text": "Write the reason to stderr and exit with code 2",
-     "correct": true
-    },
-    {
-     "text": "Write the reason to stdout and exit with code 1",
+     "text": "Print the reason to stdout and exit with code 1, so the harness records the call as failed",
      "misconception": "Exit 1 is a non-blocking error: the action proceeds."
     },
     {
-     "text": "Write the reason to stderr and exit with code 0",
+     "text": "Add a rule to CLAUDE.md that names the forbidden command and tells Claude to stop and ask you",
+     "misconception": "Instructions influence the model, and the tool call goes ahead unless something enforces a stop."
+    },
+    {
+     "text": "Print the reason to stderr and exit with code 0, so Claude sees the message and the permission flow decides",
      "misconception": "Exit 0 means no decision. The normal permission flow still applies."
     },
     {
-     "text": "Add a line to the instructions file asking Claude to stop",
-     "misconception": "Instructions influence the model, and the tool call goes ahead unless something enforces a stop."
+     "text": "Print the reason to stderr and exit with code 2",
+     "correct": true
     }
    ]
   },
@@ -48,20 +48,20 @@
    "explain": "Any exit code other than 2, with no valid JSON, is a non-blocking error on most events, so the action proceeds. The guard fails open unless configured to block on failure.",
    "options": [
     {
-     "text": "The hook does not block it",
-     "correct": true
-    },
-    {
-     "text": "It is blocked, because a failing guard stops everything",
+     "text": "It is blocked, because the harness treats a hook that exits with an error as a refusal",
      "misconception": "Exit 2 blocks, and a crash leaves the action to proceed."
     },
     {
-     "text": "It is held until you answer a prompt about the crash",
+     "text": "It is held for a permission prompt that shows the crash output and asks you to approve or deny",
      "misconception": "The action proceeds on most events, and no prompt about the crash appears."
     },
     {
-     "text": "It runs in the sandbox instead of normally",
+     "text": "It runs inside the sandbox instead of normally, with the crash logged for review",
      "misconception": "The docs describe no sandbox fallback for hooks. They say the action proceeds."
+    },
+    {
+     "text": "It proceeds, because exit 1 with no JSON output is a non-blocking error",
+     "correct": true
     }
    ]
   },
@@ -120,20 +120,20 @@
    "explain": "Put one checkpoint in the path that can refuse dual-use orders. A line in the brief can be one layer, and it cannot be the only one.",
    "options": [
     {
-     "text": "Route every order through one screening checkpoint that can refuse",
-     "correct": true
-    },
-    {
-     "text": "Rely only on a line in the brief telling the agent to decline risky orders",
+     "text": "Write a detailed brief that lists the sequence types the agent must decline, and keep a log of each order it places",
      "misconception": "A brief is advice, and the agent may not recognise a risky order. A checkpoint in the path is needed as well."
     },
     {
-     "text": "Read a weekly summary of the orders after they have already been placed",
+     "text": "Have a lab member read a weekly summary of placed orders and flag anything risky",
      "misconception": "A review after the fact cannot stop an order that has already gone out."
     },
     {
-     "text": "Skip screening, because the order account belongs to your own lab group",
+     "text": "Register the vendor account to your own lab group, with a monthly spending cap",
      "misconception": "Whose account it is does not change what the order can do."
+    },
+    {
+     "text": "Place a screening checkpoint in the order path that can refuse dual-use requests, and test it with requests it should refuse",
+     "correct": true
     }
    ]
   },
@@ -143,16 +143,43 @@
    "explain": "The hook compares text. A different spelling is a different string, so the match fails and the command runs. A string match catches only the exact text it names.",
    "options": [
     {
-     "text": "echo \"DROP TABLE users\"",
-     "correct": true
-    },
-    {
-     "text": "echo \"drop table users\"",
+     "text": "sqlite3 scratch.db \"drop table users\"",
      "misconception": "This contains the exact text the hook looks for, so it is blocked."
     },
     {
-     "text": "None. A hook stops every dangerous command whatever its spelling",
-     "misconception": "A hook runs code you wrote, and your code decides what counts as a match. A different spelling can slip past a text match."
+     "text": "psql -c \"drop table if exists users\"",
+     "misconception": "This contains the exact text the hook looks for, so it is blocked."
+    },
+    {
+     "text": "sqlite3 scratch.db \"DROP TABLE users\"",
+     "correct": true
+    },
+    {
+     "text": "echo \"drop table users;\"",
+     "misconception": "This contains the exact text the hook looks for, so it is blocked."
+    }
+   ]
+  },
+  {
+   "type": "choice",
+   "prompt": "You clone a repository that commits hooks in `.claude/settings.json`, and you plan to run `claude -p` in it. What do you do first?",
+   "explain": "Interactive Claude Code holds committed hooks back until you accept the workspace trust dialog. A `-p` run has no dialog, so the hooks run as you in a folder you have not trusted. Read `.claude/` first.",
+   "options": [
+    {
+     "text": "Run `claude` once in the clone, accept the workspace trust dialog, then use `-p`",
+     "misconception": "Accepting the dialog trusts the hooks without reading them, and they then run as you."
+    },
+    {
+     "text": "Check the repository's stars and recent commit history, then run `claude -p`",
+     "misconception": "Reputation says nothing about what the committed hooks do. They run as you."
+    },
+    {
+     "text": "Run `claude -p` as normal, since Claude Code asks you to trust the workspace before any hook runs",
+     "misconception": "A `-p` run is non-interactive, so no dialog appears."
+    },
+    {
+     "text": "Read `.claude/settings.json` and every script it points at before running headless",
+     "correct": true
     }
    ]
   }

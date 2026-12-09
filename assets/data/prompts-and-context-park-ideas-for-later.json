@@ -33,43 +33,43 @@
    "explain": "An idea you do not need this session costs almost nothing as a line in a file, and the main context stays focused. Pick it up when its trigger arrives.",
    "options": [
     {
-     "text": "Add one line to your parking-lot file and carry on",
+     "text": "Ask a subagent to assess the threshold and return a summary, then carry on",
+     "misconception": "You do not need the answer this session. The subagent costs usage and the idea is still unrecorded."
+    },
+    {
+     "text": "Add a line to IDEAS.md with the idea, a reason and a trigger, then carry on",
      "correct": true
     },
     {
-     "text": "Type it into the main session as a note to self, then return to the fix",
-     "misconception": "Every line typed into the session stays in the history and is re-sent with every later request."
+     "text": "Ask it with /btw, so that nothing enters the history, then carry on",
+     "misconception": "/btw gives an answer now, which you do not need this session, and the idea is left unrecorded."
     },
     {
-     "text": "Start a /branch straight away to test it while the fix is half done",
-     "misconception": "A branch is for a real attempt you chose to run now, and you said you do not need the work this session."
-    },
-    {
-     "text": "Ask it with /btw so that nothing is kept in the history",
-     "misconception": "/btw gives an answer now, which you do not need this session, and the idea itself is left unrecorded."
+     "text": "Start a /branch named for the idea and note the result there",
+     "misconception": "A branch is for an attempt you chose to run now. You said you do not need the work this session."
     }
    ]
   },
   {
    "type": "choice",
    "prompt": "Which parked note can a session next week act on without this conversation?",
-   "explain": "A usable note names the idea, why it matters, when to pick it up, where to look and what you already know. The others leave the next session to rediscover at least two of these.",
+   "explain": "A usable note names the idea, why it matters, when to pick it up, where to look and what you already know. The others leave the next session to rediscover at least one of these.",
    "options": [
+    {
+     "text": "2026-11-28 | Raise QC threshold from Q20 to Q30 | Fewer false variants | qc_filter.py, MIN_Q | Q30 drops 12% of reads in sample A",
+     "misconception": "It has no trigger, so nobody knows when to pick it up."
+    },
+    {
+     "text": "2026-11-28 | Raise QC threshold from Q20 to Q30 | Fewer false variants | when the test cohort is ready | see the QC discussion above | Q30 drops 12% of reads in sample A",
+     "misconception": "A later session cannot see what was discussed above, so the pointer leads nowhere."
+    },
+    {
+     "text": "2026-11-28 | Raise QC threshold from Q20 to Q30 | Fewer false variants | later | somewhere in the QC code | none",
+     "misconception": "A trigger of later and a pointer to somewhere in the QC code leave the next session to search and to decide when."
+    },
     {
      "text": "2026-11-28 | Raise QC threshold from Q20 to Q30 | Fewer false variants | when the test cohort is ready | qc_filter.py, MIN_Q | Q30 drops 12% of reads in sample A",
      "correct": true
-    },
-    {
-     "text": "Try a stricter QC threshold",
-     "misconception": "It gives no reason, trigger, location or result, so a later session must start from nothing."
-    },
-    {
-     "text": "QC threshold idea, discussed above",
-     "misconception": "A later session cannot see what was discussed above."
-    },
-    {
-     "text": "Raise QC threshold | Fewer false variants",
-     "misconception": "It gives a reason but no trigger, location or result, so nobody knows when to pick it up or where to look."
     }
    ]
   },
@@ -110,20 +110,20 @@
    "explain": "Claude decides what is worth remembering and does not save every request. Running /memory shows what it wrote, so you can fix or delete a wrong line before it loads in every later session.",
    "options": [
     {
+     "text": "Copy the same line into CLAUDE.md as well, so the note cannot be forgotten",
+     "misconception": "That loads the note in every session a second time. Keep what loads automatically short."
+    },
+    {
+     "text": "Restart the session so that the entry loads",
+     "misconception": "A restart is unnecessary. /memory lists the saved entries, and they load in later sessions."
+    },
+    {
+     "text": "Delete the IDEAS.md line, since the memory entry now holds the idea",
+     "misconception": "The memory entry is a short pointer. The idea list stays in the file."
+    },
+    {
      "text": "Run /memory and read the entry it saved",
      "correct": true
-    },
-    {
-     "text": "Nothing: a request to remember always saves exactly what you said",
-     "misconception": "Claude decides what is worth remembering and may word or skip an entry, so check it."
-    },
-    {
-     "text": "Restart the session to make the entry load",
-     "misconception": "You do not need a restart to check it. /memory lists the saved files, and the entry loads in later sessions."
-    },
-    {
-     "text": "Delete IDEAS.md, since the memory entry replaces it",
-     "misconception": "The memory entry is a short pointer. The idea list stays in the file."
     }
    ]
   },

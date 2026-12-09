@@ -200,9 +200,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>Only the first run prints a log line (the model, the prompt version and a fingerprint of the input). All four print the same label.</p></li>
 <li><p>Change <code>PROMPT_VERSION</code> to <code>"v4"</code> in the file and run once more. The key changes, so the stub is asked again and the log line shows the new version.</p></li>
 <li><p>Delete the cache again and run with a reply outside the label set: <code>rm -rf cache</code>, then <code>python3 label_sample.py --bad</code>. The run stops with a <code>ValueError</code> and saves nothing.</p></li>
-<li><p>Put a wrong but valid label into the cache by hand, then run once more. <code>cache/*.json</code> matches the one saved file:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">'{"label": "normal"}'</span> <span class="op">&gt;</span> cache/<span class="pp">*</span>.json</span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> label_sample.py</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<li><p>Run once normally to save a label, put a wrong but valid label into the cache by hand, then run once more. <code>cache/*.json</code> matches the one saved file:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> label_sample.py</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">'{"label": "normal"}'</span> <span class="op">&gt;</span> cache/<span class="pp">*</span>.json</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> label_sample.py</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>The run prints <code>normal</code> for a liver carcinoma sample, and nothing in the run objects. Validation checks that a label is in the set, and a cached wrong label also comes back every time. A human check of a random handful on every run is the step that catches it.</p></li>
 </ol>
 </section>
@@ -234,8 +235,17 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 </main> <!-- /main -->
-<footer class="ao-footer"><a href="https://github.com/mahesh-panchal/agent-odyssey/blob/main/ACKNOWLEDGEMENTS.md">Acknowledgements</a></footer>
+<footer class="ao-footer"><a href="https://github.com/mahesh-panchal/agent-odyssey/blob/main/ACKNOWLEDGEMENTS.md">Acknowledgements</a> · <a id="ao-report" href="https://github.com/mahesh-panchal/agent-odyssey/issues/new?labels=feedback">Report an issue on this page</a> (needs a GitHub account)</footer>
 <script>
+(function () {
+  var r = document.getElementById("ao-report");
+  if (r) {
+    var t = document.title.replace(/\s+[-–|]\s+Agent Odyssey$/, "");
+    r.href = "https://github.com/mahesh-panchal/agent-odyssey/issues/new?labels=feedback&title=" +
+      encodeURIComponent("Page: " + t) + "&body=" +
+      encodeURIComponent("Page: " + location.href + "\n\nWhat is wrong or could be better?\n\n");
+  }
+})();
 (function () {
   var l = document.querySelector('link[href$="assets/css/rpg.css"]');
   var base = l ? l.getAttribute("href").replace("assets/css/rpg.css", "") : "./";

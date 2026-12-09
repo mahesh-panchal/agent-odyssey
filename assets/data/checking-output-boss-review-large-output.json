@@ -14,19 +14,19 @@
    "explain": "A change you cannot review is a change you cannot trust. Reduce it to pieces you can.",
    "options": [
     {
-     "text": "Do not accept one big change. Ask for a plan and small pieces, each with a check",
-     "correct": true
+     "text": "Ask the agent for a self-review of the change, and merge it once the self-review lists no problems",
+     "misconception": "The self-review is the agent's account of its own work. It is a claim, not evidence, and the change is still too large for you to review."
     },
     {
-     "text": "Read the agent's summary and merge it if every claim in it sounds right",
-     "misconception": "The summary is the agent's description of its own work. It is a claim, not evidence."
-    },
-    {
-     "text": "Read all 2,000 lines carefully tonight and merge once you reach the end",
+     "text": "Block out a half-day, read all 2,000 lines in file order, and merge once you reach the end",
      "misconception": "Review quality drops as volume grows, so you will approve things you did not really read."
     },
     {
-     "text": "Run the whole test suite and merge the change if everything passes",
+     "text": "Ask for a plan and small pieces, each with its own check, and take them one at a time",
+     "correct": true
+    },
+    {
+     "text": "Run the full test suite with coverage, and merge if every test passes and coverage does not drop",
      "misconception": "Passing tests on a 40-file change prove little, and the agent may have weakened the tests. You still cannot review the change."
     }
    ]
@@ -76,46 +76,46 @@
   {
    "type": "choice",
    "prompt": "A chunk of the agent's code works, but you cannot explain what it does. What now?",
-   "explain": "If you cannot explain code back in your own words, simplify or drop it.",
+   "explain": "If you cannot explain code back in your own words, simplify or drop it. Passing tests, comments and a second model's opinion do not replace that.",
    "options": [
     {
-     "text": "Get an explanation, then say it back yourself. If you cannot, simplify or drop it",
-     "correct": true
+     "text": "Pin its current output with a unit test on three inputs, and keep the code once the test passes",
+     "misconception": "A test that pins today's output shows the code runs. It does not mean you can explain, debug or defend it."
     },
     {
-     "text": "Keep it for now: it works on the test input, so you can understand it later",
-     "misconception": "'It works' on one input does not mean you can maintain, debug or defend it."
-    },
-    {
-     "text": "Ask the agent to add comments to it and merge it once they read well",
+     "text": "Ask the agent to add docstrings and inline comments, and keep the code once they read clearly",
      "misconception": "Comments are the agent's own account of the code and can be wrong. You still cannot explain it yourself."
     },
     {
-     "text": "Ask a second AI model to check it, and keep it if the second model agrees",
-     "misconception": "A second model can share the same blind spots. The test is whether you can explain it, not whether another model nods."
+     "text": "Ask a second model for an independent review, and keep the code if the reviewer finds no defects",
+     "misconception": "A second model can share the same blind spots. The test is whether you can explain the code, not whether another model finds nothing."
+    },
+    {
+     "text": "Get an explanation, then say it back in your own words, and simplify or drop the code if you cannot",
+     "correct": true
     }
    ]
   },
   {
    "type": "choice",
    "prompt": "A workflow asks a person to approve each of several hundred agent edits an hour. What is the problem?",
-   "explain": "At that volume approval turns into click-through. A stated human check only counts as oversight when it shows what changed at a readable volume and allows edit, veto and stop.",
+   "explain": "At that volume approval turns into click-through. A stated human check only counts as oversight when it shows what changed at a readable volume and allows edit, veto and stop. A second approver or a sorted queue leaves the volume unchanged.",
    "options": [
     {
-     "text": "Approval at that rate becomes rubber-stamping",
+     "text": "Nothing, since every edit has a named approver recorded in the log",
+     "misconception": "Approval without scrutiny is not oversight. A log of rushed approvals records the click, not a check."
+    },
+    {
+     "text": "Add a second approver per edit, which doubles the check",
+     "misconception": "Two people clicking through at hundreds of edits an hour are still not reading. The volume is the problem."
+    },
+    {
+     "text": "Sort the queue by file path so related edits sit together, which fixes the volume problem",
+     "misconception": "Grouping helps reading but leaves several hundred items an hour. The check still has to work at a readable volume."
+    },
+    {
+     "text": "A person cannot read that many edits an hour, so approval becomes rubber-stamping",
      "correct": true
-    },
-    {
-     "text": "None, since a person approved every item",
-     "misconception": "Approval without scrutiny is not oversight; approval that is automated or rushed is not a check."
-    },
-    {
-     "text": "People are too slow, so the step should be removed",
-     "misconception": "Keep a real decision point where results or others are affected, and asks you to design it to fit the volume."
-    },
-    {
-     "text": "It matters only if some of the edits turn out to be wrong",
-     "misconception": "The check has to work before you know which edits are wrong."
     }
    ]
   },
@@ -125,16 +125,16 @@
    "explain": "Deleted, skipped and weakened tests show up as removed assert lines, skip markers and removed test functions. One search over those lines checks the claim for a few lines of reading.",
    "options": [
     {
+     "text": "Run the test suite on the agent's branch and read the 60 lines of output around any failures",
+     "misconception": "Deleted and skipped tests do not fail. The run reports a pass and the budget goes on output that cannot show the problem."
+    },
+    {
      "text": "Search the diff for removed or changed test functions, assert lines and skip markers",
      "correct": true
     },
     {
-     "text": "Read the diff from the top until the budget runs out",
-     "misconception": "The budget would go on whichever files come first, and the problems can be anywhere."
-    },
-    {
-     "text": "Ask the agent to confirm that all tests pass",
-     "misconception": "The agent wrote the claim. Its confirmation is the same claim again. Check against the diff or a test run."
+     "text": "Ask the agent for a per-test results table and read it against its summary",
+     "misconception": "The agent wrote the summary and would write the table. Check against the diff or a test run."
     }
    ]
   }

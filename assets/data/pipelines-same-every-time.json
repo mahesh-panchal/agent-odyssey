@@ -6,20 +6,20 @@
    "explain": "A known rule belongs in a script. An LLM can help write it, and the script does the run.",
    "options": [
     {
-     "text": "A short script with the mapping written out, tested once",
-     "correct": true
+     "text": "An LLM call in each run, with the model pinned to a dated version and every output logged",
+     "misconception": "A pinned model may still return different names between runs, and a log records the difference without preventing it."
     },
     {
-     "text": "An LLM call in the pipeline that renames them each run",
-     "misconception": "Each run could produce different names, and you would not notice."
-    },
-    {
-     "text": "An LLM call in the pipeline, with its answers cached but never validated",
+     "text": "An LLM call in each run, with answers cached by input hash after the first run",
      "misconception": "Caching keeps the first answer, including its errors, without ever checking it."
     },
     {
-     "text": "A lookup done by an LLM once, with its output pasted into the pipeline unchecked",
-     "misconception": "A one-off answer pasted in is still unverified, and the mapping is not recorded anywhere you can review."
+     "text": "A one-off LLM request for the mapping, committed as mapping.json with the model name in the commit message",
+     "misconception": "A one-off answer committed as it came is still unverified. Nothing shows the 40 names are right."
+    },
+    {
+     "text": "A short script with the 40-entry mapping written out, tested once on a small input where you know the answer",
+     "correct": true
     }
    ]
   },
@@ -60,20 +60,20 @@
    "explain": "A record of model, version, prompt and input is what makes a result explainable later.",
    "options": [
     {
-     "text": "A log of the model name, prompt version and an input fingerprint for that row",
-     "correct": true
-    },
-    {
-     "text": "The pipeline code as it stands today, with no log from the runs",
+     "text": "The pipeline code as it stands today, which holds the current MODEL and PROMPT_VERSION constants",
      "misconception": "Today's constants may differ from those used for that row, and nothing records which label was cached when."
     },
     {
-     "text": "Re-running the same prompt through the model today and comparing",
-     "misconception": "A new answer may differ and says nothing about what happened then."
+     "text": "A log entry for that row with the model name, the prompt version and a fingerprint of its input",
+     "correct": true
     },
     {
-     "text": "A line in the methods section saying an LLM was used for labels",
-     "misconception": "A general statement does not say what produced this particular label."
+     "text": "A methods paragraph naming the model, the prompt and the label set, written when the pipeline was built",
+     "misconception": "A general description does not say what produced this particular label, or which version was live for that row."
+    },
+    {
+     "text": "Re-running the same prompt through the model today at temperature 0 and comparing the label",
+     "misconception": "A new answer may differ and says nothing about what happened then."
     }
    ]
   }

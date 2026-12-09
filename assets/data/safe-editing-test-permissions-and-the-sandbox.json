@@ -6,19 +6,19 @@
    "explain": "The harness stops between the model's tool request and the write, and waits for your answer. Until you answer yes, nothing is written.",
    "options": [
     {
-     "text": "The harness is waiting for your answer before the write happens",
-     "correct": true
-    },
-    {
-     "text": "The file is already written and the prompt asks whether to keep it",
+     "text": "The file is already written, and the prompt asks whether to keep it or roll it back",
      "misconception": "The write is held back until you approve it."
     },
     {
-     "text": "The model is unsure what to write and needs a better prompt",
+     "text": "The harness has paused the tool call, and the write waits for your approval",
+     "correct": true
+    },
+    {
+     "text": "The model has flagged its draft as low confidence and wants a more specific request",
      "misconception": "The prompt comes from the harness and concerns permission, not the model's confidence."
     },
     {
-     "text": "The operating system is blocking the write",
+     "text": "The operating system is blocking the write until you grant the terminal access to the folder",
      "misconception": "That would be a sandbox refusal. This prompt comes from the harness."
     }
    ]
@@ -29,16 +29,16 @@
    "explain": "Plan mode lets Claude read and propose. Edits wait for an approved plan, so declining leaves the folder unchanged.",
    "options": [
     {
-     "text": "No poem file, because nothing is edited until a plan is approved",
-     "correct": true
-    },
-    {
-     "text": "An empty poem file, created so the plan has a target",
+     "text": "An empty poem file, created so the plan has a target to diff against",
      "misconception": "Plan mode creates nothing before you approve."
     },
     {
-     "text": "The finished poem file, written while the plan was shown",
+     "text": "A draft poem file, written while the plan was shown and left in place when you declined",
      "misconception": "A plan is a proposal, so no write happens during it."
+    },
+    {
+     "text": "No poem file: plan mode proposes edits and writes nothing until you approve the plan",
+     "correct": true
     }
    ]
   },
@@ -79,16 +79,16 @@
    "explain": "A Read rule limits Claude's file tools and the file commands it recognises, such as cat. It cannot see inside a program that opens the file itself. The sandbox limits writes and network access, and by default it still lets programs read most files.",
    "options": [
     {
-     "text": "The program can still read it, because the rule cannot see inside a program",
-     "correct": true
-    },
-    {
-     "text": "The program fails, because a deny rule covers every way of reading that file",
+     "text": "The program fails, because a deny rule on a path blocks every process that opens that path",
      "misconception": "Rules cover the file tools and recognised file commands, not what an arbitrary program opens."
     },
     {
-     "text": "Claude asks again, because deny rules only apply to the first read",
+     "text": "Claude asks a second time, because deny rules are checked once per session and then re-prompt",
      "misconception": "A deny rule is checked on every matching request. It does not apply to other tools."
+    },
+    {
+     "text": "The program can still read it, because the rule covers Claude's file tools and recognised commands, and cannot see inside a program that opens the file itself",
+     "correct": true
     }
    ]
   },
@@ -98,16 +98,16 @@
    "explain": "On native Windows Claude Code runs commands without a sandbox. Use WSL 2 to get one.",
    "options": [
     {
-     "text": "The command runs unsandboxed, so use WSL 2 for the sandbox",
-     "correct": true
-    },
-    {
-     "text": "The command is refused, as it would be on macOS",
+     "text": "The command is refused with an access error, because /sandbox uses Windows file permissions as the boundary",
      "misconception": "The sandbox is not available on native Windows."
     },
     {
-     "text": "Windows has its own built-in sandbox that Claude Code switches on",
+     "text": "Claude Code switches on the Windows app sandbox, which confines the command to the project folder",
      "misconception": "Claude Code does not use one on native Windows."
+    },
+    {
+     "text": "The command runs without a sandbox, and WSL 2 is the route to a working one",
+     "correct": true
     }
    ]
   },
@@ -117,20 +117,20 @@
    "explain": "The sandbox confines shell commands and the programs they start. Claude Code itself, its Read, Edit and Write tools, MCP servers and hooks run as you, under permission rules. Only a container puts Claude Code itself inside the boundary.",
    "options": [
     {
-     "text": "Claude's Edit tool, which writes files as you under permission rules",
-     "correct": true
-    },
-    {
-     "text": "Nothing, because /sandbox runs Claude Code itself in a container",
-     "misconception": "The sandbox is a setting inside Claude Code. It does not start a container."
-    },
-    {
      "text": "A shell command that Claude runs with the Bash tool",
      "misconception": "Shell commands are what the sandbox confines."
     },
     {
-     "text": "A program that a shell command starts",
+     "text": "A Python script that a shell command launches",
      "misconception": "The boundary covers programs started by sandboxed commands."
+    },
+    {
+     "text": "A curl request that a shell command sends to a host you have not allowed",
+     "misconception": "The sandbox cuts network access for commands and the programs they start."
+    },
+    {
+     "text": "Claude's Edit tool, which writes files as you under permission rules",
+     "correct": true
     }
    ]
   },
@@ -140,16 +140,16 @@
    "explain": "The container limits the machine, and the agent can still change the mounted project folder. Anything inside the container, including credentials, can be reached by a malicious project.",
    "options": [
     {
-     "text": "It can still change the mounted folder and reach what is in the container",
-     "correct": true
-    },
-    {
-     "text": "Nothing, because a container makes every file and prompt harmless",
+     "text": "Nothing further, because the container is the boundary and the prompts it removes were the last defence",
      "misconception": "A container is a boundary, and what is inside it stays exposed."
     },
     {
-     "text": "The flag stops working in a container, so permission prompts return",
-     "misconception": "The flag is intended for containers and works there."
+     "text": "The mounted project folder is read-only inside the container, so only the container's own files can change",
+     "misconception": "The mounted project folder is the one part of your machine the agent can change."
+    },
+    {
+     "text": "The agent can change the mounted project folder, and a malicious project can reach anything in the container, including credentials",
+     "correct": true
     }
    ]
   },
@@ -159,16 +159,16 @@
    "explain": "A rule blocks the action it names. `read` covers the read tool, and `cat` runs under the `shell` action, so it needs its own rule. Even then, a program that opens the file itself gets through.",
    "options": [
     {
-     "text": "The file prints, because the rule covers the read tool and not shell commands",
-     "correct": true
-    },
-    {
-     "text": "The command is blocked, because a read rule covers every way of reading the file",
+     "text": "The command is blocked, because OpenCode matches the denied path against the arguments of every shell command",
      "misconception": "The read action covers the read tool. A shell command is a different action."
     },
     {
-     "text": "OpenCode asks you first, because denied paths always prompt before anything runs",
+     "text": "OpenCode asks for approval first, because a denied path downgrades shell access to ask",
      "misconception": "A deny rule refuses. It does not prompt. Here no rule matches the shell command, and the default policy allows it."
+    },
+    {
+     "text": "The file prints, because the rule covers the read tool and `cat` runs under the shell action",
+     "correct": true
     }
    ]
   },
@@ -178,16 +178,16 @@
    "explain": "A non-interactive run cannot ask, so OpenCode rejects the request. Start the interactive interface to see the prompt itself.",
    "options": [
     {
+     "text": "A prompt appears in the terminal, and the run waits there for your answer",
+     "misconception": "opencode run is non-interactive. The prompt appears only in the interactive interface."
+    },
+    {
+     "text": "The file is written, because the run treats an ask rule it cannot present as allow",
+     "misconception": "Your rule overrides the default for edits, and the rule says ask. The run cannot ask, so it rejects."
+    },
+    {
      "text": "The request is rejected and no file is written, because the run cannot ask you",
      "correct": true
-    },
-    {
-     "text": "The file is written anyway, because the default policy allows every edit without asking",
-     "misconception": "Your rule overrides the default for edits, and the rule says ask."
-    },
-    {
-     "text": "A prompt appears in the terminal and the run waits there for your answer",
-     "misconception": "opencode run is non-interactive. The prompt appears only in the interactive interface."
     }
    ]
   },
@@ -215,6 +215,48 @@
      "left": "bypassPermissions",
      "right": "Skips most prompts; for containers and virtual machines only",
      "misconception": "bypassPermissions removes the safety prompts, which is why it belongs in disposable environments."
+    }
+   ]
+  },
+  {
+   "type": "choice",
+   "prompt": "You switch /sandbox on and ask Claude to run cat on a harmless file in your home folder. What do you expect?",
+   "explain": "The sandbox blocks writes outside the project and network requests. By default a sandboxed command can still read your home folder, including ~/.ssh, so keep real keys out of reach by other means.",
+   "options": [
+    {
+     "text": "The read is refused, because the sandbox confines commands to the project folder for reads and writes",
+     "misconception": "The sandbox blocks writes outside the project and network traffic. Reads of most of your machine still work."
+    },
+    {
+     "text": "The file prints, because by default the sandbox lets commands read your home folder",
+     "correct": true
+    },
+    {
+     "text": "Claude asks first, because the sandbox raises a prompt for every read outside the project",
+     "misconception": "Approval is a permission prompt from the harness. The sandbox adds no prompt for reads."
+    }
+   ]
+  },
+  {
+   "type": "choice",
+   "prompt": "A sandboxed install command fails with Operation not permitted on a path under ~/.cache, and the tool suggests running sudo chown on that folder. What do you do?",
+   "explain": "The sandbox refused the write, so the folder is fine. Add the one path from the error to allowWrite and run the task again. Never open all of ~ or ~/.ssh.",
+   "options": [
+    {
+     "text": "Run sudo chown -R on the folder as the tool suggests, then repeat the install",
+     "misconception": "The sandbox caused the failure, and the folder ownership is fine."
+    },
+    {
+     "text": "Switch /sandbox off for this one install, then switch it back on",
+     "misconception": "That drops the whole boundary to fix one path. Open only the path from the error."
+    },
+    {
+     "text": "Add the one path from the error to allowWrite and run the task again",
+     "correct": true
+    },
+    {
+     "text": "Add ~ to allowWrite for the session, then remove it once the install finishes",
+     "misconception": "Open the narrowest folder that fixes the error. Opening all of ~ exposes keys such as ~/.ssh."
     }
    ]
   }

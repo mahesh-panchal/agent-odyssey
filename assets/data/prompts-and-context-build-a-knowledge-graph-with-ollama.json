@@ -6,20 +6,20 @@
    "explain": "The run log that links Heron's samples to pipeline 2.3 ranked fourth, so it was never pasted into the prompt. The model can only use what retrieval hands it.",
    "options": [
     {
-     "text": "Retrieval left out the run log, so the link never reached the model",
+     "text": "The 8192-token num_ctx cut the prompt off before it reached the run log",
+     "misconception": "Three short notes come to a few hundred tokens, far below num_ctx. The same setting answered correctly at k=5."
+    },
+    {
+     "text": "Temperature 0 stopped the model from inferring a link that spans several notes",
+     "misconception": "The same model at the same temperature answered correctly at k=5 and with all notes. The difference was which notes arrived."
+    },
+    {
+     "text": "The run log ranked fourth, below the top three, so it was never pasted into the prompt",
      "correct": true
     },
     {
      "text": "The chat model was too small to read twelve short notes at once",
      "misconception": "The same model answered correctly when given k=5 or all the notes, so it could read them. The difference was which notes arrived."
-    },
-    {
-     "text": "Ollama deleted some notes from the index to save memory",
-     "misconception": "Nothing is deleted. All twelve notes are embedded and ranked on every run."
-    },
-    {
-     "text": "The embedding model cannot handle names such as Heron",
-     "misconception": "Embeddings handle names. The right notes simply scored lower than three other notes for this question."
     }
    ]
   },
@@ -60,20 +60,20 @@
    "explain": "One run shows how the pieces fit together. It says nothing about how often the method works or how it compares on other questions.",
    "options": [
     {
+     "text": "The answer cites three source notes, so each fact the graph used has been verified",
+     "misconception": "Listing source notes does not check the facts. A right answer can sit beside wrong facts, such as a cup that no lab note supports."
+    },
+    {
+     "text": "Rerunning with a second chat model and getting the same answer would confirm the method works on this collection",
+     "misconception": "Two runs of one question still say nothing about other questions. Test more questions before trusting it."
+    },
+    {
+     "text": "The graph reached the run log without a larger k, so it is more accurate than simple RAG at the same prompt size",
+     "misconception": "The graph walk pasted 8 of the 12 notes, and simple RAG also answered correctly at k=5. One question cannot rank the methods."
+    },
+    {
      "text": "The pieces fit together; test more questions before trusting it",
      "correct": true
-    },
-    {
-     "text": "Graph RAG is more accurate than simple RAG on every question",
-     "misconception": "Simple RAG also answered correctly at k=5 and with all notes. One question cannot rank the methods."
-    },
-    {
-     "text": "The extracted facts must all be correct, since the answer was right",
-     "misconception": "A right answer can sit beside wrong facts. The exercise's graph contained a fact about bringing a cup that no lab note supports."
-    },
-    {
-     "text": "Any smaller model will give exactly the same result",
-     "misconception": "Extraction is harder for small models, and the tools' docs warn about malformed JSON. Read the triples whenever you change the model."
     }
    ]
   }

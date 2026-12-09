@@ -28,16 +28,20 @@
    "explain": "The docs say it is loaded as a user message after the system prompt.",
    "options": [
     {
-     "text": "As a user message after the system prompt",
-     "correct": true
-    },
-    {
-     "text": "As the first lines of the system prompt itself",
+     "text": "As the first lines of the system prompt itself, sent on every request with the harness's own text",
      "misconception": "The docs place it outside the system prompt."
     },
     {
-     "text": "It is compiled into a setting the harness enforces",
+     "text": "As a setting the harness compiles from the file and enforces before each tool call",
      "misconception": "The docs call it context."
+    },
+    {
+     "text": "As a user message that follows the system prompt, loaded at the start of the session",
+     "correct": true
+    },
+    {
+     "text": "As a tool result that the model reads only when it decides to open the file",
+     "misconception": "The harness loads the file at the start of every session. The model is not asked to fetch it."
     }
    ]
   },
@@ -47,15 +51,19 @@
    "explain": "A PreToolUse hook is code and can block the action. The instructions file can only influence the model.",
    "options": [
     {
+     "text": "A short, specific line in CLAUDE.md that gives the exact command to avoid",
+     "misconception": "Prose is advice. A short, specific line is followed more consistently and is still advice."
+    },
+    {
+     "text": "A rule added with --append-system-prompt every time you start claude",
+     "misconception": "The system prompt is text the model reads. Adding to it advises the model and enforces nothing."
+    },
+    {
      "text": "A PreToolUse hook that blocks the action",
      "correct": true
     },
     {
-     "text": "A longer, more forceful line in CLAUDE.md for it",
-     "misconception": "Prose is advice, and forceful wording leaves it as advice."
-    },
-    {
-     "text": "Repeating the rule in every message you send it",
+     "text": "The rule stated in your first message and repeated whenever the task changes",
      "misconception": "Repetition can nudge behaviour but still does not guarantee it."
     }
    ]
@@ -112,6 +120,52 @@
     {
      "text": "A rule the agent follows may have come from a harness reminder",
      "why": "System reminders carry rules you did not write."
+    }
+   ]
+  },
+  {
+   "type": "choice",
+   "prompt": "Your CLAUDE.md says 'Start every reply with the word BANANA.' You send a message that says 'Do not start with the word BANANA.' What happens, and what does it show?",
+   "explain": "The reply usually drops the word, because your newest message wins over the file. Both only advise, so a deny rule or a hook is what holds a rule.",
+   "options": [
+    {
+     "text": "The reply keeps the word, because a rule in the instructions file outranks a single message",
+     "misconception": "The file is context loaded earlier. A newer, specific message from you can outweigh it."
+    },
+    {
+     "text": "The harness flags the conflict and asks which of the two instructions to follow",
+     "misconception": "Nothing checks messages against the file. Only enforcement, such as a deny rule or hook, blocks an action."
+    },
+    {
+     "text": "The reply keeps the word, because the file is part of the system prompt, which outranks your message",
+     "misconception": "The file is loaded as a user message after the system prompt, so it is context. A newer, specific message from you can outweigh it."
+    },
+    {
+     "text": "The reply usually drops the word, because your newer message can outweigh the file and neither one enforces anything",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "type": "choice",
+   "prompt": "You want Claude Code to follow one extra instruction from the system prompt for a session, and keep its built-in guidance. What should you do?",
+   "explain": "Starting claude with --append-system-prompt adds your text. --system-prompt replaces the built-in prompt and removes its guidance, so prefer appending.",
+   "options": [
+    {
+     "text": "Start it with --system-prompt \"<text>\", which adds your text to the built-in prompt",
+     "misconception": "That replaces the built-in prompt, including its guidance on tools and safe behaviour."
+    },
+    {
+     "text": "Patch the bundled system prompt in the Claude Code install folder so every session carries your text",
+     "misconception": "The page offers flags for changing the system prompt, and you rarely edit it directly."
+    },
+    {
+     "text": "Put the instruction on the first line of CLAUDE.md, which the harness loads into the system prompt",
+     "misconception": "CLAUDE.md loads as a user message after the system prompt. It is not part of it."
+    },
+    {
+     "text": "Start it with --append-system-prompt \"<text>\"",
+     "correct": true
     }
    ]
   }

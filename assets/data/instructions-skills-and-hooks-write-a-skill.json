@@ -6,16 +6,20 @@
    "explain": "Only names and descriptions are preloaded. The body loads when the Skill is used, which keeps context small.",
    "options": [
     {
-     "text": "Only its name and short description",
+     "text": "The name, the description and the first section of the body, up to its first heading",
+     "misconception": "The body loads only when a task matches. Only the name and description are preloaded."
+    },
+    {
+     "text": "The name and a short description of each Skill",
      "correct": true
     },
     {
-     "text": "The whole SKILL.md and all bundled files",
-     "misconception": "Loading everything would crowd the context, which is why descriptions load first."
+     "text": "The name and the list of bundled files, so the agent can see what each Skill contains",
+     "misconception": "Bundled scripts and reference files load only when the body points to them."
     },
     {
-     "text": "Nothing at all",
-     "misconception": "The description must be loaded or the agent could not know when to use it."
+     "text": "Only the name, with the description loading once the agent picks the Skill",
+     "misconception": "The description must be loaded or the agent could not know when to use the Skill."
     }
    ]
   },
@@ -25,15 +29,19 @@
    "explain": "It pre-approves the listed tools for that turn. Other tools stay available.",
    "options": [
     {
-     "text": "Pre-approves the listed tools. It is not a restriction",
-     "correct": true
-    },
-    {
-     "text": "Restricts the agent to only the tools listed in the Skill",
+     "text": "Limits the agent to the listed tools for that turn, which works as a lightweight sandbox",
      "misconception": "It leaves the agent free to use other tools, so it offers no security boundary."
     },
     {
-     "text": "Installs the listed tools if they are missing on the machine",
+     "text": "Grants the listed tools standing approval for the project from then on",
+     "misconception": "The approval covers that turn only."
+    },
+    {
+     "text": "Pre-approves the listed tools for that turn, so they run without a permission prompt",
+     "correct": true
+    },
+    {
+     "text": "Declares the tools the Skill needs, and Claude Code installs any that are missing",
      "misconception": "It only affects permission prompts."
     }
    ]
@@ -89,20 +97,20 @@
    "explain": "A Skill can contain instructions and scripts. Read it as you would read any code before running it.",
    "options": [
     {
-     "text": "Read the SKILL.md and any bundled scripts before installing",
+     "text": "Install it on a branch of a project copy, so git can undo any file changes it makes",
+     "misconception": "Git covers files in the repository. A bundled script or an instruction can act outside it."
+    },
+    {
+     "text": "Check the author's other repositories and the open issues for reports of problems, then install",
+     "misconception": "A clean record is no substitute for reading. A widely shared Skill can still contain harmful instructions or scripts."
+    },
+    {
+     "text": "Read the SKILL.md and every bundled script yourself before you install it",
      "correct": true
     },
     {
-     "text": "Install it and watch the first run closely for anything odd",
-     "misconception": "Watching a run happens after any harm is done. Skills can bundle scripts and steer the agent to run commands."
-    },
-    {
-     "text": "Ask the agent to read it and tell you whether it is safe",
-     "misconception": "The agent reading the Skill is the thing at risk, since its instructions can steer the agent. Review it yourself."
-    },
-    {
-     "text": "Check how popular it is and read the reviews before installing",
-     "misconception": "Popularity is no substitute for review. A widely shared Skill can still contain harmful instructions or scripts."
+     "text": "Ask the agent to summarise what the Skill would do and compare that with its description",
+     "misconception": "The agent reading the Skill is the thing at risk, since its instructions can steer the agent. Read it yourself."
     }
    ]
   },
@@ -112,16 +120,16 @@
    "explain": "/skill-doctor reports per-skill context cost and how often each skill is used. /skills lists them and sorts by token count. /reload-skills re-reads the folders.",
    "options": [
     {
-     "text": "/skill-doctor",
+     "text": "`/skills`, sorted with `t` to list each skill by its token count",
+     "misconception": "/skills lists skills and can sort by token count. It leaves out how often each was invoked."
+    },
+    {
+     "text": "`/skill-doctor`, which reports each skill's context cost and how often it is used",
      "correct": true
     },
     {
-     "text": "/reload-skills",
+     "text": "`/reload-skills`, which re-reads the folders and prints each skill's usage",
      "misconception": "It re-reads the skill folders. It reports no usage."
-    },
-    {
-     "text": "/skills, which lists every skill with its call count",
-     "misconception": "/skills lists skills and can sort by token count. It leaves out how often each was invoked."
     }
    ]
   },
@@ -131,16 +139,16 @@
    "explain": "A Skill with one job, a stated input and a stated output is easier to trigger, review and change. Mixed jobs blur the description.",
    "options": [
     {
-     "text": "Two Skills, each with one job, input and output",
+     "text": "One Skill named `sequence-prep` with a section for each job, each with its own input and output",
+     "misconception": "Mixed jobs blur the description, and a change to one job risks the others."
+    },
+    {
+     "text": "One Skill whose description lists both jobs in detail, so the agent can match either request",
+     "misconception": "A description that needs 'and also' is the sign to split the Skill."
+    },
+    {
+     "text": "Two Skills, `check-fasta` and `trim-adapters`, each with one job and its own input and output",
      "correct": true
-    },
-    {
-     "text": "One Skill named helpers that covers every sequence chore",
-     "misconception": "A vague catch-all gives the agent little to match on, and a change to one chore risks the others."
-    },
-    {
-     "text": "One Skill, with a loosely worded description so it always fires",
-     "misconception": "A loose description makes the Skill trigger at the wrong times and hides what it is for."
     }
    ]
   }

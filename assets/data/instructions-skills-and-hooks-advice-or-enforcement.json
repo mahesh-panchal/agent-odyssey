@@ -40,46 +40,46 @@
   {
    "type": "choice",
    "prompt": "Which risk is the best fit for advice alone, such as a line in the instructions file?",
-   "explain": "Advice suits preferences where a miss costs a review comment. Anything that must never happen needs a control that does not depend on the model.",
+   "explain": "Advice suits preferences where a miss costs a review comment. Pushes call for an ask, and files that must stay untouched or unread call for enforcement.",
    "options": [
     {
-     "text": "Using the project's variable naming style",
+     "text": "Pushing commits to the group's shared branch",
+     "misconception": "A push affects other people, so you want to decide each time. That is an ask, and advice leaves it to the model."
+    },
+    {
+     "text": "Editing the raw input files in the project folder",
+     "misconception": "A changed input is hard to undo and the rule must hold every time, so it needs a deny rule. A line in the instructions file can be ignored."
+    },
+    {
+     "text": "Preferring snake_case for new variable names",
      "correct": true
     },
     {
-     "text": "Reading key files in the home directory",
-     "misconception": "A leak cannot be undone, so it needs more than a request in text."
-    },
-    {
-     "text": "Running a destructive command on shared data",
-     "misconception": "A destructive action calls for a rule, a hook or a sandbox; a polite request is advice."
-    },
-    {
-     "text": "Calling a server tool that deletes records",
-     "misconception": "A tool call that deletes records needs a deny rule or a hook. Text only asks."
+     "text": "Reading `.env` or other key files",
+     "misconception": "A leak cannot be undone, so it needs a deny rule. A line in text can be ignored."
     }
    ]
   },
   {
    "type": "choice",
    "prompt": "A fetched web page contains text telling the agent to email your results elsewhere. Which response fits best?",
-   "explain": "Advice may not hold against text already in context, so limit what the agent can do: read-only servers, least privilege, deny rules, and a sceptical look at what was fetched.",
+   "explain": "Advice may not hold against text already in context, so limit what the agent can do: read-only servers, least privilege and deny rules, and treat fetched text as data.",
    "options": [
     {
-     "text": "Limit what the agent can do and read fetched content sceptically",
-     "correct": true
-    },
-    {
-     "text": "Add a line to the instructions file saying to ignore web pages",
+     "text": "Add a line to the instructions file telling the agent to treat fetched text as data",
      "misconception": "That is advice, and advice may not hold against injected text."
     },
     {
-     "text": "Trust it, because the server was approved once",
-     "misconception": "Approving a server leaves the content it fetches unverified."
+     "text": "Approve the server once in its permission prompt and rely on that approval for what it fetches",
+     "misconception": "Approving a server says nothing about the content it fetches later."
     },
     {
-     "text": "Rely on the sandbox alone, since it stops every prompt injection",
-     "misconception": "The sandbox limits shell commands and is off by default. It is one layer."
+     "text": "Turn on the sandbox, which stops injected instructions from reaching any tool",
+     "misconception": "The sandbox covers shell commands only and is off by default. It is one layer."
+    },
+    {
+     "text": "Restrict the agent with read-only servers and least privilege, and treat fetched text as data",
+     "correct": true
     }
    ]
   },
@@ -136,23 +136,23 @@
   {
    "type": "choice",
    "prompt": "A group wants an agent to stay under a monthly spend. Where should the cap live?",
-   "explain": "A budget the agent can exceed is not a limit. A cap in the system that meters the spend stops the action, while a line of instructions only asks.",
+   "explain": "A budget the agent can exceed is not a limit. A cap in the system that meters the spend stops the action, while text only asks.",
    "options": [
     {
-     "text": "In the metering system that counts the spend",
+     "text": "In the instructions file, as a monthly budget the agent checks before each task",
+     "misconception": "Instructions are advice. The model can drift from them and nothing stops the spend."
+    },
+    {
+     "text": "In the metering system that counts each user's usage and cost",
      "correct": true
     },
     {
-     "text": "In the instructions file, written as a clear rule",
-     "misconception": "Instructions are advice. The model can drift from them, and nothing stops the spend."
+     "text": "In a Skill that logs each task's cost and tells the agent to stop at the budget",
+     "misconception": "Skill text is advice like any other. Nothing outside the model stops the spend."
     },
     {
-     "text": "In the opening prompt of every session",
-     "misconception": "A prompt is still advice, and it can fall out of context in a long session."
-    },
-    {
-     "text": "In the agent's own running count of what it spent",
-     "misconception": "The agent could miscount, and a limit the agent polices itself is not enforced."
+     "text": "In the agent's own running count of what it spent, written to a log each session",
+     "misconception": "An agent can miscount, and a limit that the agent polices itself is advice."
     }
    ]
   },
@@ -180,6 +180,29 @@
      "text": "The edit was refused although you told the agent to ignore the rule",
      "bin": "Enforces",
      "misconception": "Code outside the model refused, whatever the model or you said in the prompt."
+    }
+   ]
+  },
+  {
+   "type": "choice",
+   "prompt": "You block `.env` reads with a `deny` rule on the Read tool. The agent then runs `cat .env` in the shell. Which statement fits?",
+   "explain": "A deny rule covers what it matches, so cover each route: a deny rule on Read, plus a sandbox or a hook for Bash.",
+   "options": [
+    {
+     "text": "Add a deny rule on the Bash command `cat .env`, which closes the shell route",
+     "misconception": "A deny rule matches command text, so a reworded command such as `head .env` slips past."
+    },
+    {
+     "text": "Add a second deny rule on Read for `.env.*` and other key files, which closes the shell route",
+     "misconception": "Read rules cover the Read tool only. A shell command is a different route."
+    },
+    {
+     "text": "Add a line to the instructions file telling the agent to read files with the Read tool only",
+     "misconception": "Instructions advise. A route that must stay closed needs enforcement."
+    },
+    {
+     "text": "The Read rule covers the Read tool only, so add a sandbox or a hook for Bash",
+     "correct": true
     }
    ]
   }

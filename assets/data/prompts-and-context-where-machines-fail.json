@@ -6,20 +6,16 @@
    "explain": "Letter counts can be wrong, even confidently, and tokenisation is a leading but debated explanation. The fix does not depend on settling the cause: run a script and read its output.",
    "options": [
     {
-     "text": "Counting letters is script work: run grep -o n | wc -l",
+     "text": "Ask the same question three times and keep the count that appears most often",
+     "misconception": "Repeating a question leaves the count a guess. A script makes it exact."
+    },
+    {
+     "text": "Use a larger hosted model, which counts letters exactly",
+     "misconception": "No model counts letters exactly. Counting is script work whatever the model."
+    },
+    {
+     "text": "Have the model write a counting script such as `grep -o n | wc -l`, and read the script and its output",
      "correct": true
-    },
-    {
-     "text": "Ask again with a longer prompt, since one more try settles it",
-     "misconception": "Repeating a question leaves the count a guess, and a script makes it exact."
-    },
-    {
-     "text": "The model is lying on purpose, so stop using it for any task",
-     "misconception": "This is a limit of the model. Models remain useful for checkable jobs such as drafting."
-    },
-    {
-     "text": "Switch to a word with fewer letters until the count is right",
-     "misconception": "That hides the weakness. Counting is a script job whatever the word."
     }
    ]
   },
@@ -122,23 +118,23 @@
   {
    "type": "choice",
    "prompt": "An agent gives a vague answer to a legitimate pathogen-genomics question and refuses part of the request. What is the best next step?",
-   "explain": "Providers filter some biology and security topics, and the filters can catch legitimate work. Check whether a safeguard blocked or rerouted the request, verify what you got elsewhere, and ask about verified access.",
+   "explain": "Providers filter some biology and security topics, and the filters can catch legitimate work. Look for a block or fallback notice, check what you got elsewhere, and ask about verified access.",
    "options": [
     {
-     "text": "Check for a block or fallback notice, verify the answer with a database or colleague, and ask the provider about verified access",
-     "correct": true
-    },
-    {
-     "text": "Reword the question to hide the topic so the filter misses it",
+     "text": "Reword the request in general terms so that the filter passes it, then compare the two answers",
      "misconception": "Bypassing a provider's safeguards breaks its usage policy, and the answer would still need checking."
     },
     {
-     "text": "Treat the refusal as proof that the question was dangerous",
-     "misconception": "Providers say false positives remain, and a block does not mean you misused the tool."
+     "text": "Retry the same request in a fresh session and keep the fullest answer",
+     "misconception": "A safeguard can send every attempt to a less capable model, and a fuller answer is no more checked than a thin one."
     },
     {
-     "text": "Use the thin answer as it stands, since a model cannot give a worse answer on purpose",
-     "misconception": "A safeguard can send the request to a less capable model, which gives a weaker answer with no error."
+     "text": "Look for a block or fallback notice, check the answer against a database or a colleague, and ask about verified access",
+     "correct": true
+    },
+    {
+     "text": "Take the refusal as a sign that the question touches a dangerous topic, and drop it",
+     "misconception": "Providers say false positives remain, and a block does not mean you misused the tool."
     }
    ]
   },
@@ -160,16 +156,20 @@
    "explain": "A model can change a right answer to please you. Asking it again adds no check. Run the command that gives the exact answer, and trust that.",
    "options": [
     {
-     "text": "It can fold under pushback, so check the answer with a command and ignore the reversal",
+     "text": "Ask twice more in fresh sessions and keep the answer that wins two of three",
+     "misconception": "Repeated asking measures how the model behaves. A command or a source measures the answer."
+    },
+    {
+     "text": "Reply that you are sure the first answer was right and see whether it changes back",
+     "misconception": "Pushback carries no information in either direction. The answer changes with the pressure."
+    },
+    {
+     "text": "Check the answer with a command, and treat the reversal as the model folding under pushback",
      "correct": true
     },
     {
-     "text": "The second answer is probably better, because it had time to reconsider",
-     "misconception": "Pushback carries no new information. The second answer is as likely to be wrong as the first."
-    },
-    {
-     "text": "Ask a third time and take the majority answer",
-     "misconception": "Repeated asking measures how the model behaves. A command or a source measures the answer."
+     "text": "Ask the model to explain which of its two answers is correct",
+     "misconception": "The explanation is more generated text, and it can defend either answer."
     }
    ]
   },
@@ -179,20 +179,20 @@
    "explain": "A model continues familiar patterns, and its explanation is more output of the same kind. Compare the answer with the rules you gave, and check the explanation against your prompt.",
    "options": [
     {
-     "text": "Compare the answer and its explanation with the rules in your prompt",
-     "correct": true
+     "text": "Ask the model to restate your rules in its own words and accept the answer if the restatement matches",
+     "misconception": "A correct restatement does not show that the answer used the rule. The answer can still follow the famous version."
     },
     {
-     "text": "Trust it, since a step-by-step explanation shows it followed your wording",
-     "misconception": "The explanation is generated text. It can rely on a rule you removed."
+     "text": "Ask the model to solve it step by step and accept the answer if every step is consistent",
+     "misconception": "Steps can be consistent and still rely on a rule you removed."
     },
     {
-     "text": "Ask 'are you sure?' and accept a repeated answer",
+     "text": "Ask 'are you sure?' and accept the answer if it repeats",
      "misconception": "A model can hold or drop an answer under pushback, so the question is no check."
     },
     {
-     "text": "Make the puzzle longer so the model has more to read",
-     "misconception": "More text does not make the model follow the changed rule, and the answer still needs checking."
+     "text": "Check the answer and its explanation against the rules in your prompt",
+     "correct": true
     }
    ]
   }

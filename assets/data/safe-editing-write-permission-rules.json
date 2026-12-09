@@ -43,16 +43,20 @@
    "explain": "Only permission rules restrict reads.",
    "options": [
     {
-     "text": "No. Use a `Read(./.env)` rule under `permissions.deny` instead",
+     "text": "Yes. It keeps the file out of the agent's context, and the sandbox covers shell reads of it",
+     "misconception": "The docs state .claudeignore has no effect, and the sandbox is off by default and covers shell commands only."
+    },
+    {
+     "text": "No. A .claudeignore file has no effect, so add Read(./.env) and Read(./.env.*) under permissions.deny",
      "correct": true
     },
     {
-     "text": "Yes, it works like .gitignore and hides the file from the agent",
-     "misconception": "The docs state .claudeignore has no effect. Only permission rules restrict reads."
+     "text": "No. List .env in .gitignore instead, which keeps it out of the agent's reach",
+     "misconception": "A .gitignore file only controls what git tracks. Only permission rules restrict reads."
     },
     {
-     "text": "Yes, but only for shell commands, not for the file read tool",
-     "misconception": "There is no such file-based restriction for any tool; permission rules are what count."
+     "text": "Partly. It hides .env from the file tools, so also deny Bash(cat .env) for shell commands",
+     "misconception": "No file-based restriction applies to any tool. Permission rules are what count, and a cat rule leaves other commands open."
     }
    ]
   },
@@ -115,16 +119,20 @@
    "explain": "Enforcement lives in the tool's rules; text the model reads is guidance.",
    "options": [
     {
+     "text": "Yes. The harness loads the file at session start and refuses any command it names",
+     "misconception": "Models can miss or misread instructions, which is why enforcement lives in the tool's rules."
+    },
+    {
+     "text": "Partly. The harness blocks the literal words such as rm -rf and leaves variants to the model",
+     "misconception": "The harness reads no instruction text as a rule. Only permission rules are enforced."
+    },
+    {
      "text": "No. Instructions are guidance; only permission rules are enforced",
      "correct": true
     },
     {
-     "text": "Yes, an explicit 'never' in the instructions file is always obeyed",
-     "misconception": "Models can miss or misread instructions, which is why enforcement lives in the tool's rules."
-    },
-    {
-     "text": "Yes, if the line is in the project file rather than your user file",
-     "misconception": "Neither file location turns instruction text into a rule; only permission rules are enforced."
+     "text": "Yes, once the same line appears in both the user-level and the project instructions file",
+     "misconception": "Neither file location, nor repeating the line, turns instruction text into a rule."
     }
    ]
   },
@@ -134,15 +142,19 @@
    "explain": "The rule matches commands that call rm. `find -delete` removes files without calling it, so the rule never applies. A rule limits the commands it names.",
    "options": [
     {
+     "text": "Run: rm -f -- old.txt",
+     "misconception": "This still calls rm, which is the command the rule names, so it is refused."
+    },
+    {
+     "text": "Run: cd results && rm old.txt",
+     "misconception": "The rule is checked against each command in the chain, and rm is one of them, so it is refused."
+    },
+    {
      "text": "Run: find . -name old.txt -delete",
      "correct": true
     },
     {
-     "text": "Run: rm old.txt",
-     "misconception": "This is the exact command the rule names, so it is refused."
-    },
-    {
-     "text": "Run: rm -f old.txt",
+     "text": "Run: rm -r ./old-results/",
      "misconception": "This still calls rm, which is the command the rule names, so it is refused."
     }
    ]

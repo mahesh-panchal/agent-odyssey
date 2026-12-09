@@ -217,7 +217,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>The <code>fastmap</code> README (version 1.4) says 20. The meeting note says release 2.0 has 30. The schema says to keep both claims and mark the page <code>(contradiction)</code>. Look for both claims, the version each is about, their source names and the mark. If the page is wrong, tell the agent which claim is wrong and which source says otherwise, ask for a fix, then repeat the check. The <code>grep</code> also lists the <code>slowmap</code> default and the benchmark setting, which are not <code>fastmap</code> defaults.</p></li>
 <li><p>Ask the agent to lint:</p>
 <pre class="text"><code>Lint the wiki following the rules in AGENTS.md. Do not change any file.</code></pre>
-<p>A lint pass is another model reading the wiki, so a clean report is no proof. Compare its answer with what step 7 found. A small model may write a <code>wiki/fastmap.md</code> that keeps only the 30, with no source link, or states a README default other than 20, and a lint pass may still report no problems. Your step 7 check is what catches it.</p></li>
+<p>A lint pass is another model reading the wiki, so a clean report is no proof. Compare its answer with what step 7 found. A small model may keep both defaults but leave off the <code>(contradiction)</code> mark, or keep only the 30, and a lint pass may still report no problems or claim the page is marked. Your step 7 check is what catches it.</p></li>
 </ol>
 </section>
 <section id="why-you-might-want-this-and-what-it-costs" class="level2">
@@ -297,8 +297,17 @@ Draft a schema (instruction file) of five lines or fewer for that collection: wh
 
 
 </main> <!-- /main -->
-<footer class="ao-footer"><a href="https://github.com/mahesh-panchal/agent-odyssey/blob/main/ACKNOWLEDGEMENTS.md">Acknowledgements</a></footer>
+<footer class="ao-footer"><a href="https://github.com/mahesh-panchal/agent-odyssey/blob/main/ACKNOWLEDGEMENTS.md">Acknowledgements</a> · <a id="ao-report" href="https://github.com/mahesh-panchal/agent-odyssey/issues/new?labels=feedback">Report an issue on this page</a> (needs a GitHub account)</footer>
 <script>
+(function () {
+  var r = document.getElementById("ao-report");
+  if (r) {
+    var t = document.title.replace(/\s+[-–|]\s+Agent Odyssey$/, "");
+    r.href = "https://github.com/mahesh-panchal/agent-odyssey/issues/new?labels=feedback&title=" +
+      encodeURIComponent("Page: " + t) + "&body=" +
+      encodeURIComponent("Page: " + location.href + "\n\nWhat is wrong or could be better?\n\n");
+  }
+})();
 (function () {
   var l = document.querySelector('link[href$="assets/css/rpg.css"]');
   var base = l ? l.getAttribute("href").replace("assets/css/rpg.css", "") : "./";

@@ -25,15 +25,15 @@
    "explain": "At the approval prompt Shift+Tab approves the plan. Press Esc first. With no prompt open, Shift+Tab leaves plan mode.",
    "options": [
     {
-     "text": "It approves the plan, so press Esc first",
-     "correct": true
-    },
-    {
-     "text": "It leaves plan mode without approving",
+     "text": "It leaves plan mode and drops the plan, so nothing is approved",
      "misconception": "Leaving plan mode without approving is what Shift+Tab does with no prompt open. At the approval prompt it approves."
     },
     {
-     "text": "It selects No, keep planning",
+     "text": "It approves the plan and exits plan mode, so press Esc to close the prompt instead",
+     "correct": true
+    },
+    {
+     "text": "It selects `No, keep planning`, so you can state the change you want",
      "misconception": "Shift+Tab does not decline the plan. Choosing that option is a separate selection."
     }
    ]
@@ -44,16 +44,20 @@
    "explain": "In that setup Claude is only instructed to plan without editing. Claude Code does not enforce it, and edits run without a prompt.",
    "options": [
     {
-     "text": "Nothing enforced: the agent is only instructed not to edit",
-     "correct": true
-    },
-    {
-     "text": "Edits are blocked until you approve, as in non-interactive mode",
+     "text": "Edits and shell commands are blocked until you approve, as in non-interactive mode",
      "misconception": "The blocks stay in non-interactive -p mode, the Agent SDK and the VS Code panel, but not in this setup."
     },
     {
-     "text": "Deny rules are suspended so the agent can explore freely",
+     "text": "Deny rules are relaxed so the agent can explore, and only ask rules still prompt",
      "misconception": "Deny rules block in every mode, plan mode included."
+    },
+    {
+     "text": "Claude is instructed to plan without editing, and Claude Code does not enforce it",
+     "correct": true
+    },
+    {
+     "text": "Edits go to a read-only copy of the project until you approve the plan",
+     "misconception": "Plan mode has no copy of your project. In this setup edits run without a prompt."
     }
    ]
   },

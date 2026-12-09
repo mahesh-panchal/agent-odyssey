@@ -42,20 +42,20 @@
    "explain": "The clone, the prompts and the session transcript are stored by Anthropic, so real counts are real data sent to a third party. Have the cloud draft the script on mock data, then run it on your own machine or the cluster, under your data agreement.",
    "options": [
     {
-     "text": "Draft the script on mock data, then run it yourself on the real table",
-     "correct": true
-    },
-    {
-     "text": "Yes, once the session's network access level is set to None",
+     "text": "Run it in the cloud with the network access level set to None, so the table has no route out of the VM",
      "misconception": "The Anthropic API stays reachable even at None, which may allow data to exit the VM; the data is already in the clone and transcript anyway."
     },
     {
-     "text": "Yes, provided you delete the session as soon as the analysis is done",
-     "misconception": "Deleting removes the stored session data later, but the data has already been sent and processed by then."
+     "text": "Run it in the cloud from a private repository protected by a branch ruleset that limits who can push",
+     "misconception": "A private repository and a ruleset control who can browse or push on GitHub. The contents are still cloned into the VM and stored in the transcript."
     },
     {
-     "text": "Go ahead, because the repository is private on GitHub and only you can see it",
-     "misconception": "A private repository limits who can browse it on GitHub, and the contents are still cloned into the VM and stored in the transcript."
+     "text": "Have the cloud session draft the script against data/mock/, then run it yourself on the real table under your data agreement",
+     "correct": true
+    },
+    {
+     "text": "Run it in the cloud on the real table, then delete the session once you have copied the results out",
+     "misconception": "Deleting removes the stored session data later, but the data has already been sent and processed by then."
     }
    ]
   },

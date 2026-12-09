@@ -6,16 +6,20 @@
    "explain": "Claude Code sends the whole conversation with every request. Caching makes the re-read cheaper, and the history still draws on your usage.",
    "options": [
     {
-     "text": "The whole conversation is sent again with every request, so the history counts each time",
+     "text": "Late in a session the model moves to a larger context tier that bills every token at a higher rate",
+     "misconception": "Usage follows the tokens sent, and the history makes up most of them. Nothing changes tier."
+    },
+    {
+     "text": "Compaction runs before each reply and reads the whole conversation to write a summary",
+     "misconception": "Compaction runs when you ask for it, or when the window is nearly full. It is not a step in every reply."
+    },
+    {
+     "text": "The whole conversation is sent again with every request, so earlier messages and tool results are read each time",
      "correct": true
     },
     {
-     "text": "Short questions are billed at a higher rate than long ones",
+     "text": "Requests under a few hundred tokens carry a higher per-token rate to cover the fixed cost of a call",
      "misconception": "Usage follows the tokens sent, and the history makes up most of them."
-    },
-    {
-     "text": "The model has to retrain on the conversation before it answers",
-     "misconception": "Nothing is retrained. The model re-reads the history on each request."
     }
    ]
   },
@@ -66,12 +70,16 @@
    "explain": "With an API key the main-conversation cache lasts five minutes. After it expires, the next request re-processes the whole history at full price.",
    "options": [
     {
-     "text": "The cache has expired, so the whole history is re-processed at full price",
-     "correct": true
+     "text": "The one-hour cache is still warm, so the next request reads the history at the cheap rate",
+     "misconception": "One hour is the subscription lifetime. With an API key the cache lasts five minutes."
     },
     {
-     "text": "Nothing changes, because the cache never expires",
-     "misconception": "Cache entries expire after a period of inactivity. With an API key that is five minutes."
+     "text": "The cache has expired and the history is compacted automatically, so the next request is small",
+     "misconception": "Compaction runs only when you ask for it or when the window is nearly full. The full history is re-processed at full price."
+    },
+    {
+     "text": "The cache has expired, so the whole history is re-processed at full price",
+     "correct": true
     },
     {
      "text": "The conversation is deleted and you start again with nothing",
@@ -85,16 +93,20 @@
    "explain": "Each model has its own cache, so the next request reads the whole conversation with no cache hits, even though the text is the same.",
    "options": [
     {
+     "text": "Only the messages after the switch are processed at full price, and the earlier history still reads from the shared cache",
+     "misconception": "Each model has its own cache, so nothing from the old model's cache carries over."
+    },
+    {
+     "text": "Switching to a smaller model keeps the cache, since entries are shared within a model family",
+     "misconception": "Each model has its own cache, whatever its family or size."
+    },
+    {
+     "text": "The conversation is compacted automatically, so the next request is smaller",
+     "misconception": "Switching model does not summarise anything."
+    },
+    {
      "text": "The next request reads the whole history with no cache hits",
      "correct": true
-    },
-    {
-     "text": "Nothing, because the cache is shared by all models",
-     "misconception": "Each model has its own cache."
-    },
-    {
-     "text": "The conversation is compacted automatically",
-     "misconception": "Switching model does not summarise anything."
     }
    ]
   },
@@ -131,16 +143,16 @@
    "explain": "The verbose output stays in the subagent's context, so your main conversation stays small. The subagent's own requests still count toward your usage.",
    "options": [
     {
-     "text": "Your main conversation stays small, and the subagent's requests still count toward usage",
-     "correct": true
-    },
-    {
-     "text": "The work costs nothing, because it happens outside your session",
+     "text": "Your main conversation stays small, and the subagent's usage is billed separately from your allowance",
      "misconception": "A subagent sends its own requests, and they draw on your usage."
     },
     {
-     "text": "The full log is added to your main conversation as well",
-     "misconception": "Only the summary comes back to the main conversation."
+     "text": "The summary is cheap, but the full log returns to your main conversation on each follow-up question",
+     "misconception": "Only the summary comes back to the main conversation. The log stays in the subagent's context."
+    },
+    {
+     "text": "Your main conversation stays small, and the subagent's requests still count toward usage",
+     "correct": true
     }
    ]
   },

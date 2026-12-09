@@ -6,19 +6,19 @@
    "explain": "When ANTHROPIC_API_KEY is set it overrides a subscription login, and in -p mode it is always used.",
    "options": [
     {
-     "text": "The API key, which overrides the subscription login",
-     "correct": true
-    },
-    {
-     "text": "The subscription login, since a personal login outranks an exported key",
+     "text": "The subscription login, because a personal login outranks a variable exported in a shared profile",
      "misconception": "The API key overrides a subscription login when it is set."
     },
     {
-     "text": "Whichever was created first, because Claude Code never mixes the two",
+     "text": "Whichever credential was created first, because Claude Code never mixes the two",
      "misconception": "Creation order plays no part. The environment variable takes priority."
     },
     {
-     "text": "Both, splitting requests between the key and the subscription",
+     "text": "The API key, which overrides the subscription login and is always used in -p mode",
+     "correct": true
+    },
+    {
+     "text": "Both, splitting requests between the key and the subscription to stay under each limit",
      "misconception": "The docs describe an override, so there is no split. In -p mode the key is always used."
     }
    ]
@@ -29,20 +29,20 @@
    "explain": "Default sandbox reads cover most of the machine, including ~/.ssh and ~/.aws/credentials, so key files need deny rules.",
    "options": [
     {
-     "text": "Credential files such as ~/.ssh and ~/.aws/credentials",
-     "correct": true
-    },
-    {
-     "text": "Only the working directory, since the sandbox confines reads to it",
+     "text": "Only the working directory and the system temp directory, because the sandbox confines reads to them",
      "misconception": "The sandbox confines writes by default. Reads cover most of the machine."
     },
     {
-     "text": "Nothing outside the project folder and the system temp directory",
-     "misconception": "That describes where writes are allowed, not where reads are allowed."
+     "text": "Only files you have already approved in the session, because the sandbox tracks approved reads",
+     "misconception": "Default reads need no approval. They cover most of the machine."
     },
     {
-     "text": "Everything except hidden files, which are skipped automatically",
+     "text": "Everything except hidden directories such as ~/.ssh, because the sandbox skips dotfiles by default",
      "misconception": "There is no automatic skipping of hidden files. ~/.ssh is a hidden directory and is readable by default."
+    },
+    {
+     "text": "Credential files such as ~/.ssh and ~/.aws/credentials, because default reads cover most of the machine",
+     "correct": true
     }
    ]
   },
@@ -129,6 +129,44 @@
      "left": "sandbox.filesystem.denyRead",
      "right": "Blocks sandboxed commands from reading listed paths",
      "misconception": "It applies to shell commands in the sandbox and leaves hooks and MCP servers outside it."
+    }
+   ]
+  },
+  {
+   "type": "choice",
+   "prompt": "On shared home storage, ls -ld ~/.claude shows drwxr-xr-x. What does it mean and what do you do?",
+   "explain": "Safe is drwx------. Any r or x in the last six characters lets a group or other users in, and session history can hold pasted data and paths. Run chmod 700 ~/.claude.",
+   "options": [
+    {
+     "text": "You have full access and others have read-only access, which is a standard setting for a home subfolder, so leave it",
+     "misconception": "Read-only access for group and others still lets them list and read your session history. Only drwx------ is private."
+    },
+    {
+     "text": "Group and other users can enter and read the folder, so run chmod 700 ~/.claude",
+     "correct": true
+    },
+    {
+     "text": "Group and other users can read the folder, so run chmod 600 ~/.claude to close it",
+     "misconception": "A folder needs the x bit for its owner, so mode 600 would lock you out too. 700 is the private mode."
+    }
+   ]
+  },
+  {
+   "type": "choice",
+   "prompt": "You want to stop the agent reading ~/.ssh, both through its file tool and through shell commands. What do you set?",
+   "explain": "A Read deny rule covers the file tool and the commands Claude Code recognises. sandbox.filesystem.denyRead hides paths from sandboxed shell commands. The sandbox covers shell commands only, so you need both.",
+   "options": [
+    {
+     "text": "A Read(~/.ssh/**) deny rule alone, which applies to every program the agent starts",
+     "misconception": "A program that opens the file itself, such as a python3 one-liner, can still read it."
+    },
+    {
+     "text": "A Read(~/.ssh/**) deny rule for the file tool and sandbox.filesystem.denyRead for shell commands",
+     "correct": true
+    },
+    {
+     "text": "sandbox.filesystem.denyRead alone, which hides the path from the file tool and shell commands alike",
+     "misconception": "The sandbox covers shell commands only. Claude's own file tools sit outside it."
     }
    ]
   }
