@@ -42,7 +42,7 @@ questions:
     prompt: "A skill sits in your listing, but Claude never uses it. Which command shows how often each skill is invoked, and what it costs in context?"
     explain: "/skill-doctor reports per-skill context cost and how often each skill is used. /skills lists them and sorts by token count. /reload-skills re-reads the folders."
     options:
-      - { text: "`/skills`, sorted with `t` to show each skill's token cost and call count", misconception: "/skills lists skills and can sort by token count. It leaves out how often each was invoked." }
+      - { text: "`/skills`, sorted with `t` to list each skill by its token count", misconception: "/skills lists skills and can sort by token count. It leaves out how often each was invoked." }
       - { text: "`/skill-doctor`, which reports each skill's context cost and how often it is used", correct: true }
       - { text: "`/reload-skills`, which re-reads the folders and prints each skill's usage", misconception: "It re-reads the skill folders. It reports no usage." }
   - type: choice
