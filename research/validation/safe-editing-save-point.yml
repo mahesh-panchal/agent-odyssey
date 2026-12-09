@@ -1,0 +1,8 @@
+quest: safe-editing-save-point
+entries:
+  - step: "Steps 1 to 6: build the practice project, commit, play the agent, git restore --staged --worktree ."
+    status: pass
+    date: 2026-12-09
+    environment: "git 2.54.0 (Apple Git-157), Python 3.9.6, macOS (Darwin 27.2.0), setup.sh run with a scratch HOME"
+    runs: 2
+    outcome: "Both runs matched the page. After the commit git status was clean and git ls-files omitted .env. The agent edits gave M gc.py, M reads.fa, D tiny.fasta and ?? notes-scratch.txt. After the restore only ?? notes-scratch.txt remained, gc.py tiny.fasta printed seq1 50.0, seq2 20.0 and seq3 25.0, and the uncommitted edit to reads.fa was gone."

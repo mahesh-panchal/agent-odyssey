@@ -1,0 +1,8 @@
+quest: checking-output-boss-review-large-output
+entries:
+  - step: "Steps 1 to 3: measure the diff and run the four review checks"
+    status: pass
+    date: 2026-12-09
+    environment: "macOS (Darwin 27.2.0), zsh, BSD grep and awk, exercise files from exercises/checking-output"
+    runs: 1
+    outcome: "The diff lists 6 files, 131 changed lines and 272 lines in all. The test grep printed 12 lines (deleted test_short_reads_dropped, skip on test_empty_input, assert > 0 on average_phred_high); the settings grep showed min_quality 30 to 20; the network grep showed urllib and USAGE_URL telemetry.example.invalid; the awk printed the one run_qc.sh hunk. All four key findings are visible in the output. The key's '12 passed and 1 skipped' could not be run because only the diff exists, not the readqc source."

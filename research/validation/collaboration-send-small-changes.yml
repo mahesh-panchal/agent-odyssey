@@ -1,0 +1,8 @@
+quest: collaboration-send-small-changes
+entries:
+  - step: "Exercise steps 1 to 3: baseline commit, one-line gc() fix, check and git diff --stat"
+    status: pass
+    date: 2026-12-09
+    environment: "macOS (Darwin 27.2.0), git 2.54.0, Python 3, practice project from setup.sh --reset --git"
+    runs: 1
+    outcome: "After the one-line fix gc.py printed seq1 50.0, seq2 60.0, seq3 25.0, as the sample hand-off says. git diff --stat showed 1 file changed, 1 insertion and 1 deletion."

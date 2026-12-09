@@ -1,0 +1,8 @@
+quest: checking-output-keep-a-paper-trail
+entries:
+  - step: "Exercise steps 1 to 5: agent writes README.md, run it in a copy, agent adds a docstring, check git diff"
+    status: pass
+    date: 2026-12-09
+    environment: "Claude Code 2.1.340 (claude -p, sonnet alias, acceptEdits, sandbox on), macOS (Darwin 27.2.0), practice project from setup.sh --reset --git"
+    runs: 1
+    outcome: "The README listed every file and gave python3 gc.py tiny.fasta; run in a copy it printed 50.0, 20.0 and 25.0, so no gap. The docstring said the function returns a percentage between 0 and 100 and counts uppercase G and C only, which matches the code. git status showed only gc.py modified and README.md new."

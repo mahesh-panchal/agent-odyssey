@@ -1,0 +1,8 @@
+quest: checking-output-ground-truth
+entries:
+  - step: "Run gc.py and cross-check with the awk count"
+    status: pass
+    date: 2026-12-09
+    environment: "macOS (Darwin 27.2.0), Python 3 and BSD awk, exercise files from exercises/checking-output"
+    runs: 1
+    outcome: "gc.py printed seq1 50.0, seq2 20.0, seq3 25.0, matching the page. The awk command printed 6 of 12, 6 of 10 and 2 of 8, also matching. Only seq2 differs from the true 60.0, as the page says."

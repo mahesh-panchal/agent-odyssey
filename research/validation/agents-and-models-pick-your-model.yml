@@ -1,0 +1,8 @@
+quest: agents-and-models-pick-your-model
+entries:
+  - step: "Exercise: compare two settings on one task (steps 1 to 5; haiku at low effort, then sonnet at high effort)"
+    status: pass
+    date: 2026-12-09
+    environment: "Claude Code 2.1.340, claude -p with --permission-mode acceptEdits, models claude-haiku-5-5 (effort low) and claude-sonnet-5-5 (effort high), macOS (Darwin 27.2.0), fresh practice project per run"
+    runs: 2
+    outcome: "Both runs rewrote gc.py with argparse and python3 gc.py tiny.fasta --min-length 9 then printed exactly two lines, seq1 50.0 and seq2 20.0. In print mode the agent could not run Python itself (Bash needed approval), so it reported the expected output by hand; the outcome check was run by me. Cost: about $0.008 for haiku and $0.145 for sonnet. /usage was not run (print mode)."

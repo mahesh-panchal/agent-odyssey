@@ -1,0 +1,8 @@
+quest: checking-output-spot-hallucinations
+entries:
+  - step: "Check the five claims in agent-report.md"
+    status: pass
+    date: 2026-12-09
+    environment: "macOS (Darwin 27.2.0), Python 3, curl, practice project built by setup.sh --reset --git"
+    runs: 1
+    outcome: "grep -c '>' printed 3. gc.py with --min-length 11 ignored the flag and printed all three sequences. seq3 printed 25.0, not the report's 0.0. The fake DOI returned 404 and 10.1038/171737a0 returned 200 with a handle pointing at nature.com/articles/171737a0. All results match the page's key."
