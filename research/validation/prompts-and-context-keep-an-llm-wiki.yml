@@ -1,16 +1,16 @@
 quest: prompts-and-context-keep-an-llm-wiki
 entries:
-  - step: "Steps 4 and 5: ingest the fastmap README"
-    status: fail
-    date: 2026-12-03
-    environment: "OpenCode v2.4.1, ollama/qwen3:4b (262144 context), non-interactive opencode run"
-    runs: 1
-    outcome: "With 'Ingest raw/fastmap-readme.md following the rules in AGENTS.md' it read the source, listed takeaways and wrote no file (241 s). Asked for one file (wiki/sources/fastmap-readme.md) it wrote it with source names on each claim (283 s). Only one run, so the reworded prompt is not counted as a pass. Asking for wiki/fastmap.md also stopped with 'Would you like me to proceed?' and no file (177 s), which is the schema's wait rule."
+  - step: "Steps 4 and 5: create wiki/sources/fastmap-readme.md, then wiki/fastmap.md"
+    status: warn
+    date: 2026-12-09
+    environment: "OpenCode v2.4.1, ollama/qwen3:4b (262144 context), non-interactive opencode run, macOS"
+    runs: 3
+    outcome: "Both files were written with a source name on every claim in all three runs, and the agent never waited for 'yes, go ahead'. Runs 2 and 3 wrote wiki/sources/fastmap-readme.md; run 1 wrote sources/fastmap-readme.md, outside wiki/. The earlier wording 'Ingest raw/fastmap-readme.md following the rules in AGENTS.md' (2026-12-03, one run) wrote no file; the page now asks for one named file at a time."
     record: research/llm-wiki-run.md
   - step: "Steps 6 to 8: ingest the meeting note, check, lint"
-    status: fail
-    date: 2026-12-03
-    environment: "OpenCode v2.4.1, ollama/qwen3:4b (262144 context), non-interactive opencode run"
-    runs: 1
-    outcome: "The meeting-note step (345 s) wrote wiki/sources/lab-benchmark-2026.md and a wiki/fastmap.md holding only the 30 default, with no source link, and 'previously documented as 40 in the README' (the README says 20). The lint step (172 s) reported 'No contradictions, unsourced claims, or orphan pages found'. The schema was not followed and lint missed it, which is what the lesson warns about. Not run: index page, log page, a question put to the wiki, the Claude Code route, the interactive TUI."
+    status: warn
+    date: 2026-12-09
+    environment: "OpenCode v2.4.1, ollama/qwen3:4b (262144 context), non-interactive opencode run, macOS"
+    runs: 3
+    outcome: "All three runs wrote the meeting-note summary and kept both claims in wiki/fastmap.md (20 from the README, 30 for release 2.0) with source names. None added the '(contradiction)' mark the schema asks for. The lint step reported the contradiction in run 1 (and wrongly said the page was marked), and reported no contradictions in runs 2 and 3. The invented 'previously documented as 40' from the 2026-12-03 run did not recur. Not run: index page, a question put to the wiki, the Claude Code route, the interactive TUI."
     record: research/llm-wiki-run.md

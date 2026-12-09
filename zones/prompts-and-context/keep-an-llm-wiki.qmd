@@ -121,7 +121,7 @@ The exercise folder holds three invented notes: the READMEs of two short-read al
     Lint the wiki following the rules in AGENTS.md. Do not change any file.
     ```
 
-    A lint pass is another model reading the wiki, so a clean report is no proof. Compare its answer with what step 7 found. A small model may write a `wiki/fastmap.md` that keeps only the 30, with no source link, or states a README default other than 20, and a lint pass may still report no problems. Your step 7 check is what catches it.
+    A lint pass is another model reading the wiki, so a clean report is no proof. Compare its answer with what step 7 found. A small model may keep both defaults but leave off the `(contradiction)` mark, or keep only the 30, and a lint pass may still report no problems or claim the page is marked. Your step 7 check is what catches it.
 
 ## Why you might want this, and what it costs
 
