@@ -74,3 +74,17 @@ questions:
       - { left: "acceptEdits", right: "Auto-accepts file edits and common file commands", misconception: "acceptEdits accepts edits without prompting. plan is the read-only mode." }
       - { left: "plan", right: "Reads and proposes; no edits until you approve a plan", misconception: "plan is the look-only mode." }
       - { left: "bypassPermissions", right: "Skips most prompts; for containers and virtual machines only", misconception: "bypassPermissions removes the safety prompts, which is why it belongs in disposable environments." }
+  - type: choice
+    prompt: "You switch /sandbox on and ask Claude to run cat on a harmless file in your home folder. What do you expect?"
+    explain: "The sandbox blocks writes outside the project and network requests. By default a sandboxed command can still read your home folder, including ~/.ssh, so keep real keys out of reach by other means."
+    options:
+      - { text: "The file prints, because by default the sandbox lets commands read your home folder", correct: true }
+      - { text: "The read is refused, because the sandbox blocks every access outside the project folder", misconception: "The sandbox blocks writes outside the project and network traffic. Reads of most of your machine still work." }
+      - { text: "Claude asks first, because every read outside the project needs approval", misconception: "Approval is a permission prompt from the harness. The sandbox adds no prompt for reads." }
+  - type: choice
+    prompt: "A sandboxed install command fails with Operation not permitted on a path under ~/.cache, and the tool suggests running sudo chown on that folder. What do you do?"
+    explain: "The sandbox refused the write, so the folder is fine. Add the one path from the error to allowWrite and run the task again. Never open all of ~ or ~/.ssh."
+    options:
+      - { text: "Add that one path to allowWrite and run the task again", correct: true }
+      - { text: "Run sudo chown on the folder as the tool suggests", misconception: "The sandbox caused the failure, and the folder ownership is fine." }
+      - { text: "Add ~ to allowWrite so no later write fails", misconception: "Open the narrowest folder that fixes the error. Opening all of ~ exposes keys such as ~/.ssh." }

@@ -62,3 +62,10 @@ questions:
       - { text: "echo \"drop table users\"", misconception: "This contains the exact text the hook looks for, so it is blocked." }
       - { text: "None. A hook stops every dangerous command whatever its spelling", misconception: "A hook runs code you wrote, and your code decides what counts as a match. A different spelling can slip past a text match." }
 
+  - type: choice
+    prompt: "You clone a repository that commits hooks in `.claude/settings.json`, and you plan to run `claude -p` in it. What do you do first?"
+    explain: "Interactive Claude Code holds committed hooks back until you accept the workspace trust dialog. A `-p` run has no dialog, so the hooks run as you in a folder you have not trusted. Read `.claude/` first."
+    options:
+      - { text: "Read the contents of `.claude/` before running headless", correct: true }
+      - { text: "Nothing, because the workspace trust dialog will ask you", misconception: "A `-p` run is non-interactive, so no dialog appears." }
+      - { text: "Nothing, because hooks only steer the model", misconception: "A command hook is code that runs with your user permissions." }

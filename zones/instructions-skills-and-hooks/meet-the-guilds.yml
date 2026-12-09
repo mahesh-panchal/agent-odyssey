@@ -54,3 +54,10 @@ questions:
       - { text: "The harness runs the hook itself, and the model never reads it", correct: true }
       - { text: "The hook is advice that the model may ignore", misconception: "Advice is text the model reads. A hook is a command the harness runs." }
       - { text: "The hook only works if the model chooses to call it", misconception: "The harness runs a hook at its event whatever the model chooses." }
+  - type: choice
+    prompt: "A hook script crashes with exit code 1 before a shell command. What happens to the command?"
+    explain: "Only exit code 2 before a tool call blocks it. Any other failing code reports an error and the call goes ahead, so test that your hook really exits with 2."
+    options:
+      - { text: "It is not blocked, and the harness reports an error", correct: true }
+      - { text: "It is blocked, since any non-zero exit code means stop", misconception: "Only code 2 blocks the call." }
+      - { text: "It is blocked until the model approves it", misconception: "The model plays no part in the hook's decision." }

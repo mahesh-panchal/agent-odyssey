@@ -58,3 +58,10 @@ questions:
       - { text: "A prompt appeared and you chose yes, so the edit went ahead", bin: "Asks", misconception: "You made the decision, so the control asked." }
       - { text: "The edit was refused although you told the agent to ignore the rule", bin: "Enforces", misconception: "Code outside the model refused, whatever the model or you said in the prompt." }
 
+  - type: choice
+    prompt: "You block `.env` reads with a `deny` rule on the Read tool. The agent then runs `cat .env` in the shell. Which statement fits?"
+    explain: "Enforcement has edges. A deny rule covers what it matches, so cover each route: a deny rule on Read, plus a sandbox or a hook for Bash."
+    options:
+      - { text: "The Read rule covers the Read tool only, so add a sandbox or a hook for Bash", correct: true }
+      - { text: "The deny rule blocks every route to the file, because it is enforcement", misconception: "A deny rule enforces only what it matches. A shell command is a different route." }
+      - { text: "Add a line to the instructions file, which closes the gap", misconception: "Instructions advise. A route that must stay closed needs enforcement." }

@@ -37,3 +37,17 @@ questions:
       - { text: "Anything written in the instructions file is guaranteed to be obeyed", faulty: true }
       - { text: "Specific, short instructions are followed more consistently", why: "The docs say this directly." }
       - { text: "A rule the agent follows may have come from a harness reminder", why: "System reminders carry rules you did not write." }
+  - type: choice
+    prompt: "Your CLAUDE.md says 'Start every reply with the word BANANA.' You send a message that says 'Do not start with the word BANANA.' What happens, and what does it show?"
+    explain: "The reply usually drops the word, because your newest message wins over the file. Both only advise, so a deny rule or a hook is what holds a rule."
+    options:
+      - { text: "The reply usually drops the word. Your message can override the file, and both only advise", correct: true }
+      - { text: "The reply keeps the word, because the file always outranks a message", misconception: "The file is context loaded earlier. A newer, specific message from you can outweigh it." }
+      - { text: "The harness rejects your message, because it contradicts a rule", misconception: "Nothing checks messages against the file. Only enforcement, such as a deny rule or hook, blocks an action." }
+  - type: choice
+    prompt: "You want Claude Code to follow one extra instruction from the system prompt for a session, and keep its built-in guidance. What should you do?"
+    explain: "Starting claude with --append-system-prompt adds your text. --system-prompt replaces the built-in prompt and removes its guidance, so prefer appending."
+    options:
+      - { text: "Start it with --append-system-prompt and your text", correct: true }
+      - { text: "Start it with --system-prompt and your text", misconception: "That replaces the built-in prompt, including its guidance on tools and safe behaviour." }
+      - { text: "Edit the system prompt file inside the Claude Code install", misconception: "The page offers flags for changing the system prompt, and you rarely edit it directly." }

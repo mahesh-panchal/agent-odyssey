@@ -41,3 +41,17 @@ questions:
       - { left: "ANTHROPIC_API_KEY", right: "Overrides a subscription login when set", misconception: "It takes priority when set." }
       - { left: "Managed settings", right: "Organisation rules that user files cannot override", misconception: "Managed settings override both your user and project files." }
       - { left: "sandbox.filesystem.denyRead", right: "Blocks sandboxed commands from reading listed paths", misconception: "It applies to shell commands in the sandbox and leaves hooks and MCP servers outside it." }
+  - type: choice
+    prompt: "On shared home storage, ls -ld ~/.claude shows drwxr-xr-x. What does it mean and what do you do?"
+    explain: "Safe is drwx------. Any r or x in the last six characters lets a group or other users in, and session history can hold pasted data and paths. Run chmod 700 ~/.claude."
+    options:
+      - { text: "Group and other users can enter and read the folder, so run chmod 700 ~/.claude", correct: true }
+      - { text: "Only you can enter the folder, so nothing needs fixing", misconception: "Only drwx------ means a private folder. Here the group and others have r and x." }
+      - { text: "The folder is locked, so run chmod 600 ~/.claude to open it", misconception: "The mode is open, not locked. A folder needs the x bit for its owner, so 700 is the private mode." }
+  - type: choice
+    prompt: "You want to stop the agent reading ~/.ssh, both through its file tool and through shell commands. What do you set?"
+    explain: "A Read deny rule covers the file tool and the commands Claude Code recognises. sandbox.filesystem.denyRead hides paths from sandboxed shell commands. The sandbox covers shell commands only, so you need both."
+    options:
+      - { text: "A Read(~/.ssh/**) deny rule and sandbox.filesystem.denyRead", correct: true }
+      - { text: "Only the Read deny rule, because it covers every program", misconception: "A program that opens the file itself, such as a python3 one-liner, can still read it." }
+      - { text: "Only sandbox.filesystem.denyRead, because the sandbox covers the file tool", misconception: "The sandbox covers shell commands only. Claude's own file tools sit outside it." }

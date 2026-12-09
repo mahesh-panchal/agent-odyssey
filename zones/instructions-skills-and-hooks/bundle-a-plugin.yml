@@ -42,3 +42,10 @@ questions:
       - { text: "In one shared file that each Skill reads", correct: true }
       - { text: "Copied into every SKILL.md so each Skill stands alone", misconception: "Copies drift apart over time, and a rename then needs many edits." }
       - { text: "Left out, so the agent rediscovers them on each run", misconception: "Rediscovered details can differ between runs, and a pattern found in code still needs a person to confirm it as a team rule." }
+  - type: choice
+    prompt: "You reviewed a plugin's hooks and installed it with auto-update on. A new version arrives. What follows?"
+    explain: "Auto-update can change files you reviewed, so re-read a plugin after each update. Publishers pin a version for plugins they share."
+    options:
+      - { text: "Re-read the changed files, since the earlier review no longer covers them", correct: true }
+      - { text: "Nothing, because the first review still applies to the plugin", misconception: "An update can replace the hooks, servers and scripts you read." }
+      - { text: "Run claude plugin validate, which shows the update is safe", misconception: "Validation checks syntax and schema. It says nothing about what the code does." }

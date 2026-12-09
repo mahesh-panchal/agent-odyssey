@@ -44,3 +44,17 @@ questions:
       - { text: "2. Make an empty scratch folder and move into it.", why: "A throwaway folder limits what the agent can reach." }
       - { text: "3. Start the agent inside my real project folder to see what it does with my data.", faulty: true }
       - { text: "4. Ask it to list the files and say what it would do next, changing nothing.", why: "A read-only request is the right first test." }
+  - type: choice
+    prompt: "In plan mode, the agent opens a file named `.env` in the folder while it works. What follows?"
+    explain: "A read-only agent still reads, and what it reads goes to the model. With a hosted model, that means the provider receives it. A real key in that folder would have left your machine."
+    options:
+      - { text: "The contents of the file are sent to the model, and with a hosted model to the provider", correct: true }
+      - { text: "Nothing leaves your machine, because plan mode stops edits", misconception: "Plan mode limits edits. Reading still happens, and the text still goes to the model." }
+      - { text: "The file is changed, because opening a file counts as an edit", misconception: "Reading does not change a file. The risk is where the contents go." }
+  - type: choice
+    prompt: "You run OpenCode with a local model, and the agent loses track of the task almost at once. Ollama is on its default context length of 4k. What do you change?"
+    explain: "Agents need a context length of at least 64k tokens. Ollama's default can be as low as 4k, so set the context length higher, and check memory use with `ollama ps`."
+    options:
+      - { text: "Raise the context length to 64k, then check `ollama ps` for memory use", correct: true }
+      - { text: "Log in again, because the model has lost its session", misconception: "OpenCode with Ollama needs no login. The limit is how much text the model can see at once." }
+      - { text: "Switch to the build agent so it has more room", misconception: "The agent preset does not change the model's context length." }

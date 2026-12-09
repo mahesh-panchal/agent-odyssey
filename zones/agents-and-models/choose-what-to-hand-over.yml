@@ -55,3 +55,17 @@ questions:
       - { text: "Upload the whole sheet to the model and ask it to harmonise all the values in it", misconception: "An upload is sent to the provider, and a model asked to harmonise values can invent plausible ones." }
       - { text: "Paste the first ten rows to show it the problem, and keep the other rows back", misconception: "Those ten rows still leave, and the agreement forbids sharing the values." }
       - { text: "Ask it to fill in the missing metadata from whatever it can infer from the rest", misconception: "Inferred values are made up. The sheet needs a record of what each value really was." }
+  - type: choice
+    prompt: "A table holds pseudonymised participant codes (codes that replace names) and a strict data agreement. What is the typical starting point?"
+    explain: "Pseudonymised codes still count as personal data under GDPR. The typical starting point is steps 0 to 2 with invented rows only. Your agreement and data steward decide, and they can be stricter."
+    options:
+      - { text: "Steps 0 to 2, with invented rows only", correct: true }
+      - { text: "Step 3, pasting a small extract of real rows", misconception: "Pasted real rows are sent to the provider, and the codes are still personal data." }
+      - { text: "Any step, because codes are not names", misconception: "Pseudonymised codes still count as personal data." }
+  - type: choice
+    prompt: "You ran a step 2 task with the schema and invented rows, then paste the query results back into the chat so the model can explain them. Which step is it now?"
+    explain: "Pasting results back sends those rows too, which makes it step 3. Check what the results hold, including small counts for rare groups, before you paste."
+    options:
+      - { text: "Step 3, because the pasted result rows are now sent", correct: true }
+      - { text: "Still step 2, because you only ran the query yourself", misconception: "Running the query yourself keeps the rows home until you paste them back." }
+      - { text: "Step 1, because the chat holds only words", misconception: "Pasted results are data, so the prompt is no longer words alone." }

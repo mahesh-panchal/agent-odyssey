@@ -50,3 +50,17 @@ questions:
       - { text: "That registry staff have reviewed its code for security", misconception: "A registry can list self-reported data without any security review." }
       - { text: "That so many installs mean others have already vetted it", misconception: "Popularity is not vetting, and a popular server can carry hidden instructions in its tool descriptions." }
       - { text: "That it is safe if it only reads, since reading cannot be abused", misconception: "Read-only helps, but text it returns can still carry injected instructions." }
+  - type: choice
+    prompt: "A shell command is sandboxed. Does the sandbox also limit what an MCP server you connected can do?"
+    explain: "The sandbox limits shell commands even if a prompt injection steers the model. It does not cover MCP servers, so treat it as one layer and limit servers with scope, credentials and permission rules."
+    options:
+      - { text: "No, it covers shell commands only, so limit the server by other means", correct: true }
+      - { text: "Yes, every tool the agent calls runs inside it", misconception: "MCP servers sit outside the sandbox." }
+      - { text: "Yes, but only for servers in project scope", misconception: "Scope decides who gets a server and has no effect on the sandbox." }
+  - type: choice
+    prompt: "A script runs `claude -p` in a repository you have not read. The repository has a .mcp.json. What happens to its servers?"
+    explain: "No one can answer a prompt in a non-interactive run, so project-scoped servers load without asking. Add --strict-mcp-config to load only the servers you pass with --mcp-config."
+    options:
+      - { text: "They load without asking, so add --strict-mcp-config", correct: true }
+      - { text: "They are skipped until someone approves them", misconception: "The approval prompt belongs to interactive sessions." }
+      - { text: "They load only if they need no credentials", misconception: "Credentials play no part in whether a project server loads." }

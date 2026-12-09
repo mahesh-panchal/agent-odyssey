@@ -49,3 +49,10 @@ questions:
       - { text: "The Skill works, because it loaded every time", misconception: "Loading shows the trigger works. A score gain over the baseline shows the Skill helps." }
       - { text: "The graders are broken", misconception: "Equal scores can be right when the model already succeeds without the Skill." }
 
+  - type: choice
+    prompt: "You run an eval on prompts and outputs that include unpublished sample data. Which flag keeps the report local?"
+    explain: "A claude.ai subscription session uploads the report as a private artifact. The report holds your prompts and outputs, so add --no-publish for data that must stay local."
+    options:
+      - { text: "--no-publish", correct: true }
+      - { text: "--ablation none", misconception: "That skips the without-plugin run and has no effect on where the report goes." }
+      - { text: "--max-cost-usd", misconception: "That sets a spending ceiling and has no effect on where the report goes." }
