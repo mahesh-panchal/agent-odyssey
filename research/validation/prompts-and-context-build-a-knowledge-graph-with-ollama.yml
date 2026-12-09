@@ -1,0 +1,8 @@
+quest: prompts-and-context-build-a-knowledge-graph-with-ollama
+entries:
+  - step: "Steps 1 to 3: simple RAG at k=3, k=5 and --all, graph build, show and ask"
+    status: pass
+    date: 2026-12-09
+    environment: "mini-rag copy, python3 3.9, ollama/qwen3:4b for chat and nomic-embed-text, macOS, one run"
+    runs: 1
+    outcome: "k=3 answered that the notes do not contain the answer; k=5 and --all answered yes and cited run-r7.txt and pipeline-2-3.txt; graph build saved 50 facts in 28 s (the page shows 67 facts and 80 s for gemma4:12b-mlx); the graph ask answered yes and named run-r7.txt and pipeline-2-3.txt. The stray lunch fact on the page did not appear as 'You --bring-->'; it came back as 'Group lunch --requires--> Bring your own cup'. qwen3:4b prints its reasoning before each answer, which the page's expected output does not show. Not run: the whole-collection roster question, hops=1, LightRAG, Microsoft GraphRAG."

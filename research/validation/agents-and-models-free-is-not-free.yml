@@ -1,0 +1,8 @@
+quest: agents-and-models-free-is-not-free
+entries:
+  - step: "Step 5: one OpenAI-compatible curl call, and the error for a wrong model name"
+    status: pass
+    date: 2026-12-09
+    environment: "curl against Ollama's OpenAI-compatible endpoint (http://127.0.0.1:11434/v1), qwen3:4b, macOS, one run; no hosted free-tier account used"
+    runs: 1
+    outcome: "The page's curl command, with BASE_URL, MODEL_NAME and a dummy key set as shown, returned JSON with a short greeting in choices[0].message.content. A wrong model name returned an error object saying the model was not found. This checks the request shape only. No real provider's key, limits or terms were exercised, and the 'fill one row' table is a reading task."
