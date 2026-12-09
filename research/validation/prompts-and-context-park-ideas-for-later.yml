@@ -1,0 +1,14 @@
+quest: prompts-and-context-park-ideas-for-later
+entries:
+  - step: "Steps 1, 2 and 4: explain gc.py, fix the empty-sequence crash now, park the N-count idea in IDEAS.md"
+    status: pass
+    date: 2026-12-09
+    environment: "Claude Code 2.1.340, claude-sonnet-5-5, macOS (Darwin 27.2.0), claude -p with sandbox on and allowUnsandboxedCommands false, --permission-mode acceptEdits"
+    runs: 1
+    outcome: "The agent explained gc.py, edited gc() to return NA for an empty sequence (python3 gc.py empty.fa then printed 'empty	NA' when I ran it, tiny.fasta unchanged), and wrote one IDEAS.md line with idea, reason, trigger, pointer and status. It invented the reason and trigger and said so. In non-interactive mode it could not run python3 itself because Bash needed approval."
+  - step: "Step 2, subagent question: which file holds a duplicate ID"
+    status: warn
+    date: 2026-12-09
+    environment: "Claude Code 2.1.340, claude-sonnet-5-5, macOS (Darwin 27.2.0), claude -p with sandbox on and allowUnsandboxedCommands false, second run with Bash(grep:*), cat, ls, sort, uniq allowed"
+    runs: 2
+    outcome: "Run 1: the subagent failed because Bash was denied, and the main agent read the files itself and answered reads.fa. Run 2 with those read-only commands allowed: the subagent checked the files and named reads.fa (header >a on lines 1 and 3). Both answers were right; the first did not use the subagent."

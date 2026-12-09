@@ -123,7 +123,7 @@ printf 'r1\nr2\n' > data/a.txt
 printf 'r1\nr2\nr3\nr4\nr5\n' > data/b.txt
 ```
 
-Install Snakemake into its own virtual environment (a folder that holds a private copy of a Python package, so nothing else on your machine changes), then run it. On Ubuntu, `python3 -m venv` may ask you to run `sudo apt install python3-venv` first:
+Snakemake 9 needs Python 3.11 or newer (check with `python3 --version`); older versions fail with a `pulp` error. Install it into its own virtual environment (a folder that holds a private copy of a Python package, so nothing else on your machine changes), then run it. On Ubuntu, `python3 -m venv` may ask you to run `sudo apt install python3-venv` first:
 
 ```bash
 python3 -m venv ~/odyssey-scratch/snakemake-env

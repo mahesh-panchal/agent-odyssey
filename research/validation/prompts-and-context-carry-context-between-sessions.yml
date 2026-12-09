@@ -1,0 +1,8 @@
+quest: prompts-and-context-carry-context-between-sessions
+entries:
+  - step: "Exercise steps 1 to 5: plan the empty.fa fix, draft HANDOFF.local.md, clear, restate from the note"
+    status: pass
+    date: 2026-12-09
+    environment: "Claude Code 2.1.340, claude-sonnet-5-5, macOS (Darwin 27.2.0), claude -p with sandbox on and allowUnsandboxedCommands false; setup.sh --git copy in a scratch folder; /clear stood in for by a new claude -p session"
+    runs: 1
+    outcome: "gc.py ended with ZeroDivisionError on empty.fa. The agent planned a fix, then drafted HANDOFF.local.md under the six headings; its Verified list held only what it had read, and it listed the unrun crash and the missing baseline under Not verified. A fresh session given the page prompt restated goal, diagnosis, open questions and the not-verified list correctly, and edited nothing."

@@ -1,0 +1,8 @@
+quest: instructions-skills-and-hooks-too-many-tools-too-many-agents
+entries:
+  - step: "Claude Code: run /context with tool search on, then with ENABLE_TOOL_SEARCH=false, and compare"
+    status: pass
+    date: 2026-12-09
+    environment: "Claude Code 2.1.340, claude-sonnet-5-5, macOS (Darwin 27.2.0), claude -p '/context' with the user's connected claude.ai MCP servers"
+    runs: 1
+    outcome: "Default run: 16.7k tokens total, with MCP tools 665, MCP tools (deferred) 23k and System tools (deferred) 17.8k. With ENABLE_TOOL_SEARCH=false: 60.8k total, MCP tools 23.7k, System tools 22.7k and no deferred rows. Matches the page's description of the rows and the direction of the difference (page author saw 17.4k to 61.4k). Ran through claude -p, not an interactive session."

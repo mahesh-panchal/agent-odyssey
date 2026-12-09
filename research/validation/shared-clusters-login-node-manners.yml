@@ -1,0 +1,8 @@
+quest: shared-clusters-login-node-manners
+entries:
+  - step: "Exercise: rsync dry run with --delete, then count files a wide find touches (steps 1 to 6)"
+    status: pass
+    date: 2026-12-09
+    environment: "macOS (Darwin 27.2.0) with openrsync protocol 29, HOME pointed at a scratch folder, setup.sh --reset"
+    runs: 1
+    outcome: "The dry run printed '*deleting old.txt', '>f+++++++ .env' and the other project files, and old.txt was still in dest afterwards. find over the scratch folder counted 3010 files and find -maxdepth 1 over the project counted 8. Matches the page. The sbatch --test-only step needs Slurm and was not run."

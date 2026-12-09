@@ -1,0 +1,8 @@
+quest: prompts-and-context-write-the-brief
+entries:
+  - step: "Steps 1 to 5: run gc.py, then plan the fix from a vague prompt and from the worked brief"
+    status: pass
+    date: 2026-12-09
+    environment: "Claude Code 2.1.340, claude-sonnet-5-5, macOS (Darwin 27.2.0), claude -p with sandbox on and allowUnsandboxedCommands false, --permission-mode plan, fresh session per prompt"
+    runs: 1
+    outcome: "python3 gc.py tiny.fasta printed seq2 20.0 as the page says. 'Fix the GC script.' produced a plan that found five bugs and proposed a full rewrite of gc.py, with a question about N. The worked brief produced a plan naming the cause in gc() (case-sensitive count), a one-line upper() fix and the check command, with edits kept to that line."

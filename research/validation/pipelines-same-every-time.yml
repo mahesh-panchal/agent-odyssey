@@ -1,0 +1,14 @@
+quest: pipelines-same-every-time
+entries:
+  - step: "Steps 1 to 4: run label_sample.py with the cache off, with the cache, with PROMPT_VERSION v4, and with --bad"
+    status: pass
+    date: 2026-12-09
+    environment: "Python 3 on macOS (Darwin 27.2.0), exercises/pipelines/label_sample.py, stub call_model"
+    runs: 1
+    outcome: "Four --no-cache runs gave unknown, unknown, tumour, tumour. After rm -rf cache, four normal runs printed tumour each, with one log line only on the first. With v4 the stub was asked again (new fingerprint cff4aaed4046, label cell line) and a second cache file appeared. --bad raised ValueError and left no cache folder."
+  - step: "Step 5: write a wrong valid label into the cache by hand and run again"
+    status: pass
+    date: 2026-12-09
+    environment: "Python 3 on macOS (Darwin 27.2.0), exercises/pipelines/label_sample.py"
+    runs: 1
+    outcome: "After writing {\"label\": \"normal\"} into the cache file, the run printed normal with no log line and no complaint. The page's step 5 follows step 4, where the cache folder is absent because --bad saves nothing, so 'echo ... > cache/*.json' needs one successful run first."

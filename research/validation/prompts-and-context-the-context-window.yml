@@ -1,0 +1,8 @@
+quest: prompts-and-context-the-context-window
+entries:
+  - step: "Claude Code tab, steps 1 to 5: /context in a fresh session, then in a long session"
+    status: pass
+    date: 2026-12-09
+    environment: "Claude Code 2.1.340, claude-sonnet-5-5, macOS (Darwin 27.2.0), claude -p with sandbox on and allowUnsandboxedCommands false; /context sent as the only prompt"
+    runs: 1
+    outcome: "A fresh session showed 17k of 400k tokens: system prompt 2.7k, system tools 1.9k, MCP server instructions 1.6k, skills 10k, Messages 10, with MCP and system tools marked deferred (23k and 18.1k, not loaded). No memory-files row appeared because the scratch project had none. A long session showed Messages 18.5k."

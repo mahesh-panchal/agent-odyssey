@@ -1,0 +1,8 @@
+quest: instructions-skills-and-hooks-turn-mistakes-into-tests
+entries:
+  - step: "Exercise: grade the seven saved transcripts with grep checks (steps 1 to 6)"
+    status: pass
+    date: 2026-12-09
+    environment: "macOS (Darwin 27.2.0), zsh, BSD grep, files from exercises/instructions-skills-and-hooks/eval-transcripts"
+    runs: 1
+    outcome: "The naive check 'grep -q iso7' passed both case 2 files. The fixed check (Assistant: lines only) passed case2-with and failed case2-without. Case 3 check passed with and failed without. The case 4 negated check passed case4-with and case4-without and failed case4-overfires. This matches the page's answer table. No model call."

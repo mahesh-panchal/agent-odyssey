@@ -1,0 +1,8 @@
+quest: pipelines-dry-run-first
+entries:
+  - step: "Install Snakemake in a venv with pip, run snakemake -n and snakemake -c1 on the faulty Snakefile, then apply the fix"
+    status: warn
+    date: 2026-12-09
+    environment: "macOS (Darwin 27.2.0). Run A: system Python 3.9 venv, pip gave Snakemake 7.32.4. Run B: Python 3.15.2 venv, Snakemake 9.27.2"
+    runs: 2
+    outcome: "Run A failed: pip install snakemake on Python 3.9 gave 7.32.4 and every snakemake command crashed with AttributeError: module 'pulp' has no attribute 'list_solvers' (PuLP 3.3.1). Run B worked as the page shows: snakemake -n listed count_lines 2, all 1, total 3; snakemake -c1 ran clean; counts/a.txt and counts/b.txt both held '2 data/a.txt'; wc -l data/b.txt gave 5; with shell 'wc -l {input} > {output}' the outputs were 2 and 5."

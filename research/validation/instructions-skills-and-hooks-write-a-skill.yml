@@ -1,0 +1,8 @@
+quest: instructions-skills-and-hooks-write-a-skill
+entries:
+  - step: "Install the check-fasta Skill in a scratch folder and ask the unnamed question about reads.fa"
+    status: pass
+    date: 2026-12-09
+    environment: "Claude Code 2.1.340, claude-sonnet-5-5, macOS (Darwin 27.2.0), claude -p with sandbox enabled and allowUnsandboxedCommands false"
+    runs: 1
+    outcome: "check-fasta appeared in the session's skill list. Asked 'I just got reads.fa from a collaborator. Is it OK to analyse?', the agent loaded the Skill, ran grep -c '>' (2) and grep '>' | sort | uniq -d (>a) and reported two records and the duplicate ID a. The /skills and / menu checks and /reload-skills need an interactive session and were not run."

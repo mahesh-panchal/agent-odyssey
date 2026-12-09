@@ -1,0 +1,8 @@
+quest: prompts-and-context-spend-fewer-tokens
+entries:
+  - step: "Claude Code, steps 4 to 6: /context Messages row, then a large ls -R, /compact, /clear"
+    status: pass
+    date: 2026-12-09
+    environment: "Claude Code 2.1.340, claude-sonnet-5-5, macOS (Darwin 27.2.0), claude -p with sandbox on and allowUnsandboxedCommands false; each command sent as its own claude -p --continue turn"
+    runs: 1
+    outcome: "Messages went 18.5k, then 26k after ls -R on a 124-line listing, then 20.7k after /compact, then 130 after /clear (17.1k total start). The row grew and /clear dropped it to almost nothing as the page says. /compact shrank it only from 26k to 20.7k here because the history was small and non-interactive."
