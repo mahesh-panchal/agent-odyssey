@@ -13,28 +13,30 @@ questions:
     prompt: "What does Anthropic's documentation say happens as the amount of context grows?"
     explain: "The docs say accuracy and recall degrade as tokens grow, and they name it context rot. They give no threshold."
     options:
-      - { text: "Accuracy and recall can degrade (context rot)", correct: true }
-      - { text: "Quality usually rises steadily until the window is full", misconception: "The docs describe accuracy and recall degrading as context grows." }
-      - { text: "Nothing changes, since the model weighs all tokens equally", misconception: "The docs describe degradation, so equal weighing is a risky assumption." }
+      - { text: "Accuracy holds steady until the window is nearly full, then drops sharply close to the limit", misconception: "The docs describe accuracy and recall degrading as tokens grow, and give no threshold." }
+      - { text: "Recall improves, because more context gives the model more evidence to draw on", misconception: "The docs describe accuracy and recall degrading as context grows." }
+      - { text: "Accuracy and recall degrade as the token count grows, which the docs call context rot", correct: true }
+      - { text: "Accuracy stays level, and only the cost per request rises with the token count", misconception: "Cost does rise, but the docs also describe accuracy and recall degrading." }
   - type: choice
     prompt: "What does the KV cache hold while a model writes a long reply?"
     explain: "The model stores numbers (keys and values) computed from each earlier token and reuses them, so it does not redo that work at every step. The store grows with the window. The prompt cache is a separate, provider-side feature."
     options:
-      - { text: "Numbers computed from earlier tokens, reused for each new token", correct: true }
-      - { text: "A saved copy of your prompt that the provider bills at a lower rate", misconception: "That describes the prompt cache. The KV cache belongs to the model." }
-      - { text: "The files in your project, kept in memory between sessions", misconception: "Project files enter the window only when the agent reads them." }
+      - { text: "A provider-side copy of your prompt prefix, which makes repeated requests cheaper", misconception: "That describes the prompt cache. The KV cache belongs to the model." }
+      - { text: "The summary the harness writes when it compacts the conversation", misconception: "Compaction is a harness step. The KV cache holds numbers computed from tokens." }
+      - { text: "Numbers computed from earlier tokens, which the model reuses instead of recomputing for each new token", correct: true }
+      - { text: "An index of your project files, so the agent can find them without reading each one", misconception: "Project files enter the window only when the agent reads them." }
   - type: choice
     prompt: "You told the agent a rule once early in a long session, and after compaction it is ignored. What is the most likely reason?"
     explain: "The docs say detailed instructions from early in the conversation may be lost when history is summarised. Rules that must last belong in the instructions file."
     options:
-      - { text: "The summary dropped it, since it only lived in chat", correct: true }
-      - { text: "The model refuses rules it has been given only once", misconception: "The cause is the window: the text is no longer in it." }
-      - { text: "The instructions file was deleted by the compaction", misconception: "The project-root instructions file is supplied again after compaction." }
+      - { text: "The rule sat in a nested instructions file, which compaction summarises away until a file in that folder is read", misconception: "You gave the rule in chat, and chat is what the summary shortens. Early detailed instructions can be lost." }
+      - { text: "Auto-compaction stopped with an error because the window kept refilling, and that discarded the early rule", misconception: "That error appears when one huge file or output refills the window after every summary. Here the summary dropped the rule." }
+      - { text: "The summary left out the detail, because the rule only existed in the chat history", correct: true }
   - type: faulty-line
     prompt: "A request to an agent during a long session. Which line is the problem for the context window?"
     explain: "Printing a whole large table puts all of it into the window. Ask for a count, the head, or a script output."
     lines:
       - { text: "Count the rows in variants.tsv with a command and show the number", why: "A count is a tiny output." }
-      - { text: "Run cat on variants.tsv and read it all", faulty: true }
+      - { text: "Print the whole of variants.tsv first so you can check every filter against the data", faulty: true }
       - { text: "Show me the first ten lines and the column names", why: "The head is small and shows the shape." }
       - { text: "Write a short script that summarises the filters and run that", why: "Only the summary enters the window." }

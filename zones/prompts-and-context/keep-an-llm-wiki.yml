@@ -22,10 +22,10 @@ questions:
     prompt: "What is the main reason the gist gives for letting an agent keep the wiki?"
     explain: "The gist argues that the burden of a wiki is bookkeeping: updating links, summaries and contradictions across many pages. An agent can do that tirelessly, while the person chooses sources and decides what they mean."
     options:
-      - { text: "Wikis are abandoned over tedious upkeep, which an agent can do", correct: true }
-      - { text: "Agents read papers more accurately than people do", misconception: "The gist makes no accuracy claim of that kind. Reading and judging stay with you, which is why the wiki should cite its sources." }
-      - { text: "A wiki avoids ever sending your documents to a model", misconception: "The agent reads the sources during ingest and query. With a hosted model they are sent as prompt text." }
-      - { text: "Embedding search no longer works on documents longer than a page", misconception: "Embedding search works on chunks of any document. The wiki is another way of organising knowledge, and it does not repair a fault in RAG." }
+      - { text: "An agent reads papers more accurately than a person, so the wiki needs little checking", misconception: "The gist makes no accuracy claim of that kind. Reading and judging stay with you, which is why the wiki should cite its sources." }
+      - { text: "A wiki keeps your documents on your machine, because the agent works only from pages it wrote", misconception: "The agent reads the sources during ingest and query. With a hosted model they are sent as prompt text." }
+      - { text: "Links, summaries and contradictions across many pages need constant updating, and an agent can keep that up", correct: true }
+      - { text: "Embedding search loses accuracy on documents longer than a page, so a wiki replaces it", misconception: "Embedding search works on chunks of any document. The wiki is another way of organising knowledge, and it does not repair a fault in RAG." }
   - type: match
     prompt: "Match each job or file to what it does."
     explain: "Ingest brings a source in, query answers from the wiki and can file the answer back, and lint checks the wiki's health."
@@ -46,22 +46,23 @@ questions:
     prompt: "Your group has 20 pages of fixed protocol text (about 10,000 words, which fits your model's context window) that you will ask about all week, and you want an exact count of samples above a coverage threshold from a table. Which plan fits what this page says?"
     explain: "A small, fixed text can go straight into the prompt, and an exact count over a table is a job for a query tool. A wiki earns its keep when material grows over months and answers need several sources joined."
     options:
-      - { text: "Paste the protocols in and answer the count with a table query", correct: true }
-      - { text: "Build a wiki of the protocols and let its pages hold the sample counts", misconception: "Prose pages cannot promise a complete filter or an exact total, and twenty pages hardly need the upkeep." }
-      - { text: "Embed the table rows and take the top five matches for the count", misconception: "A vector search returns the nearest passages. It cannot promise that every matching row is included." }
-      - { text: "Ingest the table into a graph and ask the agent to read off the number", misconception: "A graph built by a model can miss rows. A query on the table gives an exact answer you can read." }
+      - { text: "Build a wiki of the protocols with a lint pass, and keep a page of sample counts updated on every ingest", misconception: "Prose pages cannot promise a complete filter or an exact total, and twenty pages hardly need the upkeep." }
+      - { text: "Paste the 20 pages into the prompt and answer the count with a filter on the table, such as a pandas query", correct: true }
+      - { text: "Embed the protocols and the table rows, and take the 20 nearest matches to count the samples", misconception: "A vector search returns the nearest passages. It cannot promise that every matching row is included." }
+      - { text: "Ingest the table into a knowledge graph and ask the agent to read off the number", misconception: "A graph built by a model can miss rows. A query on the table gives an exact answer you can read." }
   - type: choice
     prompt: "You clip a web article into raw/ and ask the agent to ingest it. Afterwards a wiki page contains an odd instruction that was not in your request. Which cause fits best?"
     explain: "A clipped page can contain text aimed at the agent, and the agent writes files after reading it. Review the diff, remove the text, and keep write access away from sources you do not trust."
     options:
-      - { text: "The clipped article held text aimed at the agent", correct: true }
-      - { text: "The wiki folder was rewritten when you opened it in an editor", misconception: "An editor only displays Markdown files from the folder. The text came from the ingest." }
-      - { text: "The index file is out of date and needs rebuilding", misconception: "A stale index would cause missing links. It would not add new sentences with instructions." }
-      - { text: "The model is too large and generates extra text on its own", misconception: "Size does not explain a specific instruction. Check the clipped source for text addressed to the agent." }
+      - { text: "An editor plug-in rewrote the page when you opened the wiki folder, and added the line", misconception: "An editor only displays Markdown files from the folder. The text came from the ingest." }
+      - { text: "The clipped article contained text addressed to the agent, and the agent wrote it into the page", correct: true }
+      - { text: "The index file is out of date, so the agent rebuilt the page from an old index entry", misconception: "A stale index would cause missing links. It would not add new sentences with instructions." }
+      - { text: "The agent merged a sentence from an earlier summary page while it updated the entity pages", misconception: "Merging earlier pages does not explain a specific instruction. Check the clipped source for text addressed to the agent." }
   - type: choice
     prompt: "In the exercise, the wiki page says the README documented a default of 40. How do you find out whether that is true?"
     explain: "Search the raw sources for the claim. A page the agent wrote, and a lint pass by the agent, are both agent output."
     options:
-      - { text: "Search `raw/` for the claim and read the line the page cites", correct: true }
-      - { text: "Ask the agent to lint the wiki and trust a clean report", misconception: "A lint pass is another model reading the pages, so it can report no problems on a page with an invented claim." }
-      - { text: "Trust it, because the schema requires a source on every claim", misconception: "The schema is advice. An agent can write a page with no source link and a wrong number." }
+      - { text: "Ask the agent to quote the README line that supports it, and accept the quote", misconception: "A quote from the agent is agent output. It can be invented or altered, so you have not seen the source." }
+      - { text: "Run a lint pass with the schema's rules, and accept the page if it reports no unsourced claims", misconception: "A lint pass is another model reading the pages, so it can report no problems on a page with an invented claim." }
+      - { text: "Search `raw/` for the claim yourself and read the line the page cites", correct: true }
+      - { text: "Check that the claim ends with a source link, and accept it when the linked file exists", misconception: "A link to an existing file does not show the file says that. An agent can cite a real file with a wrong number." }

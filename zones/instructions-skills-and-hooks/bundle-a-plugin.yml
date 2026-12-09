@@ -10,9 +10,10 @@ questions:
     prompt: "claude plugin validate exits 0 on your plugin. What does that show?"
     explain: "validate checks syntax and schema. Behaviour needs evals, and safety needs you to read the code."
     options:
-      - { text: "The files are well formed", correct: true }
-      - { text: "The Skill triggers correctly on real user requests", misconception: "Validation never runs the model, so it cannot tell you that." }
-      - { text: "The plugin is safe to install and share with others", misconception: "Safety needs a human to read the hooks, servers and scripts." }
+      - { text: "Every hook command in hooks/hooks.json runs and exits 0 on your machine", misconception: "Validation checks files against a schema. It does not run hooks or any other code." }
+      - { text: "The scripts in bin/ contain no commands that touch files outside the project", misconception: "Validation never reads what the code does. Safety needs a person to read the hooks, servers and scripts." }
+      - { text: "The manifest and component files are syntactically valid and match the schema", correct: true }
+      - { text: "The Skill's description is specific enough to trigger on matching user requests", misconception: "Validation never runs the model, so it cannot tell you how the Skill triggers. Evals check behaviour." }
   - type: sort
     prompt: "Which plugin parts run code, and which are instructions?"
     bins: ["Runs code on your machine", "Instructions to the agent"]
@@ -25,27 +26,29 @@ questions:
     prompt: "A colleague shares a plugin from a marketplace you have not used before. What first?"
     explain: "The marketplace name says who publishes it. Reading the plugin shows what it does. Read the parts that run code before enabling it."
     options:
-      - { text: "Read its hooks, .mcp.json and bin/ folder, then decide", correct: true }
-      - { text: "Install it, since it came from a colleague", misconception: "A colleague may not have read it either. Hooks run with your privileges." }
-      - { text: "Install it and ask the agent whether it looks risky", misconception: "The agent reading it is influenced by its text. A person should read it." }
+      - { text: "Check the marketplace publisher and its install count, and install if the publisher is established", misconception: "A marketplace name says who publishes the plugin. Reading the plugin shows what it does, and hooks run with your privileges." }
+      - { text: "Read its hooks/hooks.json, .mcp.json and bin/ folder, then decide whether to install", correct: true }
+      - { text: "Load it for one session with --plugin-dir in a throwaway folder and read the log afterwards", misconception: "A hook runs as you at session start, so loading is already running. Read the code that runs before you load it." }
+      - { text: "Run claude plugin validate on it and install once it exits 0", misconception: "Validation checks syntax and schema. It says nothing about what the code does." }
   - type: choice
     prompt: "Your group uses Claude Code and OpenCode. Which Skill location do both tools read?"
     explain: "OpenCode documents .claude/skills as a compatible location, so the same SKILL.md can serve both."
     options:
-      - { text: ".claude/skills/<name>/SKILL.md", correct: true }
+      - { text: "~/.config/opencode/plugins/<name>/SKILL.md", misconception: "That folder holds OpenCode plugin code (.ts or .js). Claude Code does not read Skills from it." }
       - { text: ".claude-plugin/skills/<name>/SKILL.md", misconception: "Components inside .claude-plugin/ do not load." }
-      - { text: "hooks/hooks.json", misconception: "That is a Claude Code plugin hooks file, which sits apart from Skill locations." }
+      - { text: ".claude/skills/<name>/SKILL.md", correct: true }
   - type: choice
     prompt: "Several team Skills all need the same project and database names. Where should those live?"
     explain: "One shared file that every Skill reads means a rename touches one place, and another team can reuse the Skills with its own file."
     options:
-      - { text: "In one shared file that each Skill reads", correct: true }
-      - { text: "Copied into every SKILL.md so each Skill stands alone", misconception: "Copies drift apart over time, and a rename then needs many edits." }
-      - { text: "Left out, so the agent rediscovers them on each run", misconception: "Rediscovered details can differ between runs, and a pattern found in code still needs a person to confirm it as a team rule." }
+      - { text: "Repeat them in the opening section of each SKILL.md, so every Skill carries its own copy", misconception: "Copies drift apart over time, and a rename then needs many edits." }
+      - { text: "Let the agent infer them from the repository on its first run and store them as the team standard", misconception: "A pattern the agent finds is an observation. A person confirms it before it becomes a standard, and rediscovered details can differ between runs." }
+      - { text: "Put them in one project-facts file that every Skill reads, so a rename touches one place", correct: true }
   - type: choice
     prompt: "You reviewed a plugin's hooks and installed it with auto-update on. A new version arrives. What follows?"
     explain: "Auto-update can change files you reviewed, so re-read a plugin after each update. Publishers pin a version for plugins they share."
     options:
+      - { text: "Read the changelog for the new version, and keep it enabled if the notes mention no hook changes", misconception: "The notes are the publisher's description. An update can replace hooks, servers and scripts whatever the notes say." }
+      - { text: "Compare version numbers, and keep it if the bump is a patch such as 0.1.0 to 0.1.1", misconception: "A version number does not bound what changed. Any update can replace the files you read." }
       - { text: "Re-read the changed files, since the earlier review no longer covers them", correct: true }
-      - { text: "Nothing, because the first review still applies to the plugin", misconception: "An update can replace the hooks, servers and scripts you read." }
-      - { text: "Run claude plugin validate, which shows the update is safe", misconception: "Validation checks syntax and schema. It says nothing about what the code does." }
+      - { text: "Run claude plugin validate --strict on the new version, which shows the update is safe", misconception: "Validation checks syntax and schema. It says nothing about what the code does." }

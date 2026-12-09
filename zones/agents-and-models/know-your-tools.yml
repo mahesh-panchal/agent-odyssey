@@ -11,24 +11,24 @@ questions:
     prompt: "The same model gives a careful answer in one tool and a sloppy one in another. Which is the better first suspicion?"
     explain: "The harness decides tools, permissions, loop and context. A different harness can change behaviour even with the same model."
     options:
-      - { text: "The harness differs: tools, context, permissions or settings", correct: true }
-      - { text: "One copy of the model must be defective", misconception: "Copies of a model are identical. The surroundings are what differ." }
-      - { text: "The effort setting cannot matter, since it is the same model", misconception: "Effort is a setting. It can differ between tools, and it changes how much the model reasons." }
+      - { text: "The harnesses differ in tools, permission rules, context handling or settings", correct: true }
+      - { text: "The session usage differs: the sloppy tool has spent more of its allowance, so the model reasons less", misconception: "Session usage measures cost. It does not change how the model behaves. Tools, permissions, context and settings do." }
+      - { text: "Effort belongs to the model, so a shared model means a shared effort level", misconception: "Effort is a setting. It can differ between tools, and it changes how much the model reasons." }
   - type: choice
     prompt: "You want to guarantee that the agent never runs a command matching a dangerous pattern. What is the stronger tool?"
     explain: "A hook that blocks the call acts whatever the model decides. Instruction text can only influence it."
     options:
-      - { text: "A hook that blocks matching commands", correct: true }
-      - { text: "A line in the instructions file saying never to run it", misconception: "Instructions advise the model. They do not enforce anything." }
-      - { text: "A skill that describes the dangerous pattern", misconception: "A skill is advice loaded into context, and is not enforced." }
-      - { text: "Turning effort up to max so it thinks harder about it", misconception: "More thinking is not a guarantee. It still decides for itself." }
+      - { text: "A rule in `CLAUDE.md` that lists each dangerous pattern and the command to run in its place", misconception: "Instructions advise the model. The harness does not enforce them." }
+      - { text: "A command hook that exits with code 2 when the command matches the pattern", correct: true }
+      - { text: "A skill with a `SKILL.md` that documents the pattern and the approved alternative", misconception: "A skill is advice loaded into context, and is not enforced." }
+      - { text: "Effort at `max`, with the pattern named in the prompt, so the model weighs each command carefully", misconception: "More reasoning improves care but gives no guarantee. The model still decides for itself." }
   - type: choice
     prompt: "What does raising the effort setting do?"
     explain: "Effort changes how much the model reasons. That can cost more and take longer, and past a point it adds little."
     options:
-      - { text: "Reasons more per step, costing more time, with diminishing returns", correct: true }
-      - { text: "Guarantees correct output on hard tasks, so you can skip checking", misconception: "More reasoning improves care but nothing guarantees correctness. Check results independently." }
-      - { text: "Gives it more tools and extra permissions to act with", misconception: "Tools and permissions belong to the harness, not to effort." }
+      - { text: "Sets how much the model reasons before it answers, at a cost in time and with diminishing returns", correct: true }
+      - { text: "Raises accuracy steadily on every task, so `max` suits all routine work", misconception: "Gains shrink at high effort, and `max` can overthink. Raise it where you measure a gain." }
+      - { text: "Widens the context window, so more files fit in one session", misconception: "The window has its own size limit. Effort changes how much the model reasons." }
   - type: sort
     prompt: "Which of these is the model, and which is the harness?"
     bins: ["Model", "Harness"]
@@ -58,6 +58,6 @@ questions:
     prompt: "You ask a model on its own, with no harness, to read `note.txt` in your folder. What happens?"
     explain: "The model sees only the text it is sent. A harness supplies a tool that reads files and sends the contents."
     options:
-      - { text: "It cannot read the file, and answers only once you paste the text", correct: true }
-      - { text: "It opens the file, because models can read any file on your computer", misconception: "A model reads and writes text. File access comes from a tool the harness runs." }
-      - { text: "It makes up what the file says, and always does", misconception: "A model may invent contents, though this one said it could not read the file." }
+      - { text: "It asks permission to open `note.txt`, then reads it and reports the freezer code", misconception: "Permission prompts and file reads belong to a harness. A model on its own has neither." }
+      - { text: "It has no file tool, so it can answer about the contents only once you paste the text", correct: true }
+      - { text: "It reads the file, since a model run locally through Ollama shares your folder", misconception: "A local model still sees only the text it is sent. File access needs a tool." }

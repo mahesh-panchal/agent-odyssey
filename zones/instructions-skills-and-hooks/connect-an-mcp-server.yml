@@ -3,10 +3,10 @@ questions:
     prompt: "You add a stdio MCP server with `claude mcp add myserver -- <command>`. What is the most accurate description of what you did?"
     explain: "The server is a command the harness launches on your machine. Assume it can do what that command can do with the credentials you hand it, so it is a trust decision like installing any software."
     options:
-      - { text: "Installed software that can use the credentials you give it", correct: true }
-      - { text: "Added a text file of extra instructions that the model may ignore", misconception: "That describes an instructions file or a Skill. A server runs code." }
-      - { text: "Switched on a feature that Anthropic checks before it can run", misconception: "The docs tell you to verify that you trust each server before connecting it. The docs leave that check with you." }
-      - { text: "Opened a read-only view of the data, so nothing can change", misconception: "Read-only belongs to a particular server or credential, and MCP itself makes no such promise." }
+      - { text: "Registered a connector that Claude Code sandboxes, so the server can only touch the project folder", misconception: "MCP servers sit outside the sandbox. The server is a command that runs with the credentials you give it." }
+      - { text: "Added a vetted integration that Anthropic reviews before it can run on your machine", misconception: "The docs leave the trust check with you. Nobody reviews the server before it runs." }
+      - { text: "Connected a read-only data source scoped to this project, so it cannot change anything", misconception: "Read-only belongs to a particular server or credential, and MCP itself makes no such promise." }
+      - { text: "Installed software that runs on your machine and can use whatever credentials you pass it", correct: true }
   - type: sort
     prompt: "Where does each MCP server scope apply in Claude Code?"
     bins: ["Only you, in this project", "Everyone on the project", "All your projects"]
@@ -20,19 +20,19 @@ questions:
       - { text: "A server added once with --scope user", bin: "All your projects", misconception: "User scope follows you into every project." }
   - type: choice
     prompt: "You clone a repository and Claude Code asks whether to use a server from its .mcp.json. What is the sound reading?"
-    explain: "The approval prompt is the gate for project-scoped servers. A committed .mcp.json asks to start software on your machine, so read it first."
+    explain: "The approval prompt is the gate for project-scoped servers. A committed .mcp.json asks to start software on your machine, so read it before you answer."
     options:
-      - { text: "Read it first: it asks to start code you did not write", correct: true }
-      - { text: "It is harmless because anything in a repository has been reviewed", misconception: "A repository can contain anything its authors committed. A repository carries no promise of review." }
-      - { text: "Approve it, because declining breaks the rest of the project", misconception: "The prompt exists so you can say no. The risk lies in approving what you have not read." }
-      - { text: "The prompt only appears for servers that need credentials", misconception: "The prompt covers project-scoped servers in general, whatever credentials they use." }
+      - { text: "Approve it once the README says the server is maintained, since maintainers document what they ship", misconception: "A README is the authors' own description. It is no review of what `.mcp.json` starts on your machine." }
+      - { text: "Open .mcp.json and read what it launches before you answer, since approving starts code you did not write", correct: true }
+      - { text: "Approve it for this session only, since the answer resets when you close the terminal", misconception: "Your answers persist until you run `claude mcp reset-project-choices`, so approving once keeps the server." }
+      - { text: "Run the project with `claude -p`, which asks once and remembers your answer", misconception: "A non-interactive run asks nothing and loads project servers without asking." }
   - type: faulty-line
     prompt: "A teammate lists habits for adding a server. Which line is the unsafe one?"
     explain: "Servers that fetch external content can expose you to prompt injection, so verify trust before connecting. Handing it write credentials and letting it act unattended removes the checks."
     lines:
       - { text: "Check who publishes the server and what tools it lists", why: "Reading before adding is the first check." }
       - { text: "Choose a read-only server where one exists", why: "A server that cannot write limits what injected text can do." }
-      - { text: "Give it a write token and let it run unattended on fetched pages", faulty: true }
+      - { text: "Grant a write token so it can file follow-ups, and let it process fetched pages unattended", faulty: true }
       - { text: "Remove servers you no longer need, since tools use context", why: "MCP tools consume model context, so add only what you need." }
   - type: match
     prompt: "Match each risk to the habit that shrinks it."
@@ -46,21 +46,22 @@ questions:
     prompt: "A public registry lists an MCP server that many people have installed. What does the listing tell you about its safety?"
     explain: "A listing tells you it is easy to find. A registry can list self-reported data and run no security review, so check the maintainer, the review date and what the server may do."
     options:
-      - { text: "Only that it is listed, which says nothing about review", correct: true }
-      - { text: "That registry staff have reviewed its code for security", misconception: "A registry can list self-reported data without any security review." }
-      - { text: "That so many installs mean others have already vetted it", misconception: "Popularity is not vetting, and a popular server can carry hidden instructions in its tool descriptions." }
-      - { text: "That it is safe if it only reads, since reading cannot be abused", misconception: "Read-only helps, but text it returns can still carry injected instructions." }
+      - { text: "That it lists a maintainer and a version, so the entry is a verified record", misconception: "The listing is self-reported data. Check the maintainer, the review date and what the server may do yourself." }
+      - { text: "That the registry's maintainers have scanned its code and listed it as passing a security review", misconception: "A registry can list self-reported data without any security review." }
+      - { text: "That its install count shows many users have run it without incident, which counts as vetting", misconception: "Popularity is not vetting, and a popular server can carry hidden instructions in its tool descriptions." }
+      - { text: "Only that it is easy to find: the entry is self-reported, so check the maintainer, review date and permitted actions yourself", correct: true }
   - type: choice
     prompt: "A shell command is sandboxed. Does the sandbox also limit what an MCP server you connected can do?"
     explain: "The sandbox limits shell commands even if a prompt injection steers the model. It does not cover MCP servers, so treat it as one layer and limit servers with scope, credentials and permission rules."
     options:
-      - { text: "No, it covers shell commands only, so limit the server by other means", correct: true }
-      - { text: "Yes, every tool the agent calls runs inside it", misconception: "MCP servers sit outside the sandbox." }
-      - { text: "Yes, but only for servers in project scope", misconception: "Scope decides who gets a server and has no effect on the sandbox." }
+      - { text: "Yes: the sandbox wraps every process Claude Code starts, including a stdio server's command", misconception: "MCP servers sit outside the sandbox." }
+      - { text: "Yes, but only while the server's tools are set to ask in your permission rules", misconception: "Permission rules decide what runs. They do not change what the sandbox covers." }
+      - { text: "No: the sandbox limits shell commands, so limit servers with scope, credentials and permission rules", correct: true }
   - type: choice
     prompt: "A script runs `claude -p` in a repository you have not read. The repository has a .mcp.json. What happens to its servers?"
     explain: "No one can answer a prompt in a non-interactive run, so project-scoped servers load without asking. Add --strict-mcp-config to load only the servers you pass with --mcp-config."
     options:
-      - { text: "They load without asking, so add --strict-mcp-config", correct: true }
-      - { text: "They are skipped until someone approves them", misconception: "The approval prompt belongs to interactive sessions." }
-      - { text: "They load only if they need no credentials", misconception: "Credentials play no part in whether a project server loads." }
+      - { text: "They are skipped, because `-p` runs load only user-scope servers", misconception: "Project-scoped servers load in `-p` runs. The approval prompt belongs to interactive sessions." }
+      - { text: "They stay disabled until you run `claude mcp reset-project-choices` once", misconception: "That command resets your earlier answers. A `-p` run asks nothing and loads the servers." }
+      - { text: "They load, and the sandbox contains whatever they do", misconception: "The sandbox covers shell commands only. A `-p` run loads project servers, and nothing contains them." }
+      - { text: "They load without asking, so pass `--strict-mcp-config` with the servers you trust", correct: true }

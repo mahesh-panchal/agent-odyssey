@@ -3,28 +3,30 @@ questions:
     prompt: "An agent rewrote your analysis script and the results look wrong. Which command returns tracked files to your last commit?"
     explain: "With --staged and --worktree, restore puts tracked files back to the last commit immediately; no new commit is needed. Plain `git restore .` takes its source from the staging area, so staged changes would survive."
     options:
+      - { text: "git restore --staged .", misconception: "That unstages the changes and leaves the agent's edits in your working files." }
+      - { text: "git commit -a -m \"agent edits\"", misconception: "Committing records the broken state as a new snapshot. It does not revert your working files." }
       - { text: "git restore --staged --worktree .", correct: true }
-      - { text: "git commit -a -m wip", misconception: "Committing records the broken state as a new snapshot; it does not revert your working files." }
-      - { text: "git stash pop --index stash@{0}", misconception: "Pop re-applies earlier stashed changes on top of your files; it does not discard the agent's edits." }
-      - { text: "git add -A && git status", misconception: "Staging records the broken state; it does not undo it." }
   - type: choice
-    prompt: "When should you commit a snapshot?"
+    prompt: "When should you commit the save point that lets you undo an agent's edits?"
     explain: "A snapshot only protects you if it exists before the mistake happens."
     options:
-      - { text: "Before letting the agent make changes", correct: true }
-      - { text: "After the agent finishes", misconception: "Committing afterwards snapshots the possibly broken state, so you lose your undo point." }
-      - { text: "Only when the project is finished", misconception: "A snapshot only protects you if it exists before the mistake happens." }
+      - { text: "Each time the agent reports a task as done", misconception: "A commit after the agent has edited records the possibly broken state, so it is no undo point." }
+      - { text: "Right after the agent's first edit, once you see it behaving", misconception: "The first edit has already changed your files, so the clean state is gone." }
+      - { text: "Before the agent makes its first change, with your own edits committed too", correct: true }
+      - { text: "Once you have read the agent's diff and are happy with it", misconception: "That commit records the agent's work. The save point must exist before the edits." }
   - type: choice
     prompt: "The agent made a new file `scratch.py` and also edited `analysis.py`. You run `git restore --staged --worktree .`. What state are you in?"
     explain: "Restore reverts tracked files. New files stay, so check `git status` for leftovers."
     options:
+      - { text: "analysis.py is reverted and scratch.py is deleted, since restore resets the whole folder to the commit", misconception: "restore only reverts tracked files. New untracked files stay until you remove them." }
+      - { text: "analysis.py stays edited until you run git add on it, and scratch.py is untouched", misconception: "restore acts on your working files immediately. No git add is needed." }
+      - { text: "analysis.py is reverted and scratch.py is staged, ready for the next commit", misconception: "restore stages nothing. scratch.py stays untracked." }
       - { text: "analysis.py is reverted; scratch.py remains, untracked", correct: true }
-      - { text: "Both files are reverted, scratch.py is deleted too", misconception: "restore only reverts tracked files. New untracked files stay until you remove them." }
-      - { text: "Nothing changes until you also run git add on the files", misconception: "restore acts on your working files immediately; no commit is needed." }
   - type: choice
     prompt: "You edited reads.fa yourself and did not commit. The agent then broke gc.py, and you run `git restore --staged --worktree .`. What happens to your edit of reads.fa?"
     explain: "Restore puts every tracked file back to the last commit, including files you changed yourself. Commit your own work before the agent starts."
     options:
-      - { text: "It is lost, because reads.fa goes back to the last commit", correct: true }
-      - { text: "It stays, because restore only touches files the agent changed", misconception: "Git cannot tell who made an edit. Restore reverts every tracked file to the commit." }
-      - { text: "It stays, because it is untracked", misconception: "reads.fa is tracked. Only files that were never added are untracked and left alone." }
+      - { text: "It stays, because restore reverts only the files the agent edited", misconception: "Git cannot tell who made an edit. Restore reverts every tracked file to the commit." }
+      - { text: "It is lost, because reads.fa is tracked and goes back to the last commit", correct: true }
+      - { text: "It stays as a staged change, because restore keeps work you have not committed", misconception: "With --staged and --worktree, restore discards staged and unstaged changes alike." }
+      - { text: "It stays, because reads.fa is untracked and git ignores it", misconception: "reads.fa is tracked. Only files that were never added are untracked and left alone." }

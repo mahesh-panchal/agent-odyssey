@@ -3,9 +3,10 @@ questions:
     prompt: "Your CLAUDE.md says 'never delete files'. What does that guarantee?"
     explain: "The file is context the model reads. The tool's permissions stay as they are. Permission rules or hooks enforce."
     options:
-      - { text: "Nothing: it is context for the model. Permission rules or hooks enforce", correct: true }
-      - { text: "Claude Code will refuse every delete command while the rule is present", misconception: "Instruction files guide the agent. Deny rules enforce." }
-      - { text: "Deletes will need your approval, because the rule makes the agent ask first", misconception: "The file leaves permission prompts as they are, and the agent can decide a guideline does not apply, so permission settings handle approval." }
+      - { text: "Claude Code blocks every delete command, such as `rm` and `git clean`, while the line stays in the file", misconception: "Instruction files guide the agent. Deny rules enforce." }
+      - { text: "Delete commands trigger an approval prompt, because the rule marks them as sensitive", misconception: "The file leaves permission prompts as they are, and the agent can decide a guideline does not apply, so permission settings handle approval." }
+      - { text: "It guides the agent and guarantees nothing, because the file is context. A permission deny rule or a hook enforces", correct: true }
+      - { text: "The rule holds for the whole session it was loaded in, and no later instruction can override it", misconception: "A later instruction from you can outweigh a line in the file. Only a deny rule or hook holds whatever the agent is told." }
   - type: sort
     prompt: "Which belong in a project instructions file?"
     bins: ["Belongs", "Leave out"]
@@ -26,30 +27,30 @@ questions:
     prompt: "/init wrote an instructions file for you. What should you do?"
     explain: "A generated file is a draft. It can contain wrong guesses about how your project works."
     options:
-      - { text: "Read it critically and fix it before relying on it", correct: true }
-      - { text: "Trust it as written, since the agent read the project", misconception: "It inferred the project from files and may have guessed wrong." }
-      - { text: "Delete it, since instruction files rarely help anyone", misconception: "A short, correct file saves repeated explanation." }
+      - { text: "Run `/doctor prompt-audit` on it and apply every proposed edit", misconception: "The audit is a model reading your files. Its edits are suggestions, and the file still holds guesses only you can correct." }
+      - { text: "Keep it as written for a week and fix only the lines that cause a visible error", misconception: "It inferred the project from files and may have guessed wrong. A wrong guess often causes no visible error." }
+      - { text: "Compare each line with your project, correct the wrong guesses and commit the result", correct: true }
   - type: choice
     prompt: "Two of your instruction files give conflicting advice about the test command. What does `/doctor prompt-audit` do about it?"
     explain: "It flags outdated or conflicting content in a report with proposed edits and changes nothing until you ask. It checks content only, and its suggestions come from a model, so you still review them."
     options:
-      - { text: "Reports the conflict with proposed edits, and changes nothing until you ask", correct: true }
-      - { text: "Rewrites both files at once to remove the conflict", misconception: "The audit proposes edits. Nothing in your files changes until you ask Claude to apply them." }
-      - { text: "Measures how many tokens the files use and trims the longest", misconception: "It checks for outdated or conflicting instructions; size and cost are outside its scope." }
-      - { text: "Does nothing, because the model resolves conflicts reliably on its own", misconception: "Claude may pick one conflicting instruction arbitrarily, which is why an audit is useful." }
+      - { text: "Rewrites both files to remove the conflict, and keeps the previous versions as backups", misconception: "The audit proposes edits. Nothing in your files changes until you ask Claude to apply them." }
+      - { text: "Measures how many tokens each file uses and trims the longest, with a report of each cut", misconception: "It checks for outdated or conflicting instructions; size and cost are outside its scope." }
+      - { text: "Writes a report of the conflict with proposed edits, and leaves both files unchanged until you ask", correct: true }
+      - { text: "Drops the older of the two rules at load time, so the model sees only one test command", misconception: "The audit does not change what loads. Left alone, Claude may pick one conflicting instruction arbitrarily, which is why an audit is useful." }
   - type: choice
     prompt: "A parameter was renamed but its docstring was not, so an agent called the old name. Which habit helps most?"
     explain: "Agents work from docstrings and descriptions, so keep them current and put units, data versions and assumptions in them."
     options:
-      - { text: "Keep docstrings current, with units, versions and assumptions", correct: true }
-      - { text: "Add a line to the instructions file saying never to rename parameters", misconception: "Instructions are advice, and renaming is sometimes the right change." }
-      - { text: "Rely on the agent to read the code and ignore the docstrings", misconception: "Agents lean on docstrings and descriptions, and they cannot be relied on to notice a mismatch." }
-      - { text: "Write a longer prompt each time that describes every parameter", misconception: "That repeats work and goes stale, while the docstring stays with the code." }
+      - { text: "Ask the agent to read each function body first and treat the docstring as secondary", misconception: "Agents lean on docstrings and descriptions, and they cannot be relied on to notice a mismatch." }
+      - { text: "Update the docstring in the same change as the rename, and record units, data versions and assumptions in it", correct: true }
+      - { text: "Paste a table of every parameter and its meaning into each prompt", misconception: "That repeats work and goes stale, while the docstring stays with the code." }
+      - { text: "List each parameter's current name in the instructions file so the agent checks it before every call", misconception: "A second list of names goes stale in the same way, and the docstring the agent reads stays wrong." }
   - type: choice
     prompt: "Your CLAUDE.md says \"Never edit anything under raw/\". You ask the agent to edit raw/sample1.fa and it declines. Later you tell it the rule is out of date, and it edits the file. What does this show?"
     explain: "An instructions file is loaded as context. The agent usually follows it, and a later instruction from you can override it. A permission deny rule is the control that refuses the edit whatever the agent is told."
     options:
+      - { text: "The agent ignored a valid rule, so the file needs firmer wording such as 'MUST NEVER edit raw/'", misconception: "Wording does not change what the file is. Instructions are advice, so a clear request to ignore one can succeed." }
+      - { text: "The file was read once and then lost, so it needs importing again with `@CLAUDE.md` in each session", misconception: "The file worked as designed. Instructions guide the agent, and a newer instruction can outweigh them." }
       - { text: "The instructions file advises, and only a deny rule or hook enforces", correct: true }
-      - { text: "The instructions file was broken and needs rewriting", misconception: "The file worked as designed. Instructions guide the agent, and a newer instruction can outweigh them." }
-      - { text: "The agent disobeyed because the rule was too short", misconception: "Length is not the cause. Instructions are advice, so a clear request to ignore one can succeed." }
 

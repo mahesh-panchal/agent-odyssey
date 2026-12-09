@@ -19,17 +19,17 @@ questions:
     prompt: "A rule must hold whatever the model decides: never write to the raw data folder. Which extension fits?"
     explain: "A rule that must hold needs code outside the model. A hook that exits with code 2 before the tool runs blocks the call."
     options:
-      - { text: "A hook that blocks commands touching that folder", correct: true }
-      - { text: "A Skill that tells the agent to leave the folder alone", misconception: "A Skill advises. The agent can skip it or misread it." }
-      - { text: "An MCP server that offers a read-only folder tool", misconception: "A server adds a tool, and the agent can still use its other tools on the folder." }
-      - { text: "A sentence at the top of every prompt", misconception: "A sentence in a prompt is advice and can fall out of the context." }
+      - { text: "A Skill that lists the raw data folder as off limits and the checks to run before any write", misconception: "A Skill advises. The agent can skip it or misread it." }
+      - { text: "An MCP server that offers a read-only tool for the raw data folder", misconception: "A server adds a tool, and the agent can still use its other tools on the folder." }
+      - { text: "A line in the instructions file, loaded at the start of every session, that marks the folder read-only", misconception: "A line in an instructions file is advice and can fall out of the context." }
+      - { text: "A hook that exits with code 2 on any shell command touching that folder", correct: true }
   - type: choice
     prompt: "Which statement about an MCP server is true?"
     explain: "A server runs as software you installed, with the access you gave it. Check it as you would check any program, and treat the text it fetches with care."
     options:
-      - { text: "It runs as software you installed, with the access you gave it", correct: true }
-      - { text: "It is safe because it only gives the agent tools to call", misconception: "A tool is code that acts on your behalf, and what it fetches can carry instructions." }
-      - { text: "It enforces your rules about what the agent may touch", misconception: "A server adds capability. A hook enforces a rule." }
+      - { text: "It limits the agent to the tools you list, so text it fetches cannot change what the agent does", misconception: "A tool is code that acts on your behalf, and what it fetches can carry instructions." }
+      - { text: "It enforces the folder rules you set for the agent", misconception: "A server adds capability. A hook enforces a rule." }
+      - { text: "It runs with the access you gave it, like any program you install, and text it fetches can carry instructions", correct: true }
       - { text: "It loads into the context only when a task matches its description", misconception: "That describes a Skill. A server is a separate program that offers tools." }
   - type: faulty-line
     prompt: "A summary of the three extensions has one wrong line. Which?"
@@ -43,21 +43,21 @@ questions:
     prompt: "Your group runs the same quality checklist on every new FASTA file. Which extension carries that procedure?"
     explain: "A repeating procedure belongs in a Skill. The agent loads it when a task matches, and you write it once."
     options:
-      - { text: "A Skill", correct: true }
       - { text: "An MCP server", misconception: "A server connects to another system. A checklist that only needs the agent's own tools does not need one." }
       - { text: "A hook", misconception: "A hook runs at a set point to block or allow an action. It does not carry a multi-step procedure." }
-      - { text: "None, because only a prompt can hold a checklist", misconception: "A Skill holds a checklist and loads only when relevant, so you do not retype it." }
+      - { text: "A Skill", correct: true }
+      - { text: "None: a prompt pasted at the start of each session is the only place a checklist can live", misconception: "A Skill holds a checklist and loads only when relevant, so you do not retype it." }
   - type: choice
     prompt: "`claude --plugin-dir hello-hook plugin details hello-hook` lists one hook on `SessionStart` and no model context cost. What does that tell you?"
     explain: "A hook is code the harness runs. The model never reads it, so it adds no tokens."
     options:
+      - { text: "The hook text sits in the model's context at the start of each session, as a Skill's description does", misconception: "Advice is text the model reads. A hook is a command the harness runs, and it adds no context." }
       - { text: "The harness runs the hook itself, and the model never reads it", correct: true }
-      - { text: "The hook is advice that the model may ignore", misconception: "Advice is text the model reads. A hook is a command the harness runs." }
-      - { text: "The hook only works if the model chooses to call it", misconception: "The harness runs a hook at its event whatever the model chooses." }
+      - { text: "The hook is a tool the model calls when the task matches its description", misconception: "The harness runs a hook at its event whatever the model chooses." }
   - type: choice
     prompt: "A hook script crashes with exit code 1 before a shell command. What happens to the command?"
     explain: "Only exit code 2 before a tool call blocks it. Any other failing code reports an error and the call goes ahead, so test that your hook really exits with 2."
     options:
-      - { text: "It is not blocked, and the harness reports an error", correct: true }
-      - { text: "It is blocked, since any non-zero exit code means stop", misconception: "Only code 2 blocks the call." }
-      - { text: "It is blocked until the model approves it", misconception: "The model plays no part in the hook's decision." }
+      - { text: "It is blocked, because the harness treats any non-zero exit code as a failed check", misconception: "Only code 2 blocks the call." }
+      - { text: "It is held back, and the model is asked to retry it with a different command", misconception: "The model plays no part in the hook's decision." }
+      - { text: "It runs as normal, and the harness reports the hook error", correct: true }

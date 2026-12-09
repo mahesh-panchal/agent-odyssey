@@ -3,9 +3,9 @@ questions:
     prompt: "Why can a large set of tool definitions be a problem even before the agent does any work?"
     explain: "Tool definitions count toward the context window, and Anthropic says tool selection degrades with very many tools."
     options:
-      - { text: "Definitions take context and can make tool choice worse", correct: true }
-      - { text: "Tools may keep running in the background even when they are not called", misconception: "Tools run only when called. The cost is the definition text in the window." }
-      - { text: "The model might forget how to use any tool it has not seen before", misconception: "The issue is crowding and selection." }
+      - { text: "Connected servers keep polling in the background even when no tool is called, which slows every reply", misconception: "Tools run only when called. The cost is the definition text in the window." }
+      - { text: "The model keeps track of a fixed number of tool names, so extra definitions are dropped silently", misconception: "Extra definitions crowd the window and blur the choice between tools. Nothing is dropped silently." }
+      - { text: "The definitions take up context before any work starts, and tool choice gets worse as their number grows", correct: true }
   - type: sort
     prompt: "Which approach fits each task best?"
     bins: ["Plain script", "Single call", "Agent"]
@@ -20,9 +20,10 @@ questions:
     prompt: "What does Anthropic's article on agents advise as a starting point?"
     explain: "The article says to start with the simplest solution, and that for many uses one well-prepared call is enough."
     options:
-      - { text: "Start with the simplest solution that works", correct: true }
-      - { text: "Build an agent first and simplify later if it costs too much", misconception: "The advice runs the other way: start simple and add complexity when it pays." }
-      - { text: "Usually use several agents, since one rarely handles real tasks", misconception: "The article warns about cost and compounding errors from autonomy." }
+      - { text: "Build one agent with a stopping condition first, and fall back to a script if it proves too slow", misconception: "The advice is to start with the simplest solution and add complexity when it pays. An agent is already the complex end." }
+      - { text: "Give one agent every available tool at the start, then prune the toolset once you have measured its cost", misconception: "The article warns about cost and compounding errors from autonomy, and an agent with every tool starts at the expensive end." }
+      - { text: "Start with the simplest solution that meets the need, often one well-prepared call, and add complexity when measurement shows it pays", correct: true }
+      - { text: "Split the work across several specialist agents from the outset, one per tool, so each stays focused", misconception: "The article warns about cost and compounding errors from autonomy. More agents are justified only where the work splits into independent parts." }
   - type: match
     prompt: "Match each term to its meaning in Anthropic's article."
     explain: "In a workflow the code sets the path. In an agent the model decides its own steps and tool use."

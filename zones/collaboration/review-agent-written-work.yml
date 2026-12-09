@@ -12,21 +12,24 @@ questions:
     prompt: "In a diff, a test's expected value changed from 60 to 20 in the same commit that fixed a function. What is the best reviewer response?"
     explain: "A test edited to match new output may mean the test was weakened to pass. Ask why the expected value changed."
     options:
-      - { text: "Ask why the value changed and what shows 20 is correct", correct: true }
-      - { text: "Approve, because the tests pass and the function was clearly fixed", misconception: "Tests that were edited to pass do not show the function is correct." }
-      - { text: "Ask them to put the value back to 60, since tests must never be edited", misconception: "Tests can legitimately change when the expected behaviour changes. What matters is an independent reason for the new value." }
+      - { text: "Run the full suite on your own machine and approve once it is green, since the fix is in the same commit", misconception: "A test edited to match the new output passes by construction. A green suite does not show the function is correct." }
+      - { text: "Ask the author to restore 60 and fix the function until the original test passes, since a committed test is the fixed reference for the code", misconception: "Tests can legitimately change when the expected behaviour changes. What matters is an independent reason for the new value." }
+      - { text: "Ask why the expected value changed, and what independent evidence shows that 20 is correct", correct: true }
+      - { text: "Approve if the commit message mentions the new expected value and the diff stays small", misconception: "A message that records the change is a claim. It is not evidence that 20 is correct." }
   - type: choice
     prompt: "A reviewer asks you to explain why a branch exists, and you cannot. What does that tell you?"
     explain: "A fair question that you cannot answer means you do not yet understand your own change."
     options:
-      - { text: "You are not ready to send it, so go and understand or remove it", correct: true }
-      - { text: "The reviewer is asking about something that does not matter much", misconception: "Explaining the reason for a line is an ordinary expectation of any author." }
-      - { text: "It can stay, because the tests pass", misconception: "Passing tests do not explain why the code exists. Explaining the reason is an ordinary expectation of any author." }
+      - { text: "Paste the agent's own explanation into your reply, since it wrote the branch and knows why it exists", misconception: "You cannot vouch for a reason you have not understood. Explaining the reason for a line is an ordinary expectation of any author." }
+      - { text: "Reply that the branch is covered by the existing tests, since that shows it is needed", misconception: "Passing tests do not explain why the code exists. Explaining the reason is an ordinary expectation of any author." }
+      - { text: "The change is not ready to send, so work out why the branch exists or remove it", correct: true }
+      - { text: "Treat the question as a style preference, and reply that you will revisit it in a later change", misconception: "Explaining the reason for a line is an ordinary expectation of any author." }
   - type: choice
     prompt: "A diff lowers a threshold from 30 to 20 and changes a test's check from `== 2` to `>= 0`. The message says \"refactored, tests pass\". Which comment is best?"
-    explain: "It is specific, names both changes and asks for evidence a reviewer can check. The other two either accept the claim or attack the author."
+    explain: "It is specific, names both changes and asks for evidence a reviewer can check. The others accept the claim, miss the weakened test or aim at the author."
     options:
+      - { text: "The refactor reads cleanly and CI is green, so I am happy to merge once the changelog mentions the new helper.", misconception: "The test passes because it was changed. It no longer checks the count." }
+      - { text: "Please confirm you read the agent's output line by line, and note in the pull request which parts it wrote.", misconception: "The aim is better work. A comment on the change with a request for evidence keeps the tone friendly and exact." }
+      - { text: "The new `>= 0` check makes the test robust to input changes, so only the unused normalise_counts needs a comment before merge.", misconception: "`>= 0` passes whatever the code returns. The test is weakened and the threshold change goes unquestioned." }
       - { text: "The cutoff moved from 30 to 20 and the test now accepts any count. Which test shows count_hits still returns 2 for these rows?", correct: true }
-      - { text: "Tests pass, so this looks fine to merge.", misconception: "The test passes because it was changed. It no longer checks the count." }
-      - { text: "You clearly did not read what the agent wrote.", misconception: "The aim is better work. A comment on the change with a request for evidence keeps the tone friendly and exact." }
 

@@ -13,35 +13,37 @@ questions:
     prompt: "You put an LLM call inside a pipeline step that cleans species names. What must you do that you would not for a plain script?"
     explain: "The step is no longer deterministic, so you need to check outputs and record which model produced them."
     options:
-      - { text: "Validate outputs and record the model and version, since runs can differ", correct: true }
-      - { text: "Write one unit test once, since the function will behave the same every time", misconception: "An LLM call can return different text each time and can be wrong, so one test proves little." }
-      - { text: "Run it once, cache the result for reuse, and skip checking it afterwards", misconception: "Caching a wrong answer preserves the error. Validate it first." }
+      - { text: "Write one unit test with a fixed example and rely on it for later runs, since the step is a function", misconception: "An LLM call can return different text each time, so one passing test proves little." }
+      - { text: "Log the prompt text with each run, since the prompt is enough to reproduce the output", misconception: "The same prompt can give different output. Record the model and version, and check each output." }
+      - { text: "Check each output against its input and record the exact model and version, since runs can differ", correct: true }
+      - { text: "Cache each answer by input so that reruns return the same text and need no further checks", misconception: "Caching a wrong answer keeps the error. Each output needs checking first." }
   - type: choice
     prompt: "A published trained model predicts protein domains with a measured accuracy on a benchmark. When is it reasonable to trust it?"
     explain: "A trained model's accuracy applies to the kind of data it was validated on."
     options:
-      - { text: "On data similar to what it was validated on, with spot-checks", correct: true }
-      - { text: "On any organism, since the benchmark score already covers them", misconception: "Accuracy does not transfer automatically to very different data." }
-      - { text: "Only if an LLM independently reaches the same answer", misconception: "An LLM agreeing is not validation." }
+      - { text: "On any organism, since the benchmark accuracy was measured on a held-out test set", misconception: "A held-out set is still the same kind of data. Accuracy does not transfer automatically to very different data." }
+      - { text: "On data of the kind it was validated on, spot-checking a few results by hand", correct: true }
+      - { text: "Only when an LLM given the same sequence reports the same domains", misconception: "An LLM agreeing is no validation. It is a different kind of tool with its own errors." }
   - type: choice
     prompt: "A rule is exact and known (rename columns by a fixed mapping). Which is best?"
-    explain: "When you know the rule, writing it down gives a result you can read and rerun."
+    explain: "When you know the rule, writing it down gives a result you can read and rerun. A model call adds cost, variation and silent changes."
     options:
-      - { text: "A short script, perhaps LLM-drafted and then tested", correct: true }
-      - { text: "Paste the table into a chat and ask it to rename the columns", misconception: "That is slow, unrepeatable and might alter values silently." }
-      - { text: "Train a small model on examples of old and new names", misconception: "Training is overkill for a rule you can write in one line." }
+      - { text: "Run an LLM call inside the pipeline step, with the model and version recorded", misconception: "A model call makes the step non-deterministic, so each output would need its own checks, and a plain mapping needs none." }
+      - { text: "Paste the table into a chat and have the model rename the columns, then compare row counts", misconception: "A row count does not show whether values changed, and the run cannot be repeated exactly." }
+      - { text: "Train a small classifier on old and new names and validate it on held-out names", misconception: "Training is a heavy step for a rule you can write in a few lines." }
+      - { text: "A short script that applies the mapping, drafted by an LLM if you like and tested on a few columns", correct: true }
   - type: choice
     prompt: "A lab must rename 5,000 sample IDs to one fixed pattern. What do you try first?"
     explain: "Ask first whether a script, a fixed workflow or a smaller model does the job. A known rule suits a script: cheap, repeatable and unchanged by provider updates."
     options:
-      - { text: "A short script that applies the rule", correct: true }
-      - { text: "A large hosted model with a carefully written prompt", misconception: "A large model costs more per run, can vary between runs, and may change when the provider updates it." }
-      - { text: "An agent that can run commands in the folder", misconception: "An agent adds risk and cost for a task whose rule is already known." }
-      - { text: "A fine-tuned model trained on a few sample renames", misconception: "Training is a heavy step for a rule you can already write down exactly." }
+      - { text: "A large hosted model given the pattern and three worked examples, with each batch counted afterwards", misconception: "A large model costs more per run, can vary between runs and may change when the provider updates it." }
+      - { text: "An agent that runs commands in the folder, working on a copy of the data", misconception: "An agent adds cost and a wider reach for a task whose rule is already known." }
+      - { text: "A fine-tuned model trained on a few hundred sample renames", misconception: "Training is a heavy step for a rule you can already write down exactly." }
+      - { text: "A short script that applies the pattern to all 5,000 IDs, with the IDs counted before and after", correct: true }
   - type: choice
     prompt: "In the exercise, a model may turn `E. coli K-12` into `Escherichia coli`. What is the lesson?"
-    explain: "The output looks right and has lost the strain. Compare the output with the input, as `paste` does."
+    explain: "The output looks right and has lost the strain. Compare the output with the input, as `paste` does. Rerunning or asking the model gives no check."
     options:
+      - { text: "Run the model twice and keep the names on which both runs agree", misconception: "A rerun can repeat the same lost strain. Only a comparison with the input shows what was lost." }
       - { text: "The output can look correct and drop information, so compare it with the input", correct: true }
-      - { text: "The script is always better, because it never needs checking", misconception: "A script also needs a check. Here its unchanged lines showed you what it did not handle." }
-      - { text: "A second run of the model will catch the lost strain", misconception: "A rerun can repeat the same output. Only a comparison with the input shows what was lost." }
+      - { text: "Ask the model to list the names it guessed and review only those", misconception: "You cannot tell from the output alone whether the model guessed, and its own list of guesses is more output of the same kind." }

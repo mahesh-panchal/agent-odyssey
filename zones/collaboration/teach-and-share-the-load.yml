@@ -3,9 +3,9 @@ questions:
     prompt: "A colleague wants to learn how to use an agent. Where do you start?"
     explain: "Start from their real problem, and put verification habits ahead of clever prompting."
     options:
-      - { text: "Their actual task, and how they will check the result", correct: true }
-      - { text: "A walkthrough of the advanced prompting tricks you rely on", misconception: "Tricks without checks produce confident errors faster." }
-      - { text: "A demo of the biggest time saving you have had so far", misconception: "Speed without verification is exactly the worry sceptics have." }
+      - { text: "A tour of the agent's settings, permissions and extensions, so they understand the tool before they use it", misconception: "Tool detail without a task and a check produces confident errors. The tool comes later." }
+      - { text: "A short course on writing precise prompts with worked examples, so their requests are specific from the first try", misconception: "Better prompts without checks produce confident errors faster." }
+      - { text: "Their own analysis problem, and how they will check what the agent returns", correct: true }
   - type: sort
     prompt: "Which protects your own learning?"
     bins: ["Protects learning", "Erodes learning"]
@@ -19,55 +19,55 @@ questions:
     prompt: "You finished a project mostly with an agent and it feels like not really your work. What helps most?"
     explain: "Ownership grows from your decisions and your understanding, so build those and credit the agent's part openly."
     options:
-      - { text: "Be able to explain each step, and keep notes on your decisions", correct: true }
-      - { text: "Redo the whole project by hand to prove it is yours", misconception: "Redoing everything repeats the work. Decisions and understanding are what make a result yours." }
-      - { text: "Leave out the agent's role so the work looks like yours", misconception: "Hiding the agent's role misleads readers and tends to deepen the feeling." }
+      - { text: "Be able to explain and defend each step, and keep a short log of your decisions", correct: true }
+      - { text: "Repeat the whole analysis by hand in a second notebook, so every result has your own run behind it", misconception: "Redoing everything repeats the work. Decisions and understanding are what make a result yours." }
+      - { text: "Credit the agent in the acknowledgements only, so the methods describe your own decisions", misconception: "Credit the agent's part plainly in the methods or commit messages. Hiding it misleads readers and tends to deepen the feeling." }
   - type: choice
     prompt: "You can easily start five agent tasks before lunch. What limits sensible work?"
     explain: "The bottleneck is review capacity. Work you cannot review is a risk."
     options:
-      - { text: "How much of their output you can actually review", correct: true }
-      - { text: "How many your computer can run at once", misconception: "Machine capacity is not the bottleneck. Your attention is." }
-      - { text: "The number of tasks you can think of to give them", misconception: "Starting is cheap. Checking is the cost." }
+      - { text: "How many tasks you can write a clear prompt for before lunch", misconception: "Starting is cheap. Checking is the cost." }
+      - { text: "How many of the agents' outputs you can properly review today", correct: true }
+      - { text: "How many agent sessions your machine and your plan's rate limits allow at once", misconception: "Machine capacity is not the bottleneck. Your attention is." }
   - type: choice
     prompt: "A collaborator sees you drafted an analysis in minutes and asks for the finished, checked version tomorrow. What helps most?"
     explain: "Drafting got faster. Checking takes the time it always took, so the agreed date needs to include it."
     options:
-      - { text: "Share how long checking takes and agree a date with review in it", correct: true }
-      - { text: "Agree to tomorrow and trim the checks to meet it", misconception: "Skipped checks move the cost to whoever finds the error later." }
-      - { text: "Send the draft as finished and fix problems as they come in", misconception: "Unchecked output looks reviewed once it reaches others." }
+      - { text: "Agree to tomorrow and run your checks in parallel with the agent's next draft, so none of the time is lost", misconception: "Reading, checking and making sense of the result take the time they take. Running them alongside other work does not shorten them." }
+      - { text: "Agree to tomorrow, send the draft with a changelog, and fix any errors your collaborator reports", misconception: "Skipped checks move the cost to whoever finds the error later." }
+      - { text: "Say how long the draft took and how long checking takes, and agree a date with review time in the estimate", correct: true }
   - type: choice
     prompt: "Your drafts have begun to sound like everyone else's. What helps most?"
     explain: "Your own words first keep the voice yours, and the agent can still check structure and consistency."
     options:
-      - { text: "Draft in your own words, read it aloud, then use the agent for structure checks", correct: true }
-      - { text: "Ask the agent to write it all, then pick the best of several versions", misconception: "Choosing among generic drafts still leaves the voice generic." }
-      - { text: "Stop writing emails and letters yourself and let the agent send them", misconception: "Handing over your correspondence removes your voice where collaborators most expect it." }
+      - { text: "Give the agent three samples of your earlier writing and have it draft in that style, then edit lightly", misconception: "The first version in the agent's hands drifts towards a general style. Write the first version in your own words." }
+      - { text: "Draft in your own words, read it aloud, then use the agent for structure and consistency checks", correct: true }
+      - { text: "Ask the agent for three drafts in different tones, and edit the one closest to your voice", misconception: "Editing a generic draft still leaves the voice generic." }
   - type: choice
     prompt: "Checking agent drafts fills your week and the design work gets squeezed. What helps most?"
     explain: "Routine drafting can go to the agent while you keep the creative decisions and give checking its own time."
     options:
-      - { text: "Keep the question and interpretation, and schedule checking as real work", correct: true }
-      - { text: "Let the agent choose the study design, since you will check it afterwards", misconception: "Design is the creative core, and checking a design after the fact is weaker than making it." }
-      - { text: "Check only the parts that look unusual, to save time", misconception: "Plausible-looking errors do not look unusual, so a partial check misses them." }
+      - { text: "Let the agent draft the study design options and pick the strongest, then spend your hours checking the analysis", misconception: "Design is the creative core, and checking a design after the fact is weaker than making it." }
+      - { text: "Concentrate the checking on the sections that look unusual and skim the routine ones", misconception: "Plausible-looking errors do not look unusual, so a partial check misses them." }
+      - { text: "Keep the question and the interpretation, and schedule checking as real work in your calendar", correct: true }
   - type: choice
     prompt: "You are unsure which method suits your data. How do you keep your own judgement in practice?"
     explain: "Deciding first gives you a call to compare with the second opinion."
     options:
-      - { text: "Write down your choice, then ask for a second opinion and compare", correct: true }
-      - { text: "Ask the agent first, then adopt its choice if it sounds convincing", misconception: "Convincing wording is not evidence, and an early answer anchors your own thinking." }
-      - { text: "Never ask for a second opinion, so your judgement stays pure", misconception: "A second opinion is useful when you decided first, and refusing all help discards a good check." }
+      - { text: "Ask the agent for a comparison of three methods and their assumptions, then choose the best supported", misconception: "An early answer anchors your own thinking, and convincing wording is not evidence." }
+      - { text: "Decide on a method and write it down with your reasons, then ask for a second opinion and compare", correct: true }
+      - { text: "Ask two different models independently and go with the method they agree on", misconception: "You still have no call of your own to compare with, and two models can agree on a weak method." }
   - type: choice
     prompt: "A colleague chooses not to use LLMs. How do you respond?"
     explain: "People can be excellent collaborators and reviewers without using the tools."
     options:
-      - { text: "Respect it, and make your work reviewable without any tool", correct: true }
-      - { text: "Keep explaining the benefits until they are ready to try it", misconception: "Pressure damages trust." }
-      - { text: "Route your reviews to LLM users, who can better judge the work", misconception: "Reviewing does not need the tool. Their review is valuable, and excluding them removes a good independent check." }
+      - { text: "Share your agent workflow in the team channel each week so they can see what they are missing", misconception: "Pressure damages trust. Welcome the opt-out." }
+      - { text: "Ask an LLM user to review the agent-assisted parts, since they know how those failures look", misconception: "Reviewing does not need the tool. Their review is valuable, and excluding them removes a good independent check." }
+      - { text: "Respect their choice, and write up your work so a reader can follow and check it without any LLM tool", correct: true }
   - type: choice
     prompt: "In the pair exercise, why does the colleague count `seq2` by hand before the script runs?"
     explain: "A prediction made first shows the colleague where their expectation and the output differ."
     options:
       - { text: "A prediction made first makes the difference between hand count and output visible", correct: true }
-      - { text: "It saves time, because the script then needs no run", misconception: "The script still runs. The hand count is what you compare it with." }
-      - { text: "It proves the colleague can count faster than an agent", misconception: "Speed is not the point. The prediction gives them something to check the output against." }
+      - { text: "It records a baseline for timing, so you can compare the hand-count minutes with the script's run time", misconception: "Speed is not the point. The prediction gives them something to check the output against." }
+      - { text: "It produces a reference answer that replaces the need to run the script on later data", misconception: "The script still runs on every input. The hand count is what you compare it with." }

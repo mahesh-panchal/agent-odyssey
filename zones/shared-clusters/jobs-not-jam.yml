@@ -13,26 +13,26 @@ questions:
     prompt: "You have `Bash(scancel -u *)` in `deny`. How far can you rely on it to protect your other jobs?"
     explain: "Bash rules are not a security boundary, so a differently spelled command (scancel --me, --name, --state, --partition) can slip past. A single ask rule on scancel * is the net. For enforcement use a PreToolUse hook; the sandbox limits files and network, not Slurm commands."
     options:
-      - { text: "Partly: a rewritten command can slip past the pattern", correct: true }
-      - { text: "Fully, because deny rules are checked before any other rule", misconception: "Deny does come first in order, but the pattern still has to match the command that actually runs." }
-      - { text: "Fully, provided the rule is in the user settings file", misconception: "File location sets scope and leaves strength unchanged. The matching limitation applies everywhere." }
-      - { text: "Not at all, because deny only matches the first command of a compound line", misconception: "Ask and deny rules apply to every part of a compound command. The weakness is differently spelled commands, and a compound line changes nothing." }
+      - { text: "Fully: deny rules take priority over allow and ask, so no spelling of the command gets through", misconception: "Deny does come first in order, but the pattern still has to match the command that actually runs." }
+      - { text: "Fully: the sandbox blocks Slurm commands whenever a deny rule exists", misconception: "The sandbox limits files and network, not Slurm commands. Bash rules are not a security boundary." }
+      - { text: "Hardly at all: a deny rule matches only the first command of a compound line such as `cd x && scancel -u me`", misconception: "Ask and deny rules apply to every part of a compound command. The weakness is differently spelled commands, and a compound line changes nothing." }
+      - { text: "Partly: it matches the words `scancel -u`, so `scancel --me` or `--name` can slip past, and an ask rule on `scancel *` is the net", correct: true }
   - type: choice
     prompt: "An agent is told to `/loop` a `squeue` check every 30 seconds for an overnight run. Which cost adds up on every poll, even while the session sits idle?"
     explain: "Each firing sends the full context again and keeps spending tokens, even when the session is idle. A sleep-style loop at that rate also hits the scheduler, so prefer sbatch --wait or a poll about once a minute."
     options:
-      - { text: "Every poll resends the whole conversation and costs tokens", correct: true }
-      - { text: "Slurm refuses squeue calls more often than once a minute", misconception: "Slurm can rate-limit sustained high request rates per user, but there is no such fixed limit. The main problem here is the token cost of each poll." }
-      - { text: "Loops only fire while you are watching the session, so the run is not monitored", misconception: "Scheduled tasks fire on their interval even while the session is idle. That is exactly why they keep spending." }
-      - { text: "The squeue output is too long to fit in the context window", misconception: "The cost comes from resending the whole conversation with every poll, whatever the size of one squeue listing." }
+      - { text: "Slurm blocks any user who sends more than two `squeue` calls a minute, so the run loses its monitor", misconception: "Slurm can rate-limit sustained high request rates per user, but there is no such fixed limit. The main problem is the token cost of each poll." }
+      - { text: "Each poll sends the full conversation again, so tokens are spent on every firing even while the session is idle", correct: true }
+      - { text: "Loops fire only while you are watching the session, so an unattended run goes unmonitored and costs nothing", misconception: "Scheduled tasks fire on their interval even while the session is idle. That is exactly why they keep spending." }
+      - { text: "Each `squeue` listing stays in the window, so after a few hundred polls it overflows and the session must restart", misconception: "The cost comes from resending the whole conversation with every poll, whatever the size of one listing." }
   - type: choice
     prompt: "An agent submitted a job with `sbatch --parsable --wait`, and the agent's tool call timed out after ten minutes. What should it do?"
     explain: "The job is probably still running, so resubmitting would duplicate it. State from sacct is the evidence. Also, --wait passes the job's exit code through, but a signal-killed job gives 1."
     options:
-      - { text: "Check State with sacct --jobs=<id> before doing anything else", correct: true }
-      - { text: "Submit the job again, because the first wait failed on its own", misconception: "A timed-out wait is the tool's limit, not the job failing. A resubmit runs the work twice on shared resources." }
-      - { text: "Poll squeue every few seconds until the job leaves the queue", misconception: "Tight polling loads the scheduler. Poll about once a minute at most, scoped to the job, or wait in the background." }
-      - { text: "Treat it as success, because sbatch exited without an error message", misconception: "The wait never returned, so there is no exit code. Even a returned code is weak proof: confirm State with sacct." }
+      - { text: "Run `squeue --user=$USER` once a minute until the job leaves the queue, then report success", misconception: "A job that has left the queue may have failed or timed out. Only the State from sacct says which." }
+      - { text: "Cancel it with `scancel <id>` and resubmit with a longer `--time`", misconception: "The job is probably still running, and nothing shows it ran out of time. Cancelling destroys the work." }
+      - { text: "Resubmit it in the background with `--wait`, so the second run's exit code settles whether it worked", misconception: "A resubmit runs the work twice on shared resources. A timed-out wait is the tool's limit, not the job failing." }
+      - { text: "Query the job's State with `sacct --jobs=<id>` and decide what to do from that", correct: true }
   - type: faulty-line
     prompt: "A teaching permission block for a cluster project. The agent may read job status alone, and you approve every submission and cancellation. Which line breaks that split?"
     explain: "Allowing sbatch means the agent can submit jobs without asking you. Submission should be in ask."

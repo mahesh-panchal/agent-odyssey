@@ -20,10 +20,10 @@ questions:
     prompt: "An agent's rewrite of a samplesheet parser looks wrong, and you have no tests. What do you do first?"
     explain: "Without a way to verify, you cannot tell whether a stronger model or higher effort improved anything. Build the check first, then climb."
     options:
-      - { text: "Write a check, such as a row-count comparison", correct: true }
-      - { text: "Switch to the strongest model, then ask the same question again", misconception: "Without a check you cannot see whether the new answer is better, so the extra cost buys nothing you can verify." }
-      - { text: "Set effort to the maximum level, then ask the same question again", misconception: "Higher effort adds thoroughness and cost, and gives you no way to judge the result." }
-      - { text: "Ask the same agent to read its own code and confirm it", misconception: "A re-read by the same model can share the original mistake, so it is not an independent check." }
+      - { text: "Move the task to the next model tier up and send the same prompt again", misconception: "Without a check you cannot see whether the new answer is better, so the extra cost buys nothing you can verify." }
+      - { text: "Raise effort to `high` in a fresh session and compare the two parsers by reading both", misconception: "Higher effort adds thoroughness and cost, and reading two outputs by eye gives you no way to judge which is right." }
+      - { text: "Ask the same agent to re-read its parser and list any defects it finds", misconception: "A re-read by the same model can share the original mistake, so it is not an independent check." }
+      - { text: "Count the rows and compare the sample IDs in the parser's output with the input samplesheet, using a short script", correct: true }
   - type: faulty-line
     prompt: "Which line in this delegation plan will most likely go wrong?"
     explain: "The built-in Explore and Plan subagents skip CLAUDE.md, so rules in it do not reach them. State the rule in the task you hand them."

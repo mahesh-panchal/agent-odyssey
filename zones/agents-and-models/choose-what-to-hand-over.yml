@@ -12,19 +12,19 @@ questions:
       - { text: "Let a read-only agent open the data folder and summarise it", bin: "Real rows would leave", misconception: "Read-only limits what the agent changes. It still sends what it reads." }
   - type: choice
     prompt: "An analyst runs an agent in plan mode on a copy of the database. What does the read-only part protect them from?"
-    explain: "Plan mode limits what the agent does. Reading still happens, so the contents it reads are sent to the provider."
+    explain: "Plan mode limits what the agent does to your files. Reading still happens, so the contents it reads are sent to the provider."
     options:
-      - { text: "Edits to your files, while what the agent reads is still sent", correct: true }
-      - { text: "Anything leaving the machine, because a read-only agent cannot write anything", misconception: "Read-only restricts actions. Reading is the step that sends data." }
-      - { text: "Network use, because plan mode blocks calls to outside services", misconception: "Plan mode limits actions such as editing. It has no say over where the content it reads is sent." }
+      - { text: "Network calls to outside services; the contents it reads still go to the provider", misconception: "Plan mode limits actions such as editing. It says nothing about network calls, and the contents it reads are sent." }
+      - { text: "Edits to your files; the contents it reads still go to the provider", correct: true }
+      - { text: "Data leaving the machine; the contents it reads stay on the copy", misconception: "A copy protects the original from edits. Anything the agent reads is sent to the provider." }
   - type: choice
     prompt: "You want tests for one function in a private pipeline repository that holds no personal data. What is the lowest step at which the agent writes the tests?"
-    explain: "Pasting the one function is a small allowed extract (step 3), and you apply the tests yourself. Giving an agent edit rights is step 5, and uploading the repository sends everything in it."
+    explain: "Pasting the one function is a small allowed extract (step 3), and you apply the tests yourself. Steps 4 and 5 send everything the agent reads, and an upload sends the whole repository."
     options:
-      - { text: "Paste the one function and apply the tests yourself", correct: true }
-      - { text: "Give an agent edit rights in the repository so it can run everything", misconception: "That is step 5, which hands over far more than the job needs. Work up to it only on a copy, with an undo and limits." }
-      - { text: "Upload the whole repository so the model sees the full context", misconception: "Everything uploaded is sent. The task needs only one function." }
-      - { text: "Use no LLM at all, since the code is private", misconception: "Step 0 is lower, and it does not do the job. A small allowed extract does, and the code holds no personal data." }
+      - { text: "Give an agent edit rights on a copy of the repository, with git as the undo", misconception: "That is step 5. It sends everything the agent reads and whatever its commands send, and the task needs one function." }
+      - { text: "Upload the repository without its data folders and ask for tests", misconception: "Everything uploaded is sent. The task needs one function." }
+      - { text: "Paste the one function into a chat and apply the tests it writes yourself", correct: true }
+      - { text: "Run a read-only agent in plan mode on a copy and apply its suggested tests yourself", misconception: "That is step 4. The agent reads the whole copy and all of it is sent, to write tests for one function." }
   - type: match
     prompt: "Match each step to what leaves your machine."
     explain: "The step sets what the tool can do, and what you type, paste, upload or let it read sets what leaves."
@@ -37,35 +37,38 @@ questions:
     prompt: "The organisation pays for an organisation account. A colleague wants to use a personal Pro account for the same report data. What matters most?"
     explain: "The two kinds of account have different documented terms, such as the training setting and retention. Use the account your organisation approved for that data."
     options:
-      - { text: "The terms may differ by account type, so use the approved one", correct: true }
-      - { text: "The terms are the same, because both accounts talk to the same model", misconception: "Terms belong to the plan and the account type, and the model name does not decide them." }
-      - { text: "A personal account is safer, because no administrator is involved in it", misconception: "Fewer people involved does not make an account approved for that data." }
+      - { text: "Use either account, because both reach the same model and the model sets the data terms", misconception: "Terms belong to the plan and the account type. The model name does not decide them." }
+      - { text: "Use the personal Pro account with training switched off, because that matches the organisation account's terms", misconception: "Retention, administrator access and approval still differ by account type, so one setting does not make the accounts match." }
+      - { text: "Use the account your organisation approved for that data, because terms differ by account type", correct: true }
+      - { text: "Use the personal account in an incognito chat, because incognito keeps nothing on the provider's side", misconception: "Incognito chats are kept for 30 days by default, and the account is still not approved for that data." }
   - type: choice
     prompt: "Which statement about incognito chats is correct?"
-    explain: "Incognito chats are not used for training and are still kept for 30 days by default, so they are not a place for data that must never leave."
+    explain: "Incognito chats are not used for training and are still kept for 30 days by default. Flagged chats can be kept longer, so they are no place for data that must never leave."
     options:
-      - { text: "Not used for training, and still kept for 30 days by default", correct: true }
-      - { text: "They leave nothing on the provider's side once the chat has ended", misconception: "The page gives a 30-day default retention." }
-      - { text: "They are deleted from the provider as soon as the window closes", misconception: "Deletion takes up to 30 days, and flagged chats may be kept longer." }
+      - { text: "Not used for training, and deleted from the provider's storage when the chat window closes", misconception: "Deletion takes up to 30 days, and flagged chats can be kept longer." }
+      - { text: "Used for training unless you switch the setting off, and kept for 30 days by default", misconception: "Incognito chats are not used for training." }
+      - { text: "Not used for training, and kept for 5 years like other consumer chats unless you delete them", misconception: "The 5-year figure applies to chats with the training setting on. Incognito chats are kept for 30 days by default." }
+      - { text: "Not used for training, kept for 30 days by default, and flagged chats can be kept longer", correct: true }
   - type: choice
     prompt: "An archivist must clean a sample sheet with controlled health metadata. Which request keeps the real values at home?"
-    explain: "Headings and invented rows that copy the mess are enough for a model to write a script. You run it on the real sheet, so the values never leave."
+    explain: "Headings and invented rows that copy the mess are enough for a model to write a script. You run it on the real sheet, so the values never leave. Pasted rows, uploads and anything an agent reads are sent."
     options:
-      - { text: "Describe the mess, give headings and invented rows, and run the script it writes yourself", correct: true }
-      - { text: "Upload the whole sheet to the model and ask it to harmonise all the values in it", misconception: "An upload is sent to the provider, and a model asked to harmonise values can invent plausible ones." }
-      - { text: "Paste the first ten rows to show it the problem, and keep the other rows back", misconception: "Those ten rows still leave, and the agreement forbids sharing the values." }
-      - { text: "Ask it to fill in the missing metadata from whatever it can infer from the rest", misconception: "Inferred values are made up. The sheet needs a record of what each value really was." }
+      - { text: "Paste the first ten rows with the sample identifiers replaced by codes, and run the script it writes yourself", misconception: "Those rows still leave, the health values are the controlled part, and the agreement forbids sharing them." }
+      - { text: "Upload the sheet to the organisation account that does not train on inputs and ask the model to harmonise the values", misconception: "An upload is sent to the provider whatever the account, and a model asked to harmonise values can invent plausible ones." }
+      - { text: "Describe the mess, give headings and invented rows that copy it, and run the script it writes on the real sheet yourself", correct: true }
+      - { text: "Run a read-only agent in plan mode on a copy of the sheet and ask it to propose a mapping", misconception: "Plan mode limits edits. The agent still reads the values, and what it reads is sent." }
   - type: choice
     prompt: "A table holds pseudonymised participant codes (codes that replace names) and a strict data agreement. What is the typical starting point?"
-    explain: "Pseudonymised codes still count as personal data under GDPR. The typical starting point is steps 0 to 2 with invented rows only. Your agreement and data steward decide, and they can be stricter."
+    explain: "Pseudonymised codes still count as personal data under GDPR. The typical starting point is steps 0 to 2 with invented rows. Your agreement and data steward decide, and they can be stricter."
     options:
-      - { text: "Steps 0 to 2, with invented rows only", correct: true }
-      - { text: "Step 3, pasting a small extract of real rows", misconception: "Pasted real rows are sent to the provider, and the codes are still personal data." }
-      - { text: "Any step, because codes are not names", misconception: "Pseudonymised codes still count as personal data." }
+      - { text: "Step 3, with a local model on the real table", misconception: "A local model is step 3. For personal data it is allowed only where your agreement says so." }
+      - { text: "Steps 1 to 3, because pseudonymised data is not classed as personal data", misconception: "Pseudonymised codes still count as personal data." }
+      - { text: "Step 4 on a copy, because a read-only agent cannot change the table", misconception: "Read-only limits edits. The agent still reads the rows and they are sent." }
+      - { text: "Steps 0 to 2, with invented rows in place of the real ones", correct: true }
   - type: choice
     prompt: "You ran a step 2 task with the schema and invented rows, then paste the query results back into the chat so the model can explain them. Which step is it now?"
     explain: "Pasting results back sends those rows too, which makes it step 3. Check what the results hold, including small counts for rare groups, before you paste."
     options:
+      - { text: "Still step 2, because the rows come from a query you wrote and ran yourself", misconception: "Running the query yourself keeps the rows home until you paste them into the chat." }
       - { text: "Step 3, because the pasted result rows are now sent", correct: true }
-      - { text: "Still step 2, because you only ran the query yourself", misconception: "Running the query yourself keeps the rows home until you paste them back." }
-      - { text: "Step 1, because the chat holds only words", misconception: "Pasted results are data, so the prompt is no longer words alone." }
+      - { text: "Still step 2, because the pasted results are only counts and summaries", misconception: "Results are real rows from the database. Small counts can single people out." }

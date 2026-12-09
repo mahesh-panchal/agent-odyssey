@@ -11,17 +11,18 @@ questions:
     prompt: "A Skill scores 100% with it and 100% without it. What does that tell you?"
     explain: "The measure is the difference. No difference means the Skill adds nothing for this case, perhaps because the model already does it."
     options:
-      - { text: "For this case the Skill adds nothing you can measure", correct: true }
-      - { text: "The Skill is excellent and should be kept as it is", misconception: "A high score both ways means the model passes without help, so the Skill is not responsible." }
-      - { text: "The eval is proven correct, since everything passes", misconception: "An always-passing check may be too easy. Read raw outputs before trusting it." }
-      - { text: "The model is too strong to be given Skills at all", misconception: "It only says this case is easy. Harder cases may still show a difference." }
+      - { text: "The Skill is working at full strength, and 100% is the target for every case", misconception: "A high score both ways means the model passes without help, so the Skill is not responsible." }
+      - { text: "On this case the Skill makes no measurable difference, so the model may already do the task", correct: true }
+      - { text: "The grader is validated, since it scores a correct run at 100% in both arms", misconception: "An always-passing check may be too easy. Read raw outputs before trusting it." }
+      - { text: "Newer models no longer need Skills, so this one can be deleted everywhere", misconception: "It only says this case is easy. Harder cases may still show a difference." }
   - type: choice
     prompt: "You ran each arm once and the Skill arm was better. What is wrong with stopping there?"
     explain: "Output varies between runs, so a single pair can be luck. Repeat the runs before concluding."
     options:
+      - { text: "Nothing, since an eval compares the two arms and the Skill arm scored higher", misconception: "Models vary between runs, so one better run can be chance." }
+      - { text: "The with-Skill arm needs a stronger model than the baseline arm so the gap shows", misconception: "The arms must differ in the Skill only. A different model changes two things at once, and one run each still cannot separate the effect from chance." }
+      - { text: "A single pair is enough once the deterministic graders agree on both runs", misconception: "The graders mark each run exactly, but the runs themselves vary. Repeat them before concluding." }
       - { text: "One run each cannot separate the effect from random variation", correct: true }
-      - { text: "Nothing, since a better result is simply a better result", misconception: "Models vary between runs, so one better run can be chance." }
-      - { text: "Evals are only valid when they are run on a shared cluster", misconception: "The number of runs is what matters here." }
   - type: sort
     prompt: "Check the result, or check the process?"
     bins: ["Result", "Process"]
@@ -42,22 +43,24 @@ questions:
     prompt: "Your evals passed last spring. A new model version is released. What do you do?"
     explain: "Models and tools change. Re-running the same evals shows whether the Skill still helps or has become unnecessary."
     options:
-      - { text: "Re-run the evals, with and without", correct: true }
-      - { text: "Keep trusting the old results, since the Skill itself has not changed", misconception: "The Skill is one half of the comparison. The model is the other half, and it changed." }
-      - { text: "Delete the Skill, because a newer model never needs any Skill", misconception: "Some Skills still help, such as lab-specific rules the model cannot know. Measure instead of assuming." }
+      - { text: "Re-run only the with-Skill arm on the new model and compare it with last spring's score", misconception: "Without a new baseline you cannot tell whether the Skill still helps or the model now passes alone." }
+      - { text: "Read the new model's release notes, and keep the Skill unless they mention the task it covers", misconception: "Release notes do not measure your cases. The Skill is half the comparison and the model is the other half." }
+      - { text: "Re-run the evals on the new model, with and without the Skill", correct: true }
+      - { text: "Delete the Skill, because newer models already include what Skills teach", misconception: "Some Skills still help, such as lab-specific rules the model cannot know. Measure instead of assuming." }
   - type: choice
     prompt: "A model grades 200 outputs from another model of the same family. What is the best check on the scores?"
     explain: "A same-family judge is not an independent grader. Check a sample by hand against reference answers written before you saw the outputs."
     options:
-      - { text: "Check a sample by hand against answers fixed in advance", correct: true }
-      - { text: "Accept the scores, since the judge understands that style of output", misconception: "A same-family judge may share the model's blind spots, so a high score may not mean correctness." }
-      - { text: "Use a larger model of the same family and skip hand checks", misconception: "A larger model from the same family is still not independent of the one being judged." }
-      - { text: "Write the reference answers after reading the outputs", misconception: "References written afterwards drift towards what the outputs said. Fix them first." }
+      - { text: "Ask the judge to explain each score, and accept the scores whose reasoning cites the output", misconception: "A same-family judge may share the model's blind spots, and its explanations carry the same ones." }
+      - { text: "Check a sample of the scores by hand against reference answers fixed in advance", correct: true }
+      - { text: "Re-score with a larger model of the same family and compare the two sets of scores", misconception: "A larger model from the same family is still not independent of the one being judged." }
+      - { text: "Write the reference answers after reading the outputs, so they cover the cases that occurred", misconception: "References written afterwards drift towards what the outputs said. Fix them first." }
   - type: choice
     prompt: "Your check for \"the reply names iso7\" passes on a run that never mentioned the duplicate, because the file listing in the transcript contains iso7. What do you do?"
     explain: "A check that passes on a bad run cannot tell good from bad. Narrow it to the reply, and run every check on a run you know is bad."
     options:
+      - { text: "Match iso7 as a whole word with grep -w, so only exact hits count", misconception: "The file listing in the transcript contains iso7 as a whole word too, so the check still passes on the bad run." }
+      - { text: "Keep it and run it several times, since the pass rate over repeats shows whether the Skill helps", misconception: "Repeating a check that passes on bad runs repeats its error. A grader that passes everywhere gives no information about the Skill." }
       - { text: "Narrow the check to the reply lines, and test it on a known-bad run", correct: true }
-      - { text: "Keep it, since a pass is a pass", misconception: "A grader that passes everywhere gives no information about the Skill." }
-      - { text: "Replace it with a judge model that reads the whole transcript", misconception: "A judge can be wrong too. A one-line check on the right lines is cheaper and exact." }
+      - { text: "Replace it with a judge model that reads the whole transcript against a rubric", misconception: "A judge can be wrong too. A one-line check on the right lines is cheaper and exact." }
 

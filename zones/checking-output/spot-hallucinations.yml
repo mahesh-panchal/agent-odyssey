@@ -8,12 +8,12 @@ questions:
       - { text: 'print(rc)', why: "Printing is fine. The problem is the line before it." }
   - type: choice
     prompt: "An agent cites a paper with a full author list, journal and DOI. What is the right check?"
-    explain: "A reference is real only if an index you trust returns the same paper for that DOI or title."
+    explain: "A reference is real only if an index you trust returns the same paper for that DOI or title. A resolving DOI shows only that some record exists."
     options:
-      - { text: "Look the DOI or title up yourself in an index you trust", correct: true }
-      - { text: "Trust it, since the author list and DOI are hard to invent", misconception: "A DOI-shaped string is easy to fabricate, and a real DOI can belong to a different paper than the one claimed." }
-      - { text: "Ask the agent to re-check the citation and quote the abstract", misconception: "The agent can confirm its own error as fluently as it made it, and can invent a quote too. Check against a source it did not write." }
-      - { text: "Check that the journal name exists and treat the citation as real", misconception: "A real journal does not mean the paper exists in it. Look up the specific paper." }
+      - { text: "Ask the agent to quote the abstract and confirm it matches the cited title", misconception: "The agent can invent a quote as fluently as it invented the citation. Check against a source it did not write." }
+      - { text: "Run the DOI through doi.org and accept the citation once it returns a record", misconception: "A DOI can resolve to a different paper than the one claimed. Open the record and check it." }
+      - { text: "Confirm that the journal exists and that the authors have published in it", misconception: "A real journal and real authors do not show that this paper exists. Look up the specific paper." }
+      - { text: "Look up the DOI or title in an index you trust and confirm the record is the paper described", correct: true }
   - type: match
     prompt: "Match each kind of claim to the check that actually tests it."
     explain: "Each check uses something independent of the agent: your shell, an index or your own recomputation."
@@ -26,9 +26,10 @@ questions:
     prompt: "The agent's answer is long, detailed and confident. What does that tell you about whether it is correct?"
     explain: "Fluency and correctness are separate properties of the output."
     options:
-      - { text: "Nothing reliable. Wrong answers can be just as fluent", correct: true }
-      - { text: "It is probably right, since it took effort to write", misconception: "Generating text costs the model the same whether or not it is true." }
-      - { text: "It is probably wrong, since real answers are short", misconception: "Length is not evidence in either direction. Check the claims." }
+      - { text: "Detail is a mild positive sign, since invented answers tend to be vague on specifics", misconception: "Invented answers can carry specific numbers, names and paths. Detail tells you nothing about which kind you have." }
+      - { text: "Nothing about correctness: fluent, detailed answers can be wrong, so check the claims", correct: true }
+      - { text: "A long answer is more likely wrong, since longer text has more places for an error", misconception: "Length is no evidence in either direction. Check the claims." }
+      - { text: "Detail counts as evidence once the answer cites sources inside the text", misconception: "Citations can be invented too. Look them up yourself." }
   - type: sort
     prompt: "Sort each item by whether it counts as evidence that the agent's result is correct."
     bins: ["Counts as evidence", "Does not count"]
@@ -42,7 +43,7 @@ questions:
     prompt: "A report says your script accepts a `--min-length` flag. You run the script with `--min-length 100` on a file whose sequences are all under 20 bases. It prints every sequence as before, with no error. What do you conclude?"
     explain: "A script that ignores an unknown flag still runs cleanly. The flag does nothing, so the claim is invented. Reading how the script takes its input shows it."
     options:
-      - { text: "The script ignores the flag, and no error does not mean it worked", correct: true }
-      - { text: "The flag works, because the script ran without an error", misconception: "A script can ignore a flag it does not parse and still run cleanly. This input was short enough that a working flag would have removed every sequence. Read the code that parses arguments." }
-      - { text: "Ask the agent whether the flag exists", misconception: "The agent wrote the claim. Check the script itself." }
+      - { text: "The flag works with a unit other than bases, so check the unit in the script's documentation", misconception: "Any threshold of 100 in any plausible unit would remove sequences under 20 bases. Every sequence printed, so the flag does nothing." }
+      - { text: "The script ignores the flag, and a clean exit says nothing about whether it did anything", correct: true }
+      - { text: "The script treats an oversized threshold as unset and prints everything, so choose a value nearer the sequence lengths", misconception: "Read the code that parses arguments. A script that reads only a file path ignores every other flag." }
 

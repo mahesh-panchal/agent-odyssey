@@ -10,12 +10,12 @@ questions:
       - { text: "A site offering a closed frontier model with no card and no limits, from an owner you cannot identify", bin: "Reseller of unknown origin", misconception: "If nobody visible is paying, ask who is. Without a named operator and terms you cannot say where the prompt goes." }
   - type: choice
     prompt: "A provider's terms say that on the free plan your submitted content may be used to improve its products and read by human reviewers. What follows?"
-    explain: "A free tier can be paid for with your prompts. Unpublished or sensitive material stays off it, whatever the rate limits are."
+    explain: "A free tier can be paid for with your prompts. Unpublished or sensitive material stays off it, whatever the rate limits are or how the chat is tidied afterwards."
     options:
-      - { text: "Send only content you would be comfortable publishing, and keep unpublished or sensitive data off it", correct: true }
-      - { text: "Nothing, since free plans never keep prompts, so the terms only matter on paid plans", misconception: "Terms often differ the other way: Google's AI Studio terms treat unpaid services differently from paid ones." }
-      - { text: "It is fine if you delete the chat afterwards, because deletion removes it from review", misconception: "The terms describe what the provider may do with what you submit. Deleting your copy of a chat is not documented as undoing that." }
-      - { text: "It only matters for images, because text prompts are too short to be read", misconception: "Human review and training use are described for the content you submit, text included." }
+      - { text: "Remove sample IDs and gene names from the notes, then send the unpublished results to the free plan", misconception: "Stripping labels leaves the unpublished results in the content the provider may train on and have reviewed. The data stays off the plan." }
+      - { text: "Route the same prompts through a gateway that fronts the provider, so the gateway's own privacy terms apply", misconception: "A router adds a second party and still forwards the prompt to a provider with its own data rules." }
+      - { text: "Delete each chat from your history at the end of the session, which removes it from the provider's review", misconception: "The terms describe what the provider may do with what you submit. Deleting your copy of a chat is not documented as undoing that." }
+      - { text: "Send only content you would be comfortable publishing, and keep unpublished or sensitive data off the plan", correct: true }
   - type: match
     prompt: "Match each phrase to the cost of free that it points to."
     explain: "Each phrase is a cost: a clock, a ceiling, a gate or a hidden payment."
@@ -44,7 +44,7 @@ questions:
     prompt: "A community list of free models is a few weeks old. What is the best way to use it?"
     explain: "A list is a lead, not a fact. The provider's own page is the source, and it changes."
     options:
-      - { text: "Use it to find options, then read each provider's own page before relying on a limit", correct: true }
-      - { text: "Trust the numbers it prints, since a list with many stars is checked daily", misconception: "Popularity does not keep numbers current, and free tiers change within weeks." }
-      - { text: "Skip the provider pages, because a router hides the provider's terms from you anyway", misconception: "A router adds a party. You still need the terms of the provider it picks." }
-      - { text: "Avoid every entry, because a free hosted model cannot be useful for anything", misconception: "Free tiers suit harmless prompts, learning and trying a model. The point is to match data to the kind of free." }
+      - { text: "Compare each figure with a second community list and use the numbers where the two agree", misconception: "Two copies of the same snapshot can agree and still be out of date. Only the provider's own page states current limits and terms." }
+      - { text: "Check the repository's banner for recent changes, and use the list's limits if nothing has changed lately", misconception: "A banner covers what the list's editors noticed. Free tiers change within weeks and the provider's own page is the source." }
+      - { text: "Take limits and data terms from the gateway's model page, which publishes each hosting provider's current rules", misconception: "A router adds a party with its own terms. You still need the terms of the provider it picks." }
+      - { text: "Use the list to find options, then read each provider's own page for the limits and terms you rely on", correct: true }

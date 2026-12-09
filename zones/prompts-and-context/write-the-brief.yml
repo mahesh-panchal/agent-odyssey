@@ -28,13 +28,15 @@ questions:
     prompt: "You open a factual task with 'You are a world-class bioinformatician.' What does the course advise?"
     explain: "A role line can help tone and style, and it can hurt tasks that rely on what the model already knows. The brief carries the testable parts, and a persona is worth comparing against a version without one."
     options:
+      - { text: "Keep the role line and narrow it to the subfield, such as 'expert in bacterial genomics', since a narrower persona fixes accuracy", misconception: "Personas can lower accuracy on factual tasks, narrow or not. Test one against a version without it." }
+      - { text: "Keep the role line and run the task once; if the answer reads as expert-level, the persona has helped", misconception: "One run that sounds expert shows tone, not accuracy. Compare against a version without the role line." }
+      - { text: "Drop the role line, add 'think step by step', and leave the rest of the brief as it is", misconception: "The brief still needs the file, symptom, finish condition and check. A reasoning phrase supplies none of them." }
       - { text: "Put the effort into the file, symptom, finish condition and check, and compare against a version without the role line", correct: true }
-      - { text: "Keep the role line, because it makes the model more accurate on facts", misconception: "Personas can lower accuracy on factual tasks. Test one against a version without it." }
-      - { text: "Replace the brief with a longer role line", misconception: "A role line has nothing to test. The file, symptom and check do." }
   - type: choice
     prompt: "Which request best asks the agent for evidence?"
     explain: "A command and its output are something you can inspect or re-run."
     options:
+      - { text: "Ask it to quote each line it changed and explain how the line produces the right result", misconception: "An explanation is a claim about the code. A command and its output show whether it works." }
       - { text: "Ask it to run the check and show the command and its output", correct: true }
-      - { text: "Ask it to summarise what it changed and why it should work", misconception: "A summary reports what it did and believes. A command and its output show whether it works." }
-      - { text: "Ask it to say how confident it is that the result is correct", misconception: "An answer to that question is a claim, and a command's output is an observation." }
+      - { text: "Ask it to list its assumptions and which parts it did not verify", misconception: "A list of assumptions is the agent's own report. A command and its output can be inspected or re-run." }
+      - { text: "Ask it to re-run the check and report pass or fail", misconception: "A reported verdict is a claim. The command and its output let you look for yourself." }
